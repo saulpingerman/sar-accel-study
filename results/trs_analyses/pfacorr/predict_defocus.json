@@ -1,0 +1,43 @@
+{
+ "meta": {
+  "fastsar_version": "0.4.1",
+  "fastsar_src": "~/projects/FastSAR-v041",
+  "host": "workstation",
+  "date_utc": "2026-12-16T11:02:24Z",
+  "reference": "data_local/bp_numba_fp64.npy (float64 exact backprojection, 16x linear)",
+  "data": "data_local/panama.npz",
+  "note": "quick._corner_error per tile (margin 64, clipped at the scene edge); FastSAR 0.4.1 defaults (window=True)"
+ },
+ "predicted": {
+  "1": {
+   "worst_corner_db": -21.934402459928066,
+   "worst_corner_phase_rad": 0.4406935759116095,
+   "median_tile_worst_corner_db": -21.934402459928066
+  },
+  "2": {
+   "worst_corner_db": -33.740340598056385,
+   "worst_corner_phase_rad": 0.11286344724868513,
+   "median_tile_worst_corner_db": -33.79273210349094
+  },
+  "3": {
+   "worst_corner_db": -40.43818369291685,
+   "worst_corner_phase_rad": 0.0521873567871296,
+   "median_tile_worst_corner_db": -40.738457349641976
+  },
+  "4": {
+   "worst_corner_db": -45.243788327587986,
+   "worst_corner_phase_rad": 0.030007381247159515,
+   "median_tile_worst_corner_db": -45.471661279564344
+  },
+  "6": {
+   "worst_corner_db": -51.92245924323924,
+   "worst_corner_phase_rad": 0.01390680430508695,
+   "median_tile_worst_corner_db": -52.04737175318151
+  },
+  "8": {
+   "worst_corner_db": -56.57408705492463,
+   "worst_corner_phase_rad": 0.008139468527581073,
+   "median_tile_worst_corner_db": -56.704709750378385
+  }
+ }
+}

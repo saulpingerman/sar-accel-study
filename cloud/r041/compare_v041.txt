@@ -1,0 +1,283 @@
+panama cpu-c4d16 bp_cubic.npy identical 
+panama cpu-c4d16 bp_linear.npy identical 
+panama cpu-c4d16 ffbp_fp32.npy identical 
+panama cpu-c4d16 ffbp_fp32_cpp.npy identical 
+panama cpu-c4d16 pfa_fp32_taps_corr.npy identical 
+panama tpu-v5e ffbp_fp32_fast_pallas2_direct.npy identical 
+panama tpu-v5e ffbp_fp32_high_pallas2_direct.npy identical 
+panama tpu-v5e pfa_fp32_taps_corr.npy identical 
+panama tpu-v5e pfa_fp32_taps_corr_auto.npy identical 
+panama tpu-v6e ffbp_fp32_fast_pallas2_direct.npy identical 
+panama tpu-v6e ffbp_fp32_high_pallas2_direct.npy identical 
+panama tpu-v6e pfa_fp32_taps_corr.npy identical 
+panama tpu-v6e pfa_fp32_taps_corr_auto.npy identical 
+panama gpu-l4 bp_cubic.npy identical 
+panama gpu-l4 bp_linear.npy identical 
+panama gpu-l4 bp_linear_ov16.npy identical 
+panama gpu-l4 ffbp_f16_cuda.npy identical 
+panama gpu-l4 ffbp_fp32_cuda.npy identical 
+panama gpu-l4 pfa_fp32_taps_corr.npy identical 
+panama gpu-l4 bp_cubic.npy second instance: identical
+panama gpu-l4 bp_linear.npy second instance: identical
+panama gpu-l4 bp_linear_ov16.npy second instance: identical
+panama gpu-l4 ffbp_f16_cuda.npy second instance: identical
+panama gpu-l4 ffbp_fp32_cuda.npy second instance: identical
+panama gpu-l4 pfa_fp32_taps_corr.npy second instance: identical
+panama gpu-a100 bp_cubic.npy identical 
+panama gpu-a100 bp_linear.npy identical 
+panama gpu-a100 bp_linear_ov16.npy identical 
+panama gpu-a100 ffbp_f16_cuda.npy identical 
+panama gpu-a100 ffbp_fp32_cuda.npy identical 
+panama gpu-a100 pfa_fp32_taps_corr.npy identical 
+panama gpu-h100 bp_cubic.npy identical 
+panama gpu-h100 bp_linear.npy identical 
+panama gpu-h100 bp_linear_ov16.npy identical 
+panama gpu-h100 ffbp_f16_cuda.npy identical 
+panama gpu-h100 ffbp_fp32_cuda.npy identical 
+panama gpu-h100 pfa_fp32_taps_corr.npy identical 
+melbourne cpu-c4d16 ffbp_fp32_cpp.npy identical 
+melbourne cpu-c4d16 pfa_fp32_taps_corr.npy identical 
+melbourne tpu-v5e ffbp_fp32_fast_pallas2_direct.npy identical 
+melbourne tpu-v5e ffbp_fp32_high_pallas2_direct.npy identical 
+melbourne tpu-v5e pfa_fp32_taps_corr.npy identical 
+melbourne tpu-v5e pfa_fp32_taps_corr_auto.npy identical 
+melbourne tpu-v6e ffbp_fp32_fast_pallas2_direct.npy identical 
+melbourne tpu-v6e ffbp_fp32_high_pallas2_direct.npy identical 
+melbourne tpu-v6e pfa_fp32_taps_corr.npy identical 
+melbourne tpu-v6e pfa_fp32_taps_corr_auto.npy identical 
+melbourne gpu-l4 bp_cubic.npy identical 
+melbourne gpu-l4 bp_linear.npy identical 
+melbourne gpu-l4 bp_linear_ov16.npy identical 
+melbourne gpu-l4 ffbp_f16_cuda.npy identical 
+melbourne gpu-l4 ffbp_fp32_cuda.npy identical 
+melbourne gpu-l4 pfa_fp32_taps_corr.npy identical 
+melbourne gpu-l4 bp_cubic.npy second instance: identical
+melbourne gpu-l4 bp_linear.npy second instance: identical
+melbourne gpu-l4 bp_linear_ov16.npy second instance: identical
+melbourne gpu-l4 ffbp_f16_cuda.npy second instance: identical
+melbourne gpu-l4 ffbp_fp32_cuda.npy second instance: identical
+melbourne gpu-l4 pfa_fp32_taps_corr.npy second instance: identical
+melbourne gpu-a100 bp_cubic.npy identical 
+melbourne gpu-a100 bp_linear.npy identical 
+melbourne gpu-a100 bp_linear_ov16.npy identical 
+melbourne gpu-a100 ffbp_f16_cuda.npy identical 
+melbourne gpu-a100 ffbp_fp32_cuda.npy identical 
+melbourne gpu-a100 pfa_fp32_taps_corr.npy identical 
+melbourne gpu-h100 bp_cubic.npy identical 
+melbourne gpu-h100 bp_linear.npy identical 
+melbourne gpu-h100 bp_linear_ov16.npy identical 
+melbourne gpu-h100 ffbp_f16_cuda.npy identical 
+melbourne gpu-h100 ffbp_fp32_cuda.npy identical 
+melbourne gpu-h100 pfa_fp32_taps_corr.npy identical 
+iowa cpu-c4d16 ffbp_fp32_cpp.npy identical 
+iowa cpu-c4d16 pfa_fp32_taps_corr.npy identical 
+iowa tpu-v5e ffbp_fp32_fast_pallas2_direct.npy identical 
+iowa tpu-v5e ffbp_fp32_high_pallas2_direct.npy identical 
+iowa tpu-v5e pfa_fp32_taps_corr.npy identical 
+iowa tpu-v5e pfa_fp32_taps_corr_auto.npy identical 
+iowa tpu-v6e ffbp_fp32_fast_pallas2_direct.npy identical 
+iowa tpu-v6e ffbp_fp32_high_pallas2_direct.npy identical 
+iowa tpu-v6e pfa_fp32_taps_corr.npy identical 
+iowa tpu-v6e pfa_fp32_taps_corr_auto.npy identical 
+iowa gpu-l4 bp_cubic.npy identical 
+iowa gpu-l4 bp_linear.npy identical 
+iowa gpu-l4 bp_linear_ov16.npy identical 
+iowa gpu-l4 ffbp_f16_cuda.npy identical 
+iowa gpu-l4 ffbp_fp32_cuda.npy identical 
+iowa gpu-l4 pfa_fp32_taps_corr.npy identical 
+iowa gpu-l4 bp_cubic.npy second instance: identical
+iowa gpu-l4 bp_linear.npy second instance: identical
+iowa gpu-l4 bp_linear_ov16.npy second instance: identical
+iowa gpu-l4 ffbp_f16_cuda.npy second instance: identical
+iowa gpu-l4 ffbp_fp32_cuda.npy second instance: identical
+iowa gpu-l4 pfa_fp32_taps_corr.npy second instance: identical
+iowa gpu-a100 bp_cubic.npy identical 
+iowa gpu-a100 bp_linear.npy identical 
+iowa gpu-a100 bp_linear_ov16.npy identical 
+iowa gpu-a100 ffbp_f16_cuda.npy identical 
+iowa gpu-a100 ffbp_fp32_cuda.npy identical 
+iowa gpu-a100 pfa_fp32_taps_corr.npy identical 
+iowa gpu-h100 bp_cubic.npy identical 
+iowa gpu-h100 bp_linear.npy identical 
+iowa gpu-h100 bp_linear_ov16.npy identical 
+iowa gpu-h100 ffbp_f16_cuda.npy identical 
+iowa gpu-h100 ffbp_fp32_cuda.npy identical 
+iowa gpu-h100 pfa_fp32_taps_corr.npy identical 
+csp2024v041 vs csp2024v040 fastsar_cpu_r0.npz identical 
+csp2024v041 vs csp2024v040 fastsar_cpu_r1.npz identical 
+csp2024v041 vs csp2024v040 fastsar_cpu_r2.npz identical 
+sp2024v041 vs sp2024v040 fastsar_tpu_r0.npz identical 
+sp2024v041 vs sp2024v040 fastsar_tpu_r1.npz identical 
+sp2024v041 vs sp2024v040 fastsar_tpu_r2.npz identical 
+gsp2024v041 vs gsp2024v040 fastsar_cuda_r0.npz identical 
+gsp2024v041 vs gsp2024v040 fastsar_cuda_r1.npz identical 
+gsp2024v041 vs gsp2024v040 fastsar_cuda_r2.npz identical 
+asp2024v041 vs asp2024v040 fastsar_cuda_r0.npz identical 
+asp2024v041 vs asp2024v040 fastsar_cuda_r1.npz identical 
+asp2024v041 vs asp2024v040 fastsar_cuda_r2.npz identical 
+hsp2024v041 vs hsp2024v040 fastsar_cuda_r0.npz identical 
+hsp2024v041 vs hsp2024v040 fastsar_cuda_r1.npz identical 
+hsp2024v041 vs hsp2024v040 fastsar_cuda_r2.npz identical 
+csp2025v041 vs csp2025v040 fastsar_cpu_r0.npz identical 
+csp2025v041 vs csp2025v040 fastsar_cpu_r1.npz identical 
+csp2025v041 vs csp2025v040 fastsar_cpu_r2.npz identical 
+sp2025v041 vs sp2025v040 fastsar_tpu_r0.npz identical 
+sp2025v041 vs sp2025v040 fastsar_tpu_r1.npz identical 
+sp2025v041 vs sp2025v040 fastsar_tpu_r2.npz identical 
+gsp2025v041 vs gsp2025v040 fastsar_cuda_r0.npz identical 
+gsp2025v041 vs gsp2025v040 fastsar_cuda_r1.npz identical 
+gsp2025v041 vs gsp2025v040 fastsar_cuda_r2.npz identical 
+asp2025v041 vs asp2025v040 fastsar_cuda_r0.npz identical 
+asp2025v041 vs asp2025v040 fastsar_cuda_r1.npz identical 
+asp2025v041 vs asp2025v040 fastsar_cuda_r2.npz identical 
+hsp2025v041 vs hsp2025v040 fastsar_cuda_r0.npz identical 
+hsp2025v041 vs hsp2025v040 fastsar_cuda_r1.npz identical 
+hsp2025v041 vs hsp2025v040 fastsar_cuda_r2.npz identical 
+css2022v041 vs css2022v040 fastsar_cpu_r0.npz identical 
+css2022v041 vs css2022v040 fastsar_cpu_r1.npz identical 
+css2022v041 vs css2022v040 fastsar_cpu_r2.npz identical 
+ss2022v041 vs ss2022v040 fastsar_tpu_r0.npz identical 
+ss2022v041 vs ss2022v040 fastsar_tpu_r1.npz identical 
+ss2022v041 vs ss2022v040 fastsar_tpu_r2.npz identical 
+gss2022v041 vs gss2022v040 fastsar_cuda_r0.npz identical 
+gss2022v041 vs gss2022v040 fastsar_cuda_r1.npz identical 
+gss2022v041 vs gss2022v040 fastsar_cuda_r2.npz identical 
+ass2022v041 vs ass2022v040 fastsar_cuda_r0.npz identical 
+ass2022v041 vs ass2022v040 fastsar_cuda_r1.npz identical 
+ass2022v041 vs ass2022v040 fastsar_cuda_r2.npz identical 
+hss2022v041 vs hss2022v040 fastsar_cuda_r0.npz identical 
+hss2022v041 vs hss2022v040 fastsar_cuda_r1.npz identical 
+hss2022v041 vs hss2022v040 fastsar_cuda_r2.npz identical 
+csm2021v041 vs csm2021v040 fastsar_cpu_r0.npz identical 
+csm2021v041 vs csm2021v040 fastsar_cpu_r1.npz identical 
+csm2021v041 vs csm2021v040 fastsar_cpu_r2.npz identical 
+sm2021v041 vs sm2021v040 fastsar_tpu_r0.npz identical 
+sm2021v041 vs sm2021v040 fastsar_tpu_r1.npz identical 
+sm2021v041 vs sm2021v040 fastsar_tpu_r2.npz identical 
+gsm2021v041 vs gsm2021v040 fastsar_cuda_r0.npz identical 
+gsm2021v041 vs gsm2021v040 fastsar_cuda_r1.npz identical 
+gsm2021v041 vs gsm2021v040 fastsar_cuda_r2.npz identical 
+asm2021v041 vs asm2021v040 fastsar_cuda_r0.npz identical 
+asm2021v041 vs asm2021v040 fastsar_cuda_r1.npz identical 
+asm2021v041 vs asm2021v040 fastsar_cuda_r2.npz identical 
+hsm2021v041 vs hsm2021v040 fastsar_cuda_r0.npz identical 
+hsm2021v041 vs hsm2021v040 fastsar_cuda_r1.npz identical 
+hsm2021v041 vs hsm2021v040 fastsar_cuda_r2.npz identical 
+csm2025v041 vs csm2025v040 fastsar_cpu_r0.npz identical 
+csm2025v041 vs csm2025v040 fastsar_cpu_r1.npz identical 
+csm2025v041 vs csm2025v040 fastsar_cpu_r2.npz identical 
+sm2025v041 vs sm2025v040 fastsar_tpu_r0.npz identical 
+sm2025v041 vs sm2025v040 fastsar_tpu_r1.npz identical 
+sm2025v041 vs sm2025v040 fastsar_tpu_r2.npz identical 
+gsm2025v041 vs gsm2025v040 fastsar_cuda_r0.npz identical 
+gsm2025v041 vs gsm2025v040 fastsar_cuda_r1.npz identical 
+gsm2025v041 vs gsm2025v040 fastsar_cuda_r2.npz identical 
+asm2025v041 vs asm2025v040 fastsar_cuda_r0.npz identical 
+asm2025v041 vs asm2025v040 fastsar_cuda_r1.npz identical 
+asm2025v041 vs asm2025v040 fastsar_cuda_r2.npz identical 
+hsm2025v041 vs hsm2025v040 fastsar_cuda_r0.npz identical 
+hsm2025v041 vs hsm2025v040 fastsar_cuda_r1.npz identical 
+hsm2025v041 vs hsm2025v040 fastsar_cuda_r2.npz identical 
+
+errors against the float64 reference (post_v041.sh), new against published:
+   panama    cpu-c4d16  bp/cubic                         err  -67.362 ->  -67.362 (+0.000 dB)  coh_p001 0.99999 -> 0.99999
+   panama    cpu-c4d16  bp/linear                        err  -56.892 ->  -56.892 (+0.000 dB)  coh_p001 0.99978 -> 0.99978
+   panama    cpu-c4d16  ffbp/fp32                        err  -59.936 ->  -59.936 (+0.000 dB)  coh_p001 0.99992 -> 0.99992
+   panama    cpu-c4d16  ffbp/fp32_cpp                    err  -59.990 ->  -59.990 (+0.000 dB)  coh_p001 0.99992 -> 0.99992
+   panama    cpu-c4d16  pfa/fp32_taps_corr               err  -33.668 ->  -33.668 (+0.000 dB)  coh_p001 0.99483 -> 0.99483
+   panama    gpu-a100   bp/cubic                         err  -67.362 ->  -67.362 (+0.000 dB)  coh_p001 0.99999 -> 0.99999
+   panama    gpu-a100   bp/linear                        err  -56.848 ->  -56.848 (+0.000 dB)  coh_p001 0.99977 -> 0.99977
+   panama    gpu-a100   bp/linear_ov16                   err  -75.232 ->  -75.232 (+0.000 dB)  coh_p001 1.00000 -> 1.00000
+   panama    gpu-a100   ffbp/f16_cuda                    err  -58.945 ->  -58.945 (+0.000 dB)  coh_p001 0.99991 -> 0.99991
+   panama    gpu-a100   ffbp/fp32_cuda                   err  -59.971 ->  -59.971 (+0.000 dB)  coh_p001 0.99992 -> 0.99992
+   panama    gpu-a100   pfa/fp32_taps_corr               err  -33.693 ->  -33.693 (+0.000 dB)  coh_p001 0.99483 -> 0.99483
+   panama    gpu-h100   bp/cubic                         err  -67.362 ->  -67.362 (+0.000 dB)  coh_p001 0.99999 -> 0.99999
+   panama    gpu-h100   bp/linear                        err  -56.848 ->  -56.848 (+0.000 dB)  coh_p001 0.99977 -> 0.99977
+   panama    gpu-h100   bp/linear_ov16                   err  -75.232 ->  -75.232 (+0.000 dB)  coh_p001 1.00000 -> 1.00000
+   panama    gpu-h100   ffbp/f16_cuda                    err  -58.946 ->  -58.946 (+0.000 dB)  coh_p001 0.99991 -> 0.99991
+   panama    gpu-h100   ffbp/fp32_cuda                   err  -59.972 ->  -59.972 (+0.000 dB)  coh_p001 0.99992 -> 0.99992
+   panama    gpu-h100   pfa/fp32_taps_corr               err  -33.747 ->  -33.747 (+0.000 dB)  coh_p001 0.99484 -> 0.99484
+   panama    gpu-l4     bp/cubic                         err  -67.362 ->  -67.362 (+0.000 dB)  coh_p001 0.99999 -> 0.99999
+   panama    gpu-l4     bp/linear                        err  -56.848 ->  -56.848 (+0.000 dB)  coh_p001 0.99977 -> 0.99977
+   panama    gpu-l4     bp/linear_ov16                   err  -75.232 ->  -75.232 (+0.000 dB)  coh_p001 1.00000 -> 1.00000
+   panama    gpu-l4     ffbp/f16_cuda                    err  -58.945 ->  -58.945 (+0.000 dB)  coh_p001 0.99991 -> 0.99991
+   panama    gpu-l4     ffbp/fp32_cuda                   err  -59.971 ->  -59.971 (+0.000 dB)  coh_p001 0.99992 -> 0.99992
+   panama    gpu-l4     pfa/fp32_taps_corr               err  -33.667 ->  -33.667 (+0.000 dB)  coh_p001 0.99483 -> 0.99483
+   panama    tpu-v5e    ffbp/fp32_fast_pallas2_direct    err  -46.305 ->  -46.305 (+0.000 dB)  coh_p001 0.99810 -> 0.99810
+   panama    tpu-v5e    ffbp/fp32_high_pallas2_direct    err  -59.902 ->  -59.902 (+0.000 dB)  coh_p001 0.99992 -> 0.99992
+   panama    tpu-v5e    pfa/fp32_taps_corr               err  -33.668 ->  -33.668 (+0.000 dB)  coh_p001 0.99484 -> 0.99484
+   panama    tpu-v5e    pfa/fp32_taps_corr_auto          err  -33.668 ->  -33.668 (+0.000 dB)  coh_p001 0.99483 -> 0.99483
+   panama    tpu-v6e    ffbp/fp32_fast_pallas2_direct    err  -46.304 ->  -46.304 (+0.000 dB)  coh_p001 0.99810 -> 0.99810
+   panama    tpu-v6e    ffbp/fp32_high_pallas2_direct    err  -59.892 ->  -59.892 (+0.000 dB)  coh_p001 0.99992 -> 0.99992
+   panama    tpu-v6e    pfa/fp32_taps_corr               err  -33.668 ->  -33.668 (+0.000 dB)  coh_p001 0.99484 -> 0.99484
+   panama    tpu-v6e    pfa/fp32_taps_corr_auto          err  -33.668 ->  -33.668 (+0.000 dB)  coh_p001 0.99483 -> 0.99483
+   melbourne cpu-c4d16  ffbp/fp32_cpp                    err  -59.457 ->  -59.457 (+0.000 dB)  coh_p001 0.99990 -> 0.99990
+   melbourne cpu-c4d16  pfa/fp32_taps_corr               err  -35.274 ->  -35.274 (+0.000 dB)  coh_p001 0.99794 -> 0.99794
+   melbourne gpu-a100   bp/cubic                         err  -67.180 ->  -67.180 (+0.000 dB)  coh_p001 0.99999 -> 0.99999
+   melbourne gpu-a100   bp/linear                        err  -56.771 ->  -56.771 (+0.000 dB)  coh_p001 0.99986 -> 0.99986
+   melbourne gpu-a100   bp/linear_ov16                   err  -75.256 ->  -75.256 (+0.000 dB)  coh_p001 1.00000 -> 1.00000
+   melbourne gpu-a100   ffbp/f16_cuda                    err  -58.507 ->  -58.507 (+0.000 dB)  coh_p001 0.99989 -> 0.99989
+   melbourne gpu-a100   ffbp/fp32_cuda                   err  -59.439 ->  -59.439 (+0.000 dB)  coh_p001 0.99990 -> 0.99990
+   melbourne gpu-a100   pfa/fp32_taps_corr               err  -35.278 ->  -35.278 (+0.000 dB)  coh_p001 0.99795 -> 0.99795
+   melbourne gpu-h100   bp/cubic                         err  -67.180 ->  -67.180 (+0.000 dB)  coh_p001 0.99999 -> 0.99999
+   melbourne gpu-h100   bp/linear                        err  -56.771 ->  -56.771 (+0.000 dB)  coh_p001 0.99986 -> 0.99986
+   melbourne gpu-h100   bp/linear_ov16                   err  -75.256 ->  -75.256 (+0.000 dB)  coh_p001 1.00000 -> 1.00000
+   melbourne gpu-h100   ffbp/f16_cuda                    err  -58.503 ->  -58.503 (+0.000 dB)  coh_p001 0.99989 -> 0.99989
+   melbourne gpu-h100   ffbp/fp32_cuda                   err  -59.437 ->  -59.437 (+0.000 dB)  coh_p001 0.99990 -> 0.99990
+   melbourne gpu-h100   pfa/fp32_taps_corr               err  -35.413 ->  -35.413 (+0.000 dB)  coh_p001 0.99797 -> 0.99797
+   melbourne gpu-l4     bp/cubic                         err  -67.180 ->  -67.180 (+0.000 dB)  coh_p001 0.99999 -> 0.99999
+   melbourne gpu-l4     bp/linear                        err  -56.771 ->  -56.771 (+0.000 dB)  coh_p001 0.99986 -> 0.99986
+   melbourne gpu-l4     bp/linear_ov16                   err  -75.256 ->  -75.256 (+0.000 dB)  coh_p001 1.00000 -> 1.00000
+   melbourne gpu-l4     ffbp/f16_cuda                    err  -58.507 ->  -58.507 (+0.000 dB)  coh_p001 0.99989 -> 0.99989
+   melbourne gpu-l4     ffbp/fp32_cuda                   err  -59.439 ->  -59.439 (+0.000 dB)  coh_p001 0.99990 -> 0.99990
+   melbourne gpu-l4     pfa/fp32_taps_corr               err  -35.274 ->  -35.274 (+0.000 dB)  coh_p001 0.99794 -> 0.99794
+   melbourne tpu-v5e    ffbp/fp32_fast_pallas2_direct    err  -46.310 ->  -46.310 (+0.000 dB)  coh_p001 0.99885 -> 0.99885
+   melbourne tpu-v5e    ffbp/fp32_high_pallas2_direct    err  -59.396 ->  -59.396 (+0.000 dB)  coh_p001 0.99990 -> 0.99990
+   melbourne tpu-v5e    pfa/fp32_taps_corr               err  -35.272 ->  -35.272 (+0.000 dB)  coh_p001 0.99794 -> 0.99794
+   melbourne tpu-v5e    pfa/fp32_taps_corr_auto          err  -35.274 ->  -35.274 (+0.000 dB)  coh_p001 0.99794 -> 0.99794
+   melbourne tpu-v6e    ffbp/fp32_fast_pallas2_direct    err  -46.310 ->  -46.310 (+0.000 dB)  coh_p001 0.99885 -> 0.99885
+   melbourne tpu-v6e    ffbp/fp32_high_pallas2_direct    err  -59.406 ->  -59.406 (+0.000 dB)  coh_p001 0.99990 -> 0.99990
+   melbourne tpu-v6e    pfa/fp32_taps_corr               err  -35.272 ->  -35.272 (+0.000 dB)  coh_p001 0.99794 -> 0.99794
+   melbourne tpu-v6e    pfa/fp32_taps_corr_auto          err  -35.274 ->  -35.274 (+0.000 dB)  coh_p001 0.99794 -> 0.99794
+   iowa      cpu-c4d16  ffbp/fp32_cpp                    err  -60.209 ->  -60.209 (+0.000 dB)  coh_p001 0.99997 -> 0.99997
+   iowa      cpu-c4d16  pfa/fp32_taps_corr               err  -37.603 ->  -37.603 (+0.000 dB)  coh_p001 0.99905 -> 0.99905
+   iowa      gpu-a100   bp/cubic                         err  -70.688 ->  -70.688 (+0.000 dB)  coh_p001 1.00000 -> 1.00000
+   iowa      gpu-a100   bp/linear                        err  -60.372 ->  -60.372 (+0.000 dB)  coh_p001 0.99998 -> 0.99998
+   iowa      gpu-a100   bp/linear_ov16                   err  -75.891 ->  -75.891 (+0.000 dB)  coh_p001 1.00000 -> 1.00000
+   iowa      gpu-a100   ffbp/f16_cuda                    err  -59.102 ->  -59.102 (+0.000 dB)  coh_p001 0.99997 -> 0.99997
+   iowa      gpu-a100   ffbp/fp32_cuda                   err  -60.173 ->  -60.173 (+0.000 dB)  coh_p001 0.99997 -> 0.99997
+   iowa      gpu-a100   pfa/fp32_taps_corr               err  -37.684 ->  -37.684 (+0.000 dB)  coh_p001 0.99906 -> 0.99906
+   iowa      gpu-h100   bp/cubic                         err  -70.688 ->  -70.688 (+0.000 dB)  coh_p001 1.00000 -> 1.00000
+   iowa      gpu-h100   bp/linear                        err  -60.372 ->  -60.372 (+0.000 dB)  coh_p001 0.99998 -> 0.99998
+   iowa      gpu-h100   bp/linear_ov16                   err  -75.891 ->  -75.891 (+0.000 dB)  coh_p001 1.00000 -> 1.00000
+   iowa      gpu-h100   ffbp/f16_cuda                    err  -59.102 ->  -59.102 (+0.000 dB)  coh_p001 0.99997 -> 0.99997
+   iowa      gpu-h100   ffbp/fp32_cuda                   err  -60.173 ->  -60.173 (+0.000 dB)  coh_p001 0.99997 -> 0.99997
+   iowa      gpu-h100   pfa/fp32_taps_corr               err  -37.684 ->  -37.684 (+0.000 dB)  coh_p001 0.99906 -> 0.99906
+   iowa      gpu-l4     bp/cubic                         err  -70.688 ->  -70.688 (+0.000 dB)  coh_p001 1.00000 -> 1.00000
+   iowa      gpu-l4     bp/linear                        err  -60.372 ->  -60.372 (+0.000 dB)  coh_p001 0.99998 -> 0.99998
+   iowa      gpu-l4     bp/linear_ov16                   err  -75.891 ->  -75.891 (+0.000 dB)  coh_p001 1.00000 -> 1.00000
+   iowa      gpu-l4     ffbp/f16_cuda                    err  -59.102 ->  -59.102 (+0.000 dB)  coh_p001 0.99997 -> 0.99997
+   iowa      gpu-l4     ffbp/fp32_cuda                   err  -60.173 ->  -60.173 (+0.000 dB)  coh_p001 0.99997 -> 0.99997
+   iowa      gpu-l4     pfa/fp32_taps_corr               err  -37.603 ->  -37.603 (+0.000 dB)  coh_p001 0.99905 -> 0.99905
+   iowa      tpu-v5e    ffbp/fp32_fast_pallas2_direct    err  -46.371 ->  -46.371 (+0.000 dB)  coh_p001 0.99967 -> 0.99967
+   iowa      tpu-v5e    ffbp/fp32_high_pallas2_direct    err  -60.142 ->  -60.142 (+0.000 dB)  coh_p001 0.99997 -> 0.99997
+   iowa      tpu-v5e    pfa/fp32_taps_corr               err  -37.606 ->  -37.606 (+0.000 dB)  coh_p001 0.99905 -> 0.99905
+   iowa      tpu-v5e    pfa/fp32_taps_corr_auto          err  -37.603 ->  -37.603 (+0.000 dB)  coh_p001 0.99905 -> 0.99905
+   iowa      tpu-v6e    ffbp/fp32_fast_pallas2_direct    err  -46.372 ->  -46.372 (+0.000 dB)  coh_p001 0.99967 -> 0.99967
+   iowa      tpu-v6e    ffbp/fp32_high_pallas2_direct    err  -60.152 ->  -60.152 (+0.000 dB)  coh_p001 0.99997 -> 0.99997
+   iowa      tpu-v6e    pfa/fp32_taps_corr               err  -37.606 ->  -37.606 (+0.000 dB)  coh_p001 0.99905 -> 0.99905
+   iowa      tpu-v6e    pfa/fp32_taps_corr_auto          err  -37.603 ->  -37.603 (+0.000 dB)  coh_p001 0.99905 -> 0.99905
+
+cpu-c4d16: 9 of 9 as expected
+tpu-v5e: 12 of 12 as expected
+tpu-v6e: 12 of 12 as expected
+gpu-l4: 18 of 18 as expected
+gpu-a100: 18 of 18 as expected
+gpu-h100: 18 of 18 as expected
+cpu-c4d16 (Capella): 15 of 15 as expected
+tpu-v6e (Capella): 15 of 15 as expected
+gpu-l4 (Capella): 15 of 15 as expected
+gpu-a100 (Capella): 15 of 15 as expected
+gpu-h100 (Capella): 15 of 15 as expected
+not as expected: none
+all devices: 162 of 162 images as expected

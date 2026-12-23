@@ -1,0 +1,173 @@
+{
+ "record": {
+  "fastsar": "0.5.0",
+  "fastsar_path": "final",
+  "date": "2026-12-19T01:43:42.467779Z",
+  "args": {
+   "out": "~/projects/sar-accel-study/data_local/feat100_omegak/o_sq2",
+   "fastsar": "final",
+   "offsets": "0,1200,2500",
+   "variants": "omegak:block,rda:block,omegak:scene,rda:scene",
+   "backend": "cpu",
+   "squint_deg": 2.0,
+   "track": "orbit",
+   "target_db": -70.0,
+   "D": 0.012,
+   "B": 200000000.0,
+   "threads": 8,
+   "seed": 1
+  },
+  "P": 15246,
+  "K": 4688,
+  "N": 6048,
+  "fs": 258065330.05227473,
+  "df": 42669.53208536289,
+  "fmin": 9549982616.79191,
+  "fref": 9650000000.0,
+  "prf": 10124.19,
+  "t0": 0.004295346740838481,
+  "eta0": -3.967355040357163,
+  "period": 3512.9569431444397,
+  "Vs": 7602.525961534983,
+  "graze_deg": 53.15581465109666,
+  "offsets": [
+   0.0,
+   1200.0,
+   2500.0
+  ],
+  "centers": [
+   [
+    0.0,
+    6.51925802230835e-09,
+    0.0
+   ],
+   [
+    0.0,
+    1997.8940911765094,
+    0.0
+   ],
+   [
+    0.0,
+    4154.902901013324,
+    0.0
+   ]
+  ],
+  "seconds": {
+   "simulate": 139.82429798413068,
+   "convert": 7.097868329845369,
+   "total": 212.49063480552286
+  }
+ },
+ "variants": {
+  "omegak_block_dr0": {
+   "error_db": -67.00926280915508,
+   "phase_p99_deg": 0.026780606957029288,
+   "amp_p99_db": 0.007412504801915796,
+   "grade": 1
+  },
+  "omegak_block_dr1200": {
+   "error_db": -67.225590878552,
+   "phase_p99_deg": 0.028815758588653616,
+   "amp_p99_db": 0.0072171979027234245,
+   "grade": 1
+  },
+  "omegak_block_dr2500": {
+   "error_db": -67.51415647564009,
+   "phase_p99_deg": 0.023888512588420372,
+   "amp_p99_db": 0.0069719853905230045,
+   "grade": 1
+  },
+  "omegak_scene_dr0": {
+   "error_db": -64.73985682504056,
+   "phase_p99_deg": 0.03201829373572553,
+   "amp_p99_db": 0.010080993825801137,
+   "grade": 1
+  },
+  "omegak_scene_dr1200": {
+   "error_db": -37.98190516528138,
+   "phase_p99_deg": 0.5828854182187772,
+   "amp_p99_db": 0.20754399517518907,
+   "grade": 2
+  },
+  "omegak_scene_dr2500": {
+   "error_db": -26.114648577287202,
+   "phase_p99_deg": 2.311190634000758,
+   "amp_p99_db": 0.8064669743085271,
+   "grade": 3
+  },
+  "rda_block_dr0": {
+   "error_db": -31.494872857424493,
+   "phase_p99_deg": 1.1901501424309435,
+   "amp_p99_db": 0.4282640735707692,
+   "grade": 2
+  },
+  "rda_block_dr1200": {
+   "error_db": -31.27764481615627,
+   "phase_p99_deg": 1.1300980499712028,
+   "amp_p99_db": 0.4478533389385124,
+   "grade": 2
+  },
+  "rda_block_dr2500": {
+   "error_db": -31.486414129189374,
+   "phase_p99_deg": 1.2036618303589002,
+   "amp_p99_db": 0.4357103214095893,
+   "grade": 2
+  },
+  "rda_scene_dr0": {
+   "error_db": -31.497312954599987,
+   "phase_p99_deg": 1.1589233281657458,
+   "amp_p99_db": 0.4281160228255641,
+   "grade": 2
+  },
+  "rda_scene_dr1200": {
+   "error_db": -28.48549423658742,
+   "phase_p99_deg": 1.6013161434546013,
+   "amp_p99_db": 0.6212591031856316,
+   "grade": 2
+  },
+  "rda_scene_dr2500": {
+   "error_db": -26.113397895145255,
+   "phase_p99_deg": 2.3739219626865196,
+   "amp_p99_db": 0.8203223437400747,
+   "grade": 3
+  }
+ },
+ "timing": {
+  "omegak:block": {
+   "seconds": 37.27258006390184,
+   "nblocks": 43,
+   "notes": [
+    "the zero-Doppler times lie up to 2.97 s from the middle pulse, beyond the pulses: the track (degree 4) is extrapolated there",
+    "omegak: one effective velocity per range block (the default for orbital data): 43 blocks of 141 columns (82 m of slant range), 7300.785 to 7300.969 m/s; predicted error at the block edges -70.1 dB (quadratic-phase model: d(V^2)/dr -0.7804 m/s^2, aperture 1.110 s)"
+   ],
+   "predicted_error_db": -70.09635422647115
+  },
+  "rda:block": {
+   "seconds": 19.066983502358198,
+   "nblocks": 43,
+   "notes": [
+    "the zero-Doppler times lie up to 2.97 s from the middle pulse, beyond the pulses: the track (degree 4) is extrapolated there",
+    "rda: one effective velocity per range block (the default for orbital data): 43 blocks of 141 columns (82 m of slant range), 7300.785 to 7300.969 m/s; predicted error at the block edges -70.1 dB (quadratic-phase model: d(V^2)/dr -0.7804 m/s^2, aperture 1.110 s)"
+   ],
+   "predicted_error_db": -70.09635422647115
+  },
+  "omegak:scene": {
+   "seconds": 4.8645316464826465,
+   "nblocks": 1,
+   "notes": [
+    "the zero-Doppler times lie up to 2.97 s from the middle pulse, beyond the pulses: the track (degree 4) is extrapolated there",
+    "omegak: one effective velocity (7300.961 m/s) fitted at 644035.2 m; predicted error at the swath edges -31.8 dB (quadratic-phase model); velocity=\"block\" keeps it at -70 dB"
+   ],
+   "predicted_error_db": -31.82350940530737
+  },
+  "rda:scene": {
+   "seconds": 3.3911231299862266,
+   "nblocks": 1,
+   "notes": [
+    "the zero-Doppler times lie up to 2.97 s from the middle pulse, beyond the pulses: the track (degree 4) is extrapolated there",
+    "rda: one effective velocity (7300.961 m/s) fitted at 644035.2 m; predicted error at the swath edges -31.8 dB (quadratic-phase model); velocity=\"block\" keeps it at -70 dB"
+   ],
+   "predicted_error_db": -31.82350940530737
+  }
+ }
+}

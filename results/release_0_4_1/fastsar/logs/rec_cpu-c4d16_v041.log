@@ -1,0 +1,23 @@
+FastSAR f7d7e681d04caec9f9bc2aef0bea97537617dbb8 2026-12-14 02:56:30 +0000
+jax 0.11.2 [CpuDevice(id=0)] /data/FastSAR/fastsar/__init__.py 0.4.1
+Model name:                              AMD EPYC 9B45
+16
+harness release_record_v041.py sha256 dad39626ececec79
+before pip: cupy none; distributions []
+after pip:  cupy none; distributions []
+doctor: compiler g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "pfa_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; AVX-512, AVX2'}
+snapshot: cupy none; distributions []
+PREFLIGHT OK
+panama cpu-c4d16 ffbp/fp32_cpp first 11.88 s, run 11.16 s, loop 11.17 s over 6 None
+panama cpu-c4d16 pfa/fp32_taps_corr first 2.60 s, run 1.88 s, loop 1.92 s over 32 None
+panama cpu-c4d16 ffbp/fp32 first 219.70 s, run 218.24 s None
+panama cpu-c4d16 bp/cubic first 364.17 s, run 363.42 s None
+panama cpu-c4d16 bp/linear first 224.37 s, run 224.29 s None
+melbourne cpu-c4d16 ffbp/fp32_cpp first 12.35 s, run 11.68 s, loop 11.73 s over 6 None
+melbourne cpu-c4d16 pfa/fp32_taps_corr first 1.92 s, run 1.89 s, loop 1.93 s over 32 None
+iowa cpu-c4d16 ffbp/fp32_cpp first 7.56 s, run 7.07 s, loop 7.06 s over 9 None
+iowa cpu-c4d16 pfa/fp32_taps_corr first 1.33 s, run 1.33 s, loop 1.35 s over 45 None
+kernel cache: jax
+kernel cache: libexact_cpu_f4cf05390af2.so
+kernel cache: libffbp_cpu_6c3749701639.so
+kernel cache: libquicklook_cpu_02819b775652.so

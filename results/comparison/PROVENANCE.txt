@@ -18,3 +18,16 @@ Errors in that table (accuracy does not depend on the machine; first measured on
 Polar format (the polar-format table, tab:osspfa):
 - NGA pfa_mem in GNU Octave 8.4 (c4d_nga_pfa.log; scores nga_pfa_scores.json from oss/nga_pfa_score2.py): c4d-highmem-16, us-east1-b; Octave compatibility shim oss/octshim/cross.m
 - FastSAR polar format (fastsar_pfa_scores.json): the study's c4d-highmem-16 image pfa_fp32_taps_corr, 11.3 s (paper/numbers.json)
+
+GRDL (github.com/GEOINT/grdl, commit de3338a, MIT), run 2026-10-07 on c4d-highmem-16 (us-east1-b), default parameters,
+input = Panama CPHD multiplied by the reference's Taylor window (nbar 4, 35 dB), numba installed:
+  c4d_grdl.log, c4d_grdl_pfa.json, c4d_grdl_ffbp.json   job output (oss/grdl_panama.py); images kept in the bucket only
+  grdl_pfa_scores.json    oss/grdl_score.py: regions registered to the reference; log-amplitude correlation 0.78 to 0.93,
+                          coherence 0.83 to 0.94; polar format 24.5 s
+  grdl_ffbp_scores.json   same scorer; no orientation registers (correlation <= 0.22); FFBP 77.5 s
+
+MatX (github.com/NVIDIA/MatX, commit 3f3cc13, example sarbp), run on 2026-10-16:
+  cloud/matx/out_l4/          the example as published on an L4 (g2-standard-8): run logs, matx.log, scores.json
+  cloud/matx/out_l4d/         the same with float64 pixel coordinates (cloud/matx/dvox.patch)
+  cloud/matx/local/           both on a workstation GPU (RTX PRO 6000 Blackwell Max-Q); scores.json has the whole-image errors
+  oss/matx_prep.py writes the input file from the study's arrays, oss/matx_score.py scores an image

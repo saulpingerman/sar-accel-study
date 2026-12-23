@@ -1,0 +1,291 @@
+{
+ "_meta": {
+  "label": "gpu-l4",
+  "fastsar": "f7d7e681d04caec9f9bc2aef0bea97537617dbb8",
+  "fastsar_version": "0.4.1",
+  "host": "trs-gpu-l4",
+  "ncpu": 4,
+  "date": "2026-12-16T11:19:57Z",
+  "harness": "cloud/trs/prep_record_trs.py",
+  "protocol": "one process per configuration; setup = the former's construction; first = the first call after it; run_s = the shorter of two warm calls, host memory to host memory"
+ },
+ "pass1": {
+  "ffbp_cuda32": {
+   "tag": "ffbp/fp32_cuda",
+   "api": "ImageFormer(..., backend='cuda')",
+   "scene": "iowa",
+   "pulses": 13003,
+   "samples": 11663,
+   "nx": 8521,
+   "ny": 8465,
+   "import_s": 0.32517121099999713,
+   "load_s": 1.3264068909999764,
+   "device_init_s": 0.4138104030000136,
+   "setup_s": 1.2215095480000286,
+   "first_s": 3.2570776029999706,
+   "runs": [
+    1.8606300330000067,
+    1.869273082999996
+   ],
+   "run_s": 1.8606300330000067,
+   "first_minus_run_s": 1.396447569999964,
+   "setup_parts": {
+    "ffbp2.final_phase_error": 0.03366663500003142,
+    "ffbp2.choose_T": 0.03368215899996585,
+    "ffbp2.make_plan": 0.03996887899995727,
+    "ffbp2.collection_arrays": 0.37308056699998815,
+    "api._window": 0.6823905930000365,
+    "ffbp_cuda.make_ffbp_cuda": 0.08980382400000053
+   },
+   "parts_by_step": {
+    "setup": {
+     "ffbp2.final_phase_error": 0.03366663500003142,
+     "ffbp2.choose_T": 0.03368215899996585,
+     "ffbp2.make_plan": 0.03996887899995727,
+     "ffbp2.collection_arrays": 0.37308056699998815,
+     "api._window": 0.6823905930000365,
+     "ffbp_cuda.make_ffbp_cuda": 0.08980382400000053
+    }
+   },
+   "pfa_geometry_s": null,
+   "jax_events": null,
+   "caches_before": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 49,
+     "bytes": 939241
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 98,
+     "bytes": 4005461
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "caches_after": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 49,
+     "bytes": 939241
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 98,
+     "bytes": 4005461
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "peak_rss_gib": 3.800811767578125,
+   "device": {
+    "cupy": "14.2.0",
+    "gpu": "NVIDIA L4",
+    "mem_info": [
+     23451533312,
+     23659151360
+    ]
+   },
+   "T": 32,
+   "levels": 3,
+   "range_gate": null,
+   "predicted_error_db": -83.49185502780834
+  },
+  "ffbp_cuda16": {
+   "tag": "ffbp/f16_cuda",
+   "api": "ImageFormer(..., backend='cuda', precision='float16')",
+   "scene": "iowa",
+   "pulses": 13003,
+   "samples": 11663,
+   "nx": 8521,
+   "ny": 8465,
+   "import_s": 0.32185592700000143,
+   "load_s": 1.3356155689999696,
+   "device_init_s": 0.3966823519999707,
+   "setup_s": 1.2198210029999927,
+   "first_s": 2.9981883369999878,
+   "runs": [
+    1.6045918659999643,
+    1.6043952179999792
+   ],
+   "run_s": 1.6043952179999792,
+   "first_minus_run_s": 1.3937931190000086,
+   "setup_parts": {
+    "ffbp2.final_phase_error": 0.03418217799998047,
+    "ffbp2.make_plan": 0.04101144800000611,
+    "ffbp2.collection_arrays": 0.36867379999995364,
+    "api._window": 0.6833471479999957,
+    "ffbp_cuda.make_ffbp_cuda": 0.09002323200002138
+   },
+   "parts_by_step": {
+    "setup": {
+     "ffbp2.final_phase_error": 0.03418217799998047,
+     "ffbp2.make_plan": 0.04101144800000611,
+     "ffbp2.collection_arrays": 0.36867379999995364,
+     "api._window": 0.6833471479999957,
+     "ffbp_cuda.make_ffbp_cuda": 0.09002323200002138
+    }
+   },
+   "pfa_geometry_s": null,
+   "jax_events": null,
+   "caches_before": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 49,
+     "bytes": 939241
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 98,
+     "bytes": 4005461
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "caches_after": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 49,
+     "bytes": 939241
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 98,
+     "bytes": 4005461
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "peak_rss_gib": 3.8012733459472656,
+   "device": {
+    "cupy": "14.2.0",
+    "gpu": "NVIDIA L4",
+    "mem_info": [
+     23451533312,
+     23659151360
+    ]
+   },
+   "T": 32,
+   "levels": 3,
+   "range_gate": null,
+   "predicted_error_db": -83.49185502780834
+  },
+  "pfa": {
+   "tag": "pfa/fp32_taps_corr",
+   "api": "form_image(..., algorithm='pfa')",
+   "scene": "iowa",
+   "pulses": 13003,
+   "samples": 11663,
+   "nx": 8521,
+   "ny": 8465,
+   "import_s": 0.3221453689999976,
+   "load_s": 1.3307883069999775,
+   "device_init_s": 0.39280156699999225,
+   "setup_s": 0.0,
+   "first_s": 1.178180890999954,
+   "runs": [
+    0.4833526519999509,
+    0.4785631720000083
+   ],
+   "run_s": 0.4785631720000083,
+   "first_minus_run_s": 0.6996177189999457,
+   "setup_parts": {},
+   "parts_by_step": {
+    "first": {
+     "quick._geometry": 0.01896772600002805
+    },
+    "warm1": {
+     "quick._geometry": 0.014204551999966952
+    },
+    "warm2": {
+     "quick._geometry": 0.012615366999966682
+    }
+   },
+   "pfa_geometry_s": {
+    "first": 0.01896772600002805,
+    "warm1": 0.014204551999966952,
+    "warm2": 0.012615366999966682
+   },
+   "jax_events": null,
+   "caches_before": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 49,
+     "bytes": 939241
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 98,
+     "bytes": 4005461
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "caches_after": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 49,
+     "bytes": 939241
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 98,
+     "bytes": 4005461
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "peak_rss_gib": 2.8953704833984375,
+   "device": {
+    "cupy": "14.2.0",
+    "gpu": "NVIDIA L4",
+    "mem_info": [
+     23451533312,
+     23659151360
+    ]
+   }
+  }
+ }
+}

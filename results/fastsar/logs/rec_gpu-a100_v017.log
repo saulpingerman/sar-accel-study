@@ -1,0 +1,27 @@
+NVIDIA A100-SXM4-80GB, 81920 MiB, 580.178.04
+FastSAR 98006bd76e2b9a7267cd8b94e7169d9e3969b732 2026-10-19 04:40:24 +0000
+jax 0.11.2 [CudaDevice(id=0)] /data/FastSAR/fastsar/__init__.py 0.1.7
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+12
+SKIPPED [1] tests/test_metal.py:35: no Metal device
+SKIPPED [1] tests/test_units.py:121: float64 planes need jax_enable_x64
+247 passed, 10 skipped, 106 warnings in 644.89s (0:10:44)
+tests exit 0
+panama gpu-a100 ffbp/fp32_cuda first 3.04 s, run 1.17 s, loop 1.17 s over 52 269.116
+panama gpu-a100 ffbp/f16_cuda first 2.99 s, run 1.10 s, loop 1.10 s over 55 197.62833333333333
+panama gpu-a100 pfa/fp32_taps_corr first 7.16 s, run 0.89 s, loop 0.89 s over 68 111.28000000000002
+panama gpu-a100 bp/cubic first 8.91 s, run 8.31 s, loop 8.31 s over 8 354.29272727272735
+panama gpu-a100 bp/linear first 5.75 s, run 5.18 s, loop 5.19 s over 12 313.72142857142853
+panama gpu-a100 bp/linear_ov16 first 6.84 s, run 6.29 s, loop 6.29 s over 10 303.5304
+melbourne gpu-a100 ffbp/fp32_cuda first 2.67 s, run 1.21 s, loop 1.21 s over 50 291.36800000000005
+melbourne gpu-a100 ffbp/f16_cuda first 2.60 s, run 1.12 s, loop 1.12 s over 54 238.61999999999998
+melbourne gpu-a100 pfa/fp32_taps_corr first 7.40 s, run 0.94 s, loop 0.94 s over 64 75.19200000000001
+melbourne gpu-a100 bp/cubic first 8.96 s, run 8.39 s, loop 8.39 s over 8 353.27696969696973
+melbourne gpu-a100 bp/linear first 5.83 s, run 5.26 s, loop 5.26 s over 12 318.1671428571429
+melbourne gpu-a100 bp/linear_ov16 first 6.54 s, run 6.00 s, loop 6.00 s over 10 320.08958333333334
+iowa gpu-a100 ffbp/fp32_cuda first 2.24 s, run 0.77 s, loop 0.77 s over 79 259.7033333333333
+iowa gpu-a100 ffbp/f16_cuda first 2.22 s, run 0.72 s, loop 0.72 s over 84 199.85000000000002
+iowa gpu-a100 pfa/fp32_taps_corr first 7.07 s, run 0.67 s, loop 0.67 s over 91 114.89500000000001
+iowa gpu-a100 bp/cubic first 5.64 s, run 5.04 s, loop 5.04 s over 12 339.31500000000005
+iowa gpu-a100 bp/linear first 3.64 s, run 3.07 s, loop 3.07 s over 20 306.1146153846154
+iowa gpu-a100 bp/linear_ov16 first 4.52 s, run 3.94 s, loop 3.95 s over 16 285.88874999999996

@@ -1,0 +1,77 @@
+{
+ "_meta": {
+  "label": "cpu-c4d16",
+  "name": "melbourne",
+  "nx": 10077,
+  "ny": 10273,
+  "spx": 0.4222983976754471,
+  "spy": 0.29831695208381587,
+  "e1": [
+   -0.9998985969874168,
+   0.009798205516476807,
+   0.010333968804502923
+  ],
+  "e2": [
+   1.709385152854255e-05,
+   0.7264928962154117,
+   -0.6871739746645994
+  ],
+  "pulses": 15948,
+  "samples": 14399,
+  "crop": "",
+  "fastsar": "f7d7e681d04caec9f9bc2aef0bea97537617dbb8",
+  "fastsar_version": "0.4.1",
+  "host": "r041-cpu-c4d16-v16",
+  "protocol": "host memory to host memory, warm; loop back to back (JAX/TPU: next history staged on a worker thread)"
+ },
+ "ffbp/fp32_cpp": {
+  "api": "ImageFormer(..., backend='cpu')",
+  "first_s": 12.351471860000402,
+  "run_s": 11.678603801999998,
+  "runs": [
+   11.738047569999708,
+   11.678603801999998
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.9645222994396794,
+   "ncpu": 16
+  },
+  "stream": {
+   "images": 6,
+   "seconds": 70.35808275799991,
+   "s_per_image": 11.726347126333318,
+   "images_per_s": 0.08527804858806763,
+   "monitor": {
+    "cpu_util": 0.9651920799921342,
+    "ncpu": 16
+   }
+  }
+ },
+ "pfa/fp32_taps_corr": {
+  "api": "form_image(..., algorithm='pfa')",
+  "first_s": 1.9235128889999942,
+  "run_s": 1.8915963649997138,
+  "runs": [
+   1.9425862890002463,
+   1.8915963649997138
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.933393563204587,
+   "ncpu": 16
+  },
+  "stream": {
+   "images": 32,
+   "seconds": 61.72264829699998,
+   "s_per_image": 1.9288327592812493,
+   "images_per_s": 0.518448266283405,
+   "monitor": {
+    "cpu_util": 0.9280590228337046,
+    "ncpu": 16
+   }
+  }
+ }
+}

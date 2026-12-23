@@ -1,0 +1,180 @@
+{
+ "_meta": {
+  "fastsar": "0.4.1",
+  "fastsar_src": "~/projects/FastSAR-v041",
+  "jax": "0.11.2",
+  "jax_devices": "[CudaDevice(id=0)]",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "cupy": "14.2.0",
+  "cupy_limit": "20%",
+  "jax_fraction": "0.2",
+  "date": "2026-12-16T12:41:46Z"
+ },
+ "pass1/ground/cuda32": {
+  "ok": true,
+  "setup_s": 2.071000099182129,
+  "first_call_s": 3.5841562747955322,
+  "finite": true,
+  "peak": 7609025024.0,
+  "nx": 16280,
+  "ny": 12912,
+  "policy_fp32_fast": null,
+  "notes": []
+ },
+ "pass1/ground/cuda16": {
+  "ok": true,
+  "setup_s": 1.333479404449463,
+  "first_call_s": 1.694446325302124,
+  "finite": true,
+  "peak": 7609090048.0,
+  "nx": 16280,
+  "ny": 12912,
+  "policy_fp32_fast": null,
+  "notes": []
+ },
+ "pass1/ground/pfa": {
+  "ok": true,
+  "setup_s": 6.67572021484375e-06,
+  "first_call_s": 0.6211540699005127,
+  "finite": true,
+  "peak": 272188.875,
+  "nx": 16280,
+  "ny": 12912,
+  "policy_fp32_fast": null,
+  "notes": []
+ },
+ "pass1/ground/jax32": {
+  "ok": true,
+  "setup_s": 1.7264299392700195,
+  "first_call_s": 29.702188730239868,
+  "finite": true,
+  "peak": 7609175040.0,
+  "nx": 16280,
+  "ny": 12912,
+  "policy_fp32_fast": {
+   "ew": "float32",
+   "mm": "float32",
+   "prec": null
+  },
+  "notes": []
+ },
+ "pass1/ground/jaxbf16": {
+  "ok": true,
+  "setup_s": 1.616041898727417,
+  "first_call_s": 24.465572595596313,
+  "finite": true,
+  "peak": 7575108608.0,
+  "nx": 16280,
+  "ny": 12912,
+  "policy_fp32_fast": {
+   "ew": "float32",
+   "mm": "bfloat16",
+   "prec": null
+  },
+  "notes": []
+ },
+ "pass1/vendor/cuda32": {
+  "ok": true,
+  "setup_s": 0.4519472122192383,
+  "first_call_s": 0.7393002510070801,
+  "finite": true,
+  "peak": 8162517504.0,
+  "nx": 12207,
+  "ny": 8808,
+  "policy_fp32_fast": null,
+  "notes": []
+ },
+ "pass1/vendor/jax32": {
+  "ok": true,
+  "setup_s": 0.5762162208557129,
+  "first_call_s": 21.400347471237183,
+  "finite": true,
+  "peak": 8162692096.0,
+  "nx": 12207,
+  "ny": 8808,
+  "policy_fp32_fast": {
+   "ew": "float32",
+   "mm": "float32",
+   "prec": null
+  },
+  "notes": []
+ },
+ "pass1/vendor/jaxbf16": {
+  "ok": true,
+  "setup_s": 1.1757888793945312,
+  "first_call_s": 18.361947059631348,
+  "finite": true,
+  "peak": 8163440640.0,
+  "nx": 12207,
+  "ny": 8808,
+  "policy_fp32_fast": {
+   "ew": "float32",
+   "mm": "bfloat16",
+   "prec": null
+  },
+  "notes": []
+ },
+ "pass2/ground/cuda32": {
+  "ok": true,
+  "setup_s": 1.5834028720855713,
+  "first_call_s": 1.6908812522888184,
+  "finite": true,
+  "peak": 5799593472.0,
+  "nx": 16280,
+  "ny": 12912,
+  "policy_fp32_fast": null,
+  "notes": []
+ },
+ "pass2/ground/cuda16": {
+  "ok": true,
+  "setup_s": 1.2919669151306152,
+  "first_call_s": 1.487877607345581,
+  "finite": true,
+  "peak": 5799661568.0,
+  "nx": 16280,
+  "ny": 12912,
+  "policy_fp32_fast": null,
+  "notes": []
+ },
+ "pass2/ground/pfa": {
+  "ok": true,
+  "setup_s": 4.76837158203125e-06,
+  "first_call_s": 0.5436346530914307,
+  "finite": true,
+  "peak": 185696.75,
+  "nx": 16280,
+  "ny": 12912,
+  "policy_fp32_fast": null,
+  "notes": []
+ },
+ "pass2/ground/jax32": {
+  "ok": true,
+  "setup_s": 1.6472761631011963,
+  "first_call_s": 28.555111408233643,
+  "finite": true,
+  "peak": 5799730176.0,
+  "nx": 16280,
+  "ny": 12912,
+  "policy_fp32_fast": {
+   "ew": "float32",
+   "mm": "float32",
+   "prec": null
+  },
+  "notes": []
+ },
+ "pass2/ground/jaxbf16": {
+  "ok": true,
+  "setup_s": 2.006894826889038,
+  "first_call_s": 23.50715136528015,
+  "finite": true,
+  "peak": 5781405184.0,
+  "nx": 16280,
+  "ny": 12912,
+  "policy_fp32_fast": {
+   "ew": "float32",
+   "mm": "bfloat16",
+   "prec": null
+  },
+  "notes": []
+ }
+}

@@ -1,0 +1,30 @@
+NVIDIA A100-SXM4-80GB, 81920 MiB, 580.178.04
+FastSAR f7d7e681d04caec9f9bc2aef0bea97537617dbb8 2026-12-14 02:56:30 +0000
+jax 0.11.2 [CudaDevice(id=0)] /data/FastSAR/fastsar/__init__.py 0.4.1
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+12
+harness release_record_v041.py sha256 dad39626ececec79
+before pip: cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+after pip:  cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+doctor: compiler g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "pfa_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; AVX-512, AVX2'}
+snapshot: cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+cupy devices 1 (84645052416, 85093777408)
+PREFLIGHT OK
+panama gpu-a100 ffbp/fp32_cuda first 8.11 s, run 1.17 s, loop 1.17 s over 52 284.562
+panama gpu-a100 ffbp/f16_cuda first 9.20 s, run 1.10 s, loop 1.10 s over 55 216.82399999999998
+panama gpu-a100 pfa/fp32_taps_corr first 2.52 s, run 0.34 s, loop 0.34 s over 176 91.09666666666665
+panama gpu-a100 bp/cubic first 9.23 s, run 8.27 s, loop 8.28 s over 8 355.91787878787875
+panama gpu-a100 bp/linear first 5.82 s, run 5.17 s, loop 5.17 s over 12 319.1385714285714
+panama gpu-a100 bp/linear_ov16 first 6.83 s, run 6.27 s, loop 6.27 s over 10 299.82439999999997
+melbourne gpu-a100 ffbp/fp32_cuda first 2.64 s, run 1.20 s, loop 1.21 s over 50 293.136
+melbourne gpu-a100 ffbp/f16_cuda first 2.58 s, run 1.12 s, loop 1.12 s over 54 236.0916666666667
+melbourne gpu-a100 pfa/fp32_taps_corr first 1.56 s, run 0.35 s, loop 0.35 s over 172 90.27
+melbourne gpu-a100 bp/cubic first 8.95 s, run 8.36 s, loop 8.36 s over 8 357.01666666666665
+melbourne gpu-a100 bp/linear first 5.81 s, run 5.24 s, loop 5.24 s over 12 305.62666666666667
+melbourne gpu-a100 bp/linear_ov16 first 6.53 s, run 5.98 s, loop 5.98 s over 11 318.40291666666667
+iowa gpu-a100 ffbp/fp32_cuda first 2.21 s, run 0.77 s, loop 0.77 s over 79 257.57
+iowa gpu-a100 ffbp/f16_cuda first 2.19 s, run 0.72 s, loop 0.72 s over 84 197.6325
+iowa gpu-a100 pfa/fp32_taps_corr first 1.36 s, run 0.24 s, loop 0.24 s over 254 79.435
+iowa gpu-a100 bp/cubic first 5.60 s, run 5.02 s, loop 5.02 s over 12 340.97249999999997
+iowa gpu-a100 bp/linear first 3.61 s, run 3.06 s, loop 3.06 s over 20 304.23153846153843
+iowa gpu-a100 bp/linear_ov16 first 4.47 s, run 3.94 s, loop 3.94 s over 16 288.996875

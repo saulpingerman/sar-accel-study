@@ -1,0 +1,29 @@
+{
+ "_method": "against ExactFormer on the three regions (oss/pfa_truth_proxy.py)",
+ "_fastsar": "0.4.1",
+ "cpu-c4d16_ffbp_fp32_cpp": {
+  "locks": -57.19128892050844,
+  "port": -60.67598675079266,
+  "ships": -62.59761265085541
+ },
+ "tpu-v5e_ffbp_fp32_high_pallas2_direct": {
+  "locks": -57.10430825665387,
+  "port": -60.595032994457185,
+  "ships": -62.491616714561616
+ },
+ "tpu-v5e_ffbp_fp32_fast_pallas2_direct": {
+  "locks": -40.81955081368105,
+  "port": -49.39483443300673,
+  "ships": -50.089447606050214
+ },
+ "tpu-v6e_ffbp_fp32_high_pallas2_direct": {
+  "locks": -57.096732355611664,
+  "port": -60.580855905206505,
+  "ships": -62.49137737572339
+ },
+ "tpu-v6e_ffbp_fp32_fast_pallas2_direct": {
+  "locks": -40.81659079555329,
+  "port": -49.39254715798615,
+  "ships": -50.08943063976652
+ }
+}

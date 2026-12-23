@@ -1,0 +1,41 @@
+Model name:                              AMD EPYC 9B45
+16
+FastSAR 98006bd76e2b9a7267cd8b94e7169d9e3969b732 2026-10-19 04:40:24 +0000
+[3 s] setup done
+-rw-rw-r-- 1 user user 5149106840 Oct 19 04:42 c.cphd
+-rw-rw-r-- 1 user user 1027277558 Oct 19 04:42 c.ntf
+[14 s] data in
+[16 s] reference cache: 33 files
+== fastsar cpu
+grid 35678 7240 258.3 Mpx
+warm calls 53.7 53.8 s
+mosaic 53.7 s, 0 patches
+region 0: error -60.25 dB
+region 1: error -61.06 dB
+region 2: error -61.33 dB
+	Command being timed: "/opt/fastsar/env/bin/python -I modes_strip.py c.cphd c.ntf out fastsar cpu"
+	User time (seconds): 2542.71
+	System time (seconds): 30.72
+	Percent of CPU this job got: 1257%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:24.62
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 29536108
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2152
+	Minor (reclaiming a frame) page faults: 1028965
+	Voluntary context switches: 16841
+	Involuntary context switches: 6281
+	Swaps: 0
+	File system inputs: 556824
+	File system outputs: 46336
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+[221 s] stage fastsar cpu done
+[225 s] end

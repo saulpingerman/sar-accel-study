@@ -1,0 +1,234 @@
+{
+ "cpu-c4d16/bp_cubic": {
+  "pooled_top1pct_phase_p99_deg": 0.05,
+  "phase_p99_deg": 0.03,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.008,
+  "amp_max_db": 0.04,
+  "n": 10488
+ },
+ "cpu-c4d16/bp_linear": {
+  "pooled_top1pct_phase_p99_deg": 0.17,
+  "phase_p99_deg": 0.11,
+  "phase_max_deg": 0.5,
+  "amp_p99_db": 0.025,
+  "amp_max_db": 0.13,
+  "n": 10488
+ },
+ "cpu-c4d16/ffbp_fp32": {
+  "pooled_top1pct_phase_p99_deg": 0.1,
+  "phase_p99_deg": 0.1,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.016,
+  "amp_max_db": 0.05,
+  "n": 10488
+ },
+ "cpu-c4d16/ffbp_fp32_cpp": {
+  "pooled_top1pct_phase_p99_deg": 0.06,
+  "phase_p99_deg": 0.04,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.015,
+  "amp_max_db": 0.05,
+  "n": 10488
+ },
+ "cpu-c4d16/pfa_fp32_taps_corr": {
+  "pooled_top1pct_phase_p99_deg": 1.21,
+  "phase_p99_deg": 4.85,
+  "phase_max_deg": 11.6,
+  "amp_p99_db": 0.436,
+  "amp_max_db": 0.79,
+  "n": 10488
+ },
+ "gpu-a100/bp_cubic": {
+  "pooled_top1pct_phase_p99_deg": 0.05,
+  "phase_p99_deg": 0.03,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.008,
+  "amp_max_db": 0.04,
+  "n": 10488
+ },
+ "gpu-a100/bp_linear": {
+  "pooled_top1pct_phase_p99_deg": 0.17,
+  "phase_p99_deg": 0.11,
+  "phase_max_deg": 0.5,
+  "amp_p99_db": 0.025,
+  "amp_max_db": 0.13,
+  "n": 10488
+ },
+ "gpu-a100/bp_linear_ov16": {
+  "pooled_top1pct_phase_p99_deg": 0.01,
+  "phase_p99_deg": 0.01,
+  "phase_max_deg": 0.0,
+  "amp_p99_db": 0.001,
+  "amp_max_db": 0.01,
+  "n": 10488
+ },
+ "gpu-a100/ffbp_f16_cuda": {
+  "pooled_top1pct_phase_p99_deg": 0.06,
+  "phase_p99_deg": 0.05,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.015,
+  "amp_max_db": 0.05,
+  "n": 10488
+ },
+ "gpu-a100/ffbp_fp32_cuda": {
+  "pooled_top1pct_phase_p99_deg": 0.06,
+  "phase_p99_deg": 0.04,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.015,
+  "amp_max_db": 0.05,
+  "n": 10488
+ },
+ "gpu-a100/pfa_fp32_taps_corr": {
+  "pooled_top1pct_phase_p99_deg": 1.21,
+  "phase_p99_deg": 4.85,
+  "phase_max_deg": 11.6,
+  "amp_p99_db": 0.436,
+  "amp_max_db": 0.79,
+  "n": 10488
+ },
+ "gpu-h100/bp_cubic": {
+  "pooled_top1pct_phase_p99_deg": 0.05,
+  "phase_p99_deg": 0.03,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.008,
+  "amp_max_db": 0.04,
+  "n": 10488
+ },
+ "gpu-h100/bp_linear": {
+  "pooled_top1pct_phase_p99_deg": 0.17,
+  "phase_p99_deg": 0.11,
+  "phase_max_deg": 0.5,
+  "amp_p99_db": 0.025,
+  "amp_max_db": 0.13,
+  "n": 10488
+ },
+ "gpu-h100/bp_linear_ov16": {
+  "pooled_top1pct_phase_p99_deg": 0.01,
+  "phase_p99_deg": 0.01,
+  "phase_max_deg": 0.0,
+  "amp_p99_db": 0.001,
+  "amp_max_db": 0.01,
+  "n": 10488
+ },
+ "gpu-h100/ffbp_f16_cuda": {
+  "pooled_top1pct_phase_p99_deg": 0.06,
+  "phase_p99_deg": 0.05,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.015,
+  "amp_max_db": 0.05,
+  "n": 10488
+ },
+ "gpu-h100/ffbp_fp32_cuda": {
+  "pooled_top1pct_phase_p99_deg": 0.06,
+  "phase_p99_deg": 0.04,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.015,
+  "amp_max_db": 0.05,
+  "n": 10488
+ },
+ "gpu-h100/pfa_fp32_taps_corr": {
+  "pooled_top1pct_phase_p99_deg": 1.21,
+  "phase_p99_deg": 4.85,
+  "phase_max_deg": 11.6,
+  "amp_p99_db": 0.436,
+  "amp_max_db": 0.79,
+  "n": 10488
+ },
+ "gpu-l4/bp_cubic": {
+  "pooled_top1pct_phase_p99_deg": 0.05,
+  "phase_p99_deg": 0.03,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.008,
+  "amp_max_db": 0.04,
+  "n": 10488
+ },
+ "gpu-l4/bp_linear": {
+  "pooled_top1pct_phase_p99_deg": 0.17,
+  "phase_p99_deg": 0.11,
+  "phase_max_deg": 0.5,
+  "amp_p99_db": 0.025,
+  "amp_max_db": 0.13,
+  "n": 10488
+ },
+ "gpu-l4/bp_linear_ov16": {
+  "pooled_top1pct_phase_p99_deg": 0.01,
+  "phase_p99_deg": 0.01,
+  "phase_max_deg": 0.0,
+  "amp_p99_db": 0.001,
+  "amp_max_db": 0.01,
+  "n": 10488
+ },
+ "gpu-l4/ffbp_f16_cuda": {
+  "pooled_top1pct_phase_p99_deg": 0.06,
+  "phase_p99_deg": 0.05,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.015,
+  "amp_max_db": 0.05,
+  "n": 10488
+ },
+ "gpu-l4/ffbp_fp32_cuda": {
+  "pooled_top1pct_phase_p99_deg": 0.06,
+  "phase_p99_deg": 0.04,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.015,
+  "amp_max_db": 0.05,
+  "n": 10488
+ },
+ "gpu-l4/pfa_fp32_taps_corr": {
+  "pooled_top1pct_phase_p99_deg": 1.21,
+  "phase_p99_deg": 4.85,
+  "phase_max_deg": 11.6,
+  "amp_p99_db": 0.436,
+  "amp_max_db": 0.79,
+  "n": 10488
+ },
+ "tpu-v5e/ffbp_fp32_fast_pallas2_direct": {
+  "pooled_top1pct_phase_p99_deg": 0.2,
+  "phase_p99_deg": 0.23,
+  "phase_max_deg": 0.5,
+  "amp_p99_db": 0.036,
+  "amp_max_db": 0.06,
+  "n": 10488
+ },
+ "tpu-v5e/ffbp_fp32_high_pallas2_direct": {
+  "pooled_top1pct_phase_p99_deg": 0.1,
+  "phase_p99_deg": 0.1,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.016,
+  "amp_max_db": 0.05,
+  "n": 10488
+ },
+ "tpu-v5e/pfa_fp32_taps_corr": {
+  "pooled_top1pct_phase_p99_deg": 1.21,
+  "phase_p99_deg": 4.85,
+  "phase_max_deg": 11.6,
+  "amp_p99_db": 0.436,
+  "amp_max_db": 0.79,
+  "n": 10488
+ },
+ "tpu-v6e/ffbp_fp32_fast_pallas2_direct": {
+  "pooled_top1pct_phase_p99_deg": 0.21,
+  "phase_p99_deg": 0.23,
+  "phase_max_deg": 0.4,
+  "amp_p99_db": 0.036,
+  "amp_max_db": 0.07,
+  "n": 10488
+ },
+ "tpu-v6e/ffbp_fp32_high_pallas2_direct": {
+  "pooled_top1pct_phase_p99_deg": 0.11,
+  "phase_p99_deg": 0.1,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.016,
+  "amp_max_db": 0.05,
+  "n": 10488
+ },
+ "tpu-v6e/pfa_fp32_taps_corr": {
+  "pooled_top1pct_phase_p99_deg": 1.21,
+  "phase_p99_deg": 4.85,
+  "phase_max_deg": 11.6,
+  "amp_p99_db": 0.436,
+  "amp_max_db": 0.79,
+  "n": 10488
+ }
+}

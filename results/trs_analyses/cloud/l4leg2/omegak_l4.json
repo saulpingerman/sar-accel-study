@@ -1,0 +1,346 @@
+{
+ "runs": [
+  {
+   "algo": "omegak",
+   "pulses": 16384,
+   "samples": 512,
+   "pixels": 8388608,
+   "aperture_pulses": 10717,
+   "host_estimate_gb": 2.157969408,
+   "first_call_s": 15.349728865000088,
+   "finite": true,
+   "calls_s": [
+    13.653571289000183,
+    13.663529147999952,
+    13.714905297000087
+   ],
+   "seconds": 13.653571289000183,
+   "mpixel_per_s": 0.6143892921816119,
+   "peak_host_rss_gb": 2.908656
+  },
+  {
+   "algo": "rda",
+   "pulses": 16384,
+   "samples": 512,
+   "pixels": 8388608,
+   "aperture_pulses": 10717,
+   "host_estimate_gb": 1.1010048,
+   "first_call_s": 8.55699788700008,
+   "finite": true,
+   "calls_s": [
+    6.676012054000012,
+    6.661204076000104,
+    6.677202555000122
+   ],
+   "seconds": 6.661204076000104,
+   "mpixel_per_s": 1.259323074971329,
+   "peak_host_rss_gb": 1.897104
+  },
+  {
+   "algo": "omegak_dev",
+   "pulses": 16384,
+   "samples": 512,
+   "pixels": 8388608,
+   "aperture_pulses": 10717,
+   "first_call_s": 9.122660398000107,
+   "finite": true,
+   "calls_s": [
+    0.10276251199979924,
+    0.08316625100019337,
+    0.08275553599992236
+   ],
+   "seconds": 0.08275553599992236,
+   "mpixel_per_s": 101.36612492012462,
+   "peak_host_rss_gb": 1.484608
+  },
+  {
+   "algo": "rda_dev",
+   "pulses": 16384,
+   "samples": 512,
+   "pixels": 8388608,
+   "aperture_pulses": 10717,
+   "first_call_s": 5.704692875000092,
+   "finite": true,
+   "calls_s": [
+    0.10284021999996185,
+    0.0781660479999573,
+    0.0816495000001396
+   ],
+   "seconds": 0.0781660479999573,
+   "mpixel_per_s": 107.31779608461953,
+   "peak_host_rss_gb": 1.477996
+  },
+  {
+   "algo": "ffbp",
+   "pulses": 16384,
+   "samples": 512,
+   "pixels": 8388608,
+   "aperture_pulses": 10717,
+   "first_call_s": 8.606177745999958,
+   "finite": true,
+   "calls_s": [
+    6.571708512999976,
+    6.448168420999991,
+    6.43454666699995
+   ],
+   "seconds": 6.43454666699995,
+   "mpixel_per_s": 1.3036828286632218,
+   "peak_host_rss_gb": 1.855176
+  },
+  {
+   "algo": "ffbp_valid",
+   "pulses": 16384,
+   "samples": 512,
+   "pixels": 2902016,
+   "aperture_pulses": 10717,
+   "first_call_s": 3.84654986999999,
+   "finite": true,
+   "calls_s": [
+    3.280798632999904,
+    3.1563337630000206,
+    3.24567742499994
+   ],
+   "seconds": 3.1563337630000206,
+   "mpixel_per_s": 0.9194262134184765,
+   "peak_host_rss_gb": 1.790256
+  },
+  {
+   "algo": "omegak",
+   "pulses": 16384,
+   "samples": 2048,
+   "pixels": 33554432,
+   "aperture_pulses": 10717,
+   "host_estimate_gb": 8.631877632,
+   "first_call_s": 57.57701749199987,
+   "finite": true,
+   "calls_s": [
+    54.848375270999895,
+    54.20841500300003,
+    54.448854210000036
+   ],
+   "seconds": 54.20841500300003,
+   "mpixel_per_s": 0.6189893579833133,
+   "peak_host_rss_gb": 8.656832
+  },
+  {
+   "algo": "rda",
+   "pulses": 16384,
+   "samples": 2048,
+   "pixels": 33554432,
+   "aperture_pulses": 10717,
+   "host_estimate_gb": 4.315938816,
+   "first_call_s": 28.00763195499985,
+   "finite": true,
+   "calls_s": [
+    26.070904876999975,
+    25.941621651999867,
+    25.946003847000156
+   ],
+   "seconds": 25.941621651999867,
+   "mpixel_per_s": 1.2934593083703096,
+   "peak_host_rss_gb": 4.5454
+  },
+  {
+   "algo": "omegak_dev",
+   "pulses": 16384,
+   "samples": 2048,
+   "pixels": 33554432,
+   "aperture_pulses": 10717,
+   "first_call_s": 9.34775979799997,
+   "finite": true,
+   "calls_s": [
+    0.4147143570000935,
+    0.3253497509999761,
+    0.3289847829998962
+   ],
+   "seconds": 0.3253497509999761,
+   "mpixel_per_s": 103.13341841162946,
+   "peak_host_rss_gb": 2.494048
+  },
+  {
+   "algo": "rda_dev",
+   "pulses": 16384,
+   "samples": 2048,
+   "pixels": 33554432,
+   "aperture_pulses": 10717,
+   "first_call_s": 4.944718134999903,
+   "finite": true,
+   "calls_s": [
+    0.3701886920000561,
+    0.28894354999988536,
+    0.29113250000000335
+   ],
+   "seconds": 0.28894354999988536,
+   "mpixel_per_s": 116.12798416858003,
+   "peak_host_rss_gb": 2.474016
+  },
+  {
+   "algo": "ffbp",
+   "pulses": 16384,
+   "samples": 2048,
+   "pixels": 33554432,
+   "aperture_pulses": 10717,
+   "first_call_s": 7.8469803620000675,
+   "finite": true,
+   "calls_s": [
+    6.147129559999939,
+    6.1651776979999795,
+    6.144643247999966
+   ],
+   "seconds": 6.144643247999966,
+   "mpixel_per_s": 5.460761617189364,
+   "peak_host_rss_gb": 2.588384
+  },
+  {
+   "algo": "ffbp_valid",
+   "pulses": 16384,
+   "samples": 2048,
+   "pixels": 11608064,
+   "aperture_pulses": 10717,
+   "first_call_s": 3.669954319999988,
+   "finite": true,
+   "calls_s": [
+    3.149797377999903,
+    3.1332183950000854,
+    3.1397344800000155
+   ],
+   "seconds": 3.1332183950000854,
+   "mpixel_per_s": 3.7048371790883996,
+   "peak_host_rss_gb": 2.415088
+  },
+  {
+   "algo": "omegak",
+   "pulses": 16384,
+   "samples": 4096,
+   "pixels": 67108864,
+   "aperture_pulses": 10717,
+   "host_estimate_gb": 17.263755264,
+   "error": "MemoryError: skipped: about 17.3 GB of host memory needed, 13.5 GB available",
+   "peak_host_rss_gb": 2.447316
+  },
+  {
+   "algo": "rda",
+   "pulses": 16384,
+   "samples": 4096,
+   "pixels": 67108864,
+   "aperture_pulses": 10717,
+   "host_estimate_gb": 8.631877632,
+   "first_call_s": 54.64530284300008,
+   "finite": true,
+   "calls_s": [
+    51.98477056599995,
+    52.007930724999824,
+    52.05786976500008
+   ],
+   "seconds": 51.98477056599995,
+   "mpixel_per_s": 1.2909331573330398,
+   "peak_host_rss_gb": 8.128484
+  },
+  {
+   "algo": "omegak_dev",
+   "pulses": 16384,
+   "samples": 4096,
+   "pixels": 67108864,
+   "aperture_pulses": 10717,
+   "first_call_s": 9.757724314999905,
+   "finite": true,
+   "calls_s": [
+    0.8061663069997849,
+    0.6556788559996676,
+    0.6574310089999926
+   ],
+   "seconds": 0.6556788559996676,
+   "mpixel_per_s": 102.35020297807807,
+   "peak_host_rss_gb": 3.776696
+  },
+  {
+   "algo": "rda_dev",
+   "pulses": 16384,
+   "samples": 4096,
+   "pixels": 67108864,
+   "aperture_pulses": 10717,
+   "first_call_s": 5.293295904999923,
+   "finite": true,
+   "calls_s": [
+    0.7405672450004204,
+    0.5780945380001867,
+    0.5803437459999259
+   ],
+   "seconds": 0.5780945380001867,
+   "mpixel_per_s": 116.08631389625468,
+   "peak_host_rss_gb": 3.78968
+  },
+  {
+   "algo": "ffbp",
+   "pulses": 16384,
+   "samples": 4096,
+   "pixels": 67108864,
+   "aperture_pulses": 10717,
+   "first_call_s": 13.266765031999967,
+   "finite": true,
+   "calls_s": [
+    12.531319524000082,
+    12.596724880000238,
+    12.489345168
+   ],
+   "seconds": 12.489345168,
+   "mpixel_per_s": 5.373289239530769,
+   "peak_host_rss_gb": 3.966488
+  },
+  {
+   "algo": "ffbp_valid",
+   "pulses": 16384,
+   "samples": 4096,
+   "pixels": 23216128,
+   "aperture_pulses": 10717,
+   "first_call_s": 7.336076817000048,
+   "finite": true,
+   "calls_s": [
+    6.488448393999988,
+    6.159673108999868,
+    6.113319545000195
+   ],
+   "seconds": 6.113319545000195,
+   "mpixel_per_s": 3.7976303756258596,
+   "peak_host_rss_gb": 3.622524
+  }
+ ],
+ "note": "Self-contained timing of FastSAR's wavenumber-domain stripmap algorithms against its factorized backprojection on\nequal-size problems. It generates its own input, so nothing is uploaded.\n\nProblem: a straight-track stripmap with Capella-like parameters (X band 9.65 GHz, 200 MHz, range sampling 256 MHz,\nPRF 10,124 Hz, speed 7,301 m/s, slant range 644 km, Hann azimuth window over a processed band of 0.012 in\nsin(look angle), the 2021 Capella stripmap's), P pulses x N range samples of range-compressed echoes (random complex\nGaussian samples: the content does not change the work), and the full zero-Doppler grid of P x N pixels as output.\n  omegak      fastsar.stripmap.omegak as released (JAX float32 transforms and interpolation; its phase arrays and\n              interpolation positions are computed in float64 with NumPy on the host), from the echoes in host memory\n  rda         fastsar.stripmap.rda as released (the same split; secondary range compression on)\n  omegak_dev  this script's reimplementation (not FastSAR code; host-side phases are a FastSAR 1.0 item): the same\n              omega-k computed wholly on the device, one jitted JAX program that evaluates the same phase\n              terms in float64 and the same transforms, Kaiser-windowed sinc (16 taps) and products in float32\n              (omegak_dev below; equal to fastsar.stripmap.omegak to float32 rounding, checked by --check)\n  rda_dev     the same for the range-Doppler algorithm\n  ffbp        fastsar.patches.form_mosaic (patch mosaic of factorized backprojection, 1024 x 1024 patches, float32), from\n              the frequency-domain phase history in host memory (patches.echoes_to_fx, prepared before the timer), on\n              the same P x N grid (the plane of patches.straight_track), backend cuda (or cpu)\n  ffbp_valid  the same on the rows whose processed aperture lies within the pulses (P minus one aperture)\nEach configuration runs in its own process, is called once to compile and warm up, then timed REPEAT times host\nmemory to host memory; the minimum is reported, with every call, the peak host memory of the process and the device.\nA configuration whose estimated host memory exceeds 85% of the available memory is skipped and recorded as such.\n\n    python3 timing_l4.py --fastsar /path/to/FastSAR --out timing_l4.json\n                         [--sizes 16384x512,16384x2048,16384x4096] [--algos omegak,rda,omegak_dev,rda_dev,ffbp,ffbp_valid]\n                         [--repeat 3] [--ffbp-backend cuda] [--check]\nEnvironment: JAX with CUDA (pip install \"jax[cuda12]\"), CuPy (cupy-cuda12x) and FastSAR's dependencies (numpy,\nscipy); XLA_PYTHON_CLIENT_PREALLOCATE=false is set here.\n",
+ "check": {
+  "omegak": -134.23403930664062,
+  "rda": -133.1160430908203
+ },
+ "script": "timing_l4.py",
+ "date": "2026-12-19T00:06:00.868531Z",
+ "fastsar": "0.4.1",
+ "fastsar_path": "/data/FastSAR",
+ "device": {
+  "jax": "0.11.2",
+  "jax_devices": [
+   "cuda:0"
+  ],
+  "jax_backend": "gpu",
+  "host": "trs-l4leg2",
+  "cpus": 4,
+  "python": "3.12.15",
+  "numpy": "2.5.3",
+  "nvidia_smi": "NVIDIA L4, 23034 MiB, 580.178.04, 2040 MHz",
+  "cupy": "14.2.0",
+  "mem_total_gb": 16.762159104
+ },
+ "parameters": {
+  "fc": 9650000000.0,
+  "B": 200000000.0,
+  "fs": 256000000.0,
+  "prf": 10124.19,
+  "v": 7300.98,
+  "r0": 644035.2,
+  "D": 0.012,
+  "window": "hann",
+  "umax": 1.0,
+  "patch": 1024,
+  "ffbp_backend": "cuda",
+  "repeat": 3,
+  "taps": 16
+ }
+}

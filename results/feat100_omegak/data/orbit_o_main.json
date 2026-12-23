@@ -1,0 +1,289 @@
+{
+ "record": {
+  "fastsar": "0.5.0",
+  "fastsar_path": "final",
+  "date": "2026-12-19T01:46:02.723769Z",
+  "args": {
+   "out": "~/projects/sar-accel-study/data_local/feat100_omegak/o_main",
+   "fastsar": "final",
+   "offsets": "0,300,600,1200,2500,5000,-2500",
+   "variants": "omegak:block,rda:block,omegak:scene,rda:scene",
+   "backend": "cpu",
+   "squint_deg": 0.0,
+   "track": "orbit",
+   "target_db": -70.0,
+   "D": 0.012,
+   "B": 200000000.0,
+   "threads": 8,
+   "seed": 1
+  },
+  "P": 15246,
+  "K": 10520,
+  "N": 13475,
+  "fs": 256187094.91732833,
+  "df": 19012.02930740841,
+  "fmin": 9549996725.84303,
+  "fref": 9650000000.0,
+  "prf": 10124.19,
+  "t0": 0.004278666474701863,
+  "eta0": -0.7475041649361417,
+  "period": 7884.283501582337,
+  "Vs": 7602.525961534983,
+  "graze_deg": 53.15581465109666,
+  "offsets": [
+   0.0,
+   300.0,
+   600.0,
+   1200.0,
+   2500.0,
+   5000.0,
+   -2500.0
+  ],
+  "centers": [
+   [
+    0.0,
+    6.51925802230835e-09,
+    0.0
+   ],
+   [
+    0.0,
+    500.0921343941591,
+    0.0
+   ],
+   [
+    0.0,
+    999.7707968225004,
+    0.0
+   ],
+   [
+    0.0,
+    1997.8940911765094,
+    0.0
+   ],
+   [
+    0.0,
+    4154.902901013324,
+    0.0
+   ],
+   [
+    0.0,
+    8281.88788818277,
+    0.0
+   ],
+   [
+    0.0,
+    -4183.731764213182,
+    0.0
+   ]
+  ],
+  "seconds": {
+   "simulate": 267.4202219247818,
+   "convert": 18.881872784346342,
+   "total": 333.1273030443117
+  }
+ },
+ "variants": {
+  "omegak_block_dr0": {
+   "error_db": -75.06882550774866,
+   "phase_p99_deg": 0.014608960863665,
+   "amp_p99_db": 0.002767065171734646,
+   "grade": 1
+  },
+  "omegak_block_dr1200": {
+   "error_db": -74.60237330098771,
+   "phase_p99_deg": 0.016343386709363153,
+   "amp_p99_db": 0.002931405040986922,
+   "grade": 1
+  },
+  "omegak_block_dr2500": {
+   "error_db": -74.54230931265259,
+   "phase_p99_deg": 0.01587287294647374,
+   "amp_p99_db": 0.0029500885863590386,
+   "grade": 1
+  },
+  "omegak_block_dr300": {
+   "error_db": -74.51041043508333,
+   "phase_p99_deg": 0.01648933605782509,
+   "amp_p99_db": 0.0030384583407275663,
+   "grade": 1
+  },
+  "omegak_block_dr5000": {
+   "error_db": -74.59317914573586,
+   "phase_p99_deg": 0.017114478673382293,
+   "amp_p99_db": 0.0029826184656067973,
+   "grade": 1
+  },
+  "omegak_block_dr600": {
+   "error_db": -74.80690881280283,
+   "phase_p99_deg": 0.019398617561869058,
+   "amp_p99_db": 0.002858112072330057,
+   "grade": 1
+  },
+  "omegak_block_drm2500": {
+   "error_db": -75.18759313822814,
+   "phase_p99_deg": 0.01710978572644526,
+   "amp_p99_db": 0.0029092536773792916,
+   "grade": 1
+  },
+  "omegak_scene_dr0": {
+   "error_db": -70.67616086598186,
+   "phase_p99_deg": 0.02702484494891364,
+   "amp_p99_db": 0.004409005114328601,
+   "grade": 1
+  },
+  "omegak_scene_dr1200": {
+   "error_db": -44.469171888127946,
+   "phase_p99_deg": 0.34234880333391127,
+   "amp_p99_db": 0.09199006754118913,
+   "grade": 1
+  },
+  "omegak_scene_dr2500": {
+   "error_db": -37.941618018809976,
+   "phase_p99_deg": 0.5693790339727266,
+   "amp_p99_db": 0.19851040071343207,
+   "grade": 2
+  },
+  "omegak_scene_dr300": {
+   "error_db": -56.67560879348113,
+   "phase_p99_deg": 0.068614009642092,
+   "amp_p99_db": 0.023393028083893545,
+   "grade": 1
+  },
+  "omegak_scene_dr5000": {
+   "error_db": -31.89280495702308,
+   "phase_p99_deg": 1.1812884042091243,
+   "amp_p99_db": 0.4057767314922673,
+   "grade": 2
+  },
+  "omegak_scene_dr600": {
+   "error_db": -50.506312897533824,
+   "phase_p99_deg": 0.15866698921078273,
+   "amp_p99_db": 0.046438648356134184,
+   "grade": 1
+  },
+  "omegak_scene_drm2500": {
+   "error_db": -37.951079640241566,
+   "phase_p99_deg": 0.5666700188165731,
+   "amp_p99_db": 0.1975484412211205,
+   "grade": 2
+  },
+  "rda_block_dr0": {
+   "error_db": -74.49041421673668,
+   "phase_p99_deg": 0.015439209085628671,
+   "amp_p99_db": 0.0029170184340310047,
+   "grade": 1
+  },
+  "rda_block_dr1200": {
+   "error_db": -74.073138526497,
+   "phase_p99_deg": 0.016099744562669733,
+   "amp_p99_db": 0.003048367356462413,
+   "grade": 1
+  },
+  "rda_block_dr2500": {
+   "error_db": -73.99700532074232,
+   "phase_p99_deg": 0.016045949276763102,
+   "amp_p99_db": 0.003129142987953933,
+   "grade": 1
+  },
+  "rda_block_dr300": {
+   "error_db": -73.98520513993859,
+   "phase_p99_deg": 0.016556243049210377,
+   "amp_p99_db": 0.0031563793337729892,
+   "grade": 1
+  },
+  "rda_block_dr5000": {
+   "error_db": -74.05745282627335,
+   "phase_p99_deg": 0.015878439768763866,
+   "amp_p99_db": 0.003162701493664041,
+   "grade": 1
+  },
+  "rda_block_dr600": {
+   "error_db": -74.25067613880391,
+   "phase_p99_deg": 0.019294976764040985,
+   "amp_p99_db": 0.0030035410849990414,
+   "grade": 1
+  },
+  "rda_block_drm2500": {
+   "error_db": -74.59309508692014,
+   "phase_p99_deg": 0.01669000409024151,
+   "amp_p99_db": 0.0029895953773119107,
+   "grade": 1
+  },
+  "rda_scene_dr0": {
+   "error_db": -70.46158151763991,
+   "phase_p99_deg": 0.027426337363395014,
+   "amp_p99_db": 0.004533296081250255,
+   "grade": 1
+  },
+  "rda_scene_dr1200": {
+   "error_db": -44.45703908790722,
+   "phase_p99_deg": 0.34278181733080815,
+   "amp_p99_db": 0.09213707852031972,
+   "grade": 1
+  },
+  "rda_scene_dr2500": {
+   "error_db": -37.92981900081279,
+   "phase_p99_deg": 0.5707904502425909,
+   "amp_p99_db": 0.19844467392138462,
+   "grade": 2
+  },
+  "rda_scene_dr300": {
+   "error_db": -56.65531474175077,
+   "phase_p99_deg": 0.06783086880949049,
+   "amp_p99_db": 0.023484011279225097,
+   "grade": 1
+  },
+  "rda_scene_dr5000": {
+   "error_db": -31.882843475837745,
+   "phase_p99_deg": 1.1878299090019333,
+   "amp_p99_db": 0.4066138556739222,
+   "grade": 2
+  },
+  "rda_scene_dr600": {
+   "error_db": -50.49304037287794,
+   "phase_p99_deg": 0.1580160562083527,
+   "amp_p99_db": 0.04661865842489826,
+   "grade": 1
+  },
+  "rda_scene_drm2500": {
+   "error_db": -37.93889409336208,
+   "phase_p99_deg": 0.568744857419976,
+   "amp_p99_db": 0.19768695936581085,
+   "grade": 2
+  }
+ },
+ "timing": {
+  "omegak:block": {
+   "seconds": 18.411054952070117,
+   "nblocks": 97,
+   "notes": [
+    "omegak: one effective velocity per range block (the default for orbital data): 97 blocks of 139 columns (81 m of slant range), 7300.709 to 7301.126 m/s; predicted error at the block edges -70.1 dB (quadratic-phase model: d(V^2)/dr -0.78 m/s^2, aperture 1.111 s)"
+   ],
+   "predicted_error_db": -70.11231329551478
+  },
+  "rda:block": {
+   "seconds": 9.36370836570859,
+   "nblocks": 97,
+   "notes": [
+    "rda: one effective velocity per range block (the default for orbital data): 97 blocks of 139 columns (81 m of slant range), 7300.709 to 7301.126 m/s; predicted error at the block edges -70.1 dB (quadratic-phase model: d(V^2)/dr -0.78 m/s^2, aperture 1.111 s)"
+   ],
+   "predicted_error_db": -70.11231329551478
+  },
+  "omegak:scene": {
+   "seconds": 9.923709565773606,
+   "nblocks": 1,
+   "notes": [
+    "omegak: one effective velocity (7300.984 m/s) fitted at 644035.2 m; predicted error at the swath edges -27.9 dB (quadratic-phase model); velocity=\"block\" keeps it at -70 dB"
+   ],
+   "predicted_error_db": -27.942099768926944
+  },
+  "rda:scene": {
+   "seconds": 6.760396778583527,
+   "nblocks": 1,
+   "notes": [
+    "rda: one effective velocity (7300.984 m/s) fitted at 644035.2 m; predicted error at the swath edges -27.9 dB (quadratic-phase model); velocity=\"block\" keeps it at -70 dB"
+   ],
+   "predicted_error_db": -27.942099768926944
+  }
+ }
+}

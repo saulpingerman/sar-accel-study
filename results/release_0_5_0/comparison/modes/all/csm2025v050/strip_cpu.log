@@ -1,0 +1,49 @@
+Model name:                              AMD EPYC 9B45
+16
+FastSAR 9e1d99441e43411b17b42043cca404455ad783ce 2026-12-19 14:51:57 +0000
+before pip: cupy none; distributions []
+after pip:  cupy none; distributions []
+doctor: compiler g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "scansar_cpu": "native build", "pfa_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; AVX-512, AVX2'}
+snapshot: cupy none; distributions []
+PREFLIGHT OK
+[5 s] setup done
+-rw-rw-r-- 1 user user 9921494144 Dec 19 14:53 c.cphd
+-rw-rw-r-- 1 user user 4524796233 Dec 19 14:53 c.ntf
+[15 s] data in
+[17 s] reference cache: 9 files
+== fastsar cpu
+/data/w/modes_common.py:19: DataWarning: Capella moving beam from processor 3.13.0: the moving beams of Capella's processor 3.10 to 3.16 examined hold phase histories that do not agree with their own per-vector geometry (an envelope that walks against the range history while the phase follows it, phase errors of radians), which no field of the file explains; their images are smeared along the track, and this file is read as it is
+  col, meta = io.read_cphd(cphd, meta=True, troposphere=False)      # as the 0.1.0 records were made
+grid 136197 8314 1132.3 Mpx
+first mosaic 817.8 s
+mosaic 814.2 s, 1206 patches
+region 0: error -61.50 dB
+region 1: error -61.81 dB
+region 2: error -61.81 dB
+	Command being timed: "/opt/fastsar/env/bin/python -I modes_strip.py c.cphd c.ntf out fastsar cpu"
+	User time (seconds): 33176.94
+	System time (seconds): 3817.89
+	Percent of CPU this job got: 1356%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 45:27.81
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 54569776
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2122
+	Minor (reclaiming a frame) page faults: 21617165
+	Voluntary context switches: 1276923
+	Involuntary context switches: 574103
+	Swaps: 0
+	File system inputs: 432320
+	File system outputs: 68392
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+[2745 s] stage fastsar cpu done
+[2746 s] reference cache after the run: 12 files
+[2747 s] end

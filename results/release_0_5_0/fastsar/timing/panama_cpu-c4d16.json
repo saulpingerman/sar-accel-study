@@ -1,0 +1,122 @@
+{
+ "_meta": {
+  "label": "cpu-c4d16",
+  "name": "panama",
+  "nx": 12207,
+  "ny": 8808,
+  "spx": 0.4129195749749643,
+  "spy": 0.3556292484019653,
+  "e1": [
+   -0.8184272640573833,
+   -0.3891858578469054,
+   -0.42274245291845797
+  ],
+  "e2": [
+   -4.949453528120773e-05,
+   0.7357508295613602,
+   -0.6772523269432609
+  ],
+  "pulses": 15186,
+  "samples": 14399,
+  "crop": "",
+  "fastsar": "9e1d99441e43411b17b42043cca404455ad783ce",
+  "fastsar_version": "0.5.0",
+  "host": "r050-cpu-c4d16-v17",
+  "protocol": "host memory to host memory, warm; loop back to back (JAX/TPU: next history staged on a worker thread)"
+ },
+ "ffbp/fp32_cpp": {
+  "api": "ImageFormer(..., backend='cpu')",
+  "first_s": 11.648742213999995,
+  "run_s": 10.894097477999999,
+  "runs": [
+   10.918782002,
+   10.894097477999999
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.993314686606715,
+   "ncpu": 16
+  },
+  "stream": {
+   "images": 6,
+   "seconds": 65.68351403299998,
+   "s_per_image": 10.94725233883333,
+   "images_per_s": 0.09134712246037181,
+   "monitor": {
+    "cpu_util": 0.9935093407168188,
+    "ncpu": 16
+   }
+  }
+ },
+ "pfa/fp32_taps_corr": {
+  "api": "form_image(..., algorithm='pfa')",
+  "first_s": 2.574874050999995,
+  "run_s": 1.8719059940000022,
+  "runs": [
+   1.8852065420000201,
+   1.8719059940000022
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.9367997132874065,
+   "ncpu": 16
+  },
+  "stream": {
+   "images": 32,
+   "seconds": 61.54086240699999,
+   "s_per_image": 1.9231519502187497,
+   "images_per_s": 0.5199797134523118,
+   "monitor": {
+    "cpu_util": 0.9254078837590739,
+    "ncpu": 16
+   }
+  }
+ },
+ "ffbp/fp32": {
+  "api": "ImageFormer(..., backend='jax')",
+  "first_s": 220.542352851,
+  "run_s": 218.21259398100005,
+  "runs": [
+   218.21259398100005,
+   219.71837526499996
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.6704564708161407,
+   "ncpu": 16
+  }
+ },
+ "bp/cubic": {
+  "api": "ExactFormer(...)",
+  "first_s": 370.11437185600005,
+  "run_s": 373.951161791,
+  "runs": [
+   373.951161791,
+   373.9648817609998
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.9789981247135261,
+   "ncpu": 16
+  }
+ },
+ "bp/linear": {
+  "api": "ExactFormer(..., interp='linear')",
+  "first_s": 228.48046173900002,
+  "run_s": 228.35229393300006,
+  "runs": [
+   228.35229393300006,
+   228.4628002339996
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.9657549108240816,
+   "ncpu": 16
+  }
+ }
+}

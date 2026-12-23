@@ -1,0 +1,86 @@
+{
+ "fastsar": "0.4.1",
+ "date": "2026-12-16T10:53:19.670922Z",
+ "note": "Stripmap parameters of the local Capella stripmap CPHD files, read by FastSAR 0.4.1's reader on a short run of\npulses at mid-collection (2048 pulses): carrier, bandwidth, PRF, platform speed and altitude, slant range of the scene\nreference point, grazing angle, squint and the processed aperture for the vendor's azimuth resolution.\n    python -I capella_headers.py <out.json> <cphd> [<cphd> ...]\n",
+ "collections": {
+  "CAPELLA_C03_SM_CPHD_HH_20211229053627_20211229053631.cphd": {
+   "pulses": 40290,
+   "samples": 8193,
+   "fmin_hz": 9549999872.0,
+   "df_hz": 24411.082631514706,
+   "bandwidth_hz": 200000000.0,
+   "fc_hz": 9649999872.0,
+   "prf_hz": 10124.190064798044,
+   "duration_s": 3.9795775999987315,
+   "platform_speed_mps": 7678.189668785451,
+   "altitude_m_sphere": 525392.2290971531,
+   "earth_radius_srp_m": 6370169.07707596,
+   "orbit_radius_m": 6896392.229097153,
+   "slant_range_srp_m": 644035.2276349443,
+   "grazing_deg": 53.15581930523967,
+   "squint_deg": 0.002352872814522703,
+   "effective_velocity_mps": 7357.475353637546,
+   "mode": "STRIPMAP",
+   "collector": "capella-radar-3",
+   "notes": [
+    "Capella collection: SGN = +1 declared, phase taken as SGN = -1",
+    "2 interior pulses have no samples",
+    "2 pulses flagged SIGNAL=0 (not normal): kept",
+    "read pulses 19121 to 21168 of 40290 and samples 0 to 8192 of 8193",
+    "re-referenced to the mid-aperture scene reference point (range change up to 58.0 m)"
+   ]
+  },
+  "CAPELLA_C09_SM_CPHD_HH_20241001001135_20241001001151.cphd": {
+   "pulses": 160108,
+   "samples": 6300,
+   "fmin_hz": 9549998290.775486,
+   "df_hz": 31746.036894504807,
+   "bandwidth_hz": 200000032.43538028,
+   "fc_hz": 9649998306.993176,
+   "prf_hz": 10061.170293650617,
+   "duration_s": 15.913456916740653,
+   "platform_speed_mps": 7257.358579662276,
+   "altitude_m_sphere": 506605.8352189446,
+   "earth_radius_srp_m": 6368974.098269326,
+   "orbit_radius_m": 6877605.835218945,
+   "slant_range_srp_m": 543853.864762301,
+   "grazing_deg": 68.41687354065543,
+   "squint_deg": 0.060253208472665666,
+   "effective_velocity_mps": 6973.135701690652,
+   "mode": "STRIPMAP",
+   "collector": "capella-radar-9",
+   "notes": [
+    "Capella collection: SGN = +1 declared, phase taken as SGN = -1",
+    "read pulses 79030 to 81077 of 160108 and samples 0 to 6299 of 6300",
+    "re-referenced to the mid-aperture scene reference point (range change up to 44.3 m)"
+   ]
+  },
+  "CAPELLA_C10_SM_CPHD_HH_20241005215308_20241005215324.cphd": {
+   "pulses": 160663,
+   "samples": 8642,
+   "fmin_hz": 9549998212.058922,
+   "df_hz": 23142.794960666466,
+   "bandwidth_hz": 200000034.0500796,
+   "fc_hz": 9649998229.083961,
+   "prf_hz": 9924.308901597693,
+   "duration_s": 16.18883507083654,
+   "platform_speed_mps": 7246.9507643307,
+   "altitude_m_sphere": 520335.4248534329,
+   "earth_radius_srp_m": 6368975.1182475705,
+   "orbit_radius_m": 6891335.424853433,
+   "slant_range_srp_m": 657085.4997821015,
+   "grazing_deg": 50.894034117206495,
+   "squint_deg": 0.020837719870321653,
+   "effective_velocity_mps": 6940.084917445286,
+   "mode": "STRIPMAP",
+   "collector": "capella-radar-10",
+   "notes": [
+    "Capella collection: SGN = +1 declared, phase taken as SGN = -1",
+    "2 interior pulses have no samples",
+    "2 pulses flagged SIGNAL=0 (not normal): kept",
+    "read pulses 79307 to 81354 of 160663 and samples 0 to 8641 of 8642",
+    "re-referenced to the mid-aperture scene reference point (range change up to 29.3 m)"
+   ]
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "_meta": {
+  "label": "gpu-h100",
+  "name": "iowa",
+  "nx": 8521,
+  "ny": 8465,
+  "spx": 0.5165927733066282,
+  "spy": 0.32782561630782575,
+  "e1": [
+   -0.9980070229380257,
+   -0.04853764528726715,
+   -0.04032467180705596
+  ],
+  "e2": [
+   -3.2421727971077205e-06,
+   0.639069356010485,
+   -0.7691491131099565
+  ],
+  "pulses": 13003,
+  "samples": 11663,
+  "crop": "",
+  "fastsar": "fb0f383adbac3caaa40ccf644f5b224eac4dd867",
+  "fastsar_version": "0.1.4",
+  "host": "r013-gpu-h100",
+  "protocol": "host memory to host memory, warm; loop back to back (JAX/TPU: next history staged on a worker thread)"
+ },
+ "ffbp/fp32_cuda": {
+  "api": "ImageFormer(..., backend='cuda')",
+  "first_s": 1.2577048400000024,
+  "run_s": 0.3791453010000225,
+  "runs": [
+   0.403925662000006,
+   0.3791453010000225
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.05685827534080404,
+   "ncpu": 26,
+   "gpu_util_mean": 42.0,
+   "gpu_watts_mean": 323.53,
+   "gpu_watts_max": 376.3
+  }
+ },
+ "ffbp/f16_cuda": {
+  "api": "ImageFormer(..., backend='cuda', precision='float16')",
+  "first_s": 1.2530903850000072,
+  "run_s": 0.3483341090000067,
+  "runs": [
+   0.41577196100001856,
+   0.3483341090000067
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.057263276756336794,
+   "ncpu": 26,
+   "gpu_util_mean": 29.5,
+   "gpu_watts_mean": 282.52,
+   "gpu_watts_max": 328.79
+  }
+ }
+}

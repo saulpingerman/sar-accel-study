@@ -1,0 +1,28 @@
+[11:19:57] start on trs-cpu-c4d16, 16 vCPUs, 123 GiB
+cache at start: ~/.cache/fastsar 0 files,  bytes
+cache at start: ~/.cupy/kernel_cache 0 files,  bytes
+cache at start: ~/.nv/ComputeCache 0 files,  bytes
+[11:20:00] install 2.4 s
+FastSAR f7d7e681d04caec9f9bc2aef0bea97537617dbb8 2026-12-14 02:56:30 +0000
+Model name:                              AMD EPYC 9B45
+harness prep_record_trs.py sha256 1dce5b256b3c07e1
+before pip: cupy none; distributions []
+after pip:  cupy none; distributions []
+doctor: compiler g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "pfa_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; AVX-512, AVX2'}
+snapshot: cupy none; distributions []
+PREFLIGHT OK
+[11:20:07] panama.npz in 3.1 s
+panama cpu-c4d16 pass1 ffbp_cpu init 0.00 setup 2.21 first 12.02 run 11.21 s (runs 11.23 11.21); rss 8.4 GiB
+panama cpu-c4d16 pass1 pfa init 0.00 setup 0.00 first 2.62 run 1.91 s (runs 1.93 1.91); rss 4.3 GiB
+panama cpu-c4d16 pass2 ffbp_cpu init 0.00 setup 0.58 first 11.90 run 11.16 s (runs 11.16 11.16); rss 8.4 GiB
+panama cpu-c4d16 pass2 pfa init 0.00 setup 0.00 first 1.95 run 1.94 s (runs 1.94 1.95); rss 4.3 GiB
+[11:21:41] melbourne.npz in 2.2 s
+melbourne cpu-c4d16 pass1 ffbp_cpu init 0.00 setup 0.55 first 12.32 run 11.62 s (runs 11.63 11.62); rss 9.0 GiB
+melbourne cpu-c4d16 pass1 pfa init 0.00 setup 0.00 first 1.98 run 1.89 s (runs 1.89 1.90); rss 4.3 GiB
+[11:22:29] iowa.npz in 1.9 s
+iowa cpu-c4d16 pass1 ffbp_cpu init 0.00 setup 0.48 first 7.52 run 7.04 s (runs 7.04 7.04); rss 6.0 GiB
+iowa cpu-c4d16 pass1 pfa init 0.00 setup 0.00 first 1.38 run 1.32 s (runs 1.40 1.32); rss 3.1 GiB
+cache at end: ~/.cache/fastsar 2 files, 121584 bytes
+cache at end: ~/.cache/fastsar/jax 0 files,  bytes
+cache at end: ~/.cupy/kernel_cache 0 files,  bytes
+cache at end: ~/.nv/ComputeCache 0 files,  bytes

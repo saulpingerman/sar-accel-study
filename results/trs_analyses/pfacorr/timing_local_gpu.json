@@ -1,0 +1,2332 @@
+{
+ "_meta": {
+  "script": "time_subimage_pfa_l4.py",
+  "fastsar_version": "0.4.1",
+  "fastsar_commit": "f7d7e681d04caec9f9bc2aef0bea97537617dbb8",
+  "host": "workstation",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "date_utc": "2026-12-16T11:12:51Z",
+  "data": "~/projects/sar-accel-study/data_local/panama.npz",
+  "pulses": 15186,
+  "samples": 14399,
+  "nx": 12207,
+  "ny": 8808,
+  "margin": 64,
+  "price_usd_per_hour": 0.707,
+  "protocol": "host memory to host memory, warm; first call, then the shorter of two warm calls",
+  "cupy_limit": "20%",
+  "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 595.71.05, 3090 MHz, 97887 MiB"
+ },
+ "configs": {
+  "released": {
+   "first_s": 0.915309801697731,
+   "runs": [
+    0.657902848906815,
+    0.23730386141687632
+   ],
+   "run_s": 0.23730386141687632,
+   "usd_per_1000": 0.046603841672703206,
+   "gpu_memory_after": {
+    "pool_used_gb": 8.2944e-05,
+    "pool_total_gb": 12.058009088,
+    "device_free_gb": 89.27707136,
+    "device_total_gb": 101.970345984
+   },
+   "score": {
+    "gain_real": 0.09280087839821217,
+    "gain_complex": [
+     0.09278093544022949,
+     -9.976244536217411e-05
+    ],
+    "gain_complex_over_real_db": -0.0018617817636501612,
+    "gain_complex_phase_deg": -0.061607105416497644,
+    "err_db": -33.66732517134905,
+    "err_complex_gain_db": -33.67948625071902,
+    "rings": [
+     -44.68718283716623,
+     -40.298820469895446,
+     -36.445619641660834,
+     -31.476575643808072
+    ],
+    "rings_complex_gain": [
+     -44.27338629877327,
+     -40.1808782429097,
+     -36.42794024176672,
+     -31.503683560027316
+    ],
+    "rings_own_complex_gain": [
+     -44.82353555155035,
+     -40.317568644793425,
+     -36.44622725749169,
+     -31.517165340356918
+    ],
+    "amp_db": {
+     "p50": 0.05384795740246773,
+     "p99": 0.6507630783319471,
+     "p999": 1.145435258507729,
+     "max": 19.355031967163086
+    },
+    "phase_bright_half_deg": {
+     "p50": 0.44390104711055756,
+     "p99": 4.908229970931991,
+     "p999": 8.157370567321777,
+     "max": 79.01385498046875
+    },
+    "regions": {
+     "locks": -39.70892772349072,
+     "port": -40.34467978922045,
+     "ships": -43.16447314589739,
+     "corner": -23.90499946614613
+    },
+    "regions_pooled_scored_db": -41.22207941868717,
+    "phase_stat": {
+     "p99_deg": 4.323741195873811,
+     "max_deg": 13.589424694260147,
+     "amp_p99_db": 0.4349254744646254,
+     "p99_deg_complex_region_gain": 2.857178845931494,
+     "n": 10488
+    },
+    "grade": 3,
+    "passes": {
+     "phase": false,
+     "amplitude": false
+    }
+   },
+   "image_energy": 59056979968.0,
+   "time_over_released": 1.0,
+   "time_over_ffbp32": 0.3216078205877082
+  },
+  "sub2": {
+   "first_s": 0.909102501347661,
+   "runs": [
+    0.9108766186982393,
+    0.8663201909512281
+   ],
+   "run_s": 0.8663201909512281,
+   "usd_per_1000": 0.17013565972292174,
+   "gpu_memory_after": {
+    "pool_used_gb": 8.2944e-05,
+    "pool_total_gb": 12.058009088,
+    "device_free_gb": 89.274974208,
+    "device_total_gb": 101.970345984
+   },
+   "score": {
+    "gain_real": 0.09284496555211906,
+    "gain_complex": [
+     0.09284262192094683,
+     4.5449004278191684e-05
+    ],
+    "gain_complex_over_real_db": -0.0002182148698133962,
+    "gain_complex_phase_deg": 0.0280478498595383,
+    "err_db": -42.96839098233431,
+    "err_complex_gain_db": -42.9891088093619,
+    "rings": [
+     -40.407980691680706,
+     -41.6662551424419,
+     -44.328214471064356,
+     -42.70524808188111
+    ],
+    "rings_complex_gain": [
+     -40.4962075613042,
+     -41.74261665583852,
+     -44.34412826817172,
+     -42.70124069431972
+    ],
+    "rings_own_complex_gain": [
+     -40.634777084441595,
+     -41.80588840981645,
+     -44.34640259232452,
+     -42.70831619237803
+    ],
+    "amp_db": {
+     "p50": 0.025449387729167938,
+     "p99": 0.1940943104028694,
+     "p999": 0.34727016296984314,
+     "max": 5.099732398986816
+    },
+    "phase_bright_half_deg": {
+     "p50": 0.1837562695145607,
+     "p99": 1.3981310713291117,
+     "p999": 2.3991126348972944,
+     "max": 36.881553649902344
+    },
+    "regions": {
+     "locks": -46.74881122485029,
+     "port": -45.30570867998893,
+     "ships": -40.993444705369825,
+     "corner": -36.91349235981087
+    },
+    "regions_pooled_scored_db": -43.12368725639779,
+    "phase_stat": {
+     "p99_deg": 0.9744794325153963,
+     "max_deg": 4.421556327069322,
+     "amp_p99_db": 0.11955379686102549,
+     "p99_deg_complex_region_gain": 0.8185736254381151,
+     "n": 10488
+    },
+    "grade": 2,
+    "passes": {
+     "phase": true,
+     "amplitude": false
+    }
+   },
+   "image_energy": 59082625024.0,
+   "detailed_call_s": 0.8632785212248564,
+   "detail": {
+    "upload": 0.17094407230615616,
+    "tiles": [
+     {
+      "kept": [
+       0,
+       6104,
+       0,
+       4404
+      ],
+      "formed": [
+       0,
+       6168,
+       0,
+       4468
+      ],
+      "seconds": 0.04135645180940628,
+      "stages": {
+       "geometry": 0.0062,
+       "kernels": 0.0012,
+       "range": 0.0135,
+       "azimuth": 0.0057,
+       "range transform": 0.0022,
+       "correction": 0.0109,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       6104,
+       4404,
+       8808
+      ],
+      "formed": [
+       0,
+       6168,
+       4340,
+       8808
+      ],
+      "seconds": 0.041225980035960674,
+      "stages": {
+       "geometry": 0.0059,
+       "kernels": 0.0013,
+       "range": 0.0136,
+       "azimuth": 0.0057,
+       "range transform": 0.0022,
+       "correction": 0.0109,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       12207,
+       0,
+       4404
+      ],
+      "formed": [
+       6040,
+       12207,
+       0,
+       4468
+      ],
+      "seconds": 0.0409917626529932,
+      "stages": {
+       "geometry": 0.0058,
+       "kernels": 0.0012,
+       "range": 0.0136,
+       "azimuth": 0.0057,
+       "range transform": 0.0022,
+       "correction": 0.0109,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       12207,
+       4404,
+       8808
+      ],
+      "formed": [
+       6040,
+       12207,
+       4340,
+       8808
+      ],
+      "seconds": 0.04098327178508043,
+      "stages": {
+       "geometry": 0.0058,
+       "kernels": 0.0012,
+       "range": 0.0135,
+       "azimuth": 0.0057,
+       "range transform": 0.0022,
+       "correction": 0.0109,
+       "layout": 0.0001
+      }
+     }
+    ],
+    "download": 0.4730382636189461
+   },
+   "tiles": 4,
+   "time_over_released": 3.650678862866654,
+   "time_over_ffbp32": 1.1740868727521574
+  },
+  "sub3": {
+   "first_s": 0.8930994281545281,
+   "runs": [
+    0.959785083308816,
+    0.9497532481327653
+   ],
+   "run_s": 0.9497532481327653,
+   "usd_per_1000": 0.18652098511940696,
+   "gpu_memory_after": {
+    "pool_used_gb": 8.2944e-05,
+    "pool_total_gb": 13.6288,
+    "device_free_gb": 87.702110208,
+    "device_total_gb": 101.970345984
+   },
+   "score": {
+    "gain_real": 0.09286709780154413,
+    "gain_complex": [
+     0.0928654275683692,
+     5.142083253999306e-05
+    ],
+    "gain_complex_over_real_db": -0.00015488731254139889,
+    "gain_complex_phase_deg": 0.031725438191965646,
+    "err_db": -44.44054772779303,
+    "err_complex_gain_db": -44.47776211734944,
+    "rings": [
+     -45.05356167665027,
+     -44.64381410214952,
+     -44.754657826716844,
+     -44.1301529975873
+    ],
+    "rings_complex_gain": [
+     -45.02665886168075,
+     -44.70488687627083,
+     -44.78985359282669,
+     -44.1655465560794
+    ],
+    "rings_own_complex_gain": [
+     -45.055072198400865,
+     -44.710783084746105,
+     -44.79099228592594,
+     -44.165646614081034
+    ],
+    "amp_db": {
+     "p50": 0.02040254883468151,
+     "p99": 0.12919073089957223,
+     "p999": 0.2352867002040201,
+     "max": 7.779837131500244
+    },
+    "phase_bright_half_deg": {
+     "p50": 0.14023540914058685,
+     "p99": 0.8731542229652405,
+     "p999": 1.55233138322831,
+     "max": 37.532344818115234
+    },
+    "regions": {
+     "locks": -41.2990914442246,
+     "port": -45.53410247376349,
+     "ships": -45.48048131837661,
+     "corner": -43.2122009044637
+    },
+    "regions_pooled_scored_db": -45.46483263713292,
+    "phase_stat": {
+     "p99_deg": 0.542328640216511,
+     "max_deg": 2.637741705409534,
+     "amp_p99_db": 0.1011824089137968,
+     "p99_deg_complex_region_gain": 0.5205762060192874,
+     "n": 10488
+    },
+    "grade": 2,
+    "passes": {
+     "phase": true,
+     "amplitude": false
+    }
+   },
+   "image_energy": 59046060032.0,
+   "detailed_call_s": 0.995634282939136,
+   "detail": {
+    "upload": 0.15551042277365923,
+    "tiles": [
+     {
+      "kept": [
+       0,
+       4069,
+       0,
+       2936
+      ],
+      "formed": [
+       0,
+       4133,
+       0,
+       3000
+      ],
+      "seconds": 0.031218908727169037,
+      "stages": {
+       "geometry": 0.0063,
+       "kernels": 0.0012,
+       "range": 0.0121,
+       "azimuth": 0.0029,
+       "range transform": 0.0023,
+       "correction": 0.0053,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       0,
+       4069,
+       2936,
+       5872
+      ],
+      "formed": [
+       0,
+       4133,
+       2872,
+       5936
+      ],
+      "seconds": 0.031041164882481098,
+      "stages": {
+       "geometry": 0.0061,
+       "kernels": 0.0012,
+       "range": 0.012,
+       "azimuth": 0.003,
+       "range transform": 0.0023,
+       "correction": 0.0053,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       0,
+       4069,
+       5872,
+       8808
+      ],
+      "formed": [
+       0,
+       4133,
+       5808,
+       8808
+      ],
+      "seconds": 0.030959698371589184,
+      "stages": {
+       "geometry": 0.0061,
+       "kernels": 0.0012,
+       "range": 0.0121,
+       "azimuth": 0.0029,
+       "range transform": 0.0024,
+       "correction": 0.0053,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       4069,
+       8138,
+       0,
+       2936
+      ],
+      "formed": [
+       4005,
+       8202,
+       0,
+       3000
+      ],
+      "seconds": 0.031337413005530834,
+      "stages": {
+       "geometry": 0.0061,
+       "kernels": 0.0013,
+       "range": 0.0121,
+       "azimuth": 0.003,
+       "range transform": 0.0024,
+       "correction": 0.0053,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4069,
+       8138,
+       2936,
+       5872
+      ],
+      "formed": [
+       4005,
+       8202,
+       2872,
+       5936
+      ],
+      "seconds": 0.03132471535354853,
+      "stages": {
+       "geometry": 0.0061,
+       "kernels": 0.0013,
+       "range": 0.0121,
+       "azimuth": 0.003,
+       "range transform": 0.0023,
+       "correction": 0.0054,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       4069,
+       8138,
+       5872,
+       8808
+      ],
+      "formed": [
+       4005,
+       8202,
+       5808,
+       8808
+      ],
+      "seconds": 0.03122720867395401,
+      "stages": {
+       "geometry": 0.0061,
+       "kernels": 0.0013,
+       "range": 0.0121,
+       "azimuth": 0.003,
+       "range transform": 0.0023,
+       "correction": 0.0053,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       8138,
+       12207,
+       0,
+       2936
+      ],
+      "formed": [
+       8074,
+       12207,
+       0,
+       3000
+      ],
+      "seconds": 0.031204388476908207,
+      "stages": {
+       "geometry": 0.0061,
+       "kernels": 0.0013,
+       "range": 0.0121,
+       "azimuth": 0.003,
+       "range transform": 0.0024,
+       "correction": 0.0053,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       8138,
+       12207,
+       2936,
+       5872
+      ],
+      "formed": [
+       8074,
+       12207,
+       2872,
+       5936
+      ],
+      "seconds": 0.03158103208988905,
+      "stages": {
+       "geometry": 0.0063,
+       "kernels": 0.0013,
+       "range": 0.0121,
+       "azimuth": 0.0031,
+       "range transform": 0.0023,
+       "correction": 0.0053,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       8138,
+       12207,
+       5872,
+       8808
+      ],
+      "formed": [
+       8074,
+       12207,
+       5808,
+       8808
+      ],
+      "seconds": 0.031342269852757454,
+      "stages": {
+       "geometry": 0.0062,
+       "kernels": 0.0013,
+       "range": 0.0121,
+       "azimuth": 0.003,
+       "range transform": 0.0024,
+       "correction": 0.0053,
+       "layout": 0.0
+      }
+     }
+    ],
+    "download": 0.5002474933862686
+   },
+   "tiles": 9,
+   "time_over_released": 4.002266303051493,
+   "time_over_ffbp32": 1.2871601431360145
+  },
+  "sub4": {
+   "first_s": 1.032278605736792,
+   "runs": [
+    1.1598225263878703,
+    1.164336385205388
+   ],
+   "run_s": 1.1598225263878703,
+   "usd_per_1000": 0.22777625726561787,
+   "gpu_memory_after": {
+    "pool_used_gb": 8.2944e-05,
+    "pool_total_gb": 16.982784,
+    "device_free_gb": 84.346667008,
+    "device_total_gb": 101.970345984
+   },
+   "score": {
+    "gain_real": 0.09284977905929978,
+    "gain_complex": [
+     0.09284850326993732,
+     1.9400849480600497e-05
+    ],
+    "gain_complex_over_real_db": -0.00011915845146047413,
+    "gain_complex_phase_deg": 0.011972048432463068,
+    "err_db": -45.60971902980722,
+    "err_complex_gain_db": -45.6166541923288,
+    "rings": [
+     -45.91881685108973,
+     -45.54445369963215,
+     -45.401897348342175,
+     -45.836633179947064
+    ],
+    "rings_complex_gain": [
+     -45.93379490973551,
+     -45.563103364618264,
+     -45.42121953378874,
+     -45.828025886303635
+    ],
+    "rings_own_complex_gain": [
+     -45.937221580052125,
+     -45.61353941652627,
+     -45.431054417482066,
+     -45.850103680328154
+    ],
+    "amp_db": {
+     "p50": 0.01914930809289217,
+     "p99": 0.11474970467388618,
+     "p999": 0.2038719647973818,
+     "max": 4.150778770446777
+    },
+    "phase_bright_half_deg": {
+     "p50": 0.12618885189294815,
+     "p99": 0.7581462603807432,
+     "p999": 1.3321041417121968,
+     "max": 21.458097457885742
+    },
+    "regions": {
+     "locks": -45.87603448255471,
+     "port": -46.56917833633061,
+     "ships": -45.56599175375715,
+     "corner": -45.12613586431972
+    },
+    "regions_pooled_scored_db": -46.150120269455606,
+    "phase_stat": {
+     "p99_deg": 0.5394441026251299,
+     "max_deg": 3.1166133179682296,
+     "amp_p99_db": 0.0927600743745766,
+     "p99_deg_complex_region_gain": 0.5409830363292234,
+     "n": 10488
+    },
+    "grade": 2,
+    "passes": {
+     "phase": true,
+     "amplitude": false
+    }
+   },
+   "image_energy": 58992484352.0,
+   "detailed_call_s": 1.154900492168963,
+   "detail": {
+    "upload": 0.17522530630230904,
+    "tiles": [
+     {
+      "kept": [
+       0,
+       3052,
+       0,
+       2202
+      ],
+      "formed": [
+       0,
+       3116,
+       0,
+       2266
+      ],
+      "seconds": 0.026013260707259178,
+      "stages": {
+       "geometry": 0.0062,
+       "kernels": 0.0012,
+       "range": 0.0115,
+       "azimuth": 0.0022,
+       "range transform": 0.0016,
+       "correction": 0.0024,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       0,
+       3052,
+       2202,
+       4404
+      ],
+      "formed": [
+       0,
+       3116,
+       2138,
+       4468
+      ],
+      "seconds": 0.026247559115290642,
+      "stages": {
+       "geometry": 0.0063,
+       "kernels": 0.0012,
+       "range": 0.0114,
+       "azimuth": 0.0022,
+       "range transform": 0.0016,
+       "correction": 0.0025,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       3052,
+       4404,
+       6606
+      ],
+      "formed": [
+       0,
+       3116,
+       4340,
+       6670
+      ],
+      "seconds": 0.026230216026306152,
+      "stages": {
+       "geometry": 0.0063,
+       "kernels": 0.0012,
+       "range": 0.0114,
+       "azimuth": 0.0021,
+       "range transform": 0.0016,
+       "correction": 0.0025,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       3052,
+       6606,
+       8808
+      ],
+      "formed": [
+       0,
+       3116,
+       6542,
+       8808
+      ],
+      "seconds": 0.025996379554271698,
+      "stages": {
+       "geometry": 0.0062,
+       "kernels": 0.0012,
+       "range": 0.0114,
+       "azimuth": 0.0021,
+       "range transform": 0.0016,
+       "correction": 0.0024,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       3052,
+       6104,
+       0,
+       2202
+      ],
+      "formed": [
+       2988,
+       6168,
+       0,
+       2266
+      ],
+      "seconds": 0.02642928622663021,
+      "stages": {
+       "geometry": 0.0062,
+       "kernels": 0.0012,
+       "range": 0.0114,
+       "azimuth": 0.0021,
+       "range transform": 0.0019,
+       "correction": 0.0026,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       3052,
+       6104,
+       2202,
+       4404
+      ],
+      "formed": [
+       2988,
+       6168,
+       2138,
+       4468
+      ],
+      "seconds": 0.026527066715061665,
+      "stages": {
+       "geometry": 0.0061,
+       "kernels": 0.0012,
+       "range": 0.0114,
+       "azimuth": 0.0022,
+       "range transform": 0.0019,
+       "correction": 0.0027,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       3052,
+       6104,
+       4404,
+       6606
+      ],
+      "formed": [
+       2988,
+       6168,
+       4340,
+       6670
+      ],
+      "seconds": 0.026530340313911438,
+      "stages": {
+       "geometry": 0.0063,
+       "kernels": 0.0012,
+       "range": 0.0114,
+       "azimuth": 0.0021,
+       "range transform": 0.0019,
+       "correction": 0.0027,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       3052,
+       6104,
+       6606,
+       8808
+      ],
+      "formed": [
+       2988,
+       6168,
+       6542,
+       8808
+      ],
+      "seconds": 0.026196422055363655,
+      "stages": {
+       "geometry": 0.006,
+       "kernels": 0.0012,
+       "range": 0.0114,
+       "azimuth": 0.0021,
+       "range transform": 0.0019,
+       "correction": 0.0026,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       6104,
+       9155,
+       0,
+       2202
+      ],
+      "formed": [
+       6040,
+       9219,
+       0,
+       2266
+      ],
+      "seconds": 0.026599780656397343,
+      "stages": {
+       "geometry": 0.0064,
+       "kernels": 0.0012,
+       "range": 0.0114,
+       "azimuth": 0.0021,
+       "range transform": 0.0019,
+       "correction": 0.0026,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       6104,
+       9155,
+       2202,
+       4404
+      ],
+      "formed": [
+       6040,
+       9219,
+       2138,
+       4468
+      ],
+      "seconds": 0.026280292309820652,
+      "stages": {
+       "geometry": 0.006,
+       "kernels": 0.0012,
+       "range": 0.0114,
+       "azimuth": 0.0021,
+       "range transform": 0.0019,
+       "correction": 0.0027,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       6104,
+       9155,
+       4404,
+       6606
+      ],
+      "formed": [
+       6040,
+       9219,
+       4340,
+       6670
+      ],
+      "seconds": 0.026518603786826134,
+      "stages": {
+       "geometry": 0.0061,
+       "kernels": 0.0012,
+       "range": 0.0114,
+       "azimuth": 0.0022,
+       "range transform": 0.0019,
+       "correction": 0.0027,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       6104,
+       9155,
+       6606,
+       8808
+      ],
+      "formed": [
+       6040,
+       9219,
+       6542,
+       8808
+      ],
+      "seconds": 0.02623330056667328,
+      "stages": {
+       "geometry": 0.006,
+       "kernels": 0.0012,
+       "range": 0.0114,
+       "azimuth": 0.0021,
+       "range transform": 0.0019,
+       "correction": 0.0026,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       9155,
+       12207,
+       0,
+       2202
+      ],
+      "formed": [
+       9091,
+       12207,
+       0,
+       2266
+      ],
+      "seconds": 0.0258285291492939,
+      "stages": {
+       "geometry": 0.006,
+       "kernels": 0.0012,
+       "range": 0.0114,
+       "azimuth": 0.0022,
+       "range transform": 0.0017,
+       "correction": 0.0024,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       9155,
+       12207,
+       2202,
+       4404
+      ],
+      "formed": [
+       9091,
+       12207,
+       2138,
+       4468
+      ],
+      "seconds": 0.025849697180092335,
+      "stages": {
+       "geometry": 0.0061,
+       "kernels": 0.0012,
+       "range": 0.0114,
+       "azimuth": 0.0021,
+       "range transform": 0.0016,
+       "correction": 0.0025,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       9155,
+       12207,
+       4404,
+       6606
+      ],
+      "formed": [
+       9091,
+       12207,
+       4340,
+       6670
+      ],
+      "seconds": 0.02583697158843279,
+      "stages": {
+       "geometry": 0.006,
+       "kernels": 0.0012,
+       "range": 0.0114,
+       "azimuth": 0.0021,
+       "range transform": 0.0016,
+       "correction": 0.0025,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       9155,
+       12207,
+       6606,
+       8808
+      ],
+      "formed": [
+       9091,
+       12207,
+       6542,
+       8808
+      ],
+      "seconds": 0.0268453536555171,
+      "stages": {
+       "geometry": 0.0062,
+       "kernels": 0.0018,
+       "range": 0.0115,
+       "azimuth": 0.0021,
+       "range transform": 0.0016,
+       "correction": 0.0024,
+       "layout": 0.0
+      }
+     }
+    ],
+    "download": 0.49756537564098835
+   },
+   "tiles": 16,
+   "time_over_released": 4.8874995942454875,
+   "time_over_ffbp32": 1.5718580926285992
+  },
+  "sub6": {
+   "first_s": 1.4146438585594296,
+   "runs": [
+    1.4840201418846846,
+    1.493768504820764
+   ],
+   "run_s": 1.4840201418846846,
+   "usd_per_1000": 0.2914450667534644,
+   "gpu_memory_after": {
+    "pool_used_gb": 8.2944e-05,
+    "pool_total_gb": 18.754079232,
+    "device_free_gb": 82.574573568,
+    "device_total_gb": 101.970345984
+   },
+   "score": {
+    "gain_real": 0.09288741405027097,
+    "gain_complex": [
+     0.09288634633599582,
+     5.855428979910481e-06
+    ],
+    "gain_complex_over_real_db": -9.982513429365753e-05,
+    "gain_complex_phase_deg": 0.003611848033396619,
+    "err_db": -46.38471828309641,
+    "err_complex_gain_db": -46.38549400144126,
+    "rings": [
+     -46.29243940497459,
+     -45.95687658302375,
+     -46.4469274784792,
+     -46.520725466617485
+    ],
+    "rings_complex_gain": [
+     -46.30057958397643,
+     -45.948307791664945,
+     -46.44901971802302,
+     -46.52303143805944
+    ],
+    "rings_own_complex_gain": [
+     -46.31875675099699,
+     -45.9907938388383,
+     -46.452867976049,
+     -46.52391882387023
+    ],
+    "amp_db": {
+     "p50": 0.017956082709133625,
+     "p99": 0.11042745210230348,
+     "p999": 0.20140777525306386,
+     "max": 4.844329833984375
+    },
+    "phase_bright_half_deg": {
+     "p50": 0.11816943064332008,
+     "p99": 0.725328577756879,
+     "p999": 1.3149166532754935,
+     "max": 32.105533599853516
+    },
+    "regions": {
+     "locks": -42.27524492482593,
+     "port": -47.06775114590468,
+     "ships": -46.31142596400806,
+     "corner": -46.626718227119746
+    },
+    "regions_pooled_scored_db": -46.70517716051383,
+    "phase_stat": {
+     "p99_deg": 0.46358244253741376,
+     "max_deg": 1.6789903771600205,
+     "amp_p99_db": 0.09058419051163835,
+     "p99_deg_complex_region_gain": 0.47408658221017697,
+     "n": 10488
+    },
+    "grade": 2,
+    "passes": {
+     "phase": true,
+     "amplitude": false
+    }
+   },
+   "image_energy": 59071447040.0,
+   "detailed_call_s": 1.9999828720465302,
+   "detail": {
+    "upload": 0.1372805880382657,
+    "tiles": [
+     {
+      "kept": [
+       0,
+       2034,
+       0,
+       1468
+      ],
+      "formed": [
+       0,
+       2098,
+       0,
+       1532
+      ],
+      "seconds": 0.022243227809667587,
+      "stages": {
+       "geometry": 0.0057,
+       "kernels": 0.0011,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       2034,
+       1468,
+       2936
+      ],
+      "formed": [
+       0,
+       2098,
+       1404,
+       3000
+      ],
+      "seconds": 0.023094935342669487,
+      "stages": {
+       "geometry": 0.0061,
+       "kernels": 0.0012,
+       "range": 0.011,
+       "azimuth": 0.0016,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       0,
+       2034,
+       2936,
+       4404
+      ],
+      "formed": [
+       0,
+       2098,
+       2872,
+       4468
+      ],
+      "seconds": 0.023054981604218483,
+      "stages": {
+       "geometry": 0.0062,
+       "kernels": 0.0012,
+       "range": 0.011,
+       "azimuth": 0.0015,
+       "range transform": 0.0008,
+       "correction": 0.0012,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       0,
+       2034,
+       4404,
+       5872
+      ],
+      "formed": [
+       0,
+       2098,
+       4340,
+       5936
+      ],
+      "seconds": 0.022849733941257,
+      "stages": {
+       "geometry": 0.0061,
+       "kernels": 0.0012,
+       "range": 0.011,
+       "azimuth": 0.0015,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       0,
+       2034,
+       5872,
+       7340
+      ],
+      "formed": [
+       0,
+       2098,
+       5808,
+       7404
+      ],
+      "seconds": 0.022856472060084343,
+      "stages": {
+       "geometry": 0.006,
+       "kernels": 0.0012,
+       "range": 0.011,
+       "azimuth": 0.0015,
+       "range transform": 0.0008,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       0,
+       2034,
+       7340,
+       8808
+      ],
+      "formed": [
+       0,
+       2098,
+       7276,
+       8808
+      ],
+      "seconds": 0.022564648650586605,
+      "stages": {
+       "geometry": 0.0059,
+       "kernels": 0.0012,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0008,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       2034,
+       4069,
+       0,
+       1468
+      ],
+      "formed": [
+       1970,
+       4133,
+       0,
+       1532
+      ],
+      "seconds": 0.022250017151236534,
+      "stages": {
+       "geometry": 0.0057,
+       "kernels": 0.0012,
+       "range": 0.0109,
+       "azimuth": 0.0014,
+       "range transform": 0.0009,
+       "correction": 0.0012,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       2034,
+       4069,
+       1468,
+       2936
+      ],
+      "formed": [
+       1970,
+       4133,
+       1404,
+       3000
+      ],
+      "seconds": 0.022479908540844917,
+      "stages": {
+       "geometry": 0.0057,
+       "kernels": 0.0012,
+       "range": 0.011,
+       "azimuth": 0.0015,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       2034,
+       4069,
+       2936,
+       4404
+      ],
+      "formed": [
+       1970,
+       4133,
+       2872,
+       4468
+      ],
+      "seconds": 0.02297568880021572,
+      "stages": {
+       "geometry": 0.0061,
+       "kernels": 0.0013,
+       "range": 0.011,
+       "azimuth": 0.0015,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       2034,
+       4069,
+       4404,
+       5872
+      ],
+      "formed": [
+       1970,
+       4133,
+       4340,
+       5936
+      ],
+      "seconds": 0.02272362820804119,
+      "stages": {
+       "geometry": 0.0059,
+       "kernels": 0.0012,
+       "range": 0.011,
+       "azimuth": 0.0015,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       2034,
+       4069,
+       5872,
+       7340
+      ],
+      "formed": [
+       1970,
+       4133,
+       5808,
+       7404
+      ],
+      "seconds": 0.022548909299075603,
+      "stages": {
+       "geometry": 0.0058,
+       "kernels": 0.0012,
+       "range": 0.011,
+       "azimuth": 0.0015,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       2034,
+       4069,
+       7340,
+       8808
+      ],
+      "formed": [
+       1970,
+       4133,
+       7276,
+       8808
+      ],
+      "seconds": 0.02229715883731842,
+      "stages": {
+       "geometry": 0.0058,
+       "kernels": 0.0012,
+       "range": 0.0109,
+       "azimuth": 0.0014,
+       "range transform": 0.0009,
+       "correction": 0.0012,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       4069,
+       6104,
+       0,
+       1468
+      ],
+      "formed": [
+       4005,
+       6168,
+       0,
+       1532
+      ],
+      "seconds": 0.022440887056291103,
+      "stages": {
+       "geometry": 0.0058,
+       "kernels": 0.0012,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4069,
+       6104,
+       1468,
+       2936
+      ],
+      "formed": [
+       4005,
+       6168,
+       1404,
+       3000
+      ],
+      "seconds": 0.022962520830333233,
+      "stages": {
+       "geometry": 0.006,
+       "kernels": 0.0012,
+       "range": 0.011,
+       "azimuth": 0.0015,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       4069,
+       6104,
+       2936,
+       4404
+      ],
+      "formed": [
+       4005,
+       6168,
+       2872,
+       4468
+      ],
+      "seconds": 0.022409535944461823,
+      "stages": {
+       "geometry": 0.0058,
+       "kernels": 0.0011,
+       "range": 0.011,
+       "azimuth": 0.0015,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       4069,
+       6104,
+       4404,
+       5872
+      ],
+      "formed": [
+       4005,
+       6168,
+       4340,
+       5936
+      ],
+      "seconds": 0.02258953172713518,
+      "stages": {
+       "geometry": 0.0058,
+       "kernels": 0.0012,
+       "range": 0.011,
+       "azimuth": 0.0015,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       4069,
+       6104,
+       5872,
+       7340
+      ],
+      "formed": [
+       4005,
+       6168,
+       5808,
+       7404
+      ],
+      "seconds": 0.022299050353467464,
+      "stages": {
+       "geometry": 0.0057,
+       "kernels": 0.0011,
+       "range": 0.011,
+       "azimuth": 0.0014,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       4069,
+       6104,
+       7340,
+       8808
+      ],
+      "formed": [
+       4005,
+       6168,
+       7276,
+       8808
+      ],
+      "seconds": 0.02488285955041647,
+      "stages": {
+       "geometry": 0.0057,
+       "kernels": 0.0011,
+       "range": 0.0109,
+       "azimuth": 0.004,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       6104,
+       8138,
+       0,
+       1468
+      ],
+      "formed": [
+       6040,
+       8202,
+       0,
+       1532
+      ],
+      "seconds": 0.031774647533893585,
+      "stages": {
+       "geometry": 0.012,
+       "kernels": 0.0012,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       6104,
+       8138,
+       1468,
+       2936
+      ],
+      "formed": [
+       6040,
+       8202,
+       1404,
+       3000
+      ],
+      "seconds": 0.022467982955276966,
+      "stages": {
+       "geometry": 0.0057,
+       "kernels": 0.0012,
+       "range": 0.011,
+       "azimuth": 0.0015,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       6104,
+       8138,
+       2936,
+       4404
+      ],
+      "formed": [
+       6040,
+       8202,
+       2872,
+       4468
+      ],
+      "seconds": 0.02641142439097166,
+      "stages": {
+       "geometry": 0.0058,
+       "kernels": 0.0012,
+       "range": 0.0124,
+       "azimuth": 0.0015,
+       "range transform": 0.0009,
+       "correction": 0.0036,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       8138,
+       4404,
+       5872
+      ],
+      "formed": [
+       6040,
+       8202,
+       4340,
+       5936
+      ],
+      "seconds": 0.031212709844112396,
+      "stages": {
+       "geometry": 0.012,
+       "kernels": 0.0012,
+       "range": 0.011,
+       "azimuth": 0.0014,
+       "range transform": 0.0034,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       6104,
+       8138,
+       5872,
+       7340
+      ],
+      "formed": [
+       6040,
+       8202,
+       5808,
+       7404
+      ],
+      "seconds": 0.03471813537180424,
+      "stages": {
+       "geometry": 0.0124,
+       "kernels": 0.0043,
+       "range": 0.011,
+       "azimuth": 0.0014,
+       "range transform": 0.0009,
+       "correction": 0.0037,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       6104,
+       8138,
+       7340,
+       8808
+      ],
+      "formed": [
+       6040,
+       8202,
+       7276,
+       8808
+      ],
+      "seconds": 0.03125700820237398,
+      "stages": {
+       "geometry": 0.0119,
+       "kernels": 0.0012,
+       "range": 0.0109,
+       "azimuth": 0.0013,
+       "range transform": 0.0037,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       8138,
+       10172,
+       0,
+       1468
+      ],
+      "formed": [
+       8074,
+       10236,
+       0,
+       1532
+      ],
+      "seconds": 0.03466993384063244,
+      "stages": {
+       "geometry": 0.012,
+       "kernels": 0.0042,
+       "range": 0.0115,
+       "azimuth": 0.0013,
+       "range transform": 0.0009,
+       "correction": 0.0038,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       8138,
+       10172,
+       1468,
+       2936
+      ],
+      "formed": [
+       8074,
+       10236,
+       1404,
+       3000
+      ],
+      "seconds": 0.031240866519510746,
+      "stages": {
+       "geometry": 0.012,
+       "kernels": 0.0012,
+       "range": 0.011,
+       "azimuth": 0.0014,
+       "range transform": 0.0034,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       8138,
+       10172,
+       2936,
+       4404
+      ],
+      "formed": [
+       8074,
+       10236,
+       2872,
+       4468
+      ],
+      "seconds": 0.034736599773168564,
+      "stages": {
+       "geometry": 0.012,
+       "kernels": 0.0042,
+       "range": 0.0116,
+       "azimuth": 0.0015,
+       "range transform": 0.0009,
+       "correction": 0.0036,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       8138,
+       10172,
+       4404,
+       5872
+      ],
+      "formed": [
+       8074,
+       10236,
+       4340,
+       5936
+      ],
+      "seconds": 0.031245233491063118,
+      "stages": {
+       "geometry": 0.0121,
+       "kernels": 0.0013,
+       "range": 0.011,
+       "azimuth": 0.0014,
+       "range transform": 0.0033,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       8138,
+       10172,
+       5872,
+       7340
+      ],
+      "formed": [
+       8074,
+       10236,
+       5808,
+       7404
+      ],
+      "seconds": 0.03473518881946802,
+      "stages": {
+       "geometry": 0.0121,
+       "kernels": 0.0042,
+       "range": 0.0115,
+       "azimuth": 0.0015,
+       "range transform": 0.0009,
+       "correction": 0.0037,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       8138,
+       10172,
+       7340,
+       8808
+      ],
+      "formed": [
+       8074,
+       10236,
+       7276,
+       8808
+      ],
+      "seconds": 0.031249618157744408,
+      "stages": {
+       "geometry": 0.0121,
+       "kernels": 0.0012,
+       "range": 0.0109,
+       "azimuth": 0.0013,
+       "range transform": 0.0034,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       10172,
+       12207,
+       0,
+       1468
+      ],
+      "formed": [
+       10108,
+       12207,
+       0,
+       1532
+      ],
+      "seconds": 0.03468025662004948,
+      "stages": {
+       "geometry": 0.0121,
+       "kernels": 0.0042,
+       "range": 0.0115,
+       "azimuth": 0.0014,
+       "range transform": 0.0009,
+       "correction": 0.0038,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       10172,
+       12207,
+       1468,
+       2936
+      ],
+      "formed": [
+       10108,
+       12207,
+       1404,
+       3000
+      ],
+      "seconds": 0.031970382668077946,
+      "stages": {
+       "geometry": 0.0122,
+       "kernels": 0.0012,
+       "range": 0.011,
+       "azimuth": 0.0015,
+       "range transform": 0.0039,
+       "correction": 0.0012,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       10172,
+       12207,
+       2936,
+       4404
+      ],
+      "formed": [
+       10108,
+       12207,
+       2872,
+       4468
+      ],
+      "seconds": 0.03815361112356186,
+      "stages": {
+       "geometry": 0.0123,
+       "kernels": 0.0013,
+       "range": 0.011,
+       "azimuth": 0.0014,
+       "range transform": 0.0008,
+       "correction": 0.0073,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       10172,
+       12207,
+       4404,
+       5872
+      ],
+      "formed": [
+       10108,
+       12207,
+       4340,
+       5936
+      ],
+      "seconds": 0.042964559979736805,
+      "stages": {
+       "geometry": 0.0151,
+       "kernels": 0.0073,
+       "range": 0.011,
+       "azimuth": 0.0065,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       10172,
+       12207,
+       5872,
+       7340
+      ],
+      "formed": [
+       10108,
+       12207,
+       5808,
+       7404
+      ],
+      "seconds": 0.0351241584867239,
+      "stages": {
+       "geometry": 0.0154,
+       "kernels": 0.0013,
+       "range": 0.011,
+       "azimuth": 0.0015,
+       "range transform": 0.0037,
+       "correction": 0.0013,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       10172,
+       12207,
+       7340,
+       8808
+      ],
+      "formed": [
+       10108,
+       12207,
+       7276,
+       8808
+      ],
+      "seconds": 0.034687415696680546,
+      "stages": {
+       "geometry": 0.012,
+       "kernels": 0.0042,
+       "range": 0.0116,
+       "azimuth": 0.0013,
+       "range transform": 0.0008,
+       "correction": 0.0038,
+       "layout": 0.0
+      }
+     }
+    ],
+    "download": 0.7576656099408865
+   },
+   "tiles": 36,
+   "time_over_released": 6.253670433443464,
+   "time_over_ffbp32": 2.0112293187735406
+  },
+  "sub1_l8ov4": {
+   "first_s": 1.56436672154814,
+   "runs": [
+    0.8923471812158823,
+    1.146243980154395
+   ],
+   "run_s": 0.8923471812158823,
+   "usd_per_1000": 0.1752470714221191,
+   "gpu_memory_after": {
+    "pool_used_gb": 9.9328e-05,
+    "pool_total_gb": 12.46551552,
+    "device_free_gb": 88.874418176,
+    "device_total_gb": 101.970345984
+   },
+   "score": {
+    "gain_real": 0.09297955667507814,
+    "gain_complex": [
+     0.0929608622746252,
+     -9.754823832432299e-05
+    ],
+    "gain_complex_over_real_db": -0.0017417719473718685,
+    "gain_complex_phase_deg": -0.060123154698881534,
+    "err_db": -33.956459340401416,
+    "err_complex_gain_db": -33.96880105415518,
+    "rings": [
+     -49.529067681051835,
+     -42.00480523551459,
+     -37.02149831389765,
+     -31.6432357891118
+    ],
+    "rings_complex_gain": [
+     -48.567903661314126,
+     -41.778787950672864,
+     -37.004153138216054,
+     -31.671101311155777
+    ],
+    "rings_own_complex_gain": [
+     -49.772500998916975,
+     -42.08260746017717,
+     -37.02217068523132,
+     -31.685909440144098
+    ],
+    "amp_db": {
+     "p50": 0.045081377029418945,
+     "p99": 0.6436639493703828,
+     "p999": 1.1338148646354789,
+     "max": 29.38150405883789
+    },
+    "phase_bright_half_deg": {
+     "p50": 0.3984498083591461,
+     "p99": 4.874437899589534,
+     "p999": 8.097413728714073,
+     "max": 64.39070892333984
+    },
+    "regions": {
+     "locks": -40.921833879342564,
+     "port": -41.8891627354934,
+     "ships": -46.447387614301654,
+     "corner": -23.958724245003463
+    },
+    "regions_pooled_scored_db": -43.13102135908444,
+    "phase_stat": {
+     "p99_deg": 4.287185684519452,
+     "max_deg": 10.90300948680458,
+     "amp_p99_db": 0.4334463573785413,
+     "p99_deg_complex_region_gain": 2.828433504561459,
+     "n": 10488
+    },
+    "grade": 3,
+    "passes": {
+     "phase": false,
+     "amplitude": false
+    }
+   },
+   "image_energy": 58961346560.0,
+   "tiles": 1,
+   "read": {
+    "lanczos_taps": 8,
+    "padding": 4
+   },
+   "time_over_released": 3.76035676742857,
+   "time_over_ffbp32": 1.2093601446049418
+  },
+  "sub3_l8ov4": {
+   "first_s": 1.024459220468998,
+   "runs": [
+    1.5388924572616816,
+    1.3558610947802663
+   ],
+   "run_s": 1.3558610947802663,
+   "usd_per_1000": 0.2662760538915689,
+   "gpu_memory_after": {
+    "pool_used_gb": 9.9328e-05,
+    "pool_total_gb": 12.46551552,
+    "device_free_gb": 88.874418176,
+    "device_total_gb": 101.970345984
+   },
+   "score": {
+    "gain_real": 0.09298166675768503,
+    "gain_complex": [
+     0.09298092765505907,
+     4.81282858564262e-05
+    ],
+    "gain_complex_over_real_db": -6.788002095256913e-05,
+    "gain_complex_phase_deg": 0.029657129457027146,
+    "err_db": -47.9866258699413,
+    "err_complex_gain_db": -48.060457386355,
+    "rings": [
+     -49.66508434774517,
+     -47.32964503965402,
+     -49.210221910256635,
+     -47.32709900649134
+    ],
+    "rings_complex_gain": [
+     -49.67891861183634,
+     -47.384023013217316,
+     -49.29326412857048,
+     -47.403789969662625
+    ],
+    "rings_own_complex_gain": [
+     -49.70054940441469,
+     -47.385623329631045,
+     -49.2955473017811,
+     -47.40606940469334
+    ],
+    "amp_db": {
+     "p50": 0.011667136568576097,
+     "p99": 0.09325983397662613,
+     "p999": 0.17905632722378506,
+     "max": 2.350858449935913
+    },
+    "phase_bright_half_deg": {
+     "p50": 0.08549990504980087,
+     "p99": 0.6633626657724379,
+     "p999": 1.215643054842963,
+     "max": 22.662866592407227
+    },
+    "regions": {
+     "locks": -42.65350791593872,
+     "port": -53.51716470264893,
+     "ships": -50.01511073815023,
+     "corner": -45.35633230199991
+    },
+    "regions_pooled_scored_db": -51.60196301442872,
+    "phase_stat": {
+     "p99_deg": 0.3799589154840181,
+     "max_deg": 1.081638748327846,
+     "amp_p99_db": 0.05191467402146758,
+     "p99_deg_complex_region_gain": 0.31558126820763954,
+     "n": 10488
+    },
+    "grade": 1,
+    "passes": {
+     "phase": true,
+     "amplitude": true
+    }
+   },
+   "image_energy": 58903842816.0,
+   "tiles": 9,
+   "read": {
+    "lanczos_taps": 8,
+    "padding": 4
+   },
+   "time_over_released": 5.713607383734893,
+   "time_over_ffbp32": 1.8375408183768163
+  },
+  "sub4_l8ov4": {
+   "first_s": 1.5658092638477683,
+   "runs": [
+    1.609494718722999,
+    1.3034900492057204
+   ],
+   "run_s": 1.3034900492057204,
+   "usd_per_1000": 0.25599096244123454,
+   "gpu_memory_after": {
+    "pool_used_gb": 9.9328e-05,
+    "pool_total_gb": 12.46551552,
+    "device_free_gb": 88.872321024,
+    "device_total_gb": 101.970345984
+   },
+   "score": {
+    "gain_real": 0.09297444095663515,
+    "gain_complex": [
+     0.09297405345099778,
+     2.1407579361907726e-05
+    ],
+    "gain_complex_over_real_db": -3.597151001591855e-05,
+    "gain_complex_phase_deg": 0.01319254006709594,
+    "err_db": -50.79055557046297,
+    "err_complex_gain_db": -50.81827442790648,
+    "rings": [
+     -50.93398518722151,
+     -50.436348700940485,
+     -50.129187891213604,
+     -51.71422029577242
+    ],
+    "rings_complex_gain": [
+     -50.96054664350464,
+     -50.479340694489764,
+     -50.196432872138985,
+     -51.689614903268335
+    ],
+    "rings_own_complex_gain": [
+     -50.96306915590916,
+     -50.50922016527825,
+     -50.21979509117707,
+     -51.72866467470843
+    ],
+    "amp_db": {
+     "p50": 0.009999817237257957,
+     "p99": 0.06987566500902176,
+     "p999": 0.13305594582855707,
+     "max": 3.6190059185028076
+    },
+    "phase_bright_half_deg": {
+     "p50": 0.07028796523809433,
+     "p99": 0.47918898433446855,
+     "p999": 0.8924243553876954,
+     "max": 19.21027374267578
+    },
+    "regions": {
+     "locks": -50.33402353396838,
+     "port": -51.59524441207936,
+     "ships": -49.99058263333936,
+     "corner": -49.74069162957963
+    },
+    "regions_pooled_scored_db": -50.89662053321753,
+    "phase_stat": {
+     "p99_deg": 0.2969627193605247,
+     "max_deg": 2.7114533201534345,
+     "amp_p99_db": 0.04527173637431633,
+     "p99_deg_complex_region_gain": 0.30804607530743483,
+     "n": 10488
+    },
+    "grade": 1,
+    "passes": {
+     "phase": true,
+     "amplitude": true
+    }
+   },
+   "image_energy": 58905108480.0,
+   "tiles": 16,
+   "read": {
+    "lanczos_taps": 8,
+    "padding": 4
+   },
+   "time_over_released": 5.492915460468863,
+   "time_over_ffbp32": 1.7665645699139185
+  },
+  "ffbp32": {
+   "setup_s": 1.3788801804184914,
+   "first_s": 1.7453033877536654,
+   "runs": [
+    0.7378671979531646,
+    0.7494387626647949
+   ],
+   "run_s": 0.7378671979531646,
+   "usd_per_1000": 0.1449089191535798,
+   "gpu_memory_after": {
+    "pool_used_gb": 0.119565312,
+    "pool_total_gb": 15.707892224,
+    "device_free_gb": 85.619638272,
+    "device_total_gb": 101.970345984
+   },
+   "score": {
+    "gain_real": 3.822050396967781e-06,
+    "gain_complex": [
+     3.822048470262821e-06,
+     9.158214233605925e-11
+    ],
+    "gain_complex_over_real_db": -4.376085806859382e-06,
+    "gain_complex_phase_deg": 0.0013728947381082008,
+    "err_db": -59.9645121494736,
+    "err_complex_gain_db": -59.96698717809405,
+    "rings": [
+     -59.56834263059761,
+     -59.66233860733141,
+     -59.72165736592803,
+     -60.3039851137888
+    ],
+    "rings_complex_gain": [
+     -59.5705580049874,
+     -59.66447308151458,
+     -59.72400062573146,
+     -60.30670950253217
+    ],
+    "rings_own_complex_gain": [
+     -59.57268367139111,
+     -59.820035270705375,
+     -59.726718353999544,
+     -60.312683787370354
+    ],
+    "amp_db": {
+     "p50": 0.005226219072937965,
+     "p99": 0.024526284355670183,
+     "p999": 0.0595337021909694,
+     "max": 4.169827938079834
+    },
+    "phase_bright_half_deg": {
+     "p50": 0.021388767287135124,
+     "p99": 0.1432190787792198,
+     "p999": 0.38819457957151093,
+     "max": 20.407066345214844
+    },
+    "regions": {
+     "locks": -56.766542013884504,
+     "port": -60.007474200864806,
+     "ships": -61.13178496678639,
+     "corner": -59.6112195184783
+    },
+    "regions_pooled_scored_db": -60.37099678141453,
+    "phase_stat": {
+     "p99_deg": 0.03997404646580942,
+     "max_deg": 0.17423696201157593,
+     "amp_p99_db": 0.0151330147796308,
+     "p99_deg_complex_region_gain": 0.03916290211211547,
+     "n": 10488
+    },
+    "grade": 1,
+    "passes": {
+     "phase": true,
+     "amplitude": true
+    }
+   },
+   "image_energy": 3.487750279156623e+19,
+   "time_over_released": 3.1093771232695575,
+   "time_over_ffbp32": 1.0
+  }
+ }
+}

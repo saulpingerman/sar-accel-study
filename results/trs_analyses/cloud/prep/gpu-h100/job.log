@@ -1,0 +1,34 @@
+[11:23:44] start on trs-gpu-h100, 26 vCPUs, 230 GiB
+NVIDIA H100 80GB HBM3, 81559 MiB, 580.178.04
+cache at start: ~/.cache/fastsar 0 files,  bytes
+cache at start: ~/.cupy/kernel_cache 0 files,  bytes
+cache at start: ~/.nv/ComputeCache 0 files,  bytes
+[11:25:40] install 112.3 s
+FastSAR f7d7e681d04caec9f9bc2aef0bea97537617dbb8 2026-12-14 02:56:30 +0000
+Model name:                              Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+harness prep_record_trs.py sha256 1dce5b256b3c07e1
+before pip: cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+after pip:  cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+doctor: compiler g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "pfa_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; AVX-512, AVX2'}
+snapshot: cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+cupy devices 1 (84465090560, 85017493504)
+PREFLIGHT OK
+[11:25:57] panama.npz in 2.2 s
+panama gpu-h100 pass1 ffbp_cuda32 init 0.44 setup 1.79 first 5.08 run 0.60 s (runs 0.61 0.60); rss 4.4 GiB
+panama gpu-h100 pass1 ffbp_cuda16 init 0.42 setup 1.45 first 5.52 run 0.56 s (runs 0.56 0.56); rss 4.6 GiB
+panama gpu-h100 pass1 pfa init 0.42 setup 0.00 first 1.45 run 0.17 s (runs 0.17 0.17); rss 3.4 GiB
+panama gpu-h100 pass2 ffbp_cuda32 init 0.33 setup 1.00 first 1.51 run 0.60 s (runs 0.61 0.60); rss 4.4 GiB
+panama gpu-h100 pass2 ffbp_cuda16 init 0.42 setup 1.02 first 1.48 run 0.56 s (runs 0.56 0.56); rss 4.4 GiB
+panama gpu-h100 pass2 pfa init 0.41 setup 0.00 first 0.64 run 0.17 s (runs 0.17 0.17); rss 3.4 GiB
+[11:26:45] melbourne.npz in 2.0 s
+melbourne gpu-h100 pass1 ffbp_cuda32 init 0.41 setup 0.91 first 1.51 run 0.62 s (runs 0.62 0.62); rss 4.5 GiB
+melbourne gpu-h100 pass1 ffbp_cuda16 init 0.42 setup 0.93 first 1.47 run 0.57 s (runs 0.57 0.58); rss 4.5 GiB
+melbourne gpu-h100 pass1 pfa init 0.42 setup 0.00 first 0.70 run 0.18 s (runs 0.19 0.18); rss 3.5 GiB
+[11:27:06] iowa.npz in 1.8 s
+iowa gpu-h100 pass1 ffbp_cuda32 init 0.41 setup 0.78 first 1.27 run 0.40 s (runs 0.40 0.40); rss 3.8 GiB
+iowa gpu-h100 pass1 ffbp_cuda16 init 0.36 setup 0.78 first 1.25 run 0.37 s (runs 0.38 0.37); rss 3.8 GiB
+iowa gpu-h100 pass1 pfa init 0.32 setup 0.00 first 0.58 run 0.12 s (runs 0.12 0.12); rss 2.9 GiB
+cache at end: ~/.cache/fastsar 0 files,  bytes
+cache at end: ~/.cache/fastsar/jax 0 files,  bytes
+cache at end: ~/.cupy/kernel_cache 49 files, 1001033 bytes
+cache at end: ~/.nv/ComputeCache 100 files, 4280032 bytes

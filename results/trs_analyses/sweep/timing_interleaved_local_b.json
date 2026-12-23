@@ -1,0 +1,276 @@
+{
+ "fastsar_version": "0.4.1",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+ "host": "workstation",
+ "date_utc": "2026-12-18T22:37:53Z",
+ "rounds": 4,
+ "gpu_at_round_start": [
+  "100, 14054",
+  "100, 17214",
+  "100, 14956",
+  "87, 17214"
+ ],
+ "protocol": "interleaved rounds, order reversed every other round; per round and setting the shorter of two warm calls host memory to host memory",
+ "settings": {
+  "default": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.7114934735000134,
+    0.7227567033842206,
+    0.7220147494226694,
+    0.7233811737969518
+   ],
+   "min_s": 0.7114934735000134,
+   "median_s": 0.722385726403445,
+   "ratio_to_default_median": 1.0,
+   "ratio_to_default_min_over_min": 1.0
+  },
+  "atten30": {
+   "setting": {
+    "atten": 30.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.5246734926477075,
+    0.5333828246220946,
+    0.5329953161999583,
+    0.5325277224183083
+   ],
+   "min_s": 0.5246734926477075,
+   "median_s": 0.5327615193091333,
+   "ratio_to_default_median": 0.7377047533356669,
+   "ratio_to_default_min_over_min": 0.737425587429085
+  },
+  "atten40": {
+   "setting": {
+    "atten": 40.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.5714527554810047,
+    0.5763359293341637,
+    0.5759869115427136,
+    0.5771913602948189
+   ],
+   "min_s": 0.5714527554810047,
+   "median_s": 0.5761614204384387,
+   "ratio_to_default_median": 0.7978285708985215,
+   "ratio_to_default_min_over_min": 0.8031735732864653
+  },
+  "atten50": {
+   "setting": {
+    "atten": 50.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.6213314021006227,
+    0.6307491129264235,
+    0.6309089120477438,
+    0.629548829048872
+   ],
+   "min_s": 0.6213314021006227,
+   "median_s": 0.6301489709876478,
+   "ratio_to_default_median": 0.8729884045980032,
+   "ratio_to_default_min_over_min": 0.8732777252954113
+  },
+  "atten55": {
+   "setting": {
+    "atten": 55.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.649567499756813,
+    0.6594318440183997,
+    0.6563963955268264,
+    0.6586146634072065
+   ],
+   "min_s": 0.649567499756813,
+   "median_s": 0.6575055294670165,
+   "ratio_to_default_median": 0.9114256163754105,
+   "ratio_to_default_min_over_min": 0.9129633987525267
+  },
+  "atten80": {
+   "setting": {
+    "atten": 80.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.9139930950477719,
+    0.9278279962018132,
+    0.919544274918735,
+    0.9189891573041677
+   ],
+   "min_s": 0.9139930950477719,
+   "median_s": 0.9192667161114514,
+   "ratio_to_default_median": 1.2786579501393054,
+   "ratio_to_default_min_over_min": 1.2846120577208004
+  },
+  "atten90": {
+   "setting": {
+    "atten": 90.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.9927202509716153,
+    1.0080515267327428,
+    1.0058388533070683,
+    1.0044026412069798
+   ],
+   "min_s": 0.9927202509716153,
+   "median_s": 1.005120747257024,
+   "ratio_to_default_median": 1.3939158134250582,
+   "ratio_to_default_min_over_min": 1.39526262424893
+  },
+  "pmax30": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.3,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    1.738382681272924,
+    1.748718325048685,
+    1.7504378007724881,
+    1.744742221198976
+   ],
+   "min_s": 1.738382681272924,
+   "median_s": 1.7467302731238306,
+   "ratio_to_default_median": 2.4219456474408902,
+   "ratio_to_default_min_over_min": 2.443286897237985
+  },
+  "pmax80": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.8,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.7393352333456278,
+    0.7438902156427503,
+    0.7413482526317239,
+    0.7430208660662174
+   ],
+   "min_s": 0.7393352333456278,
+   "median_s": 0.7421845593489707,
+   "ratio_to_default_median": 1.028194999823092,
+   "ratio_to_default_min_over_min": 1.0391314339239879
+  },
+  "pmax70_atten80": {
+   "setting": {
+    "atten": 80.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.7,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.5682000508531928,
+    0.5687888925895095,
+    0.5692102154716849,
+    0.5715590352192521
+   ],
+   "min_s": 0.5682000508531928,
+   "median_s": 0.5689995540305972,
+   "ratio_to_default_median": 0.7892426091667006,
+   "ratio_to_default_min_over_min": 0.7986019155707437
+  },
+  "T16": {
+   "setting": {
+    "atten": 70.0,
+    "T": 16,
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    1.13870935048908,
+    1.1448415517807007,
+    1.1508008856326342,
+    1.1520846290513873
+   ],
+   "min_s": 1.13870935048908,
+   "median_s": 1.1478212187066674,
+   "ratio_to_default_median": 1.5932564373554547,
+   "ratio_to_default_min_over_min": 1.6004494670730927
+  },
+  "levels4": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": 4,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.8799488535150886,
+    0.8876903243362904,
+    0.8848968707025051,
+    0.8903806125745177
+   ],
+   "min_s": 0.8799488535150886,
+   "median_s": 0.8862935975193977,
+   "ratio_to_default_median": 1.229530140107482,
+   "ratio_to_default_min_over_min": 1.2367630713271358
+  },
+  "final_fp32": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "fp32"
+   },
+   "per_round_s": [
+    0.8160849874839187,
+    0.8143346616998315,
+    0.8213681848719716,
+    0.8234932711347938
+   ],
+   "min_s": 0.8143346616998315,
+   "median_s": 0.8187265861779451,
+   "ratio_to_default_median": 1.1380002466008838,
+   "ratio_to_default_min_over_min": 1.1445427007136366
+  }
+ }
+}

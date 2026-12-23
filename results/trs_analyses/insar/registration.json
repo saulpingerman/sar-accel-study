@@ -1,0 +1,208 @@
+{
+ "measure": {
+  "block_size": 1024,
+  "blocks": {
+   "locks": {
+    "incoherent": [
+     2.4375,
+     -9.3125
+    ],
+    "incoherent_significance": 46.06510626895971,
+    "coherent": [
+     2.5,
+     -9.625
+    ],
+    "coherent_iqr": [
+     0.828125,
+     0.484375
+    ],
+    "patches_used": 3,
+    "patch_coherence_median": 0.508738290388473,
+    "carrier": [
+     -0.07739371842628921,
+     -0.34299908155981884
+    ],
+    "block_origin": [
+     6343,
+     9660
+    ]
+   },
+   "port": {
+    "incoherent": [
+     1.1875,
+     -10.25
+    ],
+    "incoherent_significance": 12.217251512287303,
+    "coherent": [
+     2.53125,
+     -9.65625
+    ],
+    "coherent_iqr": [
+     0.078125,
+     0.0625
+    ],
+    "patches_used": 3,
+    "patch_coherence_median": 0.4605601442489844,
+    "carrier": [
+     -0.008264286006342967,
+     -0.37745860285388844
+    ],
+    "block_origin": [
+     9915,
+     1578
+    ]
+   },
+   "ships": {
+    "incoherent": [
+     2.625,
+     -9.625
+    ],
+    "incoherent_significance": 21.69371379480366,
+    "coherent": [
+     NaN,
+     NaN
+    ],
+    "coherent_iqr": [
+     NaN,
+     NaN
+    ],
+    "patches_used": 0,
+    "patch_coherence_median": 0.0,
+    "carrier": [
+     -0.07024555065490784,
+     -0.3765896074162717
+    ],
+    "block_origin": [
+     7498,
+     3762
+    ]
+   },
+   "corner": {
+    "incoherent": [
+     2.875,
+     -9.4375
+    ],
+    "incoherent_significance": 53.655231746361466,
+    "coherent": [
+     NaN,
+     NaN
+    ],
+    "coherent_iqr": [
+     NaN,
+     NaN
+    ],
+    "patches_used": 0,
+    "patch_coherence_median": 0.0,
+    "carrier": [
+     0.10080979375350023,
+     -0.3333529205217142
+    ],
+    "block_origin": [
+     14744,
+     11376
+    ]
+   }
+  },
+  "median_px": [
+   NaN,
+   NaN
+  ],
+  "spread_px": [
+   NaN,
+   NaN
+  ],
+  "former": "fastsar.ExactFormer(..., backend='cpu', center=block centre), cubic, 8x",
+  "fastsar_version": "0.4.1",
+  "date": "2026-12-16T11:09:57Z",
+  "convention": "s with I1(p + s) = I2(p), pixels along (e1, e2)"
+ },
+ "translation_px": [
+  2.4458406153626444,
+  -9.621048104671555
+ ],
+ "translation_m": [
+  -1.233926590450454,
+  3.193225865940489
+ ],
+ "note": "the registered second pass is the original formed at p + d, d = -s (m along e1, e2)",
+ "e1": [
+  -1.0,
+  0.0,
+  0.0
+ ],
+ "e2": [
+  0.0,
+  1.0,
+  0.0
+ ],
+ "refine": {
+  "start_px": [
+   2.515625,
+   -9.640625
+  ],
+  "blocks": {
+   "locks": {
+    "shift_px": [
+     2.397980608927707,
+     -9.584747775233897
+    ],
+    "mean_coherence": 0.8119595471951779,
+    "pixels": 13439
+   },
+   "port": {
+    "shift_px": [
+     2.5177778289270245,
+     -9.675610248426468
+    ],
+    "mean_coherence": 0.7964016838801713,
+    "pixels": 8941
+   }
+  },
+  "method": "mean 9 x 9 coherence over the pixels above 0.7 at the start, second pass moved by Fourier shift at baseband, grid of 0.05 px over +-0.5 px and a parabola"
+ },
+ "applied": {
+  "delta_frame_m": [
+   1.233926590450454,
+   3.193225865940489,
+   0.0
+  ],
+  "out": "pass2s.npz"
+ },
+ "check_reference": {
+  "blocks": {
+   "locks": {
+    "residual_px": [
+     -0.052951335480846705,
+     0.03272150357437362
+    ],
+    "mean_coherence_of_coherent_pixels": 0.8106434992978917,
+    "coherent_pixels": 13673
+   },
+   "port": {
+    "residual_px": [
+     0.06655659094419851,
+     -0.05880194204229477
+    ],
+    "mean_coherence_of_coherent_pixels": 0.797139174818752,
+    "coherent_pixels": 8847
+   },
+   "ships": {
+    "residual_px": [
+     -0.11533763303697864,
+     -0.005398378293749159
+    ],
+    "mean_coherence_of_coherent_pixels": 0.7775597436634618,
+    "coherent_pixels": 106
+   },
+   "corner": {
+    "residual_px": [
+     0.2285831128855921,
+     0.2693887048748935
+    ],
+    "mean_coherence_of_coherent_pixels": 0.7640422143029064,
+    "coherent_pixels": 766
+   }
+  },
+  "note": "residual shift s (I1(p + s) = I2(p)) of the reference pair, central 1024 x 1024 of each block; blocks with few coherent pixels (water, vegetation) give no meaningful estimate"
+ }
+}

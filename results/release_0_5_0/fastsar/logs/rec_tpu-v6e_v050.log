@@ -1,0 +1,23 @@
+FastSAR 9e1d99441e43411b17b42043cca404455ad783ce 2026-12-19 14:51:57 +0000
+guard: self-delete at 2026-12-19T20:58:35Z; after a reboot the job starts again once (crontab; cron daemon running)
+harness release_record_v050.py sha256 337a91b08e8cb9d9
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)] ~/w/FastSAR/fastsar/__init__.py 0.5.0
+Model name:                              AMD EPYC 9B14
+44
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+doctor: compiler g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "scansar_cpu": "native build", "pfa_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0; AVX-512, AVX2'}
+snapshot: cupy none; distributions []
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+PREFLIGHT OK
+panama tpu-v6e ffbp/fp32_high_pallas2_direct first 7.25 s, run 2.38 s, loop 2.05 s over 30 None
+panama tpu-v6e ffbp/fp32_fast_pallas2_direct first 6.35 s, run 1.95 s, loop 1.56 s over 39 None
+panama tpu-v6e pfa/fp32_taps_corr first 20.29 s, run 1.44 s, loop 1.46 s over 41 None
+panama tpu-v6e pfa/fp32_taps_corr_auto first 1.42 s, run 1.40 s, loop 1.41 s over 43 None
+melbourne tpu-v6e ffbp/fp32_high_pallas2_direct first 7.67 s, run 2.32 s, loop 1.99 s over 31 None
+melbourne tpu-v6e ffbp/fp32_fast_pallas2_direct first 6.20 s, run 1.86 s, loop 1.50 s over 40 None
+melbourne tpu-v6e pfa/fp32_taps_corr first 19.07 s, run 1.42 s, loop 1.46 s over 42 None
+melbourne tpu-v6e pfa/fp32_taps_corr_auto first 1.48 s, run 1.32 s, loop 1.36 s over 45 None
+iowa tpu-v6e ffbp/fp32_high_pallas2_direct first 5.95 s, run 1.63 s, loop 1.41 s over 43 None
+iowa tpu-v6e ffbp/fp32_fast_pallas2_direct first 4.61 s, run 1.31 s, loop 1.06 s over 57 None
+iowa tpu-v6e pfa/fp32_taps_corr first 17.31 s, run 0.96 s, loop 0.99 s over 61 None
+iowa tpu-v6e pfa/fp32_taps_corr_auto first 1.08 s, run 0.94 s, loop 0.96 s over 63 None

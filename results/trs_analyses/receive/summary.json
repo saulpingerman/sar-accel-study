@@ -1,0 +1,390 @@
+{
+ "analysis": "receive model of the float64 reference",
+ "date": "2026-12-18",
+ "fastsar": "0.4.1 (CPHD and SICD readers only); images by trs_analyses/receive/kernel.py (Numba float64, CPU, 8 to 16 threads)",
+ "files": {
+  "panama_measured": "panama_scores.json",
+  "panama_closed_form": "panama_closed_form.json",
+  "capella_closed_form": "capella_closed_form.json",
+  "split_of_precise_model": "split_closed_form.json",
+  "figure": "panama_diagonal.pdf",
+  "scripts": "trs_analyses/receive/"
+ },
+ "models": {
+  "mid": "paper reference: phase center (TxPos + RcvPos)/2 = CPHD 1.0.1 4.3 ARP; dR = |x - a| - |a - SRP| (4.4 (5) monostatic simple model)",
+  "rxtime": "receive APC at the pixel own receive time: Rcv(t) = RcvPos + RcvVel (t - RcvTime), t - RcvTime = dTOA solved by fixed point (4.4 (6) precise TOA)",
+  "isce": "ISCE3 bistaticDelay, receiver at Tx + V tau(x); equals rxtime to 1e-6 m on Panama (image difference -110 dB)",
+  "cphd": "CPHD precise model: rxtime delay with 4.5 (2) phase = fx (1 + aFDOP) dTOA + aFRR1 (fx - fxC) dRdot + aFRR2 (fx - fxC)^2 dRdot; aFDOP = -2 Rdot_SRP/c in every file to 1e-16"
+ },
+ "panama_measured_mid_vs_cphd": {
+  "regions": {
+   "locks": {
+    "raw_db": -12.6,
+    "ramp_removed_db": -20.5,
+    "shift_and_ramp_removed_db": -49.1,
+    "shift_px": [
+     -0.075,
+     0.08
+    ]
+   },
+   "port": {
+    "raw_db": -13.2,
+    "ramp_removed_db": -18.2,
+    "shift_and_ramp_removed_db": -47.9,
+    "shift_px": [
+     0.096,
+     -0.11
+    ]
+   },
+   "ships": {
+    "raw_db": -17.4,
+    "ramp_removed_db": -28.3,
+    "shift_and_ramp_removed_db": -49.6,
+    "shift_px": [
+     0.033,
+     -0.029
+    ]
+   },
+   "corner": {
+    "raw_db": -11.8,
+    "ramp_removed_db": -25.0,
+    "shift_and_ramp_removed_db": -47.6,
+    "shift_px": [
+     -0.0,
+     -0.065
+    ]
+   }
+  },
+  "diagonal": {
+   "diag0": {
+    "distance_km": 0.0,
+    "raw_db": -11.4,
+    "ramp_removed_db": -48.9,
+    "shift_and_ramp_removed_db": -48.9
+   },
+   "diag1": {
+    "distance_km": 0.67,
+    "raw_db": -12.5,
+    "ramp_removed_db": -36.5,
+    "shift_and_ramp_removed_db": -48.5
+   },
+   "diag2": {
+    "distance_km": 1.34,
+    "raw_db": -11.8,
+    "ramp_removed_db": -31.1,
+    "shift_and_ramp_removed_db": -48.0
+   },
+   "diag3": {
+    "distance_km": 2.0,
+    "raw_db": -11.9,
+    "ramp_removed_db": -27.7,
+    "shift_and_ramp_removed_db": -48.4
+   },
+   "corner": {
+    "distance_km": 2.67,
+    "raw_db": -11.8,
+    "ramp_removed_db": -25.0,
+    "shift_and_ramp_removed_db": -47.6
+   }
+  },
+  "ramp_rad_per_px_range": 0.00173,
+  "affine_floor_closed_form_db": [
+   -78.5,
+   -58.8
+  ],
+  "above_linear_in_slow_time_alone_db": [
+   -87.4,
+   -60.5
+  ]
+ },
+ "panama_measured_mid_vs_rxtime": {
+  "raw_db": [
+   -17.5,
+   -11.4
+  ],
+  "shift_and_ramp_removed_db": [
+   -52.8,
+   -49.8
+  ]
+ },
+ "panama_rxtime_vs_cphd_raw_db": [
+  -11.5,
+  -5.8
+ ],
+ "panama_mid_reproduces_paper_reference_db": [
+  -158.1,
+  -146.7
+ ],
+ "panama_closed_form_vs_measured": {
+  "shift_and_ramp_measured_minus_predicted_db": [
+   -4.6,
+   -1.8
+  ],
+  "residual_shift_after_predicted_shift_mm_max": 0.4,
+  "note": "raw errors differ (measured -11.4 to -17.5 dB, predicted -9.6 to -10.3) because the closed form assumes equal energy over the region and the ramp penalty depends on where the energy is",
+  "ramp_removed_max_abs_diff_db_off_srp_patch": 0.53,
+  "ramp_removed_diff_at_srp_patch_db": 2.9
+ },
+ "capella_isce3_cphd_column": {
+  "explanation": "ISCE3 vs midpoint reference = model difference rxtime (ss2022: absolute receive time, as ISCE3) vs mid; closed form gain only, against the recorded error_fixed_receiver_db",
+  "regions": {
+   "sp2024": [
+    {
+     "record_db": -25.8,
+     "predicted_db": -25.9,
+     "after_shift_db": -42.3,
+     "affine_floor_db": -48.2,
+     "azimuth_shift_px": -0.055,
+     "srp_slant_range_offset_m": 342.0
+    },
+    {
+     "record_db": -26.3,
+     "predicted_db": -26.0,
+     "after_shift_db": -43.6,
+     "affine_floor_db": -81.8,
+     "azimuth_shift_px": -0.054,
+     "srp_slant_range_offset_m": 342.0
+    },
+    {
+     "record_db": -25.9,
+     "predicted_db": -25.9,
+     "after_shift_db": -42.3,
+     "affine_floor_db": -48.2,
+     "azimuth_shift_px": -0.055,
+     "srp_slant_range_offset_m": 342.0
+    }
+   ],
+   "sp2025": [
+    {
+     "record_db": -36.9,
+     "predicted_db": -35.9,
+     "after_shift_db": -41.9,
+     "affine_floor_db": -47.9,
+     "azimuth_shift_px": -0.015,
+     "srp_slant_range_offset_m": 88.0
+    },
+    {
+     "record_db": -36.3,
+     "predicted_db": -36.5,
+     "after_shift_db": -43.2,
+     "affine_floor_db": -81.5,
+     "azimuth_shift_px": -0.014,
+     "srp_slant_range_offset_m": 88.0
+    },
+    {
+     "record_db": -36.3,
+     "predicted_db": -35.9,
+     "after_shift_db": -41.9,
+     "affine_floor_db": -47.8,
+     "azimuth_shift_px": -0.015,
+     "srp_slant_range_offset_m": 88.0
+    }
+   ],
+   "ss2022": [
+    {
+     "record_db": -41.4,
+     "predicted_db": -41.2,
+     "after_shift_db": -47.2,
+     "affine_floor_db": -59.1,
+     "azimuth_shift_px": 0.001,
+     "srp_slant_range_offset_m": -28.0
+    },
+    {
+     "record_db": -41.6,
+     "predicted_db": -40.6,
+     "after_shift_db": -47.4,
+     "affine_floor_db": -62.8,
+     "azimuth_shift_px": 0.001,
+     "srp_slant_range_offset_m": -35.0
+    },
+    {
+     "record_db": -38.6,
+     "predicted_db": -39.3,
+     "after_shift_db": -47.3,
+     "affine_floor_db": -59.9,
+     "azimuth_shift_px": 0.002,
+     "srp_slant_range_offset_m": -50.0
+    }
+   ],
+   "sm2021": [
+    {
+     "record_db": -50.6,
+     "predicted_db": -47.8,
+     "after_shift_db": -47.9,
+     "affine_floor_db": -78.3,
+     "azimuth_shift_px": -0.0,
+     "srp_slant_range_offset_m": 1.0
+    },
+    {
+     "record_db": -50.6,
+     "predicted_db": -47.8,
+     "after_shift_db": -47.9,
+     "affine_floor_db": -77.8,
+     "azimuth_shift_px": -0.0,
+     "srp_slant_range_offset_m": -1.0
+    },
+    {
+     "record_db": -50.6,
+     "predicted_db": -47.8,
+     "after_shift_db": -47.9,
+     "affine_floor_db": -76.9,
+     "azimuth_shift_px": -0.0,
+     "srp_slant_range_offset_m": -0.0
+    }
+   ],
+   "sm2025": [
+    {
+     "record_db": -26.9,
+     "predicted_db": -27.0,
+     "after_shift_db": -46.4,
+     "affine_floor_db": -50.4,
+     "azimuth_shift_px": 0.04,
+     "srp_slant_range_offset_m": -1325.0
+    },
+    {
+     "record_db": -43.5,
+     "predicted_db": -43.1,
+     "after_shift_db": -46.4,
+     "affine_floor_db": -50.4,
+     "azimuth_shift_px": 0.005,
+     "srp_slant_range_offset_m": -156.0
+    },
+    {
+     "record_db": -29.3,
+     "predicted_db": -29.2,
+     "after_shift_db": -46.3,
+     "affine_floor_db": -50.4,
+     "azimuth_shift_px": -0.031,
+     "srp_slant_range_offset_m": 1012.0
+    }
+   ]
+  }
+ },
+ "capella_mid_vs_cphd_closed_form": {
+  "sp2024": {
+   "r0": {
+    "full_raw_db": -25.2,
+    "full_after_shift_ramp_db": -42.5,
+    "full_affine_db": -49.1,
+    "without_aFRR_after_shift_ramp_db": -42.3,
+    "without_aFRR_affine_db": -48.2
+   },
+   "r1": {
+    "full_raw_db": -26.0,
+    "full_after_shift_ramp_db": -43.6,
+    "full_affine_db": -78.1,
+    "without_aFRR_after_shift_ramp_db": -43.6,
+    "without_aFRR_affine_db": -80.9
+   },
+   "r2": {
+    "full_raw_db": -25.2,
+    "full_after_shift_ramp_db": -42.5,
+    "full_affine_db": -49.1,
+    "without_aFRR_after_shift_ramp_db": -42.3,
+    "without_aFRR_affine_db": -48.1
+   }
+  },
+  "sp2025": {
+   "r0": {
+    "full_raw_db": -29.4,
+    "full_after_shift_ramp_db": -42.2,
+    "full_affine_db": -49.1,
+    "without_aFRR_after_shift_ramp_db": -41.9,
+    "without_aFRR_affine_db": -47.9
+   },
+   "r1": {
+    "full_raw_db": -36.5,
+    "full_after_shift_ramp_db": -43.2,
+    "full_affine_db": -81.6,
+    "without_aFRR_after_shift_ramp_db": -43.2,
+    "without_aFRR_affine_db": -79.9
+   },
+   "r2": {
+    "full_raw_db": -29.4,
+    "full_after_shift_ramp_db": -42.2,
+    "full_affine_db": -49.1,
+    "without_aFRR_after_shift_ramp_db": -41.9,
+    "without_aFRR_affine_db": -47.8
+   }
+  },
+  "ss2022": {
+   "r0": {
+    "full_raw_db": -29.3,
+    "full_after_shift_ramp_db": -37.8,
+    "full_affine_db": -38.2,
+    "without_aFRR_after_shift_ramp_db": -52.3,
+    "without_aFRR_affine_db": -66.7
+   },
+   "r1": {
+    "full_raw_db": -36.1,
+    "full_after_shift_ramp_db": -37.8,
+    "full_affine_db": -38.2,
+    "without_aFRR_after_shift_ramp_db": -52.3,
+    "without_aFRR_affine_db": -67.3
+   },
+   "r2": {
+    "full_raw_db": -26.0,
+    "full_after_shift_ramp_db": -37.8,
+    "full_affine_db": -38.2,
+    "without_aFRR_after_shift_ramp_db": -52.3,
+    "without_aFRR_affine_db": -67.9
+   }
+  },
+  "sm2021": {
+   "r0": {
+    "full_raw_db": -28.7,
+    "full_after_shift_ramp_db": -28.7,
+    "full_affine_db": -28.8,
+    "without_aFRR_after_shift_ramp_db": -47.9,
+    "without_aFRR_affine_db": -78.1
+   },
+   "r1": {
+    "full_raw_db": -28.7,
+    "full_after_shift_ramp_db": -28.7,
+    "full_affine_db": -28.8,
+    "without_aFRR_after_shift_ramp_db": -47.9,
+    "without_aFRR_affine_db": -78.3
+   },
+   "r2": {
+    "full_raw_db": -28.7,
+    "full_after_shift_ramp_db": -28.7,
+    "full_affine_db": -28.8,
+    "without_aFRR_after_shift_ramp_db": -47.9,
+    "without_aFRR_affine_db": -77.9
+   }
+  },
+  "sm2025": {
+   "r0": {
+    "full_raw_db": -25.9,
+    "full_after_shift_ramp_db": -32.1,
+    "full_affine_db": -32.2,
+    "without_aFRR_after_shift_ramp_db": -46.4,
+    "without_aFRR_affine_db": -50.4
+   },
+   "r1": {
+    "full_raw_db": -31.9,
+    "full_after_shift_ramp_db": -32.1,
+    "full_affine_db": -32.2,
+    "without_aFRR_after_shift_ramp_db": -46.4,
+    "without_aFRR_affine_db": -50.5
+   },
+   "r2": {
+    "full_raw_db": -27.5,
+    "full_after_shift_ramp_db": -32.1,
+    "full_affine_db": -32.2,
+    "without_aFRR_after_shift_ramp_db": -46.4,
+    "without_aFRR_affine_db": -50.4
+   }
+  }
+ },
+ "notes": [
+  "CPHD 1.0.1 (NGA.STND.0068-1) table 2-2: RcvTime is the receive time of the center of the SRP echo and RcvPos the receive APC there; the midpoint model is the standard simple model (4.3 ARP, 4.4 (5)).",
+  "The standard precise model has two corrections to it: the receive APC motion over the pixel own extra delay, dTOA0 Rdot_Rcv/c (4.4 (6), the ISCE3 model), and the phase factor (1 + aFDOP), aFDOP = -2 Rdot_SRP/c (4.5 (2), 4.7): compensation that zeroes the SRP echo at every transmit frequency fx divides by the SRP echo at received frequency fx (1 - 2 Rdot/c), so an echo delayed by dTOA carries fx (1 + aFDOP) dTOA. Leading order: mid x (1 - Rdot_SRP/c), ISCE3 x (1 + Rdot_SRP/c); the midpoint lies halfway, and ISCE3 is twice as far from the precise model (measured -5.8 to -11.5 dB raw on Panama).",
+  "ISCE3 model is exact for echoes demodulated at a fixed carrier (its raw-data input); the study fed it SRP-compensated CPHD vectors moved to an absolute delay axis by a per-pulse constant phase, which leaves the dilation factor in place.",
+  "aFRR1, aFRR2 (LFM range-Doppler coupling of the target range rate relative to the SRP) shift the envelope only; in a spotlight this is a per-region shift; in a stripmap the SRP follows the beam so the shift sweeps +-29 to +-43 mm over the aperture and no registration removes it (sm2021 -28.7 dB, sm2025 -32.1, ss2022 -37.8 after affine registration). This part rests on the producer micro parameters, which are not checked against the data here.",
+  "Out of scope: differential troposphere and ionosphere (TDTropoSRP 25 ns on Panama is common to all pixels to first order), relativistic and clock terms, intra-pulse motion beyond the micro parameters, per-pulse frequency-grid drift (SC0 +-105 Hz on Panama, under 0.01 rad).",
+  "ss2022 PVPs are internally inconsistent: RcvTime minus TxTime exceeds the geometric SRP delay by 176 to 1,295 m of path; FastSAR takes the geometric SRP range as reference. ISCE3 uses absolute receive time; the absolute-time variant reproduces its record.",
+  "Capella spotlight regions lie 88 m (2025) and 342 m (2024) in slant range from the CPHD SRP, the vendor footprint center not being the SRP; sm2025 regions lie 156 to 1,325 m off the SRP track. The ISCE3 CPHD column is the azimuth shift v dtau/2 of that offset (2 to 8 mm, 0.015 to 0.055 px), at 0.15 m spotlight resolution."
+ ],
+ "inputs_deleted": "header and PVP blocks of the Panama and four Capella CPHD files and the four SICD XMLs (fetched by HTTP range from the public buckets into data_local/trs_analyses/receive/*_untrusted, about 110 MB on disk) and the pass-1/pass-2 patch images (373 MB), deleted 2026-12-18 after this record"
+}

@@ -1,0 +1,140 @@
+{
+ "_meta": {
+  "source": "results/trs_analyses/cloud/modes/g16<collection>/ (cloud/trs/job_modes_trs.sh, modes_strip_trs.py); the g2-standard-32, A100 records: results/release_0_4_1/comparison/modes/all/{g,a}<collection>v041/",
+  "price_g2s16": 1.147208,
+  "price_g2s32": 1.734376,
+  "price_a100_record": 5.068798,
+  "price_a100_paper": 5.02
+ },
+ "sp2024": {
+  "seconds": 15.126872502000026,
+  "warm": [
+   15.240003865999995,
+   15.126872502000026
+  ],
+  "setup_seconds": 5.769071870000005,
+  "first_call_seconds": 25.529333334,
+  "first_call_only_seconds": 19.760255293000014,
+  "load_seconds": 62.505059429999996,
+  "full_speed": false,
+  "peak_rss_gib": 14.5400390625,
+  "time_v_max_rss_gib": 14.5400390625,
+  "min_mem_available_gib": 47.1,
+  "region_errors_db": [
+   -60.24173087309342,
+   -61.04765401943037,
+   -61.32127484136988
+  ],
+  "g2s32_seconds": 15.805584398000008,
+  "g2s32_first_call_seconds": 26.04794002,
+  "a100_seconds": 5.287013146999982,
+  "usd_per_1000_l4_g2s16": 4.820463652576235,
+  "usd_per_1000_l4_g2s32": 7.614673957184905,
+  "usd_per_1000_a100_record": 7.444111573746448,
+  "usd_per_1000_a100_paper": 7.372446110538863,
+  "a100_vs_l4_g2s16_pct": 54.42729393401895
+ },
+ "sp2025": {
+  "seconds": 16.009020493999998,
+  "warm": [
+   16.009020493999998,
+   16.131723858000015
+  ],
+  "setup_seconds": 6.711763958999995,
+  "first_call_seconds": 27.487410139999994,
+  "first_call_only_seconds": 20.775629664999983,
+  "load_seconds": 45.717879334,
+  "full_speed": false,
+  "peak_rss_gib": 11.20895767211914,
+  "time_v_max_rss_gib": 11.20907974243164,
+  "min_mem_available_gib": 49.8,
+  "region_errors_db": [
+   -60.3845268167956,
+   -60.31045327606569,
+   -59.7707582133514
+  ],
+  "g2s32_seconds": 16.168067269999995,
+  "g2s32_first_call_seconds": 27.66663734800001,
+  "a100_seconds": 4.522816312000003,
+  "usd_per_1000_l4_g2s16": 5.101576773022431,
+  "usd_per_1000_l4_g2s32": 7.789307733187086,
+  "usd_per_1000_a100_record": 6.3681228546202755,
+  "usd_per_1000_a100_paper": 6.3068160795111154,
+  "a100_vs_l4_g2s16_pct": 24.8265612368209
+ },
+ "ss2022": {
+  "seconds": 50.715099831,
+  "warm": null,
+  "setup_seconds": null,
+  "first_call_seconds": 59.861994104999994,
+  "first_call_only_seconds": null,
+  "load_seconds": 2.830162354999999,
+  "full_speed": true,
+  "peak_rss_gib": 8.05831527709961,
+  "time_v_max_rss_gib": 8.05831527709961,
+  "min_mem_available_gib": 53.1,
+  "region_errors_db": [
+   -62.474483707942355,
+   -62.1755210191824,
+   -61.9534554437601
+  ],
+  "g2s32_seconds": 52.026272610999996,
+  "g2s32_first_call_seconds": 61.128550950000005,
+  "a100_seconds": 28.751700561999996,
+  "usd_per_1000_l4_g2s16": 16.161324513033847,
+  "usd_per_1000_l4_g2s32": 25.064755162771036,
+  "usd_per_1000_a100_record": 40.48237841812902,
+  "usd_per_1000_a100_paper": 40.0926491170111,
+  "a100_vs_l4_g2s16_pct": 150.48923672982767
+ },
+ "sm2021": {
+  "seconds": 9.335312685999995,
+  "warm": null,
+  "setup_seconds": null,
+  "first_call_seconds": 18.891127258000004,
+  "first_call_only_seconds": null,
+  "load_seconds": 2.198104170999997,
+  "full_speed": true,
+  "peak_rss_gib": 6.613914489746094,
+  "time_v_max_rss_gib": 6.613914489746094,
+  "min_mem_available_gib": 54.7,
+  "region_errors_db": [
+   -61.271258847527875,
+   -62.41677993692822,
+   -61.90184763733046
+  ],
+  "g2s32_seconds": 9.78760672300001,
+  "g2s32_first_call_seconds": 19.451245324000006,
+  "a100_seconds": 9.527913944000005,
+  "usd_per_1000_l4_g2s16": 2.974873721077967,
+  "usd_per_1000_l4_g2s32": 4.715386166058296,
+  "usd_per_1000_a100_record": 13.415297539866483,
+  "usd_per_1000_a100_paper": 13.286146666355561,
+  "a100_vs_l4_g2s16_pct": 350.95351257482463
+ },
+ "sm2025": {
+  "seconds": 195.772989016,
+  "warm": null,
+  "setup_seconds": null,
+  "first_call_seconds": 206.46801711,
+  "first_call_only_seconds": null,
+  "load_seconds": 9.944921362000002,
+  "full_speed": true,
+  "peak_rss_gib": 51.19929122924805,
+  "time_v_max_rss_gib": 51.19929122924805,
+  "min_mem_available_gib": 10.0,
+  "region_errors_db": [
+   -61.392029077864116,
+   -61.671117942991216,
+   -61.69363047219412
+  ],
+  "g2s32_seconds": 193.72490665200002,
+  "g2s32_first_call_seconds": 205.151696099,
+  "a100_seconds": 128.299292698,
+  "usd_per_1000_l4_g2s16": 62.38676088418537,
+  "usd_per_1000_l4_g2s32": 93.33106352763032,
+  "usd_per_1000_a100_record": 180.64533284139915,
+  "usd_per_1000_a100_paper": 178.90623592887775,
+  "a100_vs_l4_g2s16_pct": 189.55715969410352
+ }
+}

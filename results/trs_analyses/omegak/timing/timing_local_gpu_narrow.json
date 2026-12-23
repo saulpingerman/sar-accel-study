@@ -1,0 +1,178 @@
+{
+ "runs": [
+  {
+   "algo": "omegak",
+   "pulses": 16384,
+   "samples": 512,
+   "pixels": 8388608,
+   "aperture_pulses": 10717,
+   "host_estimate_gb": 2.157969408,
+   "first_call_s": 8.14297379553318,
+   "finite": true,
+   "calls_s": [
+    7.365782451815903,
+    7.332884391769767,
+    7.160633685067296
+   ],
+   "seconds": 7.160633685067296,
+   "mpixel_per_s": 1.1714896151570366,
+   "peak_host_rss_gb": 2.895908
+  },
+  {
+   "algo": "rda",
+   "pulses": 16384,
+   "samples": 512,
+   "pixels": 8388608,
+   "aperture_pulses": 10717,
+   "host_estimate_gb": 1.1010048,
+   "first_call_s": 4.7973989844322205,
+   "finite": true,
+   "calls_s": [
+    3.713840705342591,
+    3.643338874913752,
+    3.6522080348804593
+   ],
+   "seconds": 3.643338874913752,
+   "mpixel_per_s": 2.302450660782572,
+   "peak_host_rss_gb": 1.868968
+  },
+  {
+   "algo": "ffbp",
+   "pulses": 16384,
+   "samples": 512,
+   "pixels": 8388608,
+   "aperture_pulses": 10717,
+   "first_call_s": 2.138500793837011,
+   "finite": true,
+   "calls_s": [
+    1.8089912422001362,
+    1.8156510749831796,
+    1.8085046336054802
+   ],
+   "seconds": 1.8085046336054802,
+   "mpixel_per_s": 4.638422177153211,
+   "peak_host_rss_gb": 2.366956
+  },
+  {
+   "algo": "ffbp_valid",
+   "pulses": 16384,
+   "samples": 512,
+   "pixels": 2902016,
+   "aperture_pulses": 10717,
+   "first_call_s": 1.316789018921554,
+   "finite": true,
+   "calls_s": [
+    1.0706016588956118,
+    1.0382556533440948,
+    1.0731021277606487
+   ],
+   "seconds": 1.0382556533440948,
+   "mpixel_per_s": 2.7950880793694313,
+   "peak_host_rss_gb": 2.2927
+  },
+  {
+   "algo": "omegak",
+   "pulses": 16384,
+   "samples": 2048,
+   "pixels": 33554432,
+   "aperture_pulses": 10717,
+   "host_estimate_gb": 8.631877632,
+   "first_call_s": 30.492762468755245,
+   "finite": true,
+   "calls_s": [
+    29.18546307180077,
+    29.393780475482345,
+    31.995957494713366
+   ],
+   "seconds": 29.18546307180077,
+   "mpixel_per_s": 1.1496967485988108,
+   "peak_host_rss_gb": 8.629548
+  },
+  {
+   "algo": "rda",
+   "pulses": 16384,
+   "samples": 2048,
+   "pixels": 33554432,
+   "aperture_pulses": 10717,
+   "host_estimate_gb": 4.315938816,
+   "first_call_s": 16.980723212473094,
+   "finite": true,
+   "calls_s": [
+    15.815625268034637,
+    15.113375625573099,
+    16.153335256502032
+   ],
+   "seconds": 15.113375625573099,
+   "mpixel_per_s": 2.220181171387224,
+   "peak_host_rss_gb": 4.533652
+  },
+  {
+   "algo": "ffbp",
+   "pulses": 16384,
+   "samples": 2048,
+   "pixels": 33554432,
+   "aperture_pulses": 10717,
+   "first_call_s": 1.775544092990458,
+   "finite": true,
+   "calls_s": [
+    1.4944311836734414,
+    1.5433773482218385,
+    1.427134657278657
+   ],
+   "seconds": 1.427134657278657,
+   "mpixel_per_s": 23.511749104309146,
+   "peak_host_rss_gb": 2.877592
+  },
+  {
+   "algo": "ffbp_valid",
+   "pulses": 16384,
+   "samples": 2048,
+   "pixels": 11608064,
+   "aperture_pulses": 10717,
+   "first_call_s": 1.0298886420205235,
+   "finite": true,
+   "calls_s": [
+    0.8101384285837412,
+    0.7788795484229922,
+    0.842500725761056
+   ],
+   "seconds": 0.7788795484229922,
+   "mpixel_per_s": 14.903541919290348,
+   "peak_host_rss_gb": 2.7154
+  }
+ ],
+ "note": "Self-contained timing of FastSAR's wavenumber-domain stripmap algorithms against its factorized backprojection on\nequal-size problems. It generates its own input, so nothing is uploaded.\n\nProblem: a straight-track stripmap with Capella-like parameters (X band 9.65 GHz, 200 MHz, range sampling 256 MHz,\nPRF 10,124 Hz, speed 7,301 m/s, slant range 644 km, Hann azimuth window over a processed band of 0.012 in\nsin(look angle), the 2021 Capella stripmap's), P pulses x N range samples of range-compressed echoes (random complex\nGaussian samples: the content does not change the work), and the full zero-Doppler grid of P x N pixels as output.\n  omegak      fastsar.stripmap.omegak as released (JAX float32 transforms and interpolation; its phase arrays and\n              interpolation positions are computed in float64 with NumPy on the host), from the echoes in host memory\n  rda         fastsar.stripmap.rda as released (the same split; secondary range compression on)\n  omegak_dev  the same omega-k computed wholly on the device: one jitted JAX program that evaluates the same phase\n              terms in float64 and the same transforms, Kaiser-windowed sinc (16 taps) and products in float32\n              (omegak_dev below; equal to fastsar.stripmap.omegak to float32 rounding, checked by --check)\n  rda_dev     the same for the range-Doppler algorithm\n  ffbp        fastsar.patches.form_mosaic (patch mosaic of factorized backprojection, 1024 x 1024 patches, float32), from\n              the frequency-domain phase history in host memory (patches.echoes_to_fx, prepared before the timer), on\n              the same P x N grid (the plane of patches.straight_track), backend cuda (or cpu)\n  ffbp_valid  the same on the rows whose processed aperture lies within the pulses (P minus one aperture)\nEach configuration runs in its own process, is called once to compile and warm up, then timed REPEAT times host\nmemory to host memory; the minimum is reported, with every call, the peak host memory of the process and the device.\nA configuration whose estimated host memory exceeds 85% of the available memory is skipped and recorded as such.\n\n    python3 timing_l4.py --fastsar /path/to/FastSAR --out timing_l4.json\n                         [--sizes 16384x512,16384x2048,16384x4096] [--algos omegak,rda,omegak_dev,rda_dev,ffbp,ffbp_valid]\n                         [--repeat 3] [--ffbp-backend cuda] [--check]\nEnvironment: JAX with CUDA (pip install \"jax[cuda12]\"), CuPy (cupy-cuda12x) and FastSAR's dependencies (numpy,\nscipy); XLA_PYTHON_CLIENT_PREALLOCATE=false is set here.\n",
+ "script": "timing_l4.py",
+ "date": "2026-12-18T01:43:44.581470Z",
+ "fastsar": "0.4.1",
+ "fastsar_path": "~/projects/FastSAR-v041",
+ "device": {
+  "jax": "0.11.2",
+  "jax_devices": [
+   "cuda:0"
+  ],
+  "jax_backend": "gpu",
+  "host": "workstation",
+  "cpus": 48,
+  "python": "3.12.13",
+  "numpy": "2.5.4",
+  "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 97887 MiB, 595.71.05, 3090 MHz",
+  "cupy": "14.2.0",
+  "mem_total_gb": 134.538702848
+ },
+ "parameters": {
+  "fc": 9650000000.0,
+  "B": 200000000.0,
+  "fs": 256000000.0,
+  "prf": 10124.19,
+  "v": 7300.98,
+  "r0": 644035.2,
+  "D": 0.012,
+  "window": "hann",
+  "umax": 1.0,
+  "patch": 1024,
+  "ffbp_backend": "cuda",
+  "repeat": 3,
+  "taps": 16
+ }
+}

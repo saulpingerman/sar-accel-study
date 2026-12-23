@@ -1,0 +1,362 @@
+{
+ "_meta": {
+  "label": "cpu-c4d16",
+  "fastsar": "f7d7e681d04caec9f9bc2aef0bea97537617dbb8",
+  "fastsar_version": "0.4.1",
+  "host": "trs-cpu-c4d16",
+  "ncpu": 16,
+  "date": "2026-12-16T11:21:36Z",
+  "harness": "cloud/trs/prep_record_trs.py",
+  "protocol": "one process per configuration; setup = the former's construction; first = the first call after it; run_s = the shorter of two warm calls, host memory to host memory"
+ },
+ "pass1": {
+  "ffbp_cpu": {
+   "tag": "ffbp/fp32_cpp",
+   "api": "ImageFormer(..., backend='cpu')",
+   "scene": "panama",
+   "pulses": 15186,
+   "samples": 14399,
+   "nx": 12207,
+   "ny": 8808,
+   "import_s": 0.16576117400000356,
+   "load_s": 0.6779001620000003,
+   "device_init_s": 0.0022211289999987116,
+   "setup_s": 2.2074897119999974,
+   "first_s": 12.017056843000006,
+   "runs": [
+    11.233682253000005,
+    11.205696892999995
+   ],
+   "run_s": 11.205696892999995,
+   "first_minus_run_s": 0.8113599500000106,
+   "setup_parts": {
+    "ffbp2.final_phase_error": 0.013980640999996297,
+    "ffbp2.choose_T": 0.01398443799999427,
+    "ffbp2.make_plan": 0.024306776999999613,
+    "ffbp2.collection_arrays": 0.26912675200000535,
+    "api._window": 0.7592171459999975,
+    "_build._native": 1.1355591439999984,
+    "ffbp_cpu.make_ffbp_cpu": 1.1392787690000006
+   },
+   "parts_by_step": {
+    "setup": {
+     "ffbp2.final_phase_error": 0.013980640999996297,
+     "ffbp2.choose_T": 0.01398443799999427,
+     "ffbp2.make_plan": 0.024306776999999613,
+     "ffbp2.collection_arrays": 0.26912675200000535,
+     "api._window": 0.7592171459999975,
+     "_build._native": 1.1355591439999984,
+     "ffbp_cpu.make_ffbp_cpu": 1.1392787690000006
+    }
+   },
+   "pfa_geometry_s": null,
+   "jax_events": null,
+   "caches_before": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 0,
+     "bytes": 0
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 0,
+     "bytes": 0
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "caches_after": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 1,
+     "bytes": 78304
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 0,
+     "bytes": 0
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 0,
+     "bytes": 0
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "peak_rss_gib": 8.35568618774414,
+   "device": {},
+   "T": 32,
+   "levels": 3,
+   "range_gate": null,
+   "predicted_error_db": -81.55971589082519
+  },
+  "pfa": {
+   "tag": "pfa/fp32_taps_corr",
+   "api": "form_image(..., algorithm='pfa')",
+   "scene": "panama",
+   "pulses": 15186,
+   "samples": 14399,
+   "nx": 12207,
+   "ny": 8808,
+   "import_s": 0.1669921999999957,
+   "load_s": 0.6741724160000047,
+   "device_init_s": 0.00014354500000024473,
+   "setup_s": 0.0,
+   "first_s": 2.624560506999998,
+   "runs": [
+    1.929331775999998,
+    1.9106481469999892
+   ],
+   "run_s": 1.9106481469999892,
+   "first_minus_run_s": 0.713912360000009,
+   "setup_parts": {},
+   "parts_by_step": {
+    "first": {
+     "quick._geometry": 0.01868265899999244,
+     "_build._native": 0.6268487849999929
+    },
+    "warm1": {
+     "quick._geometry": 0.006179491000011694
+    },
+    "warm2": {
+     "quick._geometry": 0.0055909789999901705
+    }
+   },
+   "pfa_geometry_s": {
+    "first": 0.01868265899999244,
+    "warm1": 0.006179491000011694,
+    "warm2": 0.0055909789999901705
+   },
+   "jax_events": null,
+   "caches_before": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 1,
+     "bytes": 78304
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 0,
+     "bytes": 0
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 0,
+     "bytes": 0
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "caches_after": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 2,
+     "bytes": 121584
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 0,
+     "bytes": 0
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 0,
+     "bytes": 0
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "peak_rss_gib": 4.324657440185547,
+   "device": {}
+  }
+ },
+ "pass2": {
+  "ffbp_cpu": {
+   "tag": "ffbp/fp32_cpp",
+   "api": "ImageFormer(..., backend='cpu')",
+   "scene": "panama",
+   "pulses": 15186,
+   "samples": 14399,
+   "nx": 12207,
+   "ny": 8808,
+   "import_s": 0.16585935199999824,
+   "load_s": 0.6712647490000023,
+   "device_init_s": 0.00015189799999859588,
+   "setup_s": 0.5842814419999911,
+   "first_s": 11.899045987999997,
+   "runs": [
+    11.155538929000002,
+    11.162895843000001
+   ],
+   "run_s": 11.155538929000002,
+   "first_minus_run_s": 0.7435070589999953,
+   "setup_parts": {
+    "ffbp2.final_phase_error": 0.012454013999999347,
+    "ffbp2.choose_T": 0.012456907999990108,
+    "ffbp2.make_plan": 0.017357832999991274,
+    "ffbp2.collection_arrays": 0.26848177600000156,
+    "api._window": 0.28528268299999127,
+    "_build._native": 0.00015018499999541746,
+    "ffbp_cpu.make_ffbp_cpu": 0.0005515259999953059
+   },
+   "parts_by_step": {
+    "setup": {
+     "ffbp2.final_phase_error": 0.012454013999999347,
+     "ffbp2.choose_T": 0.012456907999990108,
+     "ffbp2.make_plan": 0.017357832999991274,
+     "ffbp2.collection_arrays": 0.26848177600000156,
+     "api._window": 0.28528268299999127,
+     "_build._native": 0.00015018499999541746,
+     "ffbp_cpu.make_ffbp_cpu": 0.0005515259999953059
+    }
+   },
+   "pfa_geometry_s": null,
+   "jax_events": null,
+   "caches_before": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 2,
+     "bytes": 121584
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 0,
+     "bytes": 0
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 0,
+     "bytes": 0
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "caches_after": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 2,
+     "bytes": 121584
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 0,
+     "bytes": 0
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 0,
+     "bytes": 0
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "peak_rss_gib": 8.35675048828125,
+   "device": {},
+   "T": 32,
+   "levels": 3,
+   "range_gate": null,
+   "predicted_error_db": -81.55971589082519
+  },
+  "pfa": {
+   "tag": "pfa/fp32_taps_corr",
+   "api": "form_image(..., algorithm='pfa')",
+   "scene": "panama",
+   "pulses": 15186,
+   "samples": 14399,
+   "nx": 12207,
+   "ny": 8808,
+   "import_s": 0.16694732300000226,
+   "load_s": 0.672393833000001,
+   "device_init_s": 0.00014034100000515082,
+   "setup_s": 0.0,
+   "first_s": 1.9491296709999943,
+   "runs": [
+    1.943205613999993,
+    1.949097562999981
+   ],
+   "run_s": 1.943205613999993,
+   "first_minus_run_s": 0.005924057000001426,
+   "setup_parts": {},
+   "parts_by_step": {
+    "first": {
+     "quick._geometry": 0.00753795700001092,
+     "_build._native": 0.00014935299999763174
+    },
+    "warm1": {
+     "quick._geometry": 0.006323465999997779
+    },
+    "warm2": {
+     "quick._geometry": 0.005541184000009025
+    }
+   },
+   "pfa_geometry_s": {
+    "first": 0.00753795700001092,
+    "warm1": 0.006323465999997779,
+    "warm2": 0.005541184000009025
+   },
+   "jax_events": null,
+   "caches_before": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 2,
+     "bytes": 121584
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 0,
+     "bytes": 0
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 0,
+     "bytes": 0
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "caches_after": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 2,
+     "bytes": 121584
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 0,
+     "bytes": 0
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 0,
+     "bytes": 0
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "peak_rss_gib": 4.333461761474609,
+   "device": {}
+  }
+ }
+}

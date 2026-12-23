@@ -1,0 +1,214 @@
+{
+ "_meta": {
+  "script": "trs_analyses/noise/noise_floor_panama.py",
+  "fastsar": "0.4.1",
+  "device": "CPU (workstation)",
+  "date": "2026-12-16T11:02:43+00:00",
+  "reference": "~/projects/sar-accel-study/data_local/bp_numba_fp64.npy",
+  "reference_former": "form.py ref: Taylor nbar 4 sll 35 (norm False) on pulses and samples, 16x oversampled profiles (scipy ifft, 1/nfft), linear interpolation, float64"
+ },
+ "phase_history": {
+  "pulses": 15186,
+  "samples": 14399,
+  "mean_power_per_sample": 26544.344553252748,
+  "mean_power_per_sample_db": 44.23972005984581,
+  "PNRef": 2221.293307950558,
+  "PNRef_over_mean_db": -10.773660977674648,
+  "PN": 2816.9637723018964,
+  "PN_db": 34.49781261756612,
+  "inband_fraction": 0.7913049517327592,
+  "BNRef": 0.7885416666666667,
+  "inband_mean_db": 45.256264409481815,
+  "range_doppler": {
+   "blocks": 14,
+   "pulses_per_block": 1024,
+   "cells": {
+    "32x256": {
+     "min_db": 35.93766830176451,
+     "p1_db": 36.697827902852474,
+     "median_db": 41.566855642244505,
+     "min_over_PN_db": 1.4398556841983947
+    },
+    "16x64": {
+     "min_db": 35.298540571974925,
+     "p1_db": 36.02053504393613,
+     "median_db": 41.32408422420294,
+     "min_over_PN_db": 0.8007279544088132
+    },
+    "8x32": {
+     "min_db": 35.18202972753051,
+     "p1_db": 35.88664164589173,
+     "median_db": 41.210481128498415,
+     "min_over_PN_db": 0.6842171099643929
+    }
+   },
+   "note": "cells are Doppler bins x delay bins of the unitary range-Doppler map, inside the receive band; clutter fills the Doppler band, so the least cell bounds the noise per sample from above"
+  }
+ },
+ "noise_in_reference_units": {
+  "nfft": 262144,
+  "sum_wp2": 18743.549318034737,
+  "sum_wk2": 17772.182730019493,
+  "rho": 0.9982191471499395,
+  "kappa": 0.9994063823833131,
+  "gain_per_unit_noise": 0.004844566010855563,
+  "N_ref": 13.646966945105236,
+  "N_ref_db": 11.350361396278926,
+  "N_ref_if_nfft_halved_db": 17.37096130955855
+ },
+ "reference_image": {
+  "shape": [
+   12207,
+   8808
+  ],
+  "mean_power": 252.4289959673618,
+  "mean_power_db": 24.021392398959552,
+  "median_power_db": 15.506927745499121,
+  "top1_threshold_db": 30.23176675002539,
+  "noise_rel_mean_db": -12.671031002680628,
+  "noise_rel_median_db": -4.156566349220196,
+  "fraction_pixels_below_noise": 0.25897799181199693,
+  "blocks64": {
+   "count": 26030,
+   "rel_mean_db": {
+    "min": -11.967085528503192,
+    "p0_1": -11.78095387578857,
+    "p1": -11.517355767295928,
+    "p5": -11.018729751886813,
+    "p50": -5.024489027637182
+   },
+   "rel_noise_db": {
+    "min": 0.7039454741774359,
+    "p0_1": 0.8900771268920564,
+    "p1": 1.1536752353846993,
+    "p5": 1.6523012507938153,
+    "p50": 7.646541975043445
+   },
+   "darkest": [
+    {
+     "i0": 2688,
+     "j0": 5824,
+     "rel_noise_db": 0.7039454741774359
+    },
+    {
+     "i0": 2176,
+     "j0": 6912,
+     "rel_noise_db": 0.7533814049543052
+    },
+    {
+     "i0": 3392,
+     "j0": 6592,
+     "rel_noise_db": 0.8025339962794971
+    },
+    {
+     "i0": 1600,
+     "j0": 8128,
+     "rel_noise_db": 0.8097348340621398
+    },
+    {
+     "i0": 4416,
+     "j0": 5184,
+     "rel_noise_db": 0.8264084643923869
+    },
+    {
+     "i0": 3200,
+     "j0": 6528,
+     "rel_noise_db": 0.8283495170500697
+    },
+    {
+     "i0": 3264,
+     "j0": 6912,
+     "rel_noise_db": 0.8294831045558987
+    },
+    {
+     "i0": 2240,
+     "j0": 6784,
+     "rel_noise_db": 0.8373722378230675
+    },
+    {
+     "i0": 2624,
+     "j0": 6336,
+     "rel_noise_db": 0.8380984318722562
+    },
+    {
+     "i0": 4160,
+     "j0": 5440,
+     "rel_noise_db": 0.8403528231089261
+    }
+   ],
+   "fraction_within_3db_of_noise": 0.10545524394928928,
+   "fraction_within_1db_of_noise": 0.0034959661928543988
+  },
+  "blocks16": {
+   "count": 419100,
+   "rel_mean_db": {
+    "min": -14.027193236963063,
+    "p0_1": -12.61986957958928,
+    "p1": -12.012392362012513,
+    "p5": -11.308765106261667,
+    "p50": -5.970579375017083
+   },
+   "rel_noise_db": {
+    "min": -1.3561622342824342,
+    "p0_1": 0.051161423091348836,
+    "p1": 0.6586386406681132,
+    "p5": 1.3622658964189611,
+    "p50": 6.700451627663544
+   },
+   "darkest": [
+    {
+     "i0": 5792,
+     "j0": 4544,
+     "rel_noise_db": -1.3561622342824342
+    },
+    {
+     "i0": 2720,
+     "j0": 5856,
+     "rel_noise_db": -0.9322661687692245
+    },
+    {
+     "i0": 1168,
+     "j0": 7728,
+     "rel_noise_db": -0.8128080919838718
+    },
+    {
+     "i0": 5360,
+     "j0": 5584,
+     "rel_noise_db": -0.7444600612131946
+    },
+    {
+     "i0": 2992,
+     "j0": 7712,
+     "rel_noise_db": -0.7132364674095582
+    },
+    {
+     "i0": 5152,
+     "j0": 4640,
+     "rel_noise_db": -0.7115472236328582
+    },
+    {
+     "i0": 4976,
+     "j0": 4416,
+     "rel_noise_db": -0.6923636849257577
+    },
+    {
+     "i0": 3696,
+     "j0": 5520,
+     "rel_noise_db": -0.6701359236482693
+    },
+    {
+     "i0": 80,
+     "j0": 8784,
+     "rel_noise_db": -0.66020831290663
+    },
+    {
+     "i0": 3392,
+     "j0": 5968,
+     "rel_noise_db": -0.6241378414852103
+    }
+   ],
+   "fraction_within_3db_of_noise": 0.1787807205917442,
+   "fraction_within_1db_of_noise": 0.02474588403722262
+  }
+ }
+}

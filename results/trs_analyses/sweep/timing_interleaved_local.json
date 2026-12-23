@@ -1,0 +1,311 @@
+{
+ "fastsar_version": "0.4.1",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+ "host": "workstation",
+ "date_utc": "2026-12-18T01:09:05Z",
+ "rounds": 5,
+ "gpu_at_round_start": [
+  "100, 18758",
+  "100, 9112",
+  "100, 16146",
+  "89, 18166",
+  "100, 15700"
+ ],
+ "protocol": "interleaved rounds, order reversed every other round; per round and setting the shorter of two warm calls host memory to host memory",
+ "settings": {
+  "default": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.7031655237078667,
+    0.7323568919673562,
+    0.7117500910535455,
+    0.7232726598158479,
+    0.7288472596555948
+   ],
+   "min_s": 0.7031655237078667,
+   "median_s": 0.7232726598158479,
+   "ratio_to_default_median": 1.0,
+   "ratio_to_default_min_over_min": 1.0
+  },
+  "atten60": {
+   "setting": {
+    "atten": 60.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.6509113814681768,
+    0.6700976407155395,
+    0.6721301656216383,
+    0.6802812051028013,
+    0.6830196361988783
+   ],
+   "min_s": 0.6509113814681768,
+   "median_s": 0.6721301656216383,
+   "ratio_to_default_median": 0.9371231450079518,
+   "ratio_to_default_min_over_min": 0.9256872806218539
+  },
+  "pmax50": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.5,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.6089927135035396,
+    0.6269063530489802,
+    0.6219203947111964,
+    0.635472116060555,
+    0.6312187081202865
+   ],
+   "min_s": 0.6089927135035396,
+   "median_s": 0.6269063530489802,
+   "ratio_to_default_median": 0.866073055306034,
+   "ratio_to_default_min_over_min": 0.866073055306034
+  },
+  "pmax60": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.6,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.5148761067539454,
+    0.5203219978138804,
+    0.5278169456869364,
+    0.5332213519141078,
+    0.5288846166804433
+   ],
+   "min_s": 0.5148761067539454,
+   "median_s": 0.5278169456869364,
+   "ratio_to_default_median": 0.732226039807738,
+   "ratio_to_default_min_over_min": 0.732226039807738
+  },
+  "pmax65": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.65,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.5245207631960511,
+    0.5261006746441126,
+    0.547112237662077,
+    0.545693427324295,
+    0.5506748296320438
+   ],
+   "min_s": 0.5245207631960511,
+   "median_s": 0.545693427324295,
+   "ratio_to_default_median": 0.754478162444622,
+   "ratio_to_default_min_over_min": 0.7459420940182011
+  },
+  "pmax70": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.7,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.51207194942981,
+    0.5138205224648118,
+    0.5254515241831541,
+    0.5281387977302074,
+    0.5308161387220025
+   ],
+   "min_s": 0.51207194942981,
+   "median_s": 0.5254515241831541,
+   "ratio_to_default_median": 0.7282954441961286,
+   "ratio_to_default_min_over_min": 0.7282381347845386
+  },
+  "pmax75": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.75,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.5383534338325262,
+    0.5361804626882076,
+    0.5466652819886804,
+    0.5532342558726668,
+    0.5523543516173959
+   ],
+   "min_s": 0.5361804626882076,
+   "median_s": 0.5466652819886804,
+   "ratio_to_default_median": 0.764904145572882,
+   "ratio_to_default_min_over_min": 0.762523822073743
+  },
+  "pmax60_atten60": {
+   "setting": {
+    "atten": 60.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.6,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.4555659219622612,
+    0.45457388926297426,
+    0.4715792303904891,
+    0.47793652676045895,
+    0.47321882005780935
+   ],
+   "min_s": 0.45457388926297426,
+   "median_s": 0.4715792303904891,
+   "ratio_to_default_median": 0.6492702192245621,
+   "ratio_to_default_min_over_min": 0.6464678286073494
+  },
+  "pmax70_atten50": {
+   "setting": {
+    "atten": 50.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.7,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.41871752217411995,
+    0.41196396574378014,
+    0.42261867690831423,
+    0.4264203319326043,
+    0.4276872146874666
+   ],
+   "min_s": 0.41196396574378014,
+   "median_s": 0.42261867690831423,
+   "ratio_to_default_median": 0.5895706496650586,
+   "ratio_to_default_min_over_min": 0.5858705409381425
+  },
+  "pmax70_atten55": {
+   "setting": {
+    "atten": 55.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.7,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.44761195220053196,
+    0.4449517037719488,
+    0.44574053678661585,
+    0.4614072209224105,
+    0.4596762815490365
+   ],
+   "min_s": 0.4449517037719488,
+   "median_s": 0.44761195220053196,
+   "ratio_to_default_median": 0.6306894557938645,
+   "ratio_to_default_min_over_min": 0.6327837312410756
+  },
+  "pmax70_atten60": {
+   "setting": {
+    "atten": 60.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.7,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.46961181052029133,
+    0.47062174417078495,
+    0.47325527761131525,
+    0.4892939096316695,
+    0.488896488212049
+   ],
+   "min_s": 0.46961181052029133,
+   "median_s": 0.47325527761131525,
+   "ratio_to_default_median": 0.6678538618389284,
+   "ratio_to_default_min_over_min": 0.6678538618389284
+  },
+  "f16_default": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float16",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.6254948312416673,
+    0.6236311988905072,
+    0.6304681543260813,
+    0.6430340018123388,
+    0.6327218292281032
+   ],
+   "min_s": 0.6236311988905072,
+   "median_s": 0.6304681543260813,
+   "ratio_to_default_median": 0.8857998927584974,
+   "ratio_to_default_min_over_min": 0.8868910347055037
+  },
+  "f16_pmax70": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.7,
+    "precision": "float16",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.4877834292128682,
+    0.48199606966227293,
+    0.4901532968506217,
+    0.4933205498382449,
+    0.4878918509930372
+   ],
+   "min_s": 0.48199606966227293,
+   "median_s": 0.4878918509930372,
+   "ratio_to_default_median": 0.6820671888300728,
+   "ratio_to_default_min_over_min": 0.6854660153425275
+  },
+  "f16_pmax70_atten60": {
+   "setting": {
+    "atten": 60.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.7,
+    "precision": "float16",
+    "final": "tc3"
+   },
+   "per_round_s": [
+    0.43702987488359213,
+    0.43918039463460445,
+    0.44552865996956825,
+    0.44737497065216303,
+    0.4427341055124998
+   ],
+   "min_s": 0.43702987488359213,
+   "median_s": 0.4427341055124998,
+   "ratio_to_default_median": 0.6185426264640903,
+   "ratio_to_default_min_over_min": 0.6215177794540994
+  }
+ }
+}

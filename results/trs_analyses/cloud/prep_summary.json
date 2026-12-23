@@ -1,0 +1,2263 @@
+{
+ "_meta": {
+  "source": "results/trs_analyses/cloud/prep/<label>/<scene>.json (cloud/trs/prep_record_trs.py)",
+  "fields": "init: device initialization of the process; setup: the former's construction (polar format: none, its geometry is inside every call: geo_first, geo_warm); first: the first call after it; run: the shorter of two warm calls; pass2: a second process on the same instance, Panama only"
+ },
+ "gpu-l4": {
+  "iowa": {
+   "pass1": {
+    "ffbp_cuda32": {
+     "init": 0.4138104030000136,
+     "setup": 1.2215095480000286,
+     "first": 3.2570776029999706,
+     "run": 1.8606300330000067,
+     "runs": [
+      1.8606300330000067,
+      1.869273082999996
+     ],
+     "load": 1.3264068909999764,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.034,
+      "ffbp2.choose_T": 0.034,
+      "ffbp2.make_plan": 0.04,
+      "ffbp2.collection_arrays": 0.373,
+      "api._window": 0.682,
+      "ffbp_cuda.make_ffbp_cuda": 0.09
+     },
+     "rss_gib": 3.800811767578125,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 98,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 1.9146002840000165,
+     "record_first_s": 3.3296367840000585,
+     "run_vs_record_pct": -2.8188782510391253
+    },
+    "ffbp_cuda16": {
+     "init": 0.3966823519999707,
+     "setup": 1.2198210029999927,
+     "first": 2.9981883369999878,
+     "run": 1.6043952179999792,
+     "runs": [
+      1.6045918659999643,
+      1.6043952179999792
+     ],
+     "load": 1.3356155689999696,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.034,
+      "ffbp2.make_plan": 0.041,
+      "ffbp2.collection_arrays": 0.369,
+      "api._window": 0.683,
+      "ffbp_cuda.make_ffbp_cuda": 0.09
+     },
+     "rss_gib": 3.8012733459472656,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 98,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 1.6662192740000137,
+     "record_first_s": 3.08500140000001,
+     "run_vs_record_pct": -3.710439374021668
+    },
+    "pfa": {
+     "init": 0.39280156699999225,
+     "setup": 0.0,
+     "first": 1.178180890999954,
+     "run": 0.4785631720000083,
+     "runs": [
+      0.4833526519999509,
+      0.4785631720000083
+     ],
+     "load": 1.3307883069999775,
+     "geo_first": 0.01896772600002805,
+     "geo_warm": 0.012615366999966682,
+     "setup_parts": {},
+     "rss_gib": 2.8953704833984375,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 98,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.49588139699994827,
+     "record_first_s": 1.498339420999855,
+     "run_vs_record_pct": -3.492412723024929
+    }
+   }
+  },
+  "melbourne": {
+   "pass1": {
+    "ffbp_cuda32": {
+     "init": 0.4092735290000178,
+     "setup": 1.4059060100000238,
+     "first": 4.531825488999971,
+     "run": 2.9381511150000392,
+     "runs": [
+      2.9381511150000392,
+      2.939821474999974
+     ],
+     "load": 1.999728255999969,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.035,
+      "ffbp2.choose_T": 0.035,
+      "ffbp2.make_plan": 0.054,
+      "ffbp2.collection_arrays": 0.506,
+      "api._window": 0.683,
+      "ffbp_cuda.make_ffbp_cuda": 0.125
+     },
+     "rss_gib": 4.446197509765625,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 98,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 3.034744094000075,
+     "record_first_s": 4.448186564000025,
+     "run_vs_record_pct": -3.182903599384468
+    },
+    "ffbp_cuda16": {
+     "init": 0.4029432510000106,
+     "setup": 1.4011546699999826,
+     "first": 3.91720869400001,
+     "run": 2.5212368350000247,
+     "runs": [
+      2.5288555719999977,
+      2.5212368350000247
+     ],
+     "load": 2.888591395999981,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.036,
+      "ffbp2.make_plan": 0.054,
+      "ffbp2.collection_arrays": 0.505,
+      "api._window": 0.677,
+      "ffbp_cuda.make_ffbp_cuda": 0.125
+     },
+     "rss_gib": 4.446689605712891,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 98,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 2.6318744190000416,
+     "record_first_s": 4.0461042819999875,
+     "run_vs_record_pct": -4.203756197533648
+    },
+    "pfa": {
+     "init": 0.40179974799997353,
+     "setup": 0.0,
+     "first": 1.4028601470000126,
+     "run": 0.7074162609999917,
+     "runs": [
+      0.7088302249999856,
+      0.7074162609999917
+     ],
+     "load": 2.239637205000008,
+     "geo_first": 0.020406149999985246,
+     "geo_warm": 0.01346249200003058,
+     "setup_parts": {},
+     "rss_gib": 3.4774856567382812,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 98,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.7155072209999389,
+     "record_first_s": 1.769347913000047,
+     "run_vs_record_pct": -1.1308006072447307
+    }
+   }
+  },
+  "panama": {
+   "pass1": {
+    "ffbp_cuda32": {
+     "init": 0.4395855690000019,
+     "setup": 2.46431178200001,
+     "first": 9.449221716000011,
+     "run": 2.8391068299999915,
+     "runs": [
+      2.8391068299999915,
+      2.8452579710000236
+     ],
+     "load": 2.0231092570000158,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.035,
+      "ffbp2.choose_T": 0.035,
+      "ffbp2.make_plan": 0.056,
+      "ffbp2.collection_arrays": 0.596,
+      "api._window": 1.035,
+      "ffbp_cuda.make_ffbp_cuda": 0.738
+     },
+     "rss_gib": 4.388347625732422,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 35,
+      "nv": 71,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 2.880575582000006,
+     "record_first_s": 9.702973256999996,
+     "run_vs_record_pct": -1.439599511262335
+    },
+    "ffbp_cuda16": {
+     "init": 0.4958016500000042,
+     "setup": 2.0804512630000147,
+     "first": 10.490506454000013,
+     "run": 2.4383542679999834,
+     "runs": [
+      2.4383542679999834,
+      2.44353599599998
+     ],
+     "load": 5.101588910000004,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.034,
+      "ffbp2.make_plan": 0.051,
+      "ffbp2.collection_arrays": 0.586,
+      "api._window": 0.68,
+      "ffbp_cuda.make_ffbp_cuda": 0.728
+     },
+     "rss_gib": 4.542854309082031,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 47,
+      "nv": 93,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 2.556037998000022,
+     "record_first_s": 10.726635961,
+     "run_vs_record_pct": -4.604146342586479
+    },
+    "pfa": {
+     "init": 0.39149379799999906,
+     "setup": 0.0,
+     "first": 2.234436656000014,
+     "run": 0.708498168999995,
+     "runs": [
+      0.708498168999995,
+      0.7093610839999656
+     ],
+     "load": 4.316051079999966,
+     "geo_first": 0.029279905000009876,
+     "geo_warm": 0.016204296000012164,
+     "setup_parts": {},
+     "rss_gib": 3.4266891479492188,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 98,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.7230700559999832,
+     "record_first_s": 2.651401458999999,
+     "run_vs_record_pct": -2.0152801072415794
+    }
+   },
+   "pass2": {
+    "ffbp_cuda32": {
+     "init": 0.3941504760000498,
+     "setup": 1.4820069880000233,
+     "first": 4.310730141999954,
+     "run": 2.851328477999971,
+     "runs": [
+      2.8542458340000394,
+      2.851328477999971
+     ],
+     "load": 1.9125237679999714,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.035,
+      "ffbp2.choose_T": 0.035,
+      "ffbp2.make_plan": 0.051,
+      "ffbp2.collection_arrays": 0.587,
+      "api._window": 0.679,
+      "ffbp_cuda.make_ffbp_cuda": 0.129
+     },
+     "rss_gib": 4.365760803222656,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 98,
+      "fastsar_jax": 0
+     }
+    },
+    "ffbp_cuda16": {
+     "init": 0.3917793139999617,
+     "setup": 1.4824688940000215,
+     "first": 3.886945259000015,
+     "run": 2.458416102000001,
+     "runs": [
+      2.4589278640000316,
+      2.458416102000001
+     ],
+     "load": 2.102947212999993,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.035,
+      "ffbp2.make_plan": 0.051,
+      "ffbp2.collection_arrays": 0.587,
+      "api._window": 0.678,
+      "ffbp_cuda.make_ffbp_cuda": 0.129
+     },
+     "rss_gib": 4.367164611816406,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 98,
+      "fastsar_jax": 0
+     }
+    },
+    "pfa": {
+     "init": 0.3956816490000392,
+     "setup": 0.0,
+     "first": 1.408259466000004,
+     "run": 0.7068569890000163,
+     "runs": [
+      0.7120130319999589,
+      0.7068569890000163
+     ],
+     "load": 1.8934126059999699,
+     "geo_first": 0.01993337000004658,
+     "geo_warm": 0.013668445000007523,
+     "setup_parts": {},
+     "rss_gib": 3.395404815673828,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 98,
+      "fastsar_jax": 0
+     }
+    }
+   }
+  }
+ },
+ "gpu-a100": {
+  "iowa": {
+   "pass1": {
+    "ffbp_cuda32": {
+     "init": 0.5367477229999622,
+     "setup": 1.2223122639999815,
+     "first": 2.2030660010000247,
+     "run": 0.7673787479999987,
+     "runs": [
+      0.7673787479999987,
+      0.767669542999954
+     ],
+     "load": 1.3213275150000072,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.034,
+      "ffbp2.choose_T": 0.034,
+      "ffbp2.make_plan": 0.041,
+      "ffbp2.collection_arrays": 0.371,
+      "api._window": 0.682,
+      "ffbp_cuda.make_ffbp_cuda": 0.093
+     },
+     "rss_gib": 3.8531150817871094,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 100,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.7663804960000107,
+     "record_first_s": 2.2095401060000768,
+     "run_vs_record_pct": 0.13025540253153167
+    },
+    "ffbp_cuda16": {
+     "init": 0.5398808470000063,
+     "setup": 1.2281738089999976,
+     "first": 2.1932483740000066,
+     "run": 0.7199814019999735,
+     "runs": [
+      0.720226523000008,
+      0.7199814019999735
+     ],
+     "load": 1.3236352220000072,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.034,
+      "ffbp2.make_plan": 0.042,
+      "ffbp2.collection_arrays": 0.376,
+      "api._window": 0.68,
+      "ffbp_cuda.make_ffbp_cuda": 0.094
+     },
+     "rss_gib": 3.8555068969726562,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 100,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.718460203999939,
+     "record_first_s": 2.191697799000167,
+     "run_vs_record_pct": 0.2117303076169641
+    },
+    "pfa": {
+     "init": 0.5509435840000378,
+     "setup": 0.0,
+     "first": 0.9654251889999728,
+     "run": 0.2356074160000503,
+     "runs": [
+      0.2400093370000036,
+      0.2356074160000503
+     ],
+     "load": 1.319469443999992,
+     "geo_first": 0.019435348000001795,
+     "geo_warm": 0.012739925999994739,
+     "setup_parts": {},
+     "rss_gib": 2.944061279296875,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 100,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.2366354460000366,
+     "record_first_s": 1.3600923609999427,
+     "run_vs_record_pct": -0.43443618332063005
+    }
+   }
+  },
+  "melbourne": {
+   "pass1": {
+    "ffbp_cuda32": {
+     "init": 0.5359332589999894,
+     "setup": 1.417736046999977,
+     "first": 2.655274923999997,
+     "run": 1.2064369940000006,
+     "runs": [
+      1.2066807180000012,
+      1.2064369940000006
+     ],
+     "load": 2.0083166960000085,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.035,
+      "ffbp2.choose_T": 0.035,
+      "ffbp2.make_plan": 0.053,
+      "ffbp2.collection_arrays": 0.514,
+      "api._window": 0.679,
+      "ffbp_cuda.make_ffbp_cuda": 0.133
+     },
+     "rss_gib": 4.500896453857422,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 99,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 1.2047120969999696,
+     "record_first_s": 2.642216359000031,
+     "run_vs_record_pct": 0.1431791881501221
+    },
+    "ffbp_cuda16": {
+     "init": 0.5510851949999847,
+     "setup": 1.4177362120000225,
+     "first": 2.5740736040000343,
+     "run": 1.1211357290000024,
+     "runs": [
+      1.1211357290000024,
+      1.1212113159999717
+     ],
+     "load": 2.0015953209999964,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.035,
+      "ffbp2.make_plan": 0.055,
+      "ffbp2.collection_arrays": 0.508,
+      "api._window": 0.688,
+      "ffbp_cuda.make_ffbp_cuda": 0.13
+     },
+     "rss_gib": 4.500942230224609,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 99,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 1.1191882580000083,
+     "record_first_s": 2.5753203620000704,
+     "run_vs_record_pct": 0.17400745460591782
+    },
+    "pfa": {
+     "init": 0.5403436990000046,
+     "setup": 0.0,
+     "first": 1.1533904789999951,
+     "run": 0.3467361450000226,
+     "runs": [
+      0.3481375289999846,
+      0.3467361450000226
+     ],
+     "load": 1.9895242879999842,
+     "geo_first": 0.020674763000045004,
+     "geo_warm": 0.01392812500000673,
+     "setup_parts": {},
+     "rss_gib": 3.543476104736328,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 100,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.34850450600004024,
+     "record_first_s": 1.5631828200000655,
+     "run_vs_record_pct": -0.5074140992648912
+    }
+   }
+  },
+  "panama": {
+   "pass1": {
+    "ffbp_cuda32": {
+     "init": 0.577190250000001,
+     "setup": 2.570610598000002,
+     "first": 8.138883152000005,
+     "run": 1.1664448420000042,
+     "runs": [
+      1.1664448420000042,
+      1.166579879000011
+     ],
+     "load": 1.917014335999994,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.035,
+      "ffbp2.choose_T": 0.035,
+      "ffbp2.make_plan": 0.058,
+      "ffbp2.collection_arrays": 0.606,
+      "api._window": 1.122,
+      "ffbp_cuda.make_ffbp_cuda": 0.746
+     },
+     "rss_gib": 4.442523956298828,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 35,
+      "nv": 71,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 1.16515519699999,
+     "record_first_s": 8.106147949000047,
+     "run_vs_record_pct": 0.11068439666532814
+    },
+    "ffbp_cuda16": {
+     "init": 0.5398156339999787,
+     "setup": 2.0799780920000046,
+     "first": 9.289797499999992,
+     "run": 1.100065064000006,
+     "runs": [
+      1.1005275120000135,
+      1.100065064000006
+     ],
+     "load": 1.9007212349999918,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.034,
+      "ffbp2.make_plan": 0.052,
+      "ffbp2.collection_arrays": 0.585,
+      "api._window": 0.683,
+      "ffbp_cuda.make_ffbp_cuda": 0.723
+     },
+     "rss_gib": 4.5948944091796875,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 47,
+      "nv": 93,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 1.097987364000005,
+     "record_first_s": 9.196708776000037,
+     "run_vs_record_pct": 0.18922804288310502
+    },
+    "pfa": {
+     "init": 0.5425799629999801,
+     "setup": 0.0,
+     "first": 2.1322471320000034,
+     "run": 0.3415636910000046,
+     "runs": [
+      0.34207099100001415,
+      0.3415636910000046
+     ],
+     "load": 1.9304071949999866,
+     "geo_first": 0.0351497130000098,
+     "geo_warm": 0.016584458000011182,
+     "setup_parts": {},
+     "rss_gib": 3.479076385498047,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 99,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.3419432009999923,
+     "record_first_s": 2.5214106959999754,
+     "run_vs_record_pct": -0.1109862687364016
+    }
+   },
+   "pass2": {
+    "ffbp_cuda32": {
+     "init": 0.5450779259999763,
+     "setup": 1.489832127999989,
+     "first": 2.6263329569999883,
+     "run": 1.166440860000023,
+     "runs": [
+      1.166440860000023,
+      1.1665666270000088
+     ],
+     "load": 1.905455379999978,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.034,
+      "ffbp2.choose_T": 0.034,
+      "ffbp2.make_plan": 0.05,
+      "ffbp2.collection_arrays": 0.586,
+      "api._window": 0.685,
+      "ffbp_cuda.make_ffbp_cuda": 0.133
+     },
+     "rss_gib": 4.421424865722656,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 99,
+      "fastsar_jax": 0
+     }
+    },
+    "ffbp_cuda16": {
+     "init": 0.5392353000000014,
+     "setup": 1.488939982000005,
+     "first": 2.554617927999999,
+     "run": 1.099602009999984,
+     "runs": [
+      1.099602009999984,
+      1.0999594049999928
+     ],
+     "load": 1.904217831000011,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.034,
+      "ffbp2.make_plan": 0.051,
+      "ffbp2.collection_arrays": 0.593,
+      "api._window": 0.677,
+      "ffbp_cuda.make_ffbp_cuda": 0.132
+     },
+     "rss_gib": 4.420997619628906,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 99,
+      "fastsar_jax": 0
+     }
+    },
+    "pfa": {
+     "init": 0.5450783409999929,
+     "setup": 0.0,
+     "first": 1.0633833800000048,
+     "run": 0.3406327689999955,
+     "runs": [
+      0.3406327689999955,
+      0.34110988999998426
+     ],
+     "load": 1.8953633640000191,
+     "geo_first": 0.01996210000001497,
+     "geo_warm": 0.01444667600000571,
+     "setup_parts": {},
+     "rss_gib": 3.4441986083984375,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 99,
+      "fastsar_jax": 0
+     }
+    }
+   }
+  }
+ },
+ "gpu-h100": {
+  "iowa": {
+   "pass1": {
+    "ffbp_cuda32": {
+     "init": 0.41344442800001957,
+     "setup": 0.7843404120000059,
+     "first": 1.2705956179999873,
+     "run": 0.3972143120000169,
+     "runs": [
+      0.39890022800000224,
+      0.3972143120000169
+     ],
+     "load": 0.8716904190000037,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.018,
+      "ffbp2.choose_T": 0.018,
+      "ffbp2.make_plan": 0.026,
+      "ffbp2.collection_arrays": 0.261,
+      "api._window": 0.418,
+      "ffbp_cuda.make_ffbp_cuda": 0.059
+     },
+     "rss_gib": 3.811542510986328,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 100,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.3970637509999051,
+     "record_first_s": 1.347239540999908,
+     "run_vs_record_pct": 0.03791859612787274
+    },
+    "ffbp_cuda16": {
+     "init": 0.36031140700001174,
+     "setup": 0.7760238170000093,
+     "first": 1.2514465790000031,
+     "run": 0.36753137799999536,
+     "runs": [
+      0.3760585859999992,
+      0.36753137799999536
+     ],
+     "load": 0.864372684000017,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.018,
+      "ffbp2.make_plan": 0.024,
+      "ffbp2.collection_arrays": 0.258,
+      "api._window": 0.415,
+      "ffbp_cuda.make_ffbp_cuda": 0.059
+     },
+     "rss_gib": 3.814178466796875,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 100,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.3680692820000786,
+     "record_first_s": 1.3445668990000286,
+     "run_vs_record_pct": -0.14614205161601612
+    },
+    "pfa": {
+     "init": 0.323283626999995,
+     "setup": 0.0,
+     "first": 0.5790209480000215,
+     "run": 0.11796058199999493,
+     "runs": [
+      0.12113968200000613,
+      0.11796058199999493
+     ],
+     "load": 0.8841887879999888,
+     "geo_first": 0.013240677999988293,
+     "geo_warm": 0.00871670500001187,
+     "setup_parts": {},
+     "rss_gib": 2.906993865966797,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 100,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.1244451239999762,
+     "record_first_s": 0.9349853450000865,
+     "run_vs_record_pct": -5.210764224062736
+    }
+   }
+  },
+  "melbourne": {
+   "pass1": {
+    "ffbp_cuda32": {
+     "init": 0.41141466599998466,
+     "setup": 0.9133136820000232,
+     "first": 1.5056201120000026,
+     "run": 0.6180946180000149,
+     "runs": [
+      0.624692194000005,
+      0.6180946180000149
+     ],
+     "load": 1.3168004099999848,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.017,
+      "ffbp2.choose_T": 0.017,
+      "ffbp2.make_plan": 0.033,
+      "ffbp2.collection_arrays": 0.367,
+      "api._window": 0.413,
+      "ffbp_cuda.make_ffbp_cuda": 0.081
+     },
+     "rss_gib": 4.459255218505859,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 99,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.61782942800005,
+     "record_first_s": 1.5707436000000143,
+     "run_vs_record_pct": 0.042922850215032504
+    },
+    "ffbp_cuda16": {
+     "init": 0.41614305799998874,
+     "setup": 0.9272994609999898,
+     "first": 1.4709518939999953,
+     "run": 0.5710604999999873,
+     "runs": [
+      0.5710604999999873,
+      0.5785110189999898
+     ],
+     "load": 1.3369468559999973,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.018,
+      "ffbp2.make_plan": 0.034,
+      "ffbp2.collection_arrays": 0.371,
+      "api._window": 0.42,
+      "ffbp_cuda.make_ffbp_cuda": 0.083
+     },
+     "rss_gib": 4.459011077880859,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 99,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.5731294569999363,
+     "record_first_s": 1.5482894529999385,
+     "run_vs_record_pct": -0.3609929614818652
+    },
+    "pfa": {
+     "init": 0.4175077740000006,
+     "setup": 0.0,
+     "first": 0.7029370859999915,
+     "run": 0.18325629800000343,
+     "runs": [
+      0.1851261959999988,
+      0.18325629800000343
+     ],
+     "load": 1.3440442620000113,
+     "geo_first": 0.013521182999994608,
+     "geo_warm": 0.009485060000002932,
+     "setup_parts": {},
+     "rss_gib": 3.5107269287109375,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 100,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.18931293299999652,
+     "record_first_s": 1.1464771259999225,
+     "run_vs_record_pct": -3.1992716525041653
+    }
+   }
+  },
+  "panama": {
+   "pass1": {
+    "ffbp_cuda32": {
+     "init": 0.43880465200001595,
+     "setup": 1.7941730100000086,
+     "first": 5.0778454919999945,
+     "run": 0.604409813000018,
+     "runs": [
+      0.6128063259999976,
+      0.604409813000018
+     ],
+     "load": 1.2818910839999944,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.019,
+      "ffbp2.choose_T": 0.019,
+      "ffbp2.make_plan": 0.04,
+      "ffbp2.collection_arrays": 0.456,
+      "api._window": 0.735,
+      "ffbp_cuda.make_ffbp_cuda": 0.541
+     },
+     "rss_gib": 4.404594421386719,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 35,
+      "nv": 71,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.602922580000012,
+     "record_first_s": 5.460529283999989,
+     "run_vs_record_pct": 0.24667064219190404
+    },
+    "ffbp_cuda16": {
+     "init": 0.4175662370000168,
+     "setup": 1.4510496910000086,
+     "first": 5.523349800000005,
+     "run": 0.5578571449999856,
+     "runs": [
+      0.5580969309999944,
+      0.5578571449999856
+     ],
+     "load": 1.317621800000012,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.018,
+      "ffbp2.make_plan": 0.032,
+      "ffbp2.collection_arrays": 0.437,
+      "api._window": 0.436,
+      "ffbp_cuda.make_ffbp_cuda": 0.525
+     },
+     "rss_gib": 4.559436798095703,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 47,
+      "nv": 93,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.5570121879999874,
+     "record_first_s": 5.972318819999998,
+     "run_vs_record_pct": 0.1516945262961089
+    },
+    "pfa": {
+     "init": 0.4201898720000088,
+     "setup": 0.0,
+     "first": 1.4467606630000205,
+     "run": 0.17253405700000712,
+     "runs": [
+      0.17314312299998846,
+      0.17253405700000712
+     ],
+     "load": 1.2611907920000078,
+     "geo_first": 0.021939256999985446,
+     "geo_warm": 0.009623352000005525,
+     "setup_parts": {},
+     "rss_gib": 3.4452590942382812,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 99,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 0.1779607879999503,
+     "record_first_s": 1.9234817320000275,
+     "run_vs_record_pct": -3.0493970390514824
+    }
+   },
+   "pass2": {
+    "ffbp_cuda32": {
+     "init": 0.3250418570000022,
+     "setup": 1.0008056890000034,
+     "first": 1.5054188359999898,
+     "run": 0.6036378580000132,
+     "runs": [
+      0.6108125179999888,
+      0.6036378580000132
+     ],
+     "load": 1.2704288759999827,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.017,
+      "ffbp2.choose_T": 0.017,
+      "ffbp2.make_plan": 0.031,
+      "ffbp2.collection_arrays": 0.429,
+      "api._window": 0.435,
+      "ffbp_cuda.make_ffbp_cuda": 0.087
+     },
+     "rss_gib": 4.378959655761719,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 99,
+      "fastsar_jax": 0
+     }
+    },
+    "ffbp_cuda16": {
+     "init": 0.4203648639999926,
+     "setup": 1.0182323420000046,
+     "first": 1.4764480260000141,
+     "run": 0.557583808000004,
+     "runs": [
+      0.5582104270000059,
+      0.557583808000004
+     ],
+     "load": 1.297639705000023,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.019,
+      "ffbp2.make_plan": 0.033,
+      "ffbp2.collection_arrays": 0.443,
+      "api._window": 0.434,
+      "ffbp_cuda.make_ffbp_cuda": 0.087
+     },
+     "rss_gib": 4.380123138427734,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 99,
+      "fastsar_jax": 0
+     }
+    },
+    "pfa": {
+     "init": 0.4103013969999836,
+     "setup": 0.0,
+     "first": 0.635211384999991,
+     "run": 0.17184234199999082,
+     "runs": [
+      0.17203289099998642,
+      0.17184234199999082
+     ],
+     "load": 1.275829253000012,
+     "geo_first": 0.014229572000004964,
+     "geo_warm": 0.009343795000006594,
+     "setup_parts": {},
+     "rss_gib": 3.4078826904296875,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 0,
+      "cupy": 49,
+      "nv": 99,
+      "fastsar_jax": 0
+     }
+    }
+   }
+  }
+ },
+ "cpu-c4d16": {
+  "iowa": {
+   "pass1": {
+    "ffbp_cpu": {
+     "init": 0.00013700499999913518,
+     "setup": 0.48116928400000347,
+     "first": 7.522476218000008,
+     "run": 7.036652947999983,
+     "runs": [
+      7.038101348999987,
+      7.036652947999983
+     ],
+     "load": 0.46762215999999057,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.012,
+      "ffbp2.choose_T": 0.012,
+      "ffbp2.make_plan": 0.014,
+      "ffbp2.collection_arrays": 0.17,
+      "api._window": 0.284,
+      "_build._native": 0.0,
+      "ffbp_cpu.make_ffbp_cpu": 0.001
+     },
+     "rss_gib": 6.045646667480469,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 2,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 7.0688781069998186,
+     "record_first_s": 7.555539500000123,
+     "run_vs_record_pct": -0.4558737399634305
+    },
+    "pfa": {
+     "init": 0.00013619500001027518,
+     "setup": 0.0,
+     "first": 1.3837970980000023,
+     "run": 1.320222862999998,
+     "runs": [
+      1.399160815000016,
+      1.320222862999998
+     ],
+     "load": 0.467141048000002,
+     "geo_first": 0.00711016700000755,
+     "geo_warm": 0.005253795000015771,
+     "setup_parts": {},
+     "rss_gib": 3.0527305603027344,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 2,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 1.325271887999861,
+     "record_first_s": 1.327753138999924,
+     "run_vs_record_pct": -0.38098031397039156
+    }
+   }
+  },
+  "melbourne": {
+   "pass1": {
+    "ffbp_cpu": {
+     "init": 0.00013837699998475728,
+     "setup": 0.5483062699999834,
+     "first": 12.324725961999974,
+     "run": 11.61926241499998,
+     "runs": [
+      11.631432969000002,
+      11.61926241499998
+     ],
+     "load": 0.7051224300000172,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.013,
+      "ffbp2.choose_T": 0.013,
+      "ffbp2.make_plan": 0.017,
+      "ffbp2.collection_arrays": 0.231,
+      "api._window": 0.287,
+      "_build._native": 0.0,
+      "ffbp_cpu.make_ffbp_cpu": 0.001
+     },
+     "rss_gib": 9.005950927734375,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 2,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 11.678603801999998,
+     "record_first_s": 12.351471860000402,
+     "run_vs_record_pct": -0.5081205596670357
+    },
+    "pfa": {
+     "init": 0.00017025600001829844,
+     "setup": 0.0,
+     "first": 1.979094626999995,
+     "run": 1.891703595999985,
+     "runs": [
+      1.891703595999985,
+      1.8978119909999975
+     ],
+     "load": 0.7098472350000122,
+     "geo_first": 0.007549635000003718,
+     "geo_warm": 0.005849457000010716,
+     "setup_parts": {},
+     "rss_gib": 4.3362579345703125,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 2,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 1.8915963649997138,
+     "record_first_s": 1.9235128889999942,
+     "run_vs_record_pct": 0.005668809808234698
+    }
+   }
+  },
+  "panama": {
+   "pass1": {
+    "ffbp_cpu": {
+     "init": 0.0022211289999987116,
+     "setup": 2.2074897119999974,
+     "first": 12.017056843000006,
+     "run": 11.205696892999995,
+     "runs": [
+      11.233682253000005,
+      11.205696892999995
+     ],
+     "load": 0.6779001620000003,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.014,
+      "ffbp2.choose_T": 0.014,
+      "ffbp2.make_plan": 0.024,
+      "ffbp2.collection_arrays": 0.269,
+      "api._window": 0.759,
+      "_build._native": 1.136,
+      "ffbp_cpu.make_ffbp_cpu": 1.139
+     },
+     "rss_gib": 8.35568618774414,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 1,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 11.157799131999994,
+     "record_first_s": 11.882980816,
+     "run_vs_record_pct": 0.4292760645119742
+    },
+    "pfa": {
+     "init": 0.00014354500000024473,
+     "setup": 0.0,
+     "first": 2.624560506999998,
+     "run": 1.9106481469999892,
+     "runs": [
+      1.929331775999998,
+      1.9106481469999892
+     ],
+     "load": 0.6741724160000047,
+     "geo_first": 0.01868265899999244,
+     "geo_warm": 0.0055909789999901705,
+     "setup_parts": {},
+     "rss_gib": 4.324657440185547,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 2,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 0
+     },
+     "record_run_s": 1.8771588319999921,
+     "record_first_s": 2.5971611250000137,
+     "run_vs_record_pct": 1.7840426941558407
+    }
+   },
+   "pass2": {
+    "ffbp_cpu": {
+     "init": 0.00015189799999859588,
+     "setup": 0.5842814419999911,
+     "first": 11.899045987999997,
+     "run": 11.155538929000002,
+     "runs": [
+      11.155538929000002,
+      11.162895843000001
+     ],
+     "load": 0.6712647490000023,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.012,
+      "ffbp2.choose_T": 0.012,
+      "ffbp2.make_plan": 0.017,
+      "ffbp2.collection_arrays": 0.268,
+      "api._window": 0.285,
+      "_build._native": 0.0,
+      "ffbp_cpu.make_ffbp_cpu": 0.001
+     },
+     "rss_gib": 8.35675048828125,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 2,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 0
+     }
+    },
+    "pfa": {
+     "init": 0.00014034100000515082,
+     "setup": 0.0,
+     "first": 1.9491296709999943,
+     "run": 1.943205613999993,
+     "runs": [
+      1.943205613999993,
+      1.949097562999981
+     ],
+     "load": 0.672393833000001,
+     "geo_first": 0.00753795700001092,
+     "geo_warm": 0.005541184000009025,
+     "setup_parts": {},
+     "rss_gib": 4.333461761474609,
+     "jax_compile_s": null,
+     "jax_cache_hits": null,
+     "caches_after": {
+      "fastsar": 2,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 0
+     }
+    }
+   }
+  }
+ },
+ "tpu-v5e": {
+  "iowa": {
+   "pass1": {
+    "ffbp_tpu3": {
+     "init": 0.9942139739999902,
+     "setup": 4.16786050799999,
+     "first": 9.314446589,
+     "run": 3.3887770200000205,
+     "runs": [
+      3.4330473109999957,
+      3.3887770200000205
+     ],
+     "load": 0.6616519949999997,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.027,
+      "ffbp2.choose_T": 0.027,
+      "ffbp2.make_plan": 0.031,
+      "ffbp2.collection_arrays": 0.296,
+      "api._window": 0.554,
+      "api.ImageFormer._program": 3.254,
+      "ffbp2.device_arrays": 0.006
+     },
+     "rss_gib": 9.988262176513672,
+     "jax_compile_s": {
+      "setup": 0.589,
+      "first": 6.393
+     },
+     "jax_cache_hits": {
+      "setup": 0,
+      "first": 0
+     },
+     "caches_after": {
+      "fastsar": 67,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 66
+     },
+     "record_run_s": 3.4425913469999614,
+     "record_first_s": 9.208293609999942,
+     "run_vs_record_pct": -1.5631924203503678
+    },
+    "ffbp_tpu1": {
+     "init": 0.9691867429999661,
+     "setup": 4.16330772799995,
+     "first": 7.169853999999987,
+     "run": 2.4092517970000245,
+     "runs": [
+      2.4865914879999877,
+      2.4092517970000245
+     ],
+     "load": 0.659139835000019,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.027,
+      "ffbp2.choose_T": 0.027,
+      "ffbp2.make_plan": 0.03,
+      "ffbp2.collection_arrays": 0.296,
+      "api._window": 0.557,
+      "api.ImageFormer._program": 3.246,
+      "ffbp2.device_arrays": 0.006
+     },
+     "rss_gib": 9.992645263671875,
+     "jax_compile_s": {
+      "setup": 0.583,
+      "first": 4.251
+     },
+     "jax_cache_hits": {
+      "setup": 0,
+      "first": 1
+     },
+     "caches_after": {
+      "fastsar": 68,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 67
+     },
+     "record_run_s": 2.4359482390000267,
+     "record_first_s": 6.836662606000004,
+     "run_vs_record_pct": -1.0959363410349532
+    },
+    "pfa_tpu": {
+     "init": 1.0340608239999938,
+     "setup": 0.0,
+     "first": 21.771624691,
+     "run": 1.7664164729999925,
+     "runs": [
+      1.7669871840000155,
+      1.7664164729999925
+     ],
+     "load": 0.6540764859999513,
+     "geo_first": 0.014154699999949116,
+     "geo_warm": 0.009623470000008183,
+     "setup_parts": {},
+     "rss_gib": 7.220493316650391,
+     "jax_compile_s": {
+      "first": 19.308
+     },
+     "jax_cache_hits": {
+      "first": 0
+     },
+     "caches_after": {
+      "fastsar": 96,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 95
+     },
+     "record_run_s": 1.7567907499999365,
+     "record_first_s": 21.733286141999997,
+     "run_vs_record_pct": 0.5479151686139216
+    }
+   }
+  },
+  "melbourne": {
+   "pass1": {
+    "ffbp_tpu3": {
+     "init": 0.9606227400000193,
+     "setup": 5.818872705999979,
+     "first": 13.172307071999967,
+     "run": 5.2080002239999885,
+     "runs": [
+      5.280476311999962,
+      5.2080002239999885
+     ],
+     "load": 0.9951014110000074,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.028,
+      "ffbp2.choose_T": 0.028,
+      "ffbp2.make_plan": 0.037,
+      "ffbp2.collection_arrays": 0.409,
+      "api._window": 0.555,
+      "api.ImageFormer._program": 4.783,
+      "ffbp2.device_arrays": 0.007
+     },
+     "rss_gib": 12.748786926269531,
+     "jax_compile_s": {
+      "setup": 0.604,
+      "first": 9.077
+     },
+     "jax_cache_hits": {
+      "setup": 0,
+      "first": 0
+     },
+     "caches_after": {
+      "fastsar": 34,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 33
+     },
+     "record_run_s": 5.230379664999987,
+     "record_first_s": 12.831141384999967,
+     "run_vs_record_pct": -0.4278741206829473
+    },
+    "ffbp_tpu1": {
+     "init": 1.0177814959999978,
+     "setup": 5.636229813,
+     "first": 9.12722351900004,
+     "run": 3.5155085170000007,
+     "runs": [
+      3.6390095419999966,
+      3.5155085170000007
+     ],
+     "load": 0.994926482999972,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.028,
+      "ffbp2.choose_T": 0.028,
+      "ffbp2.make_plan": 0.037,
+      "ffbp2.collection_arrays": 0.408,
+      "api._window": 0.555,
+      "api.ImageFormer._program": 4.601,
+      "ffbp2.device_arrays": 0.007
+     },
+     "rss_gib": 12.526599884033203,
+     "jax_compile_s": {
+      "setup": 0.606,
+      "first": 4.999
+     },
+     "jax_cache_hits": {
+      "setup": 0,
+      "first": 1
+     },
+     "caches_after": {
+      "fastsar": 35,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 34
+     },
+     "record_run_s": 3.5298664739999595,
+     "record_first_s": 8.746094469000013,
+     "run_vs_record_pct": -0.4067563774923344
+    },
+    "pfa_tpu": {
+     "init": 0.9931749699999841,
+     "setup": 0.0,
+     "first": 24.64203431100003,
+     "run": 2.5473646759999724,
+     "runs": [
+      2.5473646759999724,
+      2.581139941999993
+     ],
+     "load": 0.9990878990000169,
+     "geo_first": 0.015080420000003869,
+     "geo_warm": 0.010486369999966882,
+     "setup_parts": {},
+     "rss_gib": 8.34320068359375,
+     "jax_compile_s": {
+      "first": 21.472
+     },
+     "jax_cache_hits": {
+      "first": 0
+     },
+     "caches_after": {
+      "fastsar": 65,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 64
+     },
+     "record_run_s": 2.504026616000033,
+     "record_first_s": 24.697824266999987,
+     "run_vs_record_pct": 1.7307347982254528
+    }
+   }
+  },
+  "panama": {
+   "pass1": {
+    "ffbp_tpu3": {
+     "init": 0.9811727940000026,
+     "setup": 6.39771885399999,
+     "first": 11.376752393999993,
+     "run": 4.9145474960000115,
+     "runs": [
+      4.9867537089999985,
+      4.9145474960000115
+     ],
+     "load": 0.9477035529999966,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.027,
+      "ffbp2.choose_T": 0.027,
+      "ffbp2.make_plan": 0.037,
+      "ffbp2.collection_arrays": 0.477,
+      "api._window": 1.404,
+      "api.ImageFormer._program": 4.439,
+      "ffbp2.device_arrays": 0.013
+     },
+     "rss_gib": 11.879219055175781,
+     "jax_compile_s": {
+      "setup": 0.593,
+      "first": 7.83
+     },
+     "jax_cache_hits": {
+      "setup": 0,
+      "first": 0
+     },
+     "caches_after": {
+      "fastsar": 2,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 2
+     },
+     "record_run_s": 4.978774308999988,
+     "record_first_s": 11.188845234000013,
+     "run_vs_record_pct": -1.2900125415180042
+    },
+    "ffbp_tpu1": {
+     "init": 0.990794741000002,
+     "setup": 5.1845382049999955,
+     "first": 8.512158086,
+     "run": 3.491007969000009,
+     "runs": [
+      3.557881887999997,
+      3.491007969000009
+     ],
+     "load": 0.9468871589999992,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.027,
+      "ffbp2.choose_T": 0.027,
+      "ffbp2.make_plan": 0.037,
+      "ffbp2.collection_arrays": 0.475,
+      "api._window": 0.559,
+      "api.ImageFormer._program": 4.079,
+      "ffbp2.device_arrays": 0.007
+     },
+     "rss_gib": 12.610492706298828,
+     "jax_compile_s": {
+      "setup": 0.597,
+      "first": 4.192
+     },
+     "jax_cache_hits": {
+      "setup": 0,
+      "first": 1
+     },
+     "caches_after": {
+      "fastsar": 3,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 3
+     },
+     "record_run_s": 3.5165707099999963,
+     "record_first_s": 8.032911261999999,
+     "run_vs_record_pct": -0.7269224226686299
+    },
+    "pfa_tpu": {
+     "init": 0.9589099049999845,
+     "setup": 0.0,
+     "first": 27.772106748,
+     "run": 2.228872478999989,
+     "runs": [
+      2.228872478999989,
+      2.267950595000002
+     ],
+     "load": 0.9351150470000107,
+     "geo_first": 0.01433306499998821,
+     "geo_warm": 0.010509786000000076,
+     "setup_parts": {},
+     "rss_gib": 8.511737823486328,
+     "jax_compile_s": {
+      "first": 23.664
+     },
+     "jax_cache_hits": {
+      "first": 0
+     },
+     "caches_after": {
+      "fastsar": 32,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 31
+     },
+     "record_run_s": 2.2140933240000322,
+     "record_first_s": 27.765406490999965,
+     "run_vs_record_pct": 0.667503706359418
+    }
+   },
+   "pass2": {
+    "ffbp_tpu3": {
+     "init": 1.013808689000001,
+     "setup": 5.1825469860000055,
+     "first": 6.068259268999981,
+     "run": 4.94281522899999,
+     "runs": [
+      5.039342865999998,
+      4.94281522899999
+     ],
+     "load": 0.9508465450000188,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.027,
+      "ffbp2.choose_T": 0.027,
+      "ffbp2.make_plan": 0.038,
+      "ffbp2.collection_arrays": 0.477,
+      "api._window": 0.554,
+      "api.ImageFormer._program": 4.078,
+      "ffbp2.device_arrays": 0.009
+     },
+     "rss_gib": 11.876747131347656,
+     "jax_compile_s": {
+      "setup": 0.596,
+      "first": 0.438
+     },
+     "jax_cache_hits": {
+      "setup": 0,
+      "first": 2
+     },
+     "caches_after": {
+      "fastsar": 32,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 31
+     }
+    },
+    "ffbp_tpu1": {
+     "init": 0.9560506409999903,
+     "setup": 5.207314874000019,
+     "first": 4.633930759999998,
+     "run": 3.545572089999979,
+     "runs": [
+      3.5484668059999933,
+      3.545572089999979
+     ],
+     "load": 0.9412444849999986,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.027,
+      "ffbp2.choose_T": 0.027,
+      "ffbp2.make_plan": 0.037,
+      "ffbp2.collection_arrays": 0.479,
+      "api._window": 0.554,
+      "api.ImageFormer._program": 4.102,
+      "ffbp2.device_arrays": 0.008
+     },
+     "rss_gib": 11.703075408935547,
+     "jax_compile_s": {
+      "setup": 0.595,
+      "first": 0.37
+     },
+     "jax_cache_hits": {
+      "setup": 0,
+      "first": 2
+     },
+     "caches_after": {
+      "fastsar": 32,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 31
+     }
+    },
+    "pfa_tpu": {
+     "init": 1.0226993170000185,
+     "setup": 0.0,
+     "first": 3.924557010000001,
+     "run": 2.2343199060000245,
+     "runs": [
+      2.2343199060000245,
+      2.263716106000004
+     ],
+     "load": 0.9444692269999848,
+     "geo_first": 0.01453695000000721,
+     "geo_warm": 0.009926089999993337,
+     "setup_parts": {},
+     "rss_gib": 8.045825958251953,
+     "jax_compile_s": {
+      "first": 0.907
+     },
+     "jax_cache_hits": {
+      "first": 28
+     },
+     "caches_after": {
+      "fastsar": 32,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 31
+     }
+    }
+   }
+  }
+ },
+ "tpu-v6e": {
+  "iowa": {
+   "pass1": {
+    "ffbp_tpu3": {
+     "init": 1.5324080560000084,
+     "setup": 3.5676240079999957,
+     "first": 6.34363203700002,
+     "run": 2.0422033019999617,
+     "runs": [
+      2.081743546000041,
+      2.0422033019999617
+     ],
+     "load": 0.582459396000047,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.021,
+      "ffbp2.choose_T": 0.021,
+      "ffbp2.make_plan": 0.023,
+      "ffbp2.collection_arrays": 0.248,
+      "api._window": 0.447,
+      "api.ImageFormer._program": 2.821,
+      "ffbp2.device_arrays": 0.006
+     },
+     "rss_gib": 9.960182189941406,
+     "jax_compile_s": {
+      "setup": 0.541,
+      "first": 4.109
+     },
+     "jax_cache_hits": {
+      "setup": 0,
+      "first": 0
+     },
+     "caches_after": {
+      "fastsar": 66,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 65
+     },
+     "record_run_s": 2.0839281620000065,
+     "record_first_s": 6.302937003000011,
+     "run_vs_record_pct": -2.002221610172983
+    },
+    "ffbp_tpu1": {
+     "init": 1.8075511609999921,
+     "setup": 3.5351586030000135,
+     "first": 5.199529081000037,
+     "run": 1.680947247000006,
+     "runs": [
+      1.720944492000001,
+      1.680947247000006
+     ],
+     "load": 0.5816121029999977,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.021,
+      "ffbp2.choose_T": 0.021,
+      "ffbp2.make_plan": 0.023,
+      "ffbp2.collection_arrays": 0.249,
+      "api._window": 0.447,
+      "api.ImageFormer._program": 2.788,
+      "ffbp2.device_arrays": 0.006
+     },
+     "rss_gib": 9.95578384399414,
+     "jax_compile_s": {
+      "setup": 0.543,
+      "first": 3.315
+     },
+     "jax_cache_hits": {
+      "setup": 0,
+      "first": 0
+     },
+     "caches_after": {
+      "fastsar": 67,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 66
+     },
+     "record_run_s": 1.7184443109999847,
+     "record_first_s": 5.015013479000004,
+     "run_vs_record_pct": -2.1820354468256697
+    },
+    "pfa_tpu": {
+     "init": 1.5410859749999872,
+     "setup": 0.0,
+     "first": 17.538692459000004,
+     "run": 1.0389607379999575,
+     "runs": [
+      1.0424160979999897,
+      1.0389607379999575
+     ],
+     "load": 0.5789517350000324,
+     "geo_first": 0.012433898999972826,
+     "geo_warm": 0.008225578999997651,
+     "setup_parts": {},
+     "rss_gib": 7.3183441162109375,
+     "jax_compile_s": {
+      "first": 15.927
+     },
+     "jax_cache_hits": {
+      "first": 0
+     },
+     "caches_after": {
+      "fastsar": 95,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 94
+     },
+     "record_run_s": 1.0038855160000821,
+     "record_first_s": 17.90404614299996,
+     "run_vs_record_pct": 3.4939464152875077
+    }
+   }
+  },
+  "melbourne": {
+   "pass1": {
+    "ffbp_tpu3": {
+     "init": 1.5156320270000094,
+     "setup": 4.923961322999986,
+     "first": 8.25739285200001,
+     "run": 2.906860875999996,
+     "runs": [
+      2.9796629119999807,
+      2.906860875999996
+     ],
+     "load": 0.8927277489999881,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.022,
+      "ffbp2.choose_T": 0.022,
+      "ffbp2.make_plan": 0.028,
+      "ffbp2.collection_arrays": 0.341,
+      "api._window": 0.444,
+      "api.ImageFormer._program": 4.081,
+      "ffbp2.device_arrays": 0.008
+     },
+     "rss_gib": 12.13003158569336,
+     "jax_compile_s": {
+      "setup": 0.692,
+      "first": 5.805
+     },
+     "jax_cache_hits": {
+      "setup": 0,
+      "first": 0
+     },
+     "caches_after": {
+      "fastsar": 34,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 33
+     },
+     "record_run_s": 2.9027588690000243,
+     "record_first_s": 8.19996594600002,
+     "run_vs_record_pct": 0.14131408033162263
+    },
+    "ffbp_tpu1": {
+     "init": 1.8121543279999628,
+     "setup": 4.945140546999994,
+     "first": 7.033629140000016,
+     "run": 2.4357362509999803,
+     "runs": [
+      2.4943318649999924,
+      2.4357362509999803
+     ],
+     "load": 0.8830252930000029,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.021,
+      "ffbp2.choose_T": 0.021,
+      "ffbp2.make_plan": 0.028,
+      "ffbp2.collection_arrays": 0.341,
+      "api._window": 0.448,
+      "api.ImageFormer._program": 4.095,
+      "ffbp2.device_arrays": 0.011
+     },
+     "rss_gib": 12.665962219238281,
+     "jax_compile_s": {
+      "setup": 0.691,
+      "first": 5.071
+     },
+     "jax_cache_hits": {
+      "setup": 0,
+      "first": 0
+     },
+     "caches_after": {
+      "fastsar": 35,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 34
+     },
+     "record_run_s": 2.473978525000007,
+     "record_first_s": 6.794173514000022,
+     "run_vs_record_pct": -1.5457803539352222
+    },
+    "pfa_tpu": {
+     "init": 1.5277054920000523,
+     "setup": 0.0,
+     "first": 19.395327038000005,
+     "run": 1.478465300000039,
+     "runs": [
+      1.478465300000039,
+      1.5281885630000147
+     ],
+     "load": 0.8777116070000375,
+     "geo_first": 0.013409320999983265,
+     "geo_warm": 0.009107780000022103,
+     "setup_parts": {},
+     "rss_gib": 8.321067810058594,
+     "jax_compile_s": {
+      "first": 17.343
+     },
+     "jax_cache_hits": {
+      "first": 0
+     },
+     "caches_after": {
+      "fastsar": 65,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 64
+     },
+     "record_run_s": 1.485017475999939,
+     "record_first_s": 19.428962692999903,
+     "run_vs_record_pct": -0.4412187806401513
+    }
+   }
+  },
+  "panama": {
+   "pass1": {
+    "ffbp_tpu3": {
+     "init": 1.5182401479999896,
+     "setup": 5.506936793999998,
+     "first": 7.926443335999991,
+     "run": 2.9468606789999967,
+     "runs": [
+      2.999046765000003,
+      2.9468606789999967
+     ],
+     "load": 0.8437308179999974,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.021,
+      "ffbp2.choose_T": 0.021,
+      "ffbp2.make_plan": 0.029,
+      "ffbp2.collection_arrays": 0.407,
+      "api._window": 1.213,
+      "api.ImageFormer._program": 3.824,
+      "ffbp2.device_arrays": 0.012
+     },
+     "rss_gib": 11.931198120117188,
+     "jax_compile_s": {
+      "setup": 0.581,
+      "first": 5.421
+     },
+     "jax_cache_hits": {
+      "setup": 0,
+      "first": 0
+     },
+     "caches_after": {
+      "fastsar": 1,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 1
+     },
+     "record_run_s": 2.9137296330000027,
+     "record_first_s": 7.817089541000001,
+     "run_vs_record_pct": 1.1370665838299487
+    },
+    "ffbp_tpu1": {
+     "init": 1.5533481190000202,
+     "setup": 4.3950464380000085,
+     "first": 7.198541540999997,
+     "run": 2.4537987930000043,
+     "runs": [
+      2.4971248279999827,
+      2.4537987930000043
+     ],
+     "load": 0.8476816380000116,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.021,
+      "ffbp2.choose_T": 0.021,
+      "ffbp2.make_plan": 0.029,
+      "ffbp2.collection_arrays": 0.399,
+      "api._window": 0.451,
+      "api.ImageFormer._program": 3.486,
+      "ffbp2.device_arrays": 0.009
+     },
+     "rss_gib": 12.740291595458984,
+     "jax_compile_s": {
+      "setup": 0.578,
+      "first": 5.084
+     },
+     "jax_cache_hits": {
+      "setup": 0,
+      "first": 0
+     },
+     "caches_after": {
+      "fastsar": 2,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 2
+     },
+     "record_run_s": 2.4945300110000233,
+     "record_first_s": 6.937416302999992,
+     "run_vs_record_pct": -1.6328213258773538
+    },
+    "pfa_tpu": {
+     "init": 1.5171713550000163,
+     "setup": 0.0,
+     "first": 20.39705476900002,
+     "run": 1.4689221470000007,
+     "runs": [
+      1.4689221470000007,
+      1.4989042609999785
+     ],
+     "load": 0.8463602409999851,
+     "geo_first": 0.013567390999980944,
+     "geo_warm": 0.008948170999985905,
+     "setup_parts": {},
+     "rss_gib": 8.294303894042969,
+     "jax_compile_s": {
+      "first": 17.193
+     },
+     "jax_cache_hits": {
+      "first": 0
+     },
+     "caches_after": {
+      "fastsar": 33,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 32
+     },
+     "record_run_s": 1.4636373199999753,
+     "record_first_s": 20.539307724000025,
+     "run_vs_record_pct": 0.36107490071553006
+    }
+   },
+   "pass2": {
+    "ffbp_tpu3": {
+     "init": 1.5397592770000017,
+     "setup": 4.401422295999993,
+     "first": 3.89882702700001,
+     "run": 2.953830676999985,
+     "runs": [
+      2.953830676999985,
+      2.9598008570000047
+     ],
+     "load": 0.8500113710000221,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.021,
+      "ffbp2.choose_T": 0.021,
+      "ffbp2.make_plan": 0.029,
+      "ffbp2.collection_arrays": 0.403,
+      "api._window": 0.449,
+      "api.ImageFormer._program": 3.491,
+      "ffbp2.device_arrays": 0.009
+     },
+     "rss_gib": 11.918701171875,
+     "jax_compile_s": {
+      "setup": 0.583,
+      "first": 1.287
+     },
+     "jax_cache_hits": {
+      "setup": 0,
+      "first": 1
+     },
+     "caches_after": {
+      "fastsar": 33,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 32
+     }
+    },
+    "ffbp_tpu1": {
+     "init": 1.5117934189999858,
+     "setup": 4.38925150099999,
+     "first": 3.334849219000006,
+     "run": 2.453250080999993,
+     "runs": [
+      2.4557555009999987,
+      2.453250080999993
+     ],
+     "load": 0.8339582689999929,
+     "geo_first": null,
+     "geo_warm": null,
+     "setup_parts": {
+      "ffbp2.final_phase_error": 0.021,
+      "ffbp2.choose_T": 0.021,
+      "ffbp2.make_plan": 0.029,
+      "ffbp2.collection_arrays": 0.398,
+      "api._window": 0.448,
+      "api.ImageFormer._program": 3.484,
+      "ffbp2.device_arrays": 0.009
+     },
+     "rss_gib": 11.907947540283203,
+     "jax_compile_s": {
+      "setup": 0.577,
+      "first": 1.199
+     },
+     "jax_cache_hits": {
+      "setup": 0,
+      "first": 1
+     },
+     "caches_after": {
+      "fastsar": 33,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 32
+     }
+    },
+    "pfa_tpu": {
+     "init": 1.5507402479999826,
+     "setup": 0.0,
+     "first": 2.8709723780000047,
+     "run": 1.4657230930000082,
+     "runs": [
+      1.4657230930000082,
+      1.5178810580000004
+     ],
+     "load": 0.8439488100000005,
+     "geo_first": 0.01283477100000141,
+     "geo_warm": 0.0083583309999824,
+     "setup_parts": {},
+     "rss_gib": 8.037681579589844,
+     "jax_compile_s": {
+      "first": 0.831
+     },
+     "jax_cache_hits": {
+      "first": 30
+     },
+     "caches_after": {
+      "fastsar": 33,
+      "cupy": 0,
+      "nv": 0,
+      "fastsar_jax": 32
+     }
+    }
+   }
+  }
+ }
+}

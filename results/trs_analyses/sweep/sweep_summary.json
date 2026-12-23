@@ -1,0 +1,2512 @@
+{
+ "fastsar_version": "0.4.1",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+ "date": "2026-12-18",
+ "scene": "Panama (Umbra spotlight), 12207 x 8808 pixels, 15186 pulses x 14399 samples",
+ "thresholds": {
+  "phase_p99_deg": 2.3,
+  "amp_p99_db": 0.1
+ },
+ "timing_note": "local shared GPU, indication only: run_min3_s is the shortest of three warm calls host memory to host memory; time_vs_default divides it by the median of the default formed at the start and the end of each run",
+ "default_time_s": {
+  "median": 0.7424888839013875,
+  "records": {
+   "default": {
+    "run_s": 0.7456193342804909,
+    "run_min3_s": 0.7329360824078321,
+    "loop4_s": 0.7281386284157634,
+    "date_utc": "2026-12-16T11:07:38Z"
+   },
+   "default_end_of_run1": {
+    "run_s": 0.6988763390108943,
+    "run_min3_s": 0.6988763390108943,
+    "loop4_s": 0.719690355239436,
+    "date_utc": "2026-12-16T11:10:04Z"
+   },
+   "default_end_of_run2": {
+    "run_s": 0.7542694676667452,
+    "run_min3_s": 0.7520416853949428,
+    "loop4_s": 0.746872459538281,
+    "date_utc": "2026-12-16T11:12:27Z"
+   },
+   "default_end_of_run3": {
+    "run_s": 0.7648891527205706,
+    "run_min3_s": 0.7648891527205706,
+    "loop4_s": 0.7946755921002477,
+    "date_utc": "2026-12-16T12:18:13Z"
+   }
+  }
+ },
+ "default": {
+  "name": "default",
+  "err_db": -59.96698717809406,
+  "regions_pooled_16x_db": -60.37099678141453,
+  "regions_pooled_exact_db": -61.23925681545549,
+  "amp_p99_db": 0.024526898286818467,
+  "phase_p99_deg": 0.03916253135098998,
+  "grade": 1,
+  "run_min3_s": 0.7329360824078321
+ },
+ "cheapest_grade1": {
+  "name": "f16_pmax70_atten60",
+  "setting": {
+   "atten": 60.0,
+   "T": "auto",
+   "levels": null,
+   "pmax": 0.7,
+   "precision": "float16",
+   "final": "tc3"
+  },
+  "err_db": -53.46924630362197,
+  "regions_pooled_exact_db": -55.40010317366146,
+  "amp_p99_db": 0.0524178894969204,
+  "phase_p99_deg": 0.07134926073774935,
+  "run_min3_s": 0.504794024862349,
+  "time_vs_default": 0.6185426264640903
+ },
+ "cheapest_grade1_float32": {
+  "name": "pmax70_atten55",
+  "setting": {
+   "atten": 55.0,
+   "T": "auto",
+   "levels": null,
+   "pmax": 0.7,
+   "precision": "float32",
+   "final": "tc3"
+  },
+  "err_db": -48.887705397134056,
+  "regions_pooled_exact_db": -50.734502037547735,
+  "amp_p99_db": 0.09492034839977144,
+  "phase_p99_deg": 0.12398464409794187,
+  "run_min3_s": 0.5189617145806551,
+  "time_vs_default": 0.6306894557938645
+ },
+ "fastest_any": {
+  "name": "pmax70_atten50",
+  "grade": 2,
+  "time_vs_default": 0.5895706496650586
+ },
+ "atten_fit": {
+  "range_db": [
+   30.0,
+   70.0
+  ],
+  "err_db_per_db": -0.9431869410164341,
+  "err_db_at_70": -60.83528646810464,
+  "regions_exact_db_per_db": -0.9336180455924783,
+  "points": [
+   [
+    30.0,
+    -22.316486967250313,
+    -24.7406664318424
+   ],
+   [
+    40.0,
+    -34.12537722640376,
+    -35.585001171058046
+   ],
+   [
+    50.0,
+    -40.219991371717086,
+    -42.45430184266269
+   ],
+   [
+    55.0,
+    -46.85913153096797,
+    -49.090492742709124
+   ],
+   [
+    60.0,
+    -53.057246317304745,
+    -55.75479211311286
+   ],
+   [
+    70.0,
+    -59.96698717809406,
+    -61.23925681545549
+   ],
+   [
+    80.0,
+    -65.80195696049806,
+    -72.6804128044955
+   ],
+   [
+    90.0,
+    -66.75421067197085,
+    -76.17932288390959
+   ]
+  ]
+ },
+ "statistic_vs_error": {
+  "amplitude": {
+   "log10_c": 1.4058090491807822,
+   "rms_dev_db": 0.40376163289332234,
+   "threshold": 0.1,
+   "err_db_at_threshold": -48.11618098361564,
+   "n": 13
+  },
+  "phase": {
+   "log10_c": 1.5221899021560938,
+   "rms_dev_db": 1.4489601954652662,
+   "threshold": 2.3,
+   "err_db_at_threshold": -23.20924132277002,
+   "n": 13
+  }
+ },
+ "interleaved_timing": [
+  {
+   "rounds": 5,
+   "date_utc": "2026-12-18T01:09:05Z",
+   "settings": [
+    "default",
+    "atten60",
+    "pmax50",
+    "pmax60",
+    "pmax65",
+    "pmax70",
+    "pmax75",
+    "pmax60_atten60",
+    "pmax70_atten50",
+    "pmax70_atten55",
+    "pmax70_atten60",
+    "f16_default",
+    "f16_pmax70",
+    "f16_pmax70_atten60"
+   ],
+   "gpu_at_round_start": [
+    "100, 18758",
+    "100, 9112",
+    "100, 16146",
+    "89, 18166",
+    "100, 15700"
+   ]
+  },
+  {
+   "rounds": 4,
+   "date_utc": "2026-12-18T22:37:53Z",
+   "settings": [
+    "default",
+    "atten30",
+    "atten40",
+    "atten50",
+    "atten55",
+    "atten80",
+    "atten90",
+    "pmax30",
+    "pmax80",
+    "pmax70_atten80",
+    "T16",
+    "levels4",
+    "final_fp32"
+   ],
+   "gpu_at_round_start": [
+    "100, 14054",
+    "100, 17214",
+    "100, 14956",
+    "87, 17214"
+   ]
+  }
+ ],
+ "time_source": "time_vs_default: the median per-round ratio to the default in interleaved rounds (timing_interleaved_local*.json) where measured, else run_min3_s over the median sequential default",
+ "floors": {
+  "reference_16x_vs_exact_regions_pooled_db": -67.94662102652778,
+  "note": "whole-image and 16x region errors cannot fall much below the 16-times reference's own error (about -68 dB on the regions)"
+ },
+ "method": {
+  "knobs": "ImageFormer 0.4.1 public: precision, T, levels, pmax (passband fraction; sets each level decimation), target_db (picks T only), window, range_gate (inactive on Panama). Not public: filter attenuation (ffbp2.make_plan atten=, set in-process while the former is built; FastSAR not edited) and FASTSAR_FINAL=fp32 (CUDA-core final stage). Refused by the cuda backend on Panama: T 64 (final-stage tables 142 to 155 KB, beyond 99 KB of shared memory, as on the L4) and two levels (no split into 32-pixel tiles with two factors up to 16).",
+  "scoring": "score_lib.py, as the paper; validated on the release CPU image (score_check.json) and the exact regions on truth_proxy_v041.json (regions_exact.json check); the local default image matches the L4 release image (-59.97 dB, regions -60.37 against -60.38, float16 -58.94 against -58.945).",
+  "timing": "local shared GPU (RTX PRO 6000 Blackwell, 188 SMs); interleaved rounds, per-round scatter under 3%; indication only"
+ },
+ "caveats": [
+  "one scene (Panama), one GPU; the local card uses the global-memory pulse filter (100 or more SMs), the L4 the shared-memory one, so time ratios may differ on the L4; errors and grades do not depend on the card",
+  "attenuation is not a public ImageFormer argument in 0.4.1",
+  "passband 0.7 at 55 dB passes the amplitude threshold by 5% (0.095 dB); no float16 run at that plan",
+  "the lock region is not monotone in the parameters: T 16 and passband 0.3 lose 4 dB there against the default",
+  "above 70 dB attenuation the whole-image and 16x-region errors meet the 16x reference floor (about -67 dB); use the exact-region errors there"
+ ],
+ "open_questions": [
+  "L4 times (l4_timing_sweep.py) and the TPU and CPU kernels at passband 0.6 to 0.7",
+  "grade 1 at passband 0.7 and 55 to 60 dB on the other collections",
+  "an analytic budget for about 1 dB of error per dB of attenuation, and for the gain from wider passbands",
+  "why FastSAR defaults to passband 0.4"
+ ],
+ "cloud": {
+  "script": "trs_analyses/sweep/l4_timing_sweep.py",
+  "command": "python -I l4_timing_sweep.py --npz <panama.npz> --fastsar <FastSAR v0.4.1 tree> --out l4_sweep.json",
+  "notes": "21 settings by default (CLOUD); --loop-seconds 60 --min-images 4; about 30 min on a g2-standard-4; tested locally on a crop (l4_timing_sweep_croptest_local.json)"
+ },
+ "rows": {
+  "default": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    6,
+    7,
+    5
+   ],
+   "Dp": [
+    4,
+    9,
+    6
+   ],
+   "Lk": [
+    46,
+    53,
+    39
+   ],
+   "Lp": [
+    30,
+    67,
+    46
+   ],
+   "final_P": 80,
+   "final_K": 79,
+   "range_gate": null,
+   "err_db": -59.96698717809406,
+   "err_fit_db": -59.96698717809406,
+   "regions_pooled_16x_db": -60.37099678141453,
+   "regions_16x_db": {
+    "locks": -56.766542013884504,
+    "port": -60.007474200864806,
+    "ships": -61.13178496678639
+   },
+   "regions_pooled_exact_db": -61.23925681545549,
+   "regions_exact_db": {
+    "locks": -57.18223618894238,
+    "port": -60.64099324344625,
+    "ships": -62.54929230004063,
+    "corner": -60.465636289618544
+   },
+   "amp_p99_db": 0.024526898286818467,
+   "phase_p99_deg": 0.03916253135098998,
+   "phase_max_deg": 0.17237630985708532,
+   "max_diff_db": -64.94656277192654,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 0.7456193342804909,
+   "run_min3_s": 0.7329360824078321,
+   "runs": [
+    0.7507515447214246,
+    0.7456193342804909,
+    0.7329360824078321
+   ],
+   "loop4_s": 0.7281386284157634,
+   "first_s": 1.844413542188704,
+   "setup_s": 1.0384872565045953,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T11:07:38Z",
+   "time_vs_default": 1.0,
+   "time_vs_default_sequential": 0.9871340814648155,
+   "interleaved_default_min_s": [
+    0.7031655237078667,
+    0.7114934735000134
+   ]
+  },
+  "atten30": {
+   "setting": {
+    "atten": 30.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    6,
+    7,
+    5
+   ],
+   "Dp": [
+    4,
+    9,
+    6
+   ],
+   "Lk": [
+    18,
+    21,
+    15
+   ],
+   "Lp": [
+    12,
+    25,
+    18
+   ],
+   "final_P": 76,
+   "final_K": 74,
+   "range_gate": null,
+   "err_db": -22.316486967250313,
+   "err_fit_db": -22.316486967250313,
+   "regions_pooled_16x_db": -24.73987868332834,
+   "regions_16x_db": {
+    "locks": -18.349271953413595,
+    "port": -25.186777334615318,
+    "ships": -24.346808478707004
+   },
+   "regions_pooled_exact_db": -24.7406664318424,
+   "regions_exact_db": {
+    "locks": -18.349411185265193,
+    "port": -25.187000344039063,
+    "ships": -24.348432155752576,
+    "corner": -22.630331384522794
+   },
+   "amp_p99_db": 2.187962362348941,
+   "phase_p99_deg": 2.344385349325788,
+   "phase_max_deg": 5.424580671529431,
+   "max_diff_db": -29.820896388142657,
+   "grade": 3,
+   "gain_from": null,
+   "run_s": 0.5585710639134049,
+   "run_min3_s": 0.5585710639134049,
+   "runs": [
+    0.5585710639134049,
+    0.5595340775325894,
+    0.5620605889707804
+   ],
+   "loop4_s": 0.5335040581412613,
+   "first_s": 0.5593503247946501,
+   "setup_s": 0.43399976193904877,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T11:07:57Z",
+   "time_vs_default": 0.7377047533356669,
+   "time_vs_default_sequential": 0.7522955239119656,
+   "time_vs_default_interleaved": 0.7377047533356669,
+   "interleaved_min_s": 0.5246734926477075
+  },
+  "atten40": {
+   "setting": {
+    "atten": 40.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    6,
+    7,
+    5
+   ],
+   "Dp": [
+    4,
+    9,
+    6
+   ],
+   "Lk": [
+    24,
+    29,
+    21
+   ],
+   "Lp": [
+    16,
+    35,
+    24
+   ],
+   "final_P": 76,
+   "final_K": 76,
+   "range_gate": null,
+   "err_db": -34.12537722640376,
+   "err_fit_db": -34.12537722640376,
+   "regions_pooled_16x_db": -35.58573949735613,
+   "regions_16x_db": {
+    "locks": -29.754859623368517,
+    "port": -35.54717165409636,
+    "ships": -35.87424670389471
+   },
+   "regions_pooled_exact_db": -35.585001171058046,
+   "regions_exact_db": {
+    "locks": -29.75539696889105,
+    "port": -35.550067562466076,
+    "ships": -35.86720676426218,
+    "corner": -33.89027650028113
+   },
+   "amp_p99_db": 0.5155175627872295,
+   "phase_p99_deg": 0.6067988438437021,
+   "phase_max_deg": 1.5806796630375748,
+   "max_diff_db": -43.936751200727365,
+   "grade": 2,
+   "gain_from": null,
+   "run_s": 0.578110977075994,
+   "run_min3_s": 0.578110977075994,
+   "runs": [
+    0.578110977075994,
+    0.5829957025125623,
+    0.6007427256554365
+   ],
+   "loop4_s": 0.6048545464873314,
+   "first_s": 0.5750911869108677,
+   "setup_s": 0.44291042629629374,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T11:08:11Z",
+   "time_vs_default": 0.7978285708985215,
+   "time_vs_default_sequential": 0.7786122992688129,
+   "time_vs_default_interleaved": 0.7978285708985215,
+   "interleaved_min_s": 0.5714527554810047
+  },
+  "atten50": {
+   "setting": {
+    "atten": 50.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    6,
+    7,
+    5
+   ],
+   "Dp": [
+    4,
+    9,
+    6
+   ],
+   "Lk": [
+    32,
+    37,
+    27
+   ],
+   "Lp": [
+    20,
+    47,
+    32
+   ],
+   "final_P": 78,
+   "final_K": 76,
+   "range_gate": null,
+   "err_db": -40.219991371717086,
+   "err_fit_db": -40.219991371717086,
+   "regions_pooled_16x_db": -42.45112452780223,
+   "regions_16x_db": {
+    "locks": -38.02962302927475,
+    "port": -42.746609954135266,
+    "ships": -42.147543445442885
+   },
+   "regions_pooled_exact_db": -42.45430184266269,
+   "regions_exact_db": {
+    "locks": -38.03302862491657,
+    "port": -42.75820336705938,
+    "ships": -42.13921332277422,
+    "corner": -41.0315937353318
+   },
+   "amp_p99_db": 0.24796536946805905,
+   "phase_p99_deg": 0.2346182854462172,
+   "phase_max_deg": 0.8775966719295891,
+   "max_diff_db": -46.432488490424035,
+   "grade": 2,
+   "gain_from": null,
+   "run_s": 0.6602205187082291,
+   "run_min3_s": 0.6602205187082291,
+   "runs": [
+    0.6613578693941236,
+    0.6602205187082291,
+    0.6850837226957083
+   ],
+   "loop4_s": 0.6393791467417032,
+   "first_s": 0.6657746313139796,
+   "setup_s": 0.4780642446130514,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T11:08:25Z",
+   "time_vs_default": 0.8729884045980032,
+   "time_vs_default_sequential": 0.8891991961403092,
+   "time_vs_default_interleaved": 0.8729884045980032,
+   "interleaved_min_s": 0.6213314021006227
+  },
+  "atten60": {
+   "setting": {
+    "atten": 60.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    6,
+    7,
+    5
+   ],
+   "Dp": [
+    4,
+    9,
+    6
+   ],
+   "Lk": [
+    38,
+    45,
+    33
+   ],
+   "Lp": [
+    26,
+    57,
+    38
+   ],
+   "final_P": 80,
+   "final_K": 79,
+   "range_gate": null,
+   "err_db": -53.057246317304745,
+   "err_fit_db": -53.057246317304745,
+   "regions_pooled_16x_db": -55.51066049766231,
+   "regions_16x_db": {
+    "locks": -46.32591896124499,
+    "port": -55.508261911338636,
+    "ships": -56.11647315679136
+   },
+   "regions_pooled_exact_db": -55.75479211311286,
+   "regions_exact_db": {
+    "locks": -46.35995455512507,
+    "port": -55.714546159265595,
+    "ships": -56.46720327956121,
+    "corner": -52.875613636487515
+   },
+   "amp_p99_db": 0.059840918572995526,
+   "phase_p99_deg": 0.07410986076068761,
+   "phase_max_deg": 0.20782035095183898,
+   "max_diff_db": -64.02110339300899,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 0.7001117393374443,
+   "run_min3_s": 0.7001117393374443,
+   "runs": [
+    0.7063633967190981,
+    0.7001117393374443,
+    0.7067131344228983
+   ],
+   "loop4_s": 0.6874160608276725,
+   "first_s": 0.7235614387318492,
+   "setup_s": 0.4478942006826401,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T11:08:41Z",
+   "time_vs_default": 0.9371231450079518,
+   "time_vs_default_sequential": 0.942925550156019,
+   "time_vs_default_interleaved": 0.9371231450079518,
+   "interleaved_min_s": 0.6509113814681768
+  },
+  "atten80": {
+   "setting": {
+    "atten": 80.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    6,
+    7,
+    5
+   ],
+   "Dp": [
+    4,
+    9,
+    6
+   ],
+   "Lk": [
+    52,
+    61,
+    45
+   ],
+   "Lp": [
+    34,
+    77,
+    52
+   ],
+   "final_P": 83,
+   "final_K": 81,
+   "range_gate": null,
+   "err_db": -65.80195696049806,
+   "err_fit_db": -65.80195696049806,
+   "regions_pooled_16x_db": -66.65656048808229,
+   "regions_16x_db": {
+    "locks": -62.62530442701273,
+    "port": -67.03169745989014,
+    "ships": -66.22919044941574
+   },
+   "regions_pooled_exact_db": -72.6804128044955,
+   "regions_exact_db": {
+    "locks": -64.44943763296808,
+    "port": -72.414068203653,
+    "ships": -73.6500160230142,
+    "corner": -69.3661524855618
+   },
+   "amp_p99_db": 0.012808550311912293,
+   "phase_p99_deg": 0.03545724740172516,
+   "phase_max_deg": 0.16623406146926997,
+   "max_diff_db": -71.51065984023205,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 0.9108418738469481,
+   "run_min3_s": 0.9108418738469481,
+   "runs": [
+    0.9108418738469481,
+    0.9356557410210371,
+    0.9385833507403731
+   ],
+   "loop4_s": 0.9494870493654162,
+   "first_s": 0.942715379409492,
+   "setup_s": 0.4209901411086321,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T11:08:57Z",
+   "time_vs_default": 1.2786579501393054,
+   "time_vs_default_sequential": 1.2267414281826747,
+   "time_vs_default_interleaved": 1.2786579501393054,
+   "interleaved_min_s": 0.9139930950477719
+  },
+  "atten90": {
+   "setting": {
+    "atten": 90.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    6,
+    7,
+    5
+   ],
+   "Dp": [
+    4,
+    9,
+    6
+   ],
+   "Lk": [
+    60,
+    69,
+    49
+   ],
+   "Lp": [
+    38,
+    87,
+    60
+   ],
+   "final_P": 83,
+   "final_K": 81,
+   "range_gate": null,
+   "err_db": -66.75421067197085,
+   "err_fit_db": -66.75421067197085,
+   "regions_pooled_16x_db": -67.33587505268318,
+   "regions_16x_db": {
+    "locks": -65.82387432228725,
+    "port": -67.81876582544075,
+    "ships": -66.69641310429385
+   },
+   "regions_pooled_exact_db": -76.17932288390959,
+   "regions_exact_db": {
+    "locks": -71.29024164199733,
+    "port": -76.2826907110231,
+    "ships": -76.17865502319955,
+    "corner": -72.17687902889175
+   },
+   "amp_p99_db": 0.010930298923038975,
+   "phase_p99_deg": 0.034957550761082964,
+   "phase_max_deg": 0.16786436473867794,
+   "max_diff_db": -71.56832354779809,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 1.0064367577433586,
+   "run_min3_s": 1.0064367577433586,
+   "runs": [
+    1.0331177162006497,
+    1.0064367577433586,
+    1.0094544645398855
+   ],
+   "loop4_s": 1.015460578724742,
+   "first_s": 0.9986156318336725,
+   "setup_s": 0.4143999293446541,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T11:09:14Z",
+   "time_vs_default": 1.3939158134250582,
+   "time_vs_default_sequential": 1.355490674089374,
+   "time_vs_default_interleaved": 1.3939158134250582,
+   "interleaved_min_s": 0.9927202509716153
+  },
+  "final_fp32": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "fp32"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    6,
+    7,
+    5
+   ],
+   "Dp": [
+    4,
+    9,
+    6
+   ],
+   "Lk": [
+    46,
+    53,
+    39
+   ],
+   "Lp": [
+    30,
+    67,
+    46
+   ],
+   "final_P": 80,
+   "final_K": 79,
+   "range_gate": null,
+   "err_db": -59.96677247364475,
+   "err_fit_db": -59.96677247364475,
+   "regions_pooled_16x_db": -60.37162202271809,
+   "regions_16x_db": {
+    "locks": -56.76635616687698,
+    "port": -60.00773400005875,
+    "ships": -61.1331965600771
+   },
+   "regions_pooled_exact_db": -61.2399204184937,
+   "regions_exact_db": {
+    "locks": -57.18217508433442,
+    "port": -60.64123540065361,
+    "ships": -62.551032002541504,
+    "corner": -60.46599005298958
+   },
+   "amp_p99_db": 0.024526076577590053,
+   "phase_p99_deg": 0.03935004697738624,
+   "phase_max_deg": 0.1724305572889319,
+   "max_diff_db": -64.94898214552099,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 0.800933338701725,
+   "run_min3_s": 0.800933338701725,
+   "runs": [
+    0.8502013338729739,
+    0.800933338701725,
+    0.8224066253751516
+   ],
+   "loop4_s": 0.8311424516141415,
+   "first_s": 0.8116696365177631,
+   "setup_s": 0.4218816803768277,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T11:09:33Z",
+   "time_vs_default": 1.1380002466008838,
+   "time_vs_default_sequential": 1.0787142488830845,
+   "time_vs_default_interleaved": 1.1380002466008838,
+   "interleaved_min_s": 0.8143346616998315
+  },
+  "f16_default": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float16",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    6,
+    7,
+    5
+   ],
+   "Dp": [
+    4,
+    9,
+    6
+   ],
+   "Lk": [
+    46,
+    53,
+    39
+   ],
+   "Lp": [
+    30,
+    67,
+    46
+   ],
+   "final_P": 80,
+   "final_K": 79,
+   "range_gate": null,
+   "err_db": -58.9423200360104,
+   "err_fit_db": -58.94264587205639,
+   "regions_pooled_16x_db": -59.711530647814,
+   "regions_16x_db": {
+    "locks": -55.3902205056245,
+    "port": -59.42333623729113,
+    "ships": -60.358964462828624
+   },
+   "regions_pooled_exact_db": -60.446619253941435,
+   "regions_exact_db": {
+    "locks": -55.6866414221405,
+    "port": -59.97217596596444,
+    "ships": -61.511473233072955,
+    "corner": -58.793126313155966
+   },
+   "amp_p99_db": 0.030052869090852502,
+   "phase_p99_deg": 0.04579212790794985,
+   "phase_max_deg": 0.16478398941960648,
+   "max_diff_db": -64.93078442031074,
+   "grade": 1,
+   "gain_from": "default",
+   "run_s": 0.6213763318955898,
+   "run_min3_s": 0.6213763318955898,
+   "runs": [
+    0.6624782690778375,
+    0.6213763318955898,
+    0.6681849425658584
+   ],
+   "loop4_s": 0.6275041697081178,
+   "first_s": 0.8388253953307867,
+   "setup_s": 0.44760850723832846,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T11:09:50Z",
+   "time_vs_default": 0.8857998927584974,
+   "time_vs_default_sequential": 0.8368830097907796,
+   "time_vs_default_interleaved": 0.8857998927584974,
+   "interleaved_min_s": 0.6236311988905072
+  },
+  "pmax30": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.3,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    4,
+    8,
+    5
+   ],
+   "Dp": [
+    3,
+    9,
+    6
+   ],
+   "Lk": [
+    26,
+    52,
+    33
+   ],
+   "Lp": [
+    21,
+    59,
+    40
+   ],
+   "final_P": 104,
+   "final_K": 100,
+   "range_gate": null,
+   "err_db": -60.635010770775075,
+   "err_fit_db": -60.635010770775075,
+   "regions_pooled_16x_db": -62.81121150956529,
+   "regions_16x_db": {
+    "locks": -52.85475072185263,
+    "port": -63.68347616557809,
+    "ships": -62.28368695889305
+   },
+   "regions_pooled_exact_db": -64.34812252170529,
+   "regions_exact_db": {
+    "locks": -53.007745105931775,
+    "port": -65.40073916024906,
+    "ships": -63.87263678229986,
+    "corner": -60.97656167201379
+   },
+   "amp_p99_db": 0.02409632734543181,
+   "phase_p99_deg": 0.03961646616925082,
+   "phase_max_deg": 0.16215896048199674,
+   "max_diff_db": -70.30576286262546,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 1.720929354429245,
+   "run_min3_s": 1.710516040213406,
+   "runs": [
+    1.7879187297075987,
+    1.720929354429245,
+    1.710516040213406
+   ],
+   "loop4_s": 1.7480235390830785,
+   "first_s": 2.7338676284998655,
+   "setup_s": 1.3052179049700499,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T11:10:18Z",
+   "time_vs_default": 2.4219456474408902,
+   "time_vs_default_sequential": 2.303759796679442,
+   "time_vs_default_interleaved": 2.4219456474408902,
+   "interleaved_min_s": 1.738382681272924
+  },
+  "pmax50": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.5,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    7,
+    7,
+    5
+   ],
+   "Dp": [
+    5,
+    9,
+    6
+   ],
+   "Lk": [
+    59,
+    59,
+    43
+   ],
+   "Lp": [
+    41,
+    79,
+    54
+   ],
+   "final_P": 69,
+   "final_K": 72,
+   "range_gate": null,
+   "err_db": -61.781769398278385,
+   "err_fit_db": -61.781769398278385,
+   "regions_pooled_16x_db": -63.60949802633697,
+   "regions_16x_db": {
+    "locks": -57.70576586432504,
+    "port": -63.776842682136426,
+    "ships": -63.57365294622789
+   },
+   "regions_pooled_exact_db": -65.64127884834171,
+   "regions_exact_db": {
+    "locks": -58.213165070321615,
+    "port": -65.56175005886493,
+    "ships": -66.1451652895579,
+    "corner": -62.74383146387183
+   },
+   "amp_p99_db": 0.021340231284094853,
+   "phase_p99_deg": 0.03888506219881233,
+   "phase_max_deg": 0.2035835792833979,
+   "max_diff_db": -71.39745210923354,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 0.6444945484399796,
+   "run_min3_s": 0.6316770995035768,
+   "runs": [
+    0.6494892565533519,
+    0.6444945484399796,
+    0.6316770995035768
+   ],
+   "loop4_s": 0.6609737139660865,
+   "first_s": 0.7975155962631106,
+   "setup_s": 0.49073835369199514,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T11:10:44Z",
+   "time_vs_default": 0.866073055306034,
+   "time_vs_default_sequential": 0.850756305177859,
+   "time_vs_default_interleaved": 0.866073055306034,
+   "interleaved_min_s": 0.6089927135035396
+  },
+  "pmax60": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.6,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    9,
+    7,
+    5
+   ],
+   "Dp": [
+    7,
+    8,
+    6
+   ],
+   "Lk": [
+    95,
+    75,
+    55
+   ],
+   "Lp": [
+    77,
+    92,
+    70
+   ],
+   "final_P": 60,
+   "final_K": 61,
+   "range_gate": null,
+   "err_db": -61.780786501879945,
+   "err_fit_db": -61.780786501879945,
+   "regions_pooled_16x_db": -63.55344373129963,
+   "regions_16x_db": {
+    "locks": -58.01893871846434,
+    "port": -63.75318729533022,
+    "ships": -63.44534929630176
+   },
+   "regions_pooled_exact_db": -65.43821226502513,
+   "regions_exact_db": {
+    "locks": -58.56223032457896,
+    "port": -65.48188051331964,
+    "ships": -65.67423056307643,
+    "corner": -62.193203070984026
+   },
+   "amp_p99_db": 0.0207143554995248,
+   "phase_p99_deg": 0.03773392030914645,
+   "phase_max_deg": 0.16718548779879397,
+   "max_diff_db": -69.18073336656911,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 0.5440378868952394,
+   "run_min3_s": 0.5440378868952394,
+   "runs": [
+    0.5668621370568871,
+    0.5440378868952394,
+    0.5443025631830096
+   ],
+   "loop4_s": 0.5664125292096287,
+   "first_s": 0.5859248330816627,
+   "setup_s": 0.25468801613897085,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T11:11:00Z",
+   "time_vs_default": 0.732226039807738,
+   "time_vs_default_sequential": 0.7327219284908445,
+   "time_vs_default_interleaved": 0.732226039807738,
+   "interleaved_min_s": 0.5148761067539454
+  },
+  "pmax70": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.7,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    10,
+    7,
+    5
+   ],
+   "Dp": [
+    8,
+    8,
+    6
+   ],
+   "Lk": [
+    124,
+    87,
+    63
+   ],
+   "Lp": [
+    114,
+    114,
+    86
+   ],
+   "final_P": 59,
+   "final_K": 59,
+   "range_gate": null,
+   "err_db": -62.718595690731966,
+   "err_fit_db": -62.718595690731966,
+   "regions_pooled_16x_db": -63.909670612288735,
+   "regions_16x_db": {
+    "locks": -61.32000958090566,
+    "port": -64.09721503531205,
+    "ships": -63.688635548934215
+   },
+   "regions_pooled_exact_db": -66.04359144901966,
+   "regions_exact_db": {
+    "locks": -62.597951366272554,
+    "port": -66.08837423371563,
+    "ships": -66.06667449225883,
+    "corner": -63.985299777713315
+   },
+   "amp_p99_db": 0.018233136267437916,
+   "phase_p99_deg": 0.040445756251881924,
+   "phase_max_deg": 0.17149928979266932,
+   "max_diff_db": -67.79755150283783,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 0.5168279446661472,
+   "run_min3_s": 0.5168279446661472,
+   "runs": [
+    0.5218984950333834,
+    0.5168279446661472,
+    0.5256959544494748
+   ],
+   "loop4_s": 0.5530427799094468,
+   "first_s": 0.5351305762305856,
+   "setup_s": 0.23997002746909857,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T11:11:15Z",
+   "time_vs_default": 0.7282954441961286,
+   "time_vs_default_sequential": 0.696074993002574,
+   "time_vs_default_interleaved": 0.7282954441961286,
+   "interleaved_min_s": 0.51207194942981
+  },
+  "pmax80": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.8,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    12,
+    7,
+    5
+   ],
+   "Dp": [
+    9,
+    8,
+    6
+   ],
+   "Lk": [
+    224,
+    131,
+    95
+   ],
+   "Lp": [
+    169,
+    150,
+    122
+   ],
+   "final_P": 61,
+   "final_K": 59,
+   "range_gate": null,
+   "err_db": -63.010079319214356,
+   "err_fit_db": -63.010079319214356,
+   "regions_pooled_16x_db": -64.28503067625263,
+   "regions_16x_db": {
+    "locks": -60.20007795374477,
+    "port": -64.47554137728164,
+    "ships": -64.11467795289505
+   },
+   "regions_pooled_exact_db": -66.7332927587007,
+   "regions_exact_db": {
+    "locks": -61.13732464450106,
+    "port": -66.62063944743468,
+    "ships": -67.13368367700583,
+    "corner": -64.34070671881325
+   },
+   "amp_p99_db": 0.017838705875349904,
+   "phase_p99_deg": 0.03674000741300393,
+   "phase_max_deg": 0.1653039721413842,
+   "max_diff_db": -70.92651004066666,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 0.7365540564060211,
+   "run_min3_s": 0.7365540564060211,
+   "runs": [
+    0.7673660200089216,
+    0.7365540564060211,
+    0.7904014373198152
+   ],
+   "loop4_s": 0.7646467047743499,
+   "first_s": 0.7865326646715403,
+   "setup_s": 0.26007918640971184,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T11:11:29Z",
+   "time_vs_default": 1.028194999823092,
+   "time_vs_default_sequential": 0.992006846669297,
+   "time_vs_default_interleaved": 1.028194999823092,
+   "interleaved_min_s": 0.7393352333456278
+  },
+  "T16": {
+   "setting": {
+    "atten": 70.0,
+    "T": 16,
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 16,
+   "levels": 3,
+   "splits": [
+    [
+     10,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     8,
+     7
+    ]
+   ],
+   "Dk": [
+    6,
+    10,
+    7
+   ],
+   "Dp": [
+    5,
+    11,
+    8
+   ],
+   "Lk": [
+    44,
+    74,
+    53
+   ],
+   "Lp": [
+    37,
+    81,
+    60
+   ],
+   "final_P": 44,
+   "final_K": 44,
+   "range_gate": null,
+   "err_db": -60.18503952524802,
+   "err_fit_db": -60.18503952524802,
+   "regions_pooled_16x_db": -61.69691260033851,
+   "regions_16x_db": {
+    "locks": -52.990652817677805,
+    "port": -61.84026178170449,
+    "ships": -61.97840836808477
+   },
+   "regions_pooled_exact_db": -62.79154133000454,
+   "regions_exact_db": {
+    "locks": -53.139131995848516,
+    "port": -62.79261299096505,
+    "ships": -63.475162907974074,
+    "corner": -60.642054220177755
+   },
+   "amp_p99_db": 0.024055069705328617,
+   "phase_p99_deg": 0.04240385671305862,
+   "phase_max_deg": 0.21107496940582304,
+   "max_diff_db": -64.17207458621735,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 1.1388905672356486,
+   "run_min3_s": 1.1388905672356486,
+   "runs": [
+    1.1465547271072865,
+    1.1388905672356486,
+    1.1424174318090081
+   ],
+   "loop4_s": 1.1425440032035112,
+   "first_s": 1.1518648909404874,
+   "setup_s": 0.8878966551274061,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T11:11:46Z",
+   "time_vs_default": 1.5932564373554547,
+   "time_vs_default_sequential": 1.5338823138352986,
+   "time_vs_default_interleaved": 1.5932564373554547,
+   "interleaved_min_s": 1.13870935048908
+  },
+  "levels4": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": 4,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 4,
+   "splits": [
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "Dk": [
+    5,
+    5,
+    4,
+    2
+   ],
+   "Dp": [
+    4,
+    9,
+    3,
+    2
+   ],
+   "Lk": [
+    37,
+    37,
+    30,
+    16
+   ],
+   "Lp": [
+    30,
+    67,
+    25,
+    18
+   ],
+   "final_P": 86,
+   "final_K": 86,
+   "range_gate": null,
+   "err_db": -60.419868753431686,
+   "err_fit_db": -60.419868753431686,
+   "regions_pooled_16x_db": -61.6909357322387,
+   "regions_16x_db": {
+    "locks": -57.206461069730935,
+    "port": -61.427745159202914,
+    "ships": -62.299019592476256
+   },
+   "regions_pooled_exact_db": -62.84256208183536,
+   "regions_exact_db": {
+    "locks": -57.6517135156093,
+    "port": -62.422600284526524,
+    "ships": -63.81734910151272,
+    "corner": -61.131397783574485
+   },
+   "amp_p99_db": 0.02424450947912932,
+   "phase_p99_deg": 0.040298309205593394,
+   "phase_max_deg": 0.15851256132424596,
+   "max_diff_db": -68.72099898503305,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 0.8541969731450081,
+   "run_min3_s": 0.8541969731450081,
+   "runs": [
+    0.9082475816830993,
+    0.8541969731450081,
+    0.8875318961218
+   ],
+   "loop4_s": 0.8802918423898518,
+   "first_s": 0.9115594644099474,
+   "setup_s": 0.3385171229019761,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T11:12:07Z",
+   "time_vs_default": 1.229530140107482,
+   "time_vs_default_sequential": 1.1504508574682675,
+   "time_vs_default_interleaved": 1.229530140107482,
+   "interleaved_min_s": 0.8799488535150886
+  },
+  "atten55": {
+   "setting": {
+    "atten": 55.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    6,
+    7,
+    5
+   ],
+   "Dp": [
+    4,
+    9,
+    6
+   ],
+   "Lk": [
+    36,
+    41,
+    29
+   ],
+   "Lp": [
+    22,
+    51,
+    36
+   ],
+   "final_P": 78,
+   "final_K": 76,
+   "range_gate": null,
+   "err_db": -46.85913153096797,
+   "err_fit_db": -46.85913153096797,
+   "regions_pooled_16x_db": -49.05157458337095,
+   "regions_16x_db": {
+    "locks": -44.435878311529315,
+    "port": -49.21994777012924,
+    "ships": -48.93849411483224
+   },
+   "regions_pooled_exact_db": -49.090492742709124,
+   "regions_exact_db": {
+    "locks": -44.45524326999171,
+    "port": -49.268934980758544,
+    "ships": -48.963563276942494,
+    "corner": -47.6667837375748
+   },
+   "amp_p99_db": 0.11188173075290736,
+   "phase_p99_deg": 0.119520361359848,
+   "phase_max_deg": 0.5245558768015967,
+   "max_diff_db": -54.81050710531282,
+   "grade": 2,
+   "gain_from": null,
+   "run_s": 0.7870684275403619,
+   "run_min3_s": 0.7469965992495418,
+   "runs": [
+    1.5191522808745503,
+    0.7870684275403619,
+    0.7469965992495418
+   ],
+   "loop4_s": 0.7302469378337264,
+   "first_s": 2.5595582742244005,
+   "setup_s": 1.9702436150982976,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T12:14:52Z",
+   "time_vs_default": 0.9114256163754105,
+   "time_vs_default_sequential": 1.0060710879932218,
+   "time_vs_default_interleaved": 0.9114256163754105,
+   "interleaved_min_s": 0.649567499756813
+  },
+  "pmax65": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.65,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    10,
+    7,
+    5
+   ],
+   "Dp": [
+    7,
+    8,
+    6
+   ],
+   "Lk": [
+    124,
+    87,
+    63
+   ],
+   "Lp": [
+    77,
+    92,
+    70
+   ],
+   "final_P": 60,
+   "final_K": 59,
+   "range_gate": null,
+   "err_db": -61.95031609880124,
+   "err_fit_db": -61.95031609880124,
+   "regions_pooled_16x_db": -63.5376577301068,
+   "regions_16x_db": {
+    "locks": -58.754523330329704,
+    "port": -63.52329665309642,
+    "ships": -63.71884193441022
+   },
+   "regions_pooled_exact_db": -65.44942518930058,
+   "regions_exact_db": {
+    "locks": -59.42224200610344,
+    "port": -65.25278974688521,
+    "ships": -66.03630268517739,
+    "corner": -62.655738220216925
+   },
+   "amp_p99_db": 0.020110585119297714,
+   "phase_p99_deg": 0.03980325995995447,
+   "phase_max_deg": 0.16824408806895577,
+   "max_diff_db": -71.01860859648349,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 0.6030955705791712,
+   "run_min3_s": 0.6030955705791712,
+   "runs": [
+    0.6030955705791712,
+    0.6383419390767813,
+    0.642689130268991
+   ],
+   "loop4_s": 0.5883859284222126,
+   "first_s": 0.6087259845808148,
+   "setup_s": 0.3822888024151325,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T12:15:20Z",
+   "time_vs_default": 0.754478162444622,
+   "time_vs_default_sequential": 0.8122620872250936,
+   "time_vs_default_interleaved": 0.754478162444622,
+   "interleaved_min_s": 0.5245207631960511
+  },
+  "pmax75": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.75,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    11,
+    7,
+    5
+   ],
+   "Dp": [
+    8,
+    8,
+    6
+   ],
+   "Lk": [
+    163,
+    105,
+    75
+   ],
+   "Lp": [
+    114,
+    114,
+    86
+   ],
+   "final_P": 59,
+   "final_K": 58,
+   "range_gate": null,
+   "err_db": -62.87328000569207,
+   "err_fit_db": -62.87328000569207,
+   "regions_pooled_16x_db": -64.21986384735007,
+   "regions_16x_db": {
+    "locks": -61.598395835426594,
+    "port": -64.488698822389,
+    "ships": -63.88564290118946
+   },
+   "regions_pooled_exact_db": -66.44013862544088,
+   "regions_exact_db": {
+    "locks": -63.006375614709206,
+    "port": -66.58438379854165,
+    "ships": -66.31110436955456,
+    "corner": -64.18367857193081
+   },
+   "amp_p99_db": 0.017805585321477024,
+   "phase_p99_deg": 0.04020197905364858,
+   "phase_max_deg": 0.1758768196021675,
+   "max_diff_db": -68.4625424099761,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 0.5991146890446544,
+   "run_min3_s": 0.5991146890446544,
+   "runs": [
+    0.607168922200799,
+    0.5991146890446544,
+    0.6060939617455006
+   ],
+   "loop4_s": 0.6682676488999277,
+   "first_s": 0.6335516069084406,
+   "setup_s": 0.33844904508441687,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T12:15:40Z",
+   "time_vs_default": 0.764904145572882,
+   "time_vs_default_sequential": 0.8069005503444344,
+   "time_vs_default_interleaved": 0.764904145572882,
+   "interleaved_min_s": 0.5361804626882076
+  },
+  "pmax60_atten60": {
+   "setting": {
+    "atten": 60.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.6,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    9,
+    7,
+    5
+   ],
+   "Dp": [
+    7,
+    8,
+    6
+   ],
+   "Lk": [
+    81,
+    63,
+    45
+   ],
+   "Lp": [
+    65,
+    78,
+    58
+   ],
+   "final_P": 58,
+   "final_K": 58,
+   "range_gate": null,
+   "err_db": -53.00975074265598,
+   "err_fit_db": -53.00975074265598,
+   "regions_pooled_16x_db": -54.043654662626594,
+   "regions_16x_db": {
+    "locks": -49.91561448716308,
+    "port": -54.28648397791069,
+    "ships": -53.80030521072974
+   },
+   "regions_pooled_exact_db": -54.22411706270175,
+   "regions_exact_db": {
+    "locks": -49.99698410638221,
+    "port": -54.46448489974515,
+    "ships": -53.98863182673729,
+    "corner": -52.42012861678285
+   },
+   "amp_p99_db": 0.056833005002708284,
+   "phase_p99_deg": 0.07210204237092296,
+   "phase_max_deg": 0.2903463608599043,
+   "max_diff_db": -61.4800140332576,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 0.5284631429240108,
+   "run_min3_s": 0.5284631429240108,
+   "runs": [
+    0.5353532480075955,
+    0.5284631429240108,
+    0.5302998824045062
+   ],
+   "loop4_s": 0.531839172821492,
+   "first_s": 0.5627850405871868,
+   "setup_s": 0.5275111449882388,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T12:16:01Z",
+   "time_vs_default": 0.6492702192245621,
+   "time_vs_default_sequential": 0.7117455282929163,
+   "time_vs_default_interleaved": 0.6492702192245621,
+   "interleaved_min_s": 0.45457388926297426
+  },
+  "pmax70_atten50": {
+   "setting": {
+    "atten": 50.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.7,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    10,
+    7,
+    5
+   ],
+   "Dp": [
+    8,
+    8,
+    6
+   ],
+   "Lk": [
+    84,
+    59,
+    43
+   ],
+   "Lp": [
+    78,
+    78,
+    60
+   ],
+   "final_P": 52,
+   "final_K": 54,
+   "range_gate": null,
+   "err_db": -43.59068075620438,
+   "err_fit_db": -43.59068075620438,
+   "regions_pooled_16x_db": -44.5529994194504,
+   "regions_16x_db": {
+    "locks": -41.376229099303146,
+    "port": -44.71590058133217,
+    "ships": -44.38704712324761
+   },
+   "regions_pooled_exact_db": -44.56774013740497,
+   "regions_exact_db": {
+    "locks": -41.38674966528126,
+    "port": -44.731227241029494,
+    "ships": -44.4011045548573,
+    "corner": -43.29274110075343
+   },
+   "amp_p99_db": 0.16368567107919152,
+   "phase_p99_deg": 0.20283040685709924,
+   "phase_max_deg": 2.021115387531946,
+   "max_diff_db": -50.717857203537655,
+   "grade": 2,
+   "gain_from": null,
+   "run_s": 0.472130692563951,
+   "run_min3_s": 0.472130692563951,
+   "runs": [
+    0.505843642167747,
+    0.472130692563951,
+    0.5073883468285203
+   ],
+   "loop4_s": 0.49027225002646446,
+   "first_s": 0.47850359976291656,
+   "setup_s": 0.38628553319722414,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T12:16:21Z",
+   "time_vs_default": 0.5895706496650586,
+   "time_vs_default_sequential": 0.6358757724198553,
+   "time_vs_default_interleaved": 0.5895706496650586,
+   "interleaved_min_s": 0.41196396574378014
+  },
+  "pmax70_atten55": {
+   "setting": {
+    "atten": 55.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.7,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    10,
+    7,
+    5
+   ],
+   "Dp": [
+    8,
+    8,
+    6
+   ],
+   "Lk": [
+    94,
+    67,
+    49
+   ],
+   "Lp": [
+    86,
+    86,
+    66
+   ],
+   "final_P": 54,
+   "final_K": 54,
+   "range_gate": null,
+   "err_db": -48.887705397134056,
+   "err_fit_db": -48.887705397134056,
+   "regions_pooled_16x_db": -50.66900414110114,
+   "regions_16x_db": {
+    "locks": -46.0820134707743,
+    "port": -50.593253988591975,
+    "ships": -50.942523550572574
+   },
+   "regions_pooled_exact_db": -50.734502037547735,
+   "regions_exact_db": {
+    "locks": -46.11641377004712,
+    "port": -50.65900861217412,
+    "ships": -51.00924402090408,
+    "corner": -49.01206050590437
+   },
+   "amp_p99_db": 0.09492034839977144,
+   "phase_p99_deg": 0.12398464409794187,
+   "phase_max_deg": 0.6227176662210766,
+   "max_diff_db": -55.80052723035417,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 0.5318455686792731,
+   "run_min3_s": 0.5189617145806551,
+   "runs": [
+    0.5318455686792731,
+    0.5323053309693933,
+    0.5189617145806551
+   ],
+   "loop4_s": 0.5262129595503211,
+   "first_s": 0.5337246935814619,
+   "setup_s": 0.3626446919515729,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T12:16:40Z",
+   "time_vs_default": 0.6306894557938645,
+   "time_vs_default_sequential": 0.6989488002214727,
+   "time_vs_default_interleaved": 0.6306894557938645,
+   "interleaved_min_s": 0.4449517037719488
+  },
+  "pmax70_atten60": {
+   "setting": {
+    "atten": 60.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.7,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    10,
+    7,
+    5
+   ],
+   "Dp": [
+    8,
+    8,
+    6
+   ],
+   "Lk": [
+    104,
+    73,
+    53
+   ],
+   "Lp": [
+    96,
+    96,
+    72
+   ],
+   "final_P": 54,
+   "final_K": 56,
+   "range_gate": null,
+   "err_db": -53.75634480126929,
+   "err_fit_db": -53.75634480126929,
+   "regions_pooled_16x_db": -55.46044456845945,
+   "regions_16x_db": {
+    "locks": -52.54523553843174,
+    "port": -55.58809915241714,
+    "ships": -55.33745766301564
+   },
+   "regions_pooled_exact_db": -55.715324538443966,
+   "regions_exact_db": {
+    "locks": -52.68540009911371,
+    "port": -55.810586119907455,
+    "ships": -55.64501101238556,
+    "corner": -53.98886702914564
+   },
+   "amp_p99_db": 0.049425990036410135,
+   "phase_p99_deg": 0.06617430044684804,
+   "phase_max_deg": 0.6328221211786511,
+   "max_diff_db": -60.52484466422115,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 0.5305442223325372,
+   "run_min3_s": 0.5305442223325372,
+   "runs": [
+    0.5381494546309114,
+    0.5305442223325372,
+    0.5367666510865092
+   ],
+   "loop4_s": 0.5366924467962235,
+   "first_s": 0.5132038425654173,
+   "setup_s": 0.3387391557916999,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T12:17:00Z",
+   "time_vs_default": 0.6678538618389284,
+   "time_vs_default_sequential": 0.7145483708049704,
+   "time_vs_default_interleaved": 0.6678538618389284,
+   "interleaved_min_s": 0.46961181052029133
+  },
+  "pmax70_atten80": {
+   "setting": {
+    "atten": 80.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.7,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    10,
+    7,
+    5
+   ],
+   "Dp": [
+    8,
+    8,
+    6
+   ],
+   "Lk": [
+    142,
+    101,
+    73
+   ],
+   "Lp": [
+    132,
+    132,
+    100
+   ],
+   "final_P": 61,
+   "final_K": 61,
+   "range_gate": null,
+   "err_db": -66.3181194189898,
+   "err_fit_db": -66.3181194189898,
+   "regions_pooled_16x_db": -66.96801191179651,
+   "regions_16x_db": {
+    "locks": -65.4428762027751,
+    "port": -67.33493843537077,
+    "ships": -66.47445319002516
+   },
+   "regions_pooled_exact_db": -73.7297616829807,
+   "regions_exact_db": {
+    "locks": -70.10974390238296,
+    "port": -73.61711633896633,
+    "ships": -74.01952099615384,
+    "corner": -70.8342195603956
+   },
+   "amp_p99_db": 0.011555527058794044,
+   "phase_p99_deg": 0.03624020373332408,
+   "phase_max_deg": 0.1677510892118569,
+   "max_diff_db": -71.51448629263507,
+   "grade": 1,
+   "gain_from": null,
+   "run_s": 0.6016020309180021,
+   "run_min3_s": 0.6016020309180021,
+   "runs": [
+    0.6142559936270118,
+    0.6016020309180021,
+    0.6331107094883919
+   ],
+   "loop4_s": 0.6035596607252955,
+   "first_s": 0.6085401084274054,
+   "setup_s": 0.39670844096690416,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T12:17:18Z",
+   "time_vs_default": 0.7892426091667006,
+   "time_vs_default_sequential": 0.8102505558829389,
+   "time_vs_default_interleaved": 0.7892426091667006,
+   "interleaved_min_s": 0.5682000508531928
+  },
+  "f16_pmax70": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.7,
+    "precision": "float16",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    10,
+    7,
+    5
+   ],
+   "Dp": [
+    8,
+    8,
+    6
+   ],
+   "Lk": [
+    124,
+    87,
+    63
+   ],
+   "Lp": [
+    114,
+    114,
+    86
+   ],
+   "final_P": 59,
+   "final_K": 59,
+   "range_gate": null,
+   "err_db": -60.78515026117704,
+   "err_fit_db": -60.78533205876791,
+   "regions_pooled_16x_db": -62.17888335241466,
+   "regions_16x_db": {
+    "locks": -57.47233894469449,
+    "port": -62.36261945288778,
+    "ships": -62.04775740385175
+   },
+   "regions_pooled_exact_db": -63.46529775395524,
+   "regions_exact_db": {
+    "locks": -57.95017817926542,
+    "port": -63.555940379821294,
+    "ships": -63.521451743303494,
+    "corner": -60.7474137964229
+   },
+   "amp_p99_db": 0.025684317724872896,
+   "phase_p99_deg": 0.04669155267777896,
+   "phase_max_deg": 0.1665623026417174,
+   "max_diff_db": -67.72865080724435,
+   "grade": 1,
+   "gain_from": "pmax70",
+   "run_s": 0.5135815888643265,
+   "run_min3_s": 0.5090289181098342,
+   "runs": [
+    0.5135815888643265,
+    0.5150093007832766,
+    0.5090289181098342
+   ],
+   "loop4_s": 0.5616450703237206,
+   "first_s": 1.1150596579536796,
+   "setup_s": 0.26057515665888786,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T12:17:36Z",
+   "time_vs_default": 0.6820671888300728,
+   "time_vs_default_sequential": 0.6855710962770994,
+   "time_vs_default_interleaved": 0.6820671888300728,
+   "interleaved_min_s": 0.48199606966227293
+  },
+  "f16_pmax70_atten60": {
+   "setting": {
+    "atten": 60.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.7,
+    "precision": "float16",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "splits": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "Dk": [
+    10,
+    7,
+    5
+   ],
+   "Dp": [
+    8,
+    8,
+    6
+   ],
+   "Lk": [
+    104,
+    73,
+    53
+   ],
+   "Lp": [
+    96,
+    96,
+    72
+   ],
+   "final_P": 54,
+   "final_K": 56,
+   "range_gate": null,
+   "err_db": -53.46924630362197,
+   "err_fit_db": -53.46930189296796,
+   "regions_pooled_16x_db": -55.168360648669704,
+   "regions_16x_db": {
+    "locks": -51.79562747748557,
+    "port": -55.29478921093077,
+    "ships": -55.063522236271055
+   },
+   "regions_pooled_exact_db": -55.40010317366146,
+   "regions_exact_db": {
+    "locks": -51.91186845550046,
+    "port": -55.496016606759866,
+    "ships": -55.34578250189297,
+    "corner": -53.54350889097599
+   },
+   "amp_p99_db": 0.0524178894969204,
+   "phase_p99_deg": 0.07134926073774935,
+   "phase_max_deg": 0.6497102961243526,
+   "max_diff_db": -60.522431739174934,
+   "grade": 1,
+   "gain_from": "pmax70_atten60",
+   "run_s": 0.5065776640549302,
+   "run_min3_s": 0.504794024862349,
+   "runs": [
+    0.5265295468270779,
+    0.5065776640549302,
+    0.504794024862349
+   ],
+   "loop4_s": 0.5181502494961023,
+   "first_s": 0.530993371270597,
+   "setup_s": 0.2897724639624357,
+   "warnings": [],
+   "memory_full_speed": true,
+   "date_utc": "2026-12-16T12:17:55Z",
+   "time_vs_default": 0.6185426264640903,
+   "time_vs_default_sequential": 0.6798674509575452,
+   "time_vs_default_interleaved": 0.6185426264640903,
+   "interleaved_min_s": 0.43702987488359213
+  }
+ }
+}

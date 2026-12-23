@@ -1,0 +1,1066 @@
+{
+ "host": {
+  "subimage_K1_m64": {
+   "err_db": -33.67,
+   "err_complex_gain_db": -33.68,
+   "rings": [
+    -44.7,
+    -40.3,
+    -36.4,
+    -31.5
+   ],
+   "regions": {
+    "locks": -39.7,
+    "port": -40.3,
+    "ships": -43.2,
+    "corner": -23.9
+   },
+   "regions_pooled_scored_db": -41.22,
+   "amp_p99_db": 0.651,
+   "phase_p99_deg": 4.32,
+   "grade": 3,
+   "seconds_host": 5.0
+  },
+  "subimage_K1_m64_lanczos8": {
+   "err_db": -33.9,
+   "err_complex_gain_db": -33.91,
+   "rings": [
+    -48.1,
+    -41.6,
+    -36.9,
+    -31.6
+   ],
+   "regions": {
+    "locks": -40.7,
+    "port": -41.7,
+    "ships": -45.3,
+    "corner": -24.0
+   },
+   "regions_pooled_scored_db": -42.72,
+   "amp_p99_db": 0.645,
+   "phase_p99_deg": 4.34,
+   "grade": 3,
+   "seconds_host": 4.0
+  },
+  "subimage_K1_m64_lanczos8_oversample4": {
+   "err_db": -33.96,
+   "err_complex_gain_db": -33.97,
+   "rings": [
+    -49.5,
+    -42.0,
+    -37.0,
+    -31.6
+   ],
+   "regions": {
+    "locks": -40.9,
+    "port": -41.9,
+    "ships": -46.4,
+    "corner": -24.0
+   },
+   "regions_pooled_scored_db": -43.13,
+   "amp_p99_db": 0.644,
+   "phase_p99_deg": 4.28,
+   "grade": 3,
+   "seconds_host": 10.6
+  },
+  "subimage_K1_m64_oversample4": {
+   "err_db": -33.88,
+   "err_complex_gain_db": -33.89,
+   "rings": [
+    -46.6,
+    -41.5,
+    -36.9,
+    -31.6
+   ],
+   "regions": {
+    "locks": -40.5,
+    "port": -41.7,
+    "ships": -45.4,
+    "corner": -23.9
+   },
+   "regions_pooled_scored_db": -42.74,
+   "amp_p99_db": 0.645,
+   "phase_p99_deg": 4.33,
+   "grade": 3,
+   "seconds_host": 12.1
+  },
+  "subimage_K1_m64_pass0.45": {
+   "err_db": -33.67,
+   "err_complex_gain_db": -33.68,
+   "rings": [
+    -44.7,
+    -40.3,
+    -36.4,
+    -31.5
+   ],
+   "regions": {
+    "locks": -39.7,
+    "port": -40.3,
+    "ships": -43.2,
+    "corner": -23.9
+   },
+   "regions_pooled_scored_db": -41.22,
+   "amp_p99_db": 0.651,
+   "phase_p99_deg": 4.32,
+   "grade": 3,
+   "seconds_host": 7.4
+  },
+  "subimage_K2_m64": {
+   "err_db": -42.56,
+   "err_complex_gain_db": -42.58,
+   "rings": [
+    -40.1,
+    -41.3,
+    -44.2,
+    -42.1
+   ],
+   "regions": {
+    "locks": -45.5,
+    "port": -44.8,
+    "ships": -40.6,
+    "corner": -36.8
+   },
+   "regions_pooled_scored_db": -42.7,
+   "amp_p99_db": 0.2,
+   "phase_p99_deg": 1.0,
+   "grade": 2,
+   "seconds_host": 21.6
+  },
+  "subimage_K2_m64_lanczos8_oversample4": {
+   "err_db": -44.99,
+   "err_complex_gain_db": -45.02,
+   "rings": [
+    -41.9,
+    -43.1,
+    -47.6,
+    -44.4
+   ],
+   "regions": {
+    "locks": -51.2,
+    "port": -50.8,
+    "ships": -42.4,
+    "corner": -37.4
+   },
+   "regions_pooled_scored_db": -45.62,
+   "amp_p99_db": 0.176,
+   "phase_p99_deg": 0.88,
+   "grade": 2,
+   "seconds_host": 37.4
+  },
+  "subimage_K3_m64": {
+   "err_db": -43.77,
+   "err_complex_gain_db": -43.79,
+   "rings": [
+    -44.8,
+    -43.4,
+    -44.4,
+    -43.3
+   ],
+   "regions": {
+    "locks": -40.7,
+    "port": -47.8,
+    "ships": -43.7,
+    "corner": -42.6
+   },
+   "regions_pooled_scored_db": -45.66,
+   "amp_p99_db": 0.14,
+   "phase_p99_deg": 0.59,
+   "grade": 2,
+   "seconds_host": 34.5
+  },
+  "subimage_K3_m64_lanczos8_oversample4": {
+   "err_db": -48.11,
+   "err_complex_gain_db": -48.19,
+   "rings": [
+    -49.6,
+    -47.4,
+    -49.3,
+    -47.5
+   ],
+   "regions": {
+    "locks": -42.6,
+    "port": -55.1,
+    "ships": -50.6,
+    "corner": -45.3
+   },
+   "regions_pooled_scored_db": -52.54,
+   "amp_p99_db": 0.093,
+   "phase_p99_deg": 0.37,
+   "grade": 1,
+   "seconds_host": 40.2
+  },
+  "subimage_K4_m64": {
+   "err_db": -45.25,
+   "err_complex_gain_db": -45.26,
+   "rings": [
+    -44.9,
+    -44.5,
+    -44.7,
+    -46.1
+   ],
+   "regions": {
+    "locks": -43.7,
+    "port": -43.9,
+    "ships": -44.0,
+    "corner": -44.1
+   },
+   "regions_pooled_scored_db": -43.95,
+   "amp_p99_db": 0.128,
+   "phase_p99_deg": 0.7,
+   "grade": 2,
+   "seconds_host": 33.2
+  },
+  "subimage_K4_m64_lanczos8_oversample4": {
+   "err_db": -50.57,
+   "err_complex_gain_db": -50.6,
+   "rings": [
+    -50.9,
+    -50.2,
+    -49.7,
+    -51.7
+   ],
+   "regions": {
+    "locks": -50.0,
+    "port": -51.2,
+    "ships": -50.3,
+    "corner": -49.4
+   },
+   "regions_pooled_scored_db": -50.83,
+   "amp_p99_db": 0.072,
+   "phase_p99_deg": 0.3,
+   "grade": 1,
+   "seconds_host": 70.9
+  },
+  "subimage_K4_m64_noclip": {
+   "err_db": -45.27,
+   "err_complex_gain_db": -45.29,
+   "rings": [
+    -44.9,
+    -44.5,
+    -44.6,
+    -46.3
+   ],
+   "regions": {
+    "locks": -43.8,
+    "port": -44.2,
+    "ships": -44.0,
+    "corner": -44.1
+   },
+   "regions_pooled_scored_db": -44.09,
+   "amp_p99_db": 0.127,
+   "phase_p99_deg": 0.69,
+   "grade": 2,
+   "seconds_host": 127.6
+  },
+  "subimage_K6_m128": {
+   "err_db": -45.9,
+   "err_complex_gain_db": -45.9,
+   "rings": [
+    -46.6,
+    -45.7,
+    -45.8,
+    -46.1
+   ],
+   "regions": {
+    "locks": -39.4,
+    "port": -44.7,
+    "ships": -44.0,
+    "corner": -46.1
+   },
+   "regions_pooled_scored_db": -44.37,
+   "amp_p99_db": 0.123,
+   "phase_p99_deg": 0.61,
+   "grade": 2,
+   "seconds_host": 196.0
+  },
+  "subimage_K6_m64": {
+   "err_db": -45.71,
+   "err_complex_gain_db": -45.72,
+   "rings": [
+    -46.6,
+    -45.6,
+    -45.7,
+    -45.8
+   ],
+   "regions": {
+    "locks": -42.0,
+    "port": -44.6,
+    "ships": -44.0,
+    "corner": -46.5
+   },
+   "regions_pooled_scored_db": -44.34,
+   "amp_p99_db": 0.126,
+   "phase_p99_deg": 0.62,
+   "grade": 2,
+   "seconds_host": 79.8
+  },
+  "subimage_K6_m64_lanczos8_oversample4": {
+   "err_db": -50.96,
+   "err_complex_gain_db": -50.97,
+   "rings": [
+    -52.4,
+    -51.9,
+    -51.6,
+    -50.3
+   ],
+   "regions": {
+    "locks": -43.8,
+    "port": -51.6,
+    "ships": -52.7,
+    "corner": -51.1
+   },
+   "regions_pooled_scored_db": -51.85,
+   "amp_p99_db": 0.072,
+   "phase_p99_deg": 0.24,
+   "grade": 1,
+   "seconds_host": 158.9
+  },
+  "subimage_K8_m128": {
+   "err_db": -46.14,
+   "err_complex_gain_db": -46.14,
+   "rings": [
+    -47.2,
+    -47.6,
+    -46.4,
+    -45.6
+   ],
+   "regions": {
+    "locks": -51.0,
+    "port": -51.5,
+    "ships": -51.4,
+    "corner": -50.3
+   },
+   "regions_pooled_scored_db": -51.5,
+   "amp_p99_db": 0.116,
+   "phase_p99_deg": 0.29,
+   "grade": 2,
+   "seconds_host": 336.6
+  },
+  "subimage_K8_m64": {
+   "err_db": -45.82,
+   "err_complex_gain_db": -45.82,
+   "rings": [
+    -47.0,
+    -47.4,
+    -46.2,
+    -45.2
+   ],
+   "regions": {
+    "locks": -51.2,
+    "port": -51.5,
+    "ships": -51.4,
+    "corner": -51.0
+   },
+   "regions_pooled_scored_db": -51.48,
+   "amp_p99_db": 0.12,
+   "phase_p99_deg": 0.29,
+   "grade": 2,
+   "seconds_host": 154.2
+  },
+  "subimage_K8_m64_lanczos8_oversample4": {
+   "err_db": -50.65,
+   "err_complex_gain_db": -50.65,
+   "rings": [
+    -51.1,
+    -51.2,
+    -51.2,
+    -50.2
+   ],
+   "regions": {
+    "locks": -51.9,
+    "port": -53.9,
+    "ships": -53.3,
+    "corner": -53.0
+   },
+   "regions_pooled_scored_db": -53.64,
+   "amp_p99_db": 0.073,
+   "phase_p99_deg": 0.22,
+   "grade": 1,
+   "seconds_host": 473.7
+  }
+ },
+ "gpu": {
+  "ffbp32": {
+   "err_db": -59.96,
+   "err_complex_gain_db": -59.97,
+   "rings": [
+    -59.6,
+    -59.7,
+    -59.7,
+    -60.3
+   ],
+   "regions": {
+    "locks": -56.8,
+    "port": -60.0,
+    "ships": -61.1,
+    "corner": -59.6
+   },
+   "regions_pooled_scored_db": -60.37,
+   "amp_p99_db": 0.025,
+   "phase_p99_deg": 0.04,
+   "grade": 1
+  },
+  "released": {
+   "err_db": -33.67,
+   "err_complex_gain_db": -33.68,
+   "rings": [
+    -44.7,
+    -40.3,
+    -36.4,
+    -31.5
+   ],
+   "regions": {
+    "locks": -39.7,
+    "port": -40.3,
+    "ships": -43.2,
+    "corner": -23.9
+   },
+   "regions_pooled_scored_db": -41.22,
+   "amp_p99_db": 0.651,
+   "phase_p99_deg": 4.32,
+   "grade": 3
+  },
+  "sub1_l8ov4": {
+   "err_db": -33.96,
+   "err_complex_gain_db": -33.97,
+   "rings": [
+    -49.5,
+    -42.0,
+    -37.0,
+    -31.6
+   ],
+   "regions": {
+    "locks": -40.9,
+    "port": -41.9,
+    "ships": -46.4,
+    "corner": -24.0
+   },
+   "regions_pooled_scored_db": -43.13,
+   "amp_p99_db": 0.644,
+   "phase_p99_deg": 4.29,
+   "grade": 3
+  },
+  "sub2": {
+   "err_db": -42.97,
+   "err_complex_gain_db": -42.99,
+   "rings": [
+    -40.4,
+    -41.7,
+    -44.3,
+    -42.7
+   ],
+   "regions": {
+    "locks": -46.7,
+    "port": -45.3,
+    "ships": -41.0,
+    "corner": -36.9
+   },
+   "regions_pooled_scored_db": -43.12,
+   "amp_p99_db": 0.194,
+   "phase_p99_deg": 0.97,
+   "grade": 2
+  },
+  "sub3": {
+   "err_db": -44.44,
+   "err_complex_gain_db": -44.48,
+   "rings": [
+    -45.1,
+    -44.6,
+    -44.8,
+    -44.1
+   ],
+   "regions": {
+    "locks": -41.3,
+    "port": -45.5,
+    "ships": -45.5,
+    "corner": -43.2
+   },
+   "regions_pooled_scored_db": -45.46,
+   "amp_p99_db": 0.129,
+   "phase_p99_deg": 0.54,
+   "grade": 2
+  },
+  "sub3_l8ov4": {
+   "err_db": -47.99,
+   "err_complex_gain_db": -48.06,
+   "rings": [
+    -49.7,
+    -47.3,
+    -49.2,
+    -47.3
+   ],
+   "regions": {
+    "locks": -42.7,
+    "port": -53.5,
+    "ships": -50.0,
+    "corner": -45.4
+   },
+   "regions_pooled_scored_db": -51.6,
+   "amp_p99_db": 0.093,
+   "phase_p99_deg": 0.38,
+   "grade": 1
+  },
+  "sub4": {
+   "err_db": -45.61,
+   "err_complex_gain_db": -45.62,
+   "rings": [
+    -45.9,
+    -45.5,
+    -45.4,
+    -45.8
+   ],
+   "regions": {
+    "locks": -45.9,
+    "port": -46.6,
+    "ships": -45.6,
+    "corner": -45.1
+   },
+   "regions_pooled_scored_db": -46.15,
+   "amp_p99_db": 0.115,
+   "phase_p99_deg": 0.54,
+   "grade": 2
+  },
+  "sub4_l8ov4": {
+   "err_db": -50.79,
+   "err_complex_gain_db": -50.82,
+   "rings": [
+    -50.9,
+    -50.4,
+    -50.1,
+    -51.7
+   ],
+   "regions": {
+    "locks": -50.3,
+    "port": -51.6,
+    "ships": -50.0,
+    "corner": -49.7
+   },
+   "regions_pooled_scored_db": -50.9,
+   "amp_p99_db": 0.07,
+   "phase_p99_deg": 0.3,
+   "grade": 1
+  },
+  "sub6": {
+   "err_db": -46.38,
+   "err_complex_gain_db": -46.39,
+   "rings": [
+    -46.3,
+    -46.0,
+    -46.4,
+    -46.5
+   ],
+   "regions": {
+    "locks": -42.3,
+    "port": -47.1,
+    "ships": -46.3,
+    "corner": -46.6
+   },
+   "regions_pooled_scored_db": -46.71,
+   "amp_p99_db": 0.11,
+   "phase_p99_deg": 0.46,
+   "grade": 2
+  }
+ },
+ "diagnosis": {
+  "released": {
+   "inner_ring_real_gain": -44.69,
+   "inner_ring_complex_gain": -44.27,
+   "inner_ring_own_complex_gain": -44.82
+  },
+  "changes": {
+   "released (6-tap read, 2x, PASS 0.65)": -44.69,
+   "8-tap read, 2x": -48.15,
+   "6-tap read, 4x": -46.59,
+   "8-tap read, 4x": -49.52,
+   "stage kernels at PASS 0.45": -44.69
+  },
+  "kernel_prediction_uniform_offsets": {
+   "stage kaiser16 PASS 0.65 (flat)": -85.99695287945008,
+   "stage kaiser16 PASS 0.5 (flat)": -87.98117298701372,
+   "stage kaiser16 PASS 0.45 (flat)": -88.64993871900543,
+   "stage kaiser16 PASS 0.4 (flat)": -88.91788789840832,
+   "final lanczos6 ov 2: azimuth, range, sum": [
+    -47.705550756898994,
+    -47.968849887045295,
+    -44.824905295741495
+   ],
+   "final lanczos8 ov 2: azimuth, range, sum": [
+    -51.947663173668666,
+    -52.13563284096458,
+    -49.03033117618882
+   ],
+   "final lanczos6 ov 4: azimuth, range, sum": [
+    -51.74654089456691,
+    -51.88706597066081,
+    -48.80593512787059
+   ],
+   "final lanczos8 ov 4: azimuth, range, sum": [
+    -55.59640445986005,
+    -55.69820684252474,
+    -52.636707409394646
+   ]
+  }
+ },
+ "budget": {
+  "error_budget": {
+   "1": {
+    "predicted_rings": [
+     -44.6,
+     -40.9,
+     -37.0,
+     -32.1
+    ],
+    "read_rings": [
+     -45.1,
+     -44.6,
+     -44.6,
+     -44.9
+    ],
+    "defocus_rings": [
+     -54.4,
+     -43.2,
+     -37.8,
+     -32.3
+    ],
+    "predicted_whole_db": -34.28,
+    "measured_rings": [
+     -44.7,
+     -40.3,
+     -36.4,
+     -31.5
+    ],
+    "inner_block_corr": 0.953
+   },
+   "2": {
+    "predicted_rings": [
+     -40.6,
+     -41.8,
+     -44.4,
+     -42.3
+    ],
+    "read_rings": [
+     -44.5,
+     -45.0,
+     -45.9,
+     -45.1
+    ],
+    "defocus_rings": [
+     -42.8,
+     -44.5,
+     -49.8,
+     -45.7
+    ],
+    "predicted_whole_db": -42.85,
+    "measured_rings": [
+     -40.1,
+     -41.3,
+     -44.2,
+     -42.1
+    ],
+    "inner_block_corr": null
+   },
+   "3": {
+    "predicted_rings": [
+     -44.6,
+     -43.6,
+     -44.6,
+     -43.4
+    ],
+    "read_rings": [
+     -45.1,
+     -44.7,
+     -45.4,
+     -44.6
+    ],
+    "defocus_rings": [
+     -54.4,
+     -50.2,
+     -52.3,
+     -49.7
+    ],
+    "predicted_whole_db": -43.89,
+    "measured_rings": [
+     -44.8,
+     -43.4,
+     -44.4,
+     -43.3
+    ],
+    "inner_block_corr": null
+   },
+   "4": {
+    "predicted_rings": [
+     -44.9,
+     -44.9,
+     -44.8,
+     -46.3
+    ],
+    "read_rings": [
+     -45.2,
+     -45.2,
+     -45.2,
+     -46.6
+    ],
+    "defocus_rings": [
+     -56.7,
+     -55.6,
+     -55.2,
+     -58.3
+    ],
+    "predicted_whole_db": -45.45,
+    "measured_rings": [
+     -44.9,
+     -44.5,
+     -44.7,
+     -46.1
+    ],
+    "inner_block_corr": null
+   },
+   "6": {
+    "predicted_rings": [
+     -47.1,
+     -46.0,
+     -46.0,
+     -46.3
+    ],
+    "read_rings": [
+     -47.2,
+     -46.1,
+     -46.1,
+     -46.4
+    ],
+    "defocus_rings": [
+     -65.0,
+     -63.3,
+     -63.6,
+     -62.2
+    ],
+    "predicted_whole_db": -46.17,
+    "measured_rings": [
+     -46.6,
+     -45.6,
+     -45.7,
+     -45.8
+    ],
+    "inner_block_corr": null
+   },
+   "8": {
+    "predicted_rings": [
+     -47.6,
+     -48.1,
+     -46.8,
+     -46.1
+    ],
+    "read_rings": [
+     -47.6,
+     -48.1,
+     -46.9,
+     -46.1
+    ],
+    "defocus_rings": [
+     -68.8,
+     -69.6,
+     -67.3,
+     -67.4
+    ],
+    "predicted_whole_db": -46.62,
+    "measured_rings": [
+     -47.0,
+     -47.4,
+     -46.2,
+     -45.2
+    ],
+    "inner_block_corr": null
+   }
+  },
+  "error_budget_l8_ov4": {
+   "1": {
+    "predicted_rings": [
+     -50.0,
+     -42.8,
+     -37.6,
+     -32.3
+    ],
+    "read_rings": [
+     -52.0,
+     -53.2,
+     -53.1,
+     -52.5
+    ],
+    "defocus_rings": [
+     -54.4,
+     -43.2,
+     -37.8,
+     -32.3
+    ],
+    "predicted_whole_db": -34.62,
+    "measured_rings": [
+     -49.5,
+     -42.0,
+     -37.0,
+     -31.6
+    ],
+    "inner_block_corr": 0.972
+   },
+   "2": {
+    "predicted_rings": [
+     -42.4,
+     -43.9,
+     -48.0,
+     -45.0
+    ],
+    "read_rings": [
+     -52.9,
+     -52.3,
+     -52.7,
+     -53.3
+    ],
+    "defocus_rings": [
+     -42.8,
+     -44.5,
+     -49.8,
+     -45.7
+    ],
+    "predicted_whole_db": -45.59,
+    "measured_rings": [
+     -41.9,
+     -43.1,
+     -47.6,
+     -44.4
+    ],
+    "inner_block_corr": 0.994
+   },
+   "3": {
+    "predicted_rings": [
+     -50.0,
+     -48.1,
+     -49.7,
+     -48.2
+    ],
+    "read_rings": [
+     -52.0,
+     -52.2,
+     -53.2,
+     -53.6
+    ],
+    "defocus_rings": [
+     -54.4,
+     -50.2,
+     -52.3,
+     -49.7
+    ],
+    "predicted_whole_db": -48.75,
+    "measured_rings": [
+     -49.6,
+     -47.4,
+     -49.3,
+     -47.5
+    ],
+    "inner_block_corr": 0.958
+   },
+   "4": {
+    "predicted_rings": [
+     -51.3,
+     -50.9,
+     -50.6,
+     -52.5
+    ],
+    "read_rings": [
+     -52.8,
+     -52.7,
+     -52.4,
+     -53.8
+    ],
+    "defocus_rings": [
+     -56.7,
+     -55.6,
+     -55.2,
+     -58.3
+    ],
+    "predicted_whole_db": -51.43,
+    "measured_rings": [
+     -50.9,
+     -50.2,
+     -49.7,
+     -51.7
+    ],
+    "inner_block_corr": 0.953
+   },
+   "6": {
+    "predicted_rings": [
+     -53.7,
+     -53.1,
+     -52.8,
+     -51.8
+    ],
+    "read_rings": [
+     -54.0,
+     -53.5,
+     -53.2,
+     -52.2
+    ],
+    "defocus_rings": [
+     -65.0,
+     -63.3,
+     -63.6,
+     -62.2
+    ],
+    "predicted_whole_db": -52.35,
+    "measured_rings": [
+     -52.4,
+     -51.9,
+     -51.6,
+     -50.3
+    ],
+    "inner_block_corr": 0.88
+   }
+  }
+ },
+ "timing_local_gpu": {
+  "timing_local_gpu": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+   "date": "2026-12-16T11:12:51Z",
+   "configs": {
+    "released": {
+     "run_s": 0.237,
+     "first_s": 0.92,
+     "over_released": 1.0,
+     "over_ffbp32": 0.32
+    },
+    "sub2": {
+     "run_s": 0.866,
+     "first_s": 0.91,
+     "over_released": 3.65,
+     "over_ffbp32": 1.17
+    },
+    "sub3": {
+     "run_s": 0.95,
+     "first_s": 0.89,
+     "over_released": 4.0,
+     "over_ffbp32": 1.29
+    },
+    "sub4": {
+     "run_s": 1.16,
+     "first_s": 1.03,
+     "over_released": 4.89,
+     "over_ffbp32": 1.57
+    },
+    "sub6": {
+     "run_s": 1.484,
+     "first_s": 1.41,
+     "over_released": 6.25,
+     "over_ffbp32": 2.01
+    },
+    "sub1_l8ov4": {
+     "run_s": 0.892,
+     "first_s": 1.56,
+     "over_released": 3.76,
+     "over_ffbp32": 1.21
+    },
+    "sub3_l8ov4": {
+     "run_s": 1.356,
+     "first_s": 1.02,
+     "over_released": 5.71,
+     "over_ffbp32": 1.84
+    },
+    "sub4_l8ov4": {
+     "run_s": 1.303,
+     "first_s": 1.57,
+     "over_released": 5.49,
+     "over_ffbp32": 1.77
+    },
+    "ffbp32": {
+     "run_s": 0.738,
+     "first_s": 1.75,
+     "over_released": 3.11,
+     "over_ffbp32": 1.0
+    }
+   }
+  },
+  "timing_local_gpu_clean": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+   "date": "2026-12-16T12:18:25Z",
+   "configs": {
+    "released": {
+     "run_s": 0.349,
+     "first_s": 1.33,
+     "over_released": 1.0,
+     "over_ffbp32": 0.46
+    },
+    "sub2": {
+     "run_s": 0.395,
+     "first_s": 0.57,
+     "over_released": 1.13,
+     "over_ffbp32": 0.52
+    },
+    "sub3": {
+     "run_s": 0.522,
+     "first_s": 0.55,
+     "over_released": 1.49,
+     "over_ffbp32": 0.69
+    },
+    "sub4": {
+     "run_s": 0.712,
+     "first_s": 0.76,
+     "over_released": 2.04,
+     "over_ffbp32": 0.94
+    },
+    "sub6": {
+     "run_s": 1.187,
+     "first_s": 1.21,
+     "over_released": 3.4,
+     "over_ffbp32": 1.56
+    },
+    "sub8": {
+     "run_s": 1.879,
+     "first_s": 1.9,
+     "over_released": 5.38,
+     "over_ffbp32": 2.47
+    },
+    "sub1_l8ov4": {
+     "run_s": 0.412,
+     "first_s": 0.46,
+     "over_released": 1.18,
+     "over_ffbp32": 0.54
+    },
+    "sub2_l8ov4": {
+     "run_s": 0.461,
+     "first_s": 0.46,
+     "over_released": 1.32,
+     "over_ffbp32": 0.61
+    },
+    "sub3_l8ov4": {
+     "run_s": 0.599,
+     "first_s": 0.6,
+     "over_released": 1.71,
+     "over_ffbp32": 0.79
+    },
+    "sub4_l8ov4": {
+     "run_s": 0.833,
+     "first_s": 0.94,
+     "over_released": 2.39,
+     "over_ffbp32": 1.1
+    },
+    "sub6_l8ov4": {
+     "run_s": 1.29,
+     "first_s": 1.29,
+     "over_released": 3.69,
+     "over_ffbp32": 1.7
+    },
+    "ffbp32": {
+     "run_s": 0.76,
+     "first_s": 1.84,
+     "over_released": 2.17,
+     "over_ffbp32": 1.0
+    }
+   }
+  }
+ },
+ "_method": "Subimage polar format (the subimage idea of Doerry, SAND2007-0046, Sec. 3.8, in its re-formation form): the Panama grid split into K x K tiles, each widened by 64 pixels (clipped at the scene edge) and formed by FastSAR 0.4.1 polar format (fastsar.quick._pfa, the function form_image(algorithm=pfa) calls) about its own center: history re-referenced to the tile center by the phase= argument, antenna positions relative to it, the whole picture scale; kept centers mosaicked. K = 1 reproduces the release image bit for bit; one tile matches the public form_image(..., ref=) path to -128 dB. Scored as the paper scores polar format (real energy gain over the whole image; one complex gain per region). Longer-read variants (8-tap Lanczos, transforms padded 4x) set quick.LANCZOS and _geometry ov at run time; FastSAR files unchanged.",
+ "_caveats": [
+  "The longer final read is not in FastSAR 0.4.1 (runtime override); with the released read the best grade is 2.",
+  "Host times include a history copy and a phase pass per tile; only GPU times indicate cost; the L4 times are in ../cloud/l4leg2.",
+  "Local GPU (RTX PRO 6000) was shared with other jobs; its times are indicative. timing_local_gpu.json (first run) timed an extra host copy of each subimage mosaic and is superseded by timing_local_gpu_clean.json for times (its scores stand).",
+  "The lock region (weakest, 1% of the port energy) varies by several dB with the tile layout; pooled and whole-image errors are stable.",
+  "Panama only."
+ ]
+}

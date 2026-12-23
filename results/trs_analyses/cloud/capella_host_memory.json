@@ -1,0 +1,403 @@
+{
+ "_meta": {
+  "date": "2026-12-16",
+  "script": "values are the /usr/bin/time -v \"Maximum resident set size\" lines of the job logs",
+  "g2_memory_gib": {
+   "g2-standard-4": 16,
+   "g2-standard-8": 32,
+   "g2-standard-12": 48,
+   "g2-standard-16": 64,
+   "g2-standard-32": 128
+  },
+  "history_sm2025": {
+   "pulses": 237720,
+   "samples": 10368,
+   "bytes_complex64": 19717447680,
+   "gib": 18.36
+  },
+  "mosaic_sm2025": {
+   "nx": 136197,
+   "ny": 8313,
+   "bytes_complex64": 9057645288,
+   "gib": 8.44
+  },
+  "verdict": "0.4.1 peak 51.2 GiB on 12-, 26- and 32-vCPU hosts alike: g2-standard-16 (64 GiB) holds it, g2-standard-12 (48 GiB) and g2-standard-8 (32 GiB) do not"
+ },
+ "records_v041": {
+  "sp2024": {
+   "L4 g2-standard-32": {
+    "tag": "gsp2024v041",
+    "log": "results/release_0_4_1/comparison/modes/all/gsp2024v041/strip_gpu.log",
+    "host_vcpus": 32,
+    "peak": [
+     {
+      "stage": "fastsar cuda",
+      "kib": 15243384,
+      "gib": 14.54
+     }
+    ]
+   },
+   "A100 a2-ultragpu-1g": {
+    "tag": "asp2024v041",
+    "log": "results/release_0_4_1/comparison/modes/all/asp2024v041/strip_gpu.log",
+    "host_vcpus": 12,
+    "peak": [
+     {
+      "stage": "fastsar cuda",
+      "kib": 15246292,
+      "gib": 14.54
+     }
+    ]
+   },
+   "H100 a3-highgpu-1g": {
+    "tag": "hsp2024v041",
+    "log": "results/release_0_4_1/comparison/modes/all/hsp2024v041/strip_gpu.log",
+    "host_vcpus": 26,
+    "peak": [
+     {
+      "stage": "fastsar cuda",
+      "kib": 15244528,
+      "gib": 14.54
+     }
+    ]
+   },
+   "CPU c4d-highmem-16": {
+    "tag": "csp2024v041",
+    "log": "results/release_0_4_1/comparison/modes/all/csp2024v041/strip_cpu.log",
+    "host_vcpus": 16,
+    "peak": [
+     {
+      "stage": "fastsar cpu",
+      "kib": 29539544,
+      "gib": 28.17
+     }
+    ]
+   },
+   "v6e-1": {
+    "tag": "sp2024v041",
+    "log": "results/release_0_4_1/comparison/modes/all/sp2024v041/strip_tpu.log",
+    "host_vcpus": 44,
+    "peak": [
+     {
+      "stage": "fastsar tpu",
+      "kib": 28762280,
+      "gib": 27.43
+     }
+    ]
+   }
+  },
+  "sp2025": {
+   "L4 g2-standard-32": {
+    "tag": "gsp2025v041",
+    "log": "results/release_0_4_1/comparison/modes/all/gsp2025v041/strip_gpu.log",
+    "host_vcpus": 32,
+    "peak": [
+     {
+      "stage": "fastsar cuda",
+      "kib": 11787216,
+      "gib": 11.24
+     }
+    ]
+   },
+   "A100 a2-ultragpu-1g": {
+    "tag": "asp2025v041",
+    "log": "results/release_0_4_1/comparison/modes/all/asp2025v041/strip_gpu.log",
+    "host_vcpus": 12,
+    "peak": [
+     {
+      "stage": "fastsar cuda",
+      "kib": 11839868,
+      "gib": 11.29
+     }
+    ]
+   },
+   "H100 a3-highgpu-1g": {
+    "tag": "hsp2025v041",
+    "log": "results/release_0_4_1/comparison/modes/all/hsp2025v041/strip_gpu.log",
+    "host_vcpus": 26,
+    "peak": [
+     {
+      "stage": "fastsar cuda",
+      "kib": 11766836,
+      "gib": 11.22
+     }
+    ]
+   },
+   "CPU c4d-highmem-16": {
+    "tag": "csp2025v041",
+    "log": "results/release_0_4_1/comparison/modes/all/csp2025v041/strip_cpu.log",
+    "host_vcpus": 16,
+    "peak": [
+     {
+      "stage": "fastsar cpu",
+      "kib": 22802496,
+      "gib": 21.75
+     }
+    ]
+   },
+   "v6e-1": {
+    "tag": "sp2025v041",
+    "log": "results/release_0_4_1/comparison/modes/all/sp2025v041/strip_tpu.log",
+    "host_vcpus": 44,
+    "peak": [
+     {
+      "stage": "fastsar tpu",
+      "kib": 23970888,
+      "gib": 22.86
+     }
+    ]
+   }
+  },
+  "ss2022": {
+   "L4 g2-standard-32": {
+    "tag": "gss2022v041",
+    "log": "results/release_0_4_1/comparison/modes/all/gss2022v041/strip_gpu.log",
+    "host_vcpus": 32,
+    "peak": [
+     {
+      "stage": "fastsar cuda",
+      "kib": 8888044,
+      "gib": 8.48
+     }
+    ]
+   },
+   "A100 a2-ultragpu-1g": {
+    "tag": "ass2022v041",
+    "log": "results/release_0_4_1/comparison/modes/all/ass2022v041/strip_gpu.log",
+    "host_vcpus": 12,
+    "peak": [
+     {
+      "stage": "fastsar cuda",
+      "kib": 8338376,
+      "gib": 7.95
+     }
+    ]
+   },
+   "H100 a3-highgpu-1g": {
+    "tag": "hss2022v041",
+    "log": "results/release_0_4_1/comparison/modes/all/hss2022v041/strip_gpu.log",
+    "host_vcpus": 26,
+    "peak": [
+     {
+      "stage": "fastsar cuda",
+      "kib": 9088568,
+      "gib": 8.67
+     }
+    ]
+   },
+   "CPU c4d-highmem-16": {
+    "tag": "css2022v041",
+    "log": "results/release_0_4_1/comparison/modes/all/css2022v041/strip_cpu.log",
+    "host_vcpus": 16,
+    "peak": [
+     {
+      "stage": "fastsar cpu",
+      "kib": 13730060,
+      "gib": 13.09
+     }
+    ]
+   },
+   "v6e-1": {
+    "tag": "ss2022v041",
+    "log": "results/release_0_4_1/comparison/modes/all/ss2022v041/strip_tpu.log",
+    "host_vcpus": 44,
+    "peak": [
+     {
+      "stage": "fastsar tpu",
+      "kib": 29407476,
+      "gib": 28.05
+     }
+    ]
+   }
+  },
+  "sm2021": {
+   "L4 g2-standard-32": {
+    "tag": "gsm2021v041",
+    "log": "results/release_0_4_1/comparison/modes/all/gsm2021v041/strip_gpu.log",
+    "host_vcpus": 32,
+    "peak": [
+     {
+      "stage": "fastsar cuda",
+      "kib": 7897024,
+      "gib": 7.53
+     }
+    ]
+   },
+   "A100 a2-ultragpu-1g": {
+    "tag": "asm2021v041",
+    "log": "results/release_0_4_1/comparison/modes/all/asm2021v041/strip_gpu.log",
+    "host_vcpus": 12,
+    "peak": [
+     {
+      "stage": "fastsar cuda",
+      "kib": 6695032,
+      "gib": 6.38
+     }
+    ]
+   },
+   "H100 a3-highgpu-1g": {
+    "tag": "hsm2021v041",
+    "log": "results/release_0_4_1/comparison/modes/all/hsm2021v041/strip_gpu.log",
+    "host_vcpus": 26,
+    "peak": [
+     {
+      "stage": "fastsar cuda",
+      "kib": 7551268,
+      "gib": 7.2
+     }
+    ]
+   },
+   "CPU c4d-highmem-16": {
+    "tag": "csm2021v041",
+    "log": "results/release_0_4_1/comparison/modes/all/csm2021v041/strip_cpu.log",
+    "host_vcpus": 16,
+    "peak": [
+     {
+      "stage": "fastsar cpu",
+      "kib": 7048040,
+      "gib": 6.72
+     }
+    ]
+   },
+   "v6e-1": {
+    "tag": "sm2021v041",
+    "log": "results/release_0_4_1/comparison/modes/all/sm2021v041/strip_tpu.log",
+    "host_vcpus": 44,
+    "peak": [
+     {
+      "stage": "fastsar tpu",
+      "kib": 13055764,
+      "gib": 12.45
+     }
+    ]
+   }
+  },
+  "sm2025": {
+   "L4 g2-standard-32": {
+    "tag": "gsm2025v041",
+    "log": "results/release_0_4_1/comparison/modes/all/gsm2025v041/strip_gpu.log",
+    "host_vcpus": 32,
+    "peak": [
+     {
+      "stage": "fastsar cuda",
+      "kib": 53672580,
+      "gib": 51.19
+     }
+    ]
+   },
+   "A100 a2-ultragpu-1g": {
+    "tag": "asm2025v041",
+    "log": "results/release_0_4_1/comparison/modes/all/asm2025v041/strip_gpu.log",
+    "host_vcpus": 12,
+    "peak": [
+     {
+      "stage": "fastsar cuda",
+      "kib": 53651268,
+      "gib": 51.17
+     }
+    ]
+   },
+   "H100 a3-highgpu-1g": {
+    "tag": "hsm2025v041",
+    "log": "results/release_0_4_1/comparison/modes/all/hsm2025v041/strip_gpu.log",
+    "host_vcpus": 26,
+    "peak": [
+     {
+      "stage": "fastsar cuda",
+      "kib": 53734608,
+      "gib": 51.25
+     }
+    ]
+   },
+   "CPU c4d-highmem-16": {
+    "tag": "csm2025v041",
+    "log": "results/release_0_4_1/comparison/modes/all/csm2025v041/strip_cpu.log",
+    "host_vcpus": 16,
+    "peak": [
+     {
+      "stage": "fastsar cpu",
+      "kib": 54568256,
+      "gib": 52.04
+     }
+    ]
+   },
+   "v6e-1": {
+    "tag": "sm2025v041",
+    "log": "results/release_0_4_1/comparison/modes/all/sm2025v041/strip_tpu.log",
+    "host_vcpus": 44,
+    "peak": [
+     {
+      "stage": "fastsar tpu",
+      "kib": 63651536,
+      "gib": 60.7
+     }
+    ]
+   }
+  }
+ },
+ "first_runs_2026_10_07": {
+  "sm2021": {
+   "log": "~/projects/sar-accel-study/results/comparison/modes/all/sm2021/strip_gpu.log",
+   "host_vcpus": 8,
+   "fastsar": "FastSAR 0decd5a2b671b4f54034d31cd8827717bc61088d 2026-10-07 03:18:47 +0000",
+   "peak": [
+    {
+     "stage": "fastsar cuda",
+     "kib": 12357712,
+     "gib": 11.79
+    }
+   ]
+  },
+  "sm2025": {
+   "log": "~/projects/sar-accel-study/results/comparison/modes/all/sm2025/strip_gpu.log",
+   "host_vcpus": 32,
+   "fastsar": "FastSAR 0decd5a2b671b4f54034d31cd8827717bc61088d 2026-10-07 03:18:47 +0000",
+   "peak": [
+    {
+     "stage": "fastsar cuda",
+     "kib": 86916560,
+     "gib": 82.89
+    },
+    {
+     "stage": "isce3 cuda",
+     "kib": 126165380,
+     "gib": 120.32
+    }
+   ]
+  },
+  "sp2024": {
+   "log": "~/projects/sar-accel-study/results/comparison/modes/all/sp2024/strip_gpu.log",
+   "host_vcpus": 32,
+   "fastsar": "FastSAR 0decd5a2b671b4f54034d31cd8827717bc61088d 2026-10-07 03:18:47 +0000",
+   "peak": [
+    {
+     "stage": "fastsar cuda",
+     "kib": 66343196,
+     "gib": 63.27
+    },
+    {
+     "stage": "isce3 cuda",
+     "kib": 61631344,
+     "gib": 58.78
+    }
+   ]
+  },
+  "sp2025": {
+   "log": "~/projects/sar-accel-study/results/comparison/modes/all/sp2025/strip_gpu.log",
+   "host_vcpus": 32,
+   "fastsar": "FastSAR 0decd5a2b671b4f54034d31cd8827717bc61088d 2026-10-07 03:18:47 +0000",
+   "peak": [
+    {
+     "stage": "fastsar cuda",
+     "kib": 52603440,
+     "gib": 50.17
+    },
+    {
+     "stage": "isce3 cuda",
+     "kib": 46844900,
+     "gib": 44.67
+    }
+   ]
+  }
+ }
+}

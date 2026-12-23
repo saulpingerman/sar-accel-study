@@ -1,0 +1,119 @@
+{
+ "meta": {
+  "fastsar_version": "0.4.1",
+  "fastsar_src": "~/projects/FastSAR-v041",
+  "host": "workstation",
+  "date_utc": "2026-12-16T11:06:17Z",
+  "reference": "data_local/bp_numba_fp64.npy (float64 exact backprojection, 16x linear)",
+  "data": "data_local/panama.npz",
+  "config": {
+   "K": 1,
+   "margin": 64,
+   "clip": true,
+   "backend": "cpu",
+   "method": "subimage polar format: fastsar.quick._pfa per tile about its center, phase= re-reference, full-picture scale",
+   "overrides": {
+    "LANCZOS": 8
+   }
+  },
+  "device": "cpu (local, 16 threads), shared machine: times indicative only"
+ },
+ "seconds_total": 3.9754383927211165,
+ "tiles": [
+  {
+   "kept": [
+    0,
+    12207,
+    0,
+    8808
+   ],
+   "formed": [
+    0,
+    12207,
+    0,
+    8808
+   ],
+   "shift_px": [
+    18.401378276812775,
+    12.034079494355261
+   ],
+   "raster": [
+    7403,
+    10308
+   ],
+   "fft": [
+    9216,
+    12500
+   ],
+   "seconds": {
+    "geometry": 0.0114,
+    "range": 0.7309,
+    "azimuth": 0.5051,
+    "range transform": 0.2982,
+    "azimuth transform": 1.0894,
+    "correction": 0.5902,
+    "layout": 0.1068
+   }
+  }
+ ],
+ "score": {
+  "gain_real": 0.09309258866094262,
+  "gain_complex": [
+   0.09307363494813806,
+   -9.785724430788903e-05
+  ],
+  "gain_complex_over_real_db": -0.0017638321117096705,
+  "gain_complex_phase_deg": -0.06024052924078999,
+  "err_db": -33.90190815725439,
+  "err_complex_gain_db": -33.91415255002987,
+  "rings": [
+   -48.14589348115864,
+   -41.57175415991364,
+   -36.88921400353755,
+   -31.61911665154613
+  ],
+  "rings_complex_gain": [
+   -47.47866548557779,
+   -41.36470549047517,
+   -36.872106132345124,
+   -31.646954822547485
+  ],
+  "rings_own_complex_gain": [
+   -48.27248816475041,
+   -41.64769819381891,
+   -36.88975536232947,
+   -31.66174436250975
+  ],
+  "amp_db": {
+   "p50": 0.04716459475457668,
+   "p99": 0.6445703941583631,
+   "p999": 1.134735020160722,
+   "max": 22.306127548217773
+  },
+  "phase_bright_half_deg": {
+   "p50": 0.40783238410949707,
+   "p99": 4.880444269180295,
+   "p999": 8.10373174476645,
+   "max": 93.4139175415039
+  },
+  "regions": {
+   "locks": -40.694670452905214,
+   "port": -41.66515927280738,
+   "ships": -45.288845122498536,
+   "corner": -23.961512955735238
+  },
+  "regions_pooled_scored_db": -42.72370276777451,
+  "phase_stat": {
+   "p99_deg": 4.339462983952739,
+   "max_deg": 8.310117321459602,
+   "amp_p99_db": 0.43333994517850266,
+   "p99_deg_complex_region_gain": 2.8215853370267276,
+   "n": 10488
+  },
+  "grade": 3,
+  "passes": {
+   "phase": false,
+   "amplitude": false
+  }
+ }
+}

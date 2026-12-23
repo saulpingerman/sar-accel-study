@@ -1,0 +1,213 @@
+{
+ "_meta": {
+  "label": "gpu-l4",
+  "name": "melbourne",
+  "nx": 10077,
+  "ny": 10273,
+  "spx": 0.4222983976754471,
+  "spy": 0.29831695208381587,
+  "e1": [
+   -0.9998985969874168,
+   0.009798205516476807,
+   0.010333968804502923
+  ],
+  "e2": [
+   1.709385152854255e-05,
+   0.7264928962154117,
+   -0.6871739746645994
+  ],
+  "pulses": 15948,
+  "samples": 14399,
+  "crop": "",
+  "fastsar": "c722f33d297c1c3009e31e771fc887a567d5a70e",
+  "fastsar_version": "0.1.6",
+  "host": "r013-gpu-l4",
+  "protocol": "host memory to host memory, warm; loop back to back (JAX/TPU: next history staged on a worker thread)"
+ },
+ "ffbp/fp32_cuda": {
+  "api": "ImageFormer(..., backend='cuda')",
+  "first_s": 4.998153067999965,
+  "run_s": 3.0021387689998846,
+  "runs": [
+   3.0021387689998846,
+   3.0080777099999523
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.278598801515533,
+   "ncpu": 4,
+   "gpu_util_mean": 94.58333333333333,
+   "gpu_watts_mean": 66.77333333333333,
+   "gpu_watts_max": 72.31
+  },
+  "stream": {
+   "images": 20,
+   "seconds": 61.89005839399988,
+   "s_per_image": 3.094502919699994,
+   "images_per_s": 0.32315367797324557,
+   "monitor": {
+    "cpu_util": 0.2776606295689215,
+    "ncpu": 4,
+    "gpu_util_mean": 96.74358974358974,
+    "gpu_watts_mean": 68.62196581196582,
+    "gpu_watts_max": 75.01
+   }
+  }
+ },
+ "ffbp/f16_cuda": {
+  "api": "ImageFormer(..., backend='cuda', precision='float16')",
+  "first_s": 4.181757219000019,
+  "run_s": 2.6021701720001147,
+  "runs": [
+   3.1559261810000407,
+   2.6021701720001147
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.27820853660526046,
+   "ncpu": 4,
+   "gpu_util_mean": 86.0909090909091,
+   "gpu_watts_mean": 62.29727272727273,
+   "gpu_watts_max": 71.96
+  },
+  "stream": {
+   "images": 23,
+   "seconds": 60.48034563100009,
+   "s_per_image": 2.6295802448260908,
+   "images_per_s": 0.38028883201704144,
+   "monitor": {
+    "cpu_util": 0.2820660597322732,
+    "ncpu": 4,
+    "gpu_util_mean": 96.7719298245614,
+    "gpu_watts_mean": 68.40526315789474,
+    "gpu_watts_max": 75.9
+   }
+  }
+ },
+ "pfa/fp32_taps_corr": {
+  "api": "form_image(..., algorithm='pfa')",
+  "first_s": 61.639052135000156,
+  "run_s": 3.132350177000035,
+  "runs": [
+   5.582857871999977,
+   3.132350177000035
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.22655685802266223,
+   "ncpu": 4,
+   "gpu_util_mean": 40.5625,
+   "gpu_watts_mean": 46.400625,
+   "gpu_watts_max": 70.03
+  },
+  "stream": {
+   "images": 20,
+   "seconds": 62.56708057899982,
+   "s_per_image": 3.128354028949991,
+   "images_per_s": 0.31965691566425514,
+   "monitor": {
+    "cpu_util": 0.21759929665759856,
+    "ncpu": 4,
+    "gpu_util_mean": 61.02970297029703,
+    "gpu_watts_mean": 54.49445544554455,
+    "gpu_watts_max": 72.68
+   }
+  }
+ },
+ "bp/cubic": {
+  "api": "ExactFormer(...)",
+  "first_s": 18.0461864360002,
+  "run_s": 17.197053276999895,
+  "runs": [
+   17.87892454200005,
+   17.197053276999895
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.2504390490728424,
+   "ncpu": 4,
+   "gpu_util_mean": 99.50746268656717,
+   "gpu_watts_mean": 70.93910447761193,
+   "gpu_watts_max": 74.25
+  },
+  "stream": {
+   "images": 4,
+   "seconds": 68.73426024200012,
+   "s_per_image": 17.18356506050003,
+   "images_per_s": 0.05819514149009197,
+   "monitor": {
+    "cpu_util": 0.25052267356456664,
+    "ncpu": 4,
+    "gpu_util_mean": 99.22307692307692,
+    "gpu_watts_mean": 71.68615384615384,
+    "gpu_watts_max": 77.8
+   }
+  }
+ },
+ "bp/linear": {
+  "api": "ExactFormer(..., interp='linear')",
+  "first_s": 12.638164418000088,
+  "run_s": 12.213755590999881,
+  "runs": [
+   12.750137205000101,
+   12.213755590999881
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.2506413087971261,
+   "ncpu": 4,
+   "gpu_util_mean": 96.72916666666667,
+   "gpu_watts_mean": 70.376875,
+   "gpu_watts_max": 73.11
+  },
+  "stream": {
+   "images": 5,
+   "seconds": 60.690876328000286,
+   "s_per_image": 12.138175265600058,
+   "images_per_s": 0.08238470594785603,
+   "monitor": {
+    "cpu_util": 0.2504824624473328,
+    "ncpu": 4,
+    "gpu_util_mean": 99.12173913043478,
+    "gpu_watts_mean": 71.52808695652173,
+    "gpu_watts_max": 74.4
+   }
+  }
+ },
+ "bp/linear_ov16": {
+  "api": "ExactFormer(..., interp='linear', upsample=16)",
+  "first_s": 15.768645677000222,
+  "run_s": 15.479976440999963,
+  "runs": [
+   15.871292668000024,
+   15.479976440999963
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.2505320498509994,
+   "ncpu": 4,
+   "gpu_util_mean": 99.7,
+   "gpu_watts_mean": 70.41866666666668,
+   "gpu_watts_max": 72.86
+  },
+  "stream": {
+   "images": 4,
+   "seconds": 61.51741851099996,
+   "s_per_image": 15.37935462774999,
+   "images_per_s": 0.06502223430075757,
+   "monitor": {
+    "cpu_util": 0.250449040862434,
+    "ncpu": 4,
+    "gpu_util_mean": 99.13793103448276,
+    "gpu_watts_mean": 71.55801724137932,
+    "gpu_watts_max": 73.33
+   }
+  }
+ }
+}

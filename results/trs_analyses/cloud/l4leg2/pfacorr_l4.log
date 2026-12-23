@@ -1,0 +1,10 @@
+released: first 2.42 s, warm 1.259, 0.771 s -> 0.771 s, US$0.151 per 1000
+sub2: first 1.59 s, warm 1.253, 1.253 s -> 1.253 s, US$0.246 per 1000
+sub3: first 1.79 s, warm 1.765, 1.773 s -> 1.765 s, US$0.347 per 1000
+sub4: first 2.58 s, warm 2.409, 2.415 s -> 2.409 s, US$0.473 per 1000
+sub6: first 4.25 s, warm 4.231, 4.234 s -> 4.231 s, US$0.831 per 1000
+sub1_l8ov4: first 2.14 s, warm 1.359, 1.361 s -> 1.359 s, US$0.267 per 1000
+sub3_l8ov4: first 2.13 s, warm 2.111, 2.112 s -> 2.111 s, US$0.415 per 1000
+sub4_l8ov4: first 2.90 s, warm 2.883, 2.881 s -> 2.881 s, US$0.566 per 1000
+ffbp32: first 3.97 s, warm 2.946, 2.947 s -> 2.946 s, US$0.579 per 1000
+wrote pfacorr_l4.json

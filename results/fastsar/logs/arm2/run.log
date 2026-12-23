@@ -1,0 +1,11 @@
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+aarch64
+CPU(s):                                  16
+Model name:                              Neoverse-V2
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc
+tests exit 1
+nox > Command pytest --require io -x --durations=10 failed with exit code 1
+nox > Session tests-3.12 failed.
+factorized float32 C++: 20.33 s
+exact 1024^2 all pulses: 20.75 s
+DONE

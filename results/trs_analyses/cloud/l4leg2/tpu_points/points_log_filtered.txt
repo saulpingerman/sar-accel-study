@@ -1,0 +1,9 @@
+min separation in i, j (pixels): 199.14649089904424 199.38958271967476
+simulated (15186, 14399) in 32.7 s
+max relative deviation from the direct sum, per checked pulse: {0: 9.827496549207133e-11, 5062: 1.0508792691005318e-10, 7593: 1.0683276611481177e-10, 15185: 9.282060053803996e-11}
+wrote out/sim_S.npy out/points.json
+points identical
+ffbp_tpu3 saved {'api': "ImageFormer(..., backend='tpu')", 'seconds': 19.354004046, 'device': 'TPU_0(process=0,(0,0,0,0))', 'note': None}
+ffbp_tpu1 saved {'api': "ImageFormer(..., backend='tpu', precision='single-pass')", 'seconds': 11.821861257000023, 'device': 'TPU_0(process=0,(0,0,0,0))', 'note': None}
+[TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+15186 finufft thread-count warnings removed

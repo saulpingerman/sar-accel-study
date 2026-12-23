@@ -1,19 +1,19 @@
 {
- "fastsar": "rel-rc7-20261009 (4f14e4b)",
+ "fastsar": "98006bd76e2b9a7267cd8b94e7169d9e3969b732",
  "api": "ExactFormer(..., 512, 512, center=<region center>)",
  "regions": {
   "locks": {
-   "seconds": 4.136743973999998,
-   "error_db": -66.83870865517831
+   "seconds": 3.9804375439999973,
+   "error_db": -66.8385961519043
   },
   "port": {
-   "seconds": 4.104052355,
-   "error_db": -68.48608191320879
+   "seconds": 3.980620348000002,
+   "error_db": -68.48650284611777
   },
   "ships": {
-   "seconds": 4.132978527999995,
-   "error_db": -67.2307027941173
+   "seconds": 4.036015940000006,
+   "error_db": -67.2305764440402
   }
  },
- "full_image_estimate_s_from_lock": 1696.6996549490477
+ "full_image_estimate_s_from_lock": 1632.590039388073
 }

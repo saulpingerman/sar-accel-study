@@ -1,0 +1,165 @@
+{
+ "tpu-v6e/ffbp_fp32_high_pallas2_direct": {
+  "pooled_top1pct_phase_p99_deg": 0.06,
+  "phase_p99_deg": 0.04,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.015,
+  "amp_max_db": 0.05,
+  "n": 10488
+ },
+ "tpu-v6e/ffbp_fp32_fast_pallas2_direct": {
+  "pooled_top1pct_phase_p99_deg": 0.18,
+  "phase_p99_deg": 0.22,
+  "phase_max_deg": 0.5,
+  "amp_p99_db": 0.035,
+  "amp_max_db": 0.07,
+  "n": 10488
+ },
+ "tpu-v5e/ffbp_fp32_high_pallas2_direct": {
+  "pooled_top1pct_phase_p99_deg": 0.06,
+  "phase_p99_deg": 0.04,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.015,
+  "amp_max_db": 0.05,
+  "n": 10488
+ },
+ "tpu-v5e/ffbp_fp32_fast_pallas2_direct": {
+  "pooled_top1pct_phase_p99_deg": 0.18,
+  "phase_p99_deg": 0.22,
+  "phase_max_deg": 0.5,
+  "amp_p99_db": 0.035,
+  "amp_max_db": 0.07,
+  "n": 10488
+ },
+ "cpu-c4d16/ffbp_fp32": {
+  "pooled_top1pct_phase_p99_deg": 0.06,
+  "phase_p99_deg": 0.04,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.015,
+  "amp_max_db": 0.05,
+  "n": 10488
+ },
+ "cpu-c4d16/ffbp_fp32_cpp": {
+  "pooled_top1pct_phase_p99_deg": 0.06,
+  "phase_p99_deg": 0.04,
+  "phase_max_deg": 0.2,
+  "amp_p99_db": 0.015,
+  "amp_max_db": 0.05,
+  "n": 10488
+ },
+ "_source": "FastSAR 0.4.1 release images (tag v0.4.1, f7d7e68; bit for bit 0.4.0's) of the TPU v6e and v5e (three-pass and single-pass bfloat16) and of the CPU (JAX program, C++ kernels), the images 0.4.0 changed; crops of oss/v041_crops.py, statistics of oss/bright_scatterer_errors.py; every other entry of results/quality/bright_scatterers.json and results/release_0_3_1/quality/bright_scatterers_pfa.json stands (their images are unchanged)",
+ "_checks": {
+  "tpu-v6e/ffbp_fp32_high_pallas2_direct": {
+   "err_db": [
+    -59.8921,
+    -59.8921
+   ],
+   "err_fit_db": [
+    -59.8921,
+    -59.8921
+   ],
+   "gain_db": [
+    0.0,
+    0.0
+   ],
+   "max_diff_db": [
+    -64.9336,
+    -64.9336
+   ]
+  },
+  "tpu-v6e/ffbp_fp32_fast_pallas2_direct": {
+   "err_db": [
+    -46.304,
+    -46.304
+   ],
+   "err_fit_db": [
+    -46.3041,
+    -46.3041
+   ],
+   "gain_db": [
+    0.0001,
+    0.0001
+   ],
+   "max_diff_db": [
+    -65.2739,
+    -65.2739
+   ]
+  },
+  "tpu-v5e/ffbp_fp32_high_pallas2_direct": {
+   "err_db": [
+    -59.9022,
+    -59.9022
+   ],
+   "err_fit_db": [
+    -59.9022,
+    -59.9022
+   ],
+   "gain_db": [
+    0.0,
+    0.0
+   ],
+   "max_diff_db": [
+    -64.9238,
+    -64.9238
+   ]
+  },
+  "tpu-v5e/ffbp_fp32_fast_pallas2_direct": {
+   "err_db": [
+    -46.3046,
+    -46.3046
+   ],
+   "err_fit_db": [
+    -46.3046,
+    -46.3046
+   ],
+   "gain_db": [
+    0.0001,
+    0.0001
+   ],
+   "max_diff_db": [
+    -65.2633,
+    -65.2633
+   ]
+  },
+  "cpu-c4d16/ffbp_fp32": {
+   "err_db": [
+    -59.9357,
+    -59.9357
+   ],
+   "err_fit_db": [
+    -59.9357,
+    -59.9357
+   ],
+   "gain_db": [
+    0.0,
+    0.0
+   ],
+   "max_diff_db": [
+    -64.9414,
+    -64.9414
+   ]
+  },
+  "cpu-c4d16/ffbp_fp32_cpp": {
+   "err_db": [
+    -59.9896,
+    -59.9896
+   ],
+   "err_fit_db": [
+    -59.9897,
+    -59.9897
+   ],
+   "gain_db": [
+    -0.0,
+    -0.0
+   ],
+   "max_diff_db": [
+    -64.9646,
+    -64.9646
+   ]
+  },
+  "_release_crops": {
+   "image": 9.802246125900638e-09,
+   "coh": 5.960464477539063e-08
+  }
+ }
+}

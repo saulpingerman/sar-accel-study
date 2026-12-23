@@ -1,0 +1,28 @@
+{
+ "meta": {
+  "fastsar_version": "0.4.1",
+  "fastsar_src": "~/projects/FastSAR-v041",
+  "host": "workstation",
+  "date_utc": "2026-12-16T10:58:37Z",
+  "reference": "data_local/bp_numba_fp64.npy (float64 exact backprojection, 16x linear)",
+  "data": "data_local/panama.npz",
+  "config": {
+   "K": 4,
+   "margin": 64,
+   "tile_formed": [
+    0,
+    3116,
+    6542,
+    8808
+   ],
+   "center_m": [
+    1536.0697769562291,
+    1586.3449444439152,
+    5.633513283094771
+   ]
+  }
+ },
+ "gain_abs": 3.0087693085410923,
+ "gain_phase_deg": 2.1988478281607414e-08,
+ "rel_diff_db": -127.91118505688493
+}

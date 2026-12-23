@@ -1,0 +1,3400 @@
+{
+ "_meta": {
+  "script": "time_subimage_pfa_l4.py",
+  "fastsar_version": "0.4.1",
+  "fastsar_commit": "f7d7e681d04caec9f9bc2aef0bea97537617dbb8",
+  "host": "workstation",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "date_utc": "2026-12-16T12:18:25Z",
+  "data": "~/projects/sar-accel-study/data_local/panama.npz",
+  "pulses": 15186,
+  "samples": 14399,
+  "nx": 12207,
+  "ny": 8808,
+  "margin": 64,
+  "price_usd_per_hour": 0.707,
+  "protocol": "host memory to host memory, warm; first call, then the shorter of two warm calls",
+  "cupy_limit": "20%",
+  "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 595.71.05, 3090 MHz, 97887 MiB"
+ },
+ "configs": {
+  "released": {
+   "first_s": 1.3275764947757125,
+   "runs": [
+    0.963476943783462,
+    0.34940896555781364
+   ],
+   "run_s": 0.34940896555781364,
+   "usd_per_1000": 0.06862003851371506,
+   "gpu_memory_after": {
+    "pool_used_gb": 8.2944e-05,
+    "pool_total_gb": 12.058009088,
+    "device_free_gb": 89.277005824,
+    "device_total_gb": 101.970345984
+   },
+   "image_energy": 59056979968.0,
+   "time_over_released": 1.0,
+   "time_over_ffbp32": 0.4598895487249203
+  },
+  "sub2": {
+   "first_s": 0.5670719910413027,
+   "runs": [
+    0.395361284725368,
+    0.4190625846385956
+   ],
+   "run_s": 0.395361284725368,
+   "usd_per_1000": 0.07764456341689865,
+   "gpu_memory_after": {
+    "pool_used_gb": 8.2944e-05,
+    "pool_total_gb": 12.058009088,
+    "device_free_gb": 89.274908672,
+    "device_total_gb": 101.970345984
+   },
+   "image_energy": 59082625024.0,
+   "detailed_call_s": 0.4008232466876507,
+   "detail": {
+    "upload": 0.20338321942836046,
+    "tiles": [
+     {
+      "kept": [
+       0,
+       6104,
+       0,
+       4404
+      ],
+      "formed": [
+       0,
+       6168,
+       0,
+       4468
+      ],
+      "seconds": 0.04776778817176819,
+      "stages": {
+       "geometry": 0.0112,
+       "kernels": 0.0017,
+       "range": 0.0137,
+       "azimuth": 0.006,
+       "range transform": 0.0023,
+       "correction": 0.0109,
+       "layout": 0.0002
+      }
+     },
+     {
+      "kept": [
+       0,
+       6104,
+       4404,
+       8808
+      ],
+      "formed": [
+       0,
+       6168,
+       4340,
+       8808
+      ],
+      "seconds": 0.04449320584535599,
+      "stages": {
+       "geometry": 0.0079,
+       "kernels": 0.0018,
+       "range": 0.0136,
+       "azimuth": 0.0058,
+       "range transform": 0.0023,
+       "correction": 0.011,
+       "layout": 0.0002
+      }
+     },
+     {
+      "kept": [
+       6104,
+       12207,
+       0,
+       4404
+      ],
+      "formed": [
+       6040,
+       12207,
+       0,
+       4468
+      ],
+      "seconds": 0.04387230146676302,
+      "stages": {
+       "geometry": 0.0077,
+       "kernels": 0.0016,
+       "range": 0.0136,
+       "azimuth": 0.0059,
+       "range transform": 0.0023,
+       "correction": 0.0109,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       12207,
+       4404,
+       8808
+      ],
+      "formed": [
+       6040,
+       12207,
+       4340,
+       8808
+      ],
+      "seconds": 0.045139212161302567,
+      "stages": {
+       "geometry": 0.0085,
+       "kernels": 0.0019,
+       "range": 0.0136,
+       "azimuth": 0.0058,
+       "range transform": 0.0024,
+       "correction": 0.011,
+       "layout": 0.0001
+      }
+     }
+    ],
+    "download": 0.015402487479150295
+   },
+   "tiles": 4,
+   "time_over_released": 1.1315144249209341,
+   "time_over_ffbp32": 0.5203716582526262
+  },
+  "sub3": {
+   "first_s": 0.5490266690030694,
+   "runs": [
+    0.5559916403144598,
+    0.5219114925712347
+   ],
+   "run_s": 0.5219114925712347,
+   "usd_per_1000": 0.10249761812440637,
+   "gpu_memory_after": {
+    "pool_used_gb": 8.2944e-05,
+    "pool_total_gb": 13.6288,
+    "device_free_gb": 87.702044672,
+    "device_total_gb": 101.970345984
+   },
+   "image_energy": 59046060032.0,
+   "detailed_call_s": 0.5680284257978201,
+   "detail": {
+    "upload": 0.2246886482462287,
+    "tiles": [
+     {
+      "kept": [
+       0,
+       4069,
+       0,
+       2936
+      ],
+      "formed": [
+       0,
+       4133,
+       0,
+       3000
+      ],
+      "seconds": 0.03990701027214527,
+      "stages": {
+       "geometry": 0.013,
+       "kernels": 0.0019,
+       "range": 0.0122,
+       "azimuth": 0.0032,
+       "range transform": 0.0024,
+       "correction": 0.0054,
+       "layout": 0.0002
+      }
+     },
+     {
+      "kept": [
+       0,
+       4069,
+       2936,
+       5872
+      ],
+      "formed": [
+       0,
+       4133,
+       2872,
+       5936
+      ],
+      "seconds": 0.03565376345068216,
+      "stages": {
+       "geometry": 0.0089,
+       "kernels": 0.0018,
+       "range": 0.0122,
+       "azimuth": 0.0032,
+       "range transform": 0.0024,
+       "correction": 0.0054,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       4069,
+       5872,
+       8808
+      ],
+      "formed": [
+       0,
+       4133,
+       5808,
+       8808
+      ],
+      "seconds": 0.03680213913321495,
+      "stages": {
+       "geometry": 0.0099,
+       "kernels": 0.0021,
+       "range": 0.0122,
+       "azimuth": 0.0031,
+       "range transform": 0.0024,
+       "correction": 0.0054,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4069,
+       8138,
+       0,
+       2936
+      ],
+      "formed": [
+       4005,
+       8202,
+       0,
+       3000
+      ],
+      "seconds": 0.035763698630034924,
+      "stages": {
+       "geometry": 0.0088,
+       "kernels": 0.0017,
+       "range": 0.0122,
+       "azimuth": 0.0034,
+       "range transform": 0.0025,
+       "correction": 0.0055,
+       "layout": 0.0002
+      }
+     },
+     {
+      "kept": [
+       4069,
+       8138,
+       2936,
+       5872
+      ],
+      "formed": [
+       4005,
+       8202,
+       2872,
+       5936
+      ],
+      "seconds": 0.03571696672588587,
+      "stages": {
+       "geometry": 0.0085,
+       "kernels": 0.0019,
+       "range": 0.0123,
+       "azimuth": 0.0034,
+       "range transform": 0.0025,
+       "correction": 0.0055,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4069,
+       8138,
+       5872,
+       8808
+      ],
+      "formed": [
+       4005,
+       8202,
+       5808,
+       8808
+      ],
+      "seconds": 0.03606587462127209,
+      "stages": {
+       "geometry": 0.0089,
+       "kernels": 0.002,
+       "range": 0.0123,
+       "azimuth": 0.0032,
+       "range transform": 0.0024,
+       "correction": 0.0055,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       8138,
+       12207,
+       0,
+       2936
+      ],
+      "formed": [
+       8074,
+       12207,
+       0,
+       3000
+      ],
+      "seconds": 0.03475391399115324,
+      "stages": {
+       "geometry": 0.0078,
+       "kernels": 0.0018,
+       "range": 0.0123,
+       "azimuth": 0.0031,
+       "range transform": 0.0024,
+       "correction": 0.0054,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       8138,
+       12207,
+       2936,
+       5872
+      ],
+      "formed": [
+       8074,
+       12207,
+       2872,
+       5936
+      ],
+      "seconds": 0.03620916232466698,
+      "stages": {
+       "geometry": 0.0088,
+       "kernels": 0.0019,
+       "range": 0.0123,
+       "azimuth": 0.0033,
+       "range transform": 0.0025,
+       "correction": 0.0054,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       8138,
+       12207,
+       5872,
+       8808
+      ],
+      "formed": [
+       8074,
+       12207,
+       5808,
+       8808
+      ],
+      "seconds": 0.03470250591635704,
+      "stages": {
+       "geometry": 0.0081,
+       "kernels": 0.0018,
+       "range": 0.0122,
+       "azimuth": 0.0031,
+       "range transform": 0.0024,
+       "correction": 0.0053,
+       "layout": 0.0001
+      }
+     }
+    ],
+    "download": 0.016808250918984413
+   },
+   "tiles": 9,
+   "time_over_released": 1.4936980559100124,
+   "time_over_ffbp32": 0.6869361248637463
+  },
+  "sub4": {
+   "first_s": 0.7568263383582234,
+   "runs": [
+    0.7192780124023557,
+    0.7117772158235312
+   ],
+   "run_s": 0.7117772158235312,
+   "usd_per_1000": 0.13978513655201014,
+   "gpu_memory_after": {
+    "pool_used_gb": 8.2944e-05,
+    "pool_total_gb": 16.982784,
+    "device_free_gb": 84.346601472,
+    "device_total_gb": 101.970345984
+   },
+   "image_energy": 58992484352.0,
+   "detailed_call_s": 0.7297495733946562,
+   "detail": {
+    "upload": 0.22346349153667688,
+    "tiles": [
+     {
+      "kept": [
+       0,
+       3052,
+       0,
+       2202
+      ],
+      "formed": [
+       0,
+       3116,
+       0,
+       2266
+      ],
+      "seconds": 0.03227368090301752,
+      "stages": {
+       "geometry": 0.0112,
+       "kernels": 0.0016,
+       "range": 0.0116,
+       "azimuth": 0.0023,
+       "range transform": 0.0017,
+       "correction": 0.0025,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       3052,
+       2202,
+       4404
+      ],
+      "formed": [
+       0,
+       3116,
+       2138,
+       4468
+      ],
+      "seconds": 0.02936212345957756,
+      "stages": {
+       "geometry": 0.008,
+       "kernels": 0.0016,
+       "range": 0.0116,
+       "azimuth": 0.0025,
+       "range transform": 0.0017,
+       "correction": 0.0025,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       3052,
+       4404,
+       6606
+      ],
+      "formed": [
+       0,
+       3116,
+       4340,
+       6670
+      ],
+      "seconds": 0.030686279758810997,
+      "stages": {
+       "geometry": 0.0085,
+       "kernels": 0.0023,
+       "range": 0.0116,
+       "azimuth": 0.0026,
+       "range transform": 0.0017,
+       "correction": 0.0026,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       3052,
+       6606,
+       8808
+      ],
+      "formed": [
+       0,
+       3116,
+       6542,
+       8808
+      ],
+      "seconds": 0.029654395766556263,
+      "stages": {
+       "geometry": 0.0082,
+       "kernels": 0.0016,
+       "range": 0.0116,
+       "azimuth": 0.0024,
+       "range transform": 0.0017,
+       "correction": 0.0025,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       3052,
+       6104,
+       0,
+       2202
+      ],
+      "formed": [
+       2988,
+       6168,
+       0,
+       2266
+      ],
+      "seconds": 0.03035091981291771,
+      "stages": {
+       "geometry": 0.0087,
+       "kernels": 0.0017,
+       "range": 0.0116,
+       "azimuth": 0.0024,
+       "range transform": 0.0019,
+       "correction": 0.0027,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       3052,
+       6104,
+       2202,
+       4404
+      ],
+      "formed": [
+       2988,
+       6168,
+       2138,
+       4468
+      ],
+      "seconds": 0.030981657095253468,
+      "stages": {
+       "geometry": 0.0091,
+       "kernels": 0.0017,
+       "range": 0.0116,
+       "azimuth": 0.0024,
+       "range transform": 0.002,
+       "correction": 0.0028,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       3052,
+       6104,
+       4404,
+       6606
+      ],
+      "formed": [
+       2988,
+       6168,
+       4340,
+       6670
+      ],
+      "seconds": 0.03243946749716997,
+      "stages": {
+       "geometry": 0.0105,
+       "kernels": 0.0017,
+       "range": 0.0116,
+       "azimuth": 0.0025,
+       "range transform": 0.0019,
+       "correction": 0.0028,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       3052,
+       6104,
+       6606,
+       8808
+      ],
+      "formed": [
+       2988,
+       6168,
+       6542,
+       8808
+      ],
+      "seconds": 0.03059540968388319,
+      "stages": {
+       "geometry": 0.0089,
+       "kernels": 0.0016,
+       "range": 0.0116,
+       "azimuth": 0.0023,
+       "range transform": 0.0019,
+       "correction": 0.0027,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       9155,
+       0,
+       2202
+      ],
+      "formed": [
+       6040,
+       9219,
+       0,
+       2266
+      ],
+      "seconds": 0.029878489673137665,
+      "stages": {
+       "geometry": 0.0082,
+       "kernels": 0.0017,
+       "range": 0.0116,
+       "azimuth": 0.0023,
+       "range transform": 0.0019,
+       "correction": 0.0027,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       9155,
+       2202,
+       4404
+      ],
+      "formed": [
+       6040,
+       9219,
+       2138,
+       4468
+      ],
+      "seconds": 0.029507262632250786,
+      "stages": {
+       "geometry": 0.0079,
+       "kernels": 0.0016,
+       "range": 0.0116,
+       "azimuth": 0.0023,
+       "range transform": 0.0019,
+       "correction": 0.0028,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       9155,
+       4404,
+       6606
+      ],
+      "formed": [
+       6040,
+       9219,
+       4340,
+       6670
+      ],
+      "seconds": 0.030865944921970367,
+      "stages": {
+       "geometry": 0.0085,
+       "kernels": 0.0019,
+       "range": 0.0117,
+       "azimuth": 0.0024,
+       "range transform": 0.002,
+       "correction": 0.0028,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       9155,
+       6606,
+       8808
+      ],
+      "formed": [
+       6040,
+       9219,
+       6542,
+       8808
+      ],
+      "seconds": 0.03125569690018892,
+      "stages": {
+       "geometry": 0.0091,
+       "kernels": 0.0019,
+       "range": 0.0116,
+       "azimuth": 0.0024,
+       "range transform": 0.002,
+       "correction": 0.0027,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       9155,
+       12207,
+       0,
+       2202
+      ],
+      "formed": [
+       9091,
+       12207,
+       0,
+       2266
+      ],
+      "seconds": 0.029910681769251823,
+      "stages": {
+       "geometry": 0.0083,
+       "kernels": 0.0018,
+       "range": 0.0116,
+       "azimuth": 0.0025,
+       "range transform": 0.0018,
+       "correction": 0.0025,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       9155,
+       12207,
+       2202,
+       4404
+      ],
+      "formed": [
+       9091,
+       12207,
+       2138,
+       4468
+      ],
+      "seconds": 0.030737686902284622,
+      "stages": {
+       "geometry": 0.009,
+       "kernels": 0.0018,
+       "range": 0.0116,
+       "azimuth": 0.0024,
+       "range transform": 0.0017,
+       "correction": 0.0025,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       9155,
+       12207,
+       4404,
+       6606
+      ],
+      "formed": [
+       9091,
+       12207,
+       4340,
+       6670
+      ],
+      "seconds": 0.03129497729241848,
+      "stages": {
+       "geometry": 0.0098,
+       "kernels": 0.0018,
+       "range": 0.0116,
+       "azimuth": 0.0024,
+       "range transform": 0.0017,
+       "correction": 0.0025,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       9155,
+       12207,
+       6606,
+       8808
+      ],
+      "formed": [
+       9091,
+       12207,
+       6542,
+       8808
+      ],
+      "seconds": 0.030003273859620094,
+      "stages": {
+       "geometry": 0.0084,
+       "kernels": 0.0017,
+       "range": 0.0116,
+       "azimuth": 0.0024,
+       "range transform": 0.0017,
+       "correction": 0.0025,
+       "layout": 0.0001
+      }
+     }
+    ],
+    "download": 0.015369945205748081
+   },
+   "tiles": 16,
+   "time_over_released": 2.037089159081007,
+   "time_over_ffbp32": 0.9368360140821917
+  },
+  "sub6": {
+   "first_s": 1.2107514487579465,
+   "runs": [
+    1.187362669967115,
+    1.1899496614933014
+   ],
+   "run_s": 1.187362669967115,
+   "usd_per_1000": 0.23318483546298613,
+   "gpu_memory_after": {
+    "pool_used_gb": 8.2944e-05,
+    "pool_total_gb": 18.754079232,
+    "device_free_gb": 82.574508032,
+    "device_total_gb": 101.970345984
+   },
+   "image_energy": 59071447040.0,
+   "detailed_call_s": 1.2245323909446597,
+   "detail": {
+    "upload": 0.23762426152825356,
+    "tiles": [
+     {
+      "kept": [
+       0,
+       2034,
+       0,
+       1468
+      ],
+      "formed": [
+       0,
+       2098,
+       0,
+       1532
+      ],
+      "seconds": 0.028839727863669395,
+      "stages": {
+       "geometry": 0.011,
+       "kernels": 0.0016,
+       "range": 0.011,
+       "azimuth": 0.0016,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       2034,
+       1468,
+       2936
+      ],
+      "formed": [
+       0,
+       2098,
+       1404,
+       3000
+      ],
+      "seconds": 0.026720027439296246,
+      "stages": {
+       "geometry": 0.0085,
+       "kernels": 0.0017,
+       "range": 0.0111,
+       "azimuth": 0.0017,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       2034,
+       2936,
+       4404
+      ],
+      "formed": [
+       0,
+       2098,
+       2872,
+       4468
+      ],
+      "seconds": 0.02745864726603031,
+      "stages": {
+       "geometry": 0.009,
+       "kernels": 0.0017,
+       "range": 0.0111,
+       "azimuth": 0.0018,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       2034,
+       4404,
+       5872
+      ],
+      "formed": [
+       0,
+       2098,
+       4340,
+       5936
+      ],
+      "seconds": 0.02816085796803236,
+      "stages": {
+       "geometry": 0.0095,
+       "kernels": 0.0018,
+       "range": 0.0111,
+       "azimuth": 0.0019,
+       "range transform": 0.001,
+       "correction": 0.0014,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       2034,
+       5872,
+       7340
+      ],
+      "formed": [
+       0,
+       2098,
+       5808,
+       7404
+      ],
+      "seconds": 0.027932227589190006,
+      "stages": {
+       "geometry": 0.0094,
+       "kernels": 0.0019,
+       "range": 0.0111,
+       "azimuth": 0.0017,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       2034,
+       7340,
+       8808
+      ],
+      "formed": [
+       0,
+       2098,
+       7276,
+       8808
+      ],
+      "seconds": 0.026708493940532207,
+      "stages": {
+       "geometry": 0.0088,
+       "kernels": 0.0017,
+       "range": 0.011,
+       "azimuth": 0.0017,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       2034,
+       4069,
+       0,
+       1468
+      ],
+      "formed": [
+       1970,
+       4133,
+       0,
+       1532
+      ],
+      "seconds": 0.0266662472859025,
+      "stages": {
+       "geometry": 0.0086,
+       "kernels": 0.0018,
+       "range": 0.011,
+       "azimuth": 0.0016,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       2034,
+       4069,
+       1468,
+       2936
+      ],
+      "formed": [
+       1970,
+       4133,
+       1404,
+       3000
+      ],
+      "seconds": 0.026743940077722073,
+      "stages": {
+       "geometry": 0.0088,
+       "kernels": 0.0015,
+       "range": 0.0111,
+       "azimuth": 0.0017,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       2034,
+       4069,
+       2936,
+       4404
+      ],
+      "formed": [
+       1970,
+       4133,
+       2872,
+       4468
+      ],
+      "seconds": 0.027342695742845535,
+      "stages": {
+       "geometry": 0.0089,
+       "kernels": 0.0018,
+       "range": 0.0111,
+       "azimuth": 0.0019,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       2034,
+       4069,
+       4404,
+       5872
+      ],
+      "formed": [
+       1970,
+       4133,
+       4340,
+       5936
+      ],
+      "seconds": 0.027082803659141064,
+      "stages": {
+       "geometry": 0.009,
+       "kernels": 0.0017,
+       "range": 0.0111,
+       "azimuth": 0.0017,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       2034,
+       4069,
+       5872,
+       7340
+      ],
+      "formed": [
+       1970,
+       4133,
+       5808,
+       7404
+      ],
+      "seconds": 0.02701246179640293,
+      "stages": {
+       "geometry": 0.0085,
+       "kernels": 0.0023,
+       "range": 0.0111,
+       "azimuth": 0.0016,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       2034,
+       4069,
+       7340,
+       8808
+      ],
+      "formed": [
+       1970,
+       4133,
+       7276,
+       8808
+      ],
+      "seconds": 0.02702318597584963,
+      "stages": {
+       "geometry": 0.0087,
+       "kernels": 0.0017,
+       "range": 0.011,
+       "azimuth": 0.002,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4069,
+       6104,
+       0,
+       1468
+      ],
+      "formed": [
+       4005,
+       6168,
+       0,
+       1532
+      ],
+      "seconds": 0.02947255689650774,
+      "stages": {
+       "geometry": 0.0112,
+       "kernels": 0.0017,
+       "range": 0.011,
+       "azimuth": 0.0016,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4069,
+       6104,
+       1468,
+       2936
+      ],
+      "formed": [
+       4005,
+       6168,
+       1404,
+       3000
+      ],
+      "seconds": 0.027491160668432713,
+      "stages": {
+       "geometry": 0.0092,
+       "kernels": 0.0017,
+       "range": 0.0111,
+       "azimuth": 0.0017,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4069,
+       6104,
+       2936,
+       4404
+      ],
+      "formed": [
+       4005,
+       6168,
+       2872,
+       4468
+      ],
+      "seconds": 0.027229727245867252,
+      "stages": {
+       "geometry": 0.0088,
+       "kernels": 0.0017,
+       "range": 0.0111,
+       "azimuth": 0.0018,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4069,
+       6104,
+       4404,
+       5872
+      ],
+      "formed": [
+       4005,
+       6168,
+       4340,
+       5936
+      ],
+      "seconds": 0.02683388814330101,
+      "stages": {
+       "geometry": 0.0083,
+       "kernels": 0.0017,
+       "range": 0.0111,
+       "azimuth": 0.0019,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4069,
+       6104,
+       5872,
+       7340
+      ],
+      "formed": [
+       4005,
+       6168,
+       5808,
+       7404
+      ],
+      "seconds": 0.026316970586776733,
+      "stages": {
+       "geometry": 0.0083,
+       "kernels": 0.0015,
+       "range": 0.0111,
+       "azimuth": 0.0019,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4069,
+       6104,
+       7340,
+       8808
+      ],
+      "formed": [
+       4005,
+       6168,
+       7276,
+       8808
+      ],
+      "seconds": 0.025600040331482887,
+      "stages": {
+       "geometry": 0.0078,
+       "kernels": 0.0015,
+       "range": 0.011,
+       "azimuth": 0.0017,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       8138,
+       0,
+       1468
+      ],
+      "formed": [
+       6040,
+       8202,
+       0,
+       1532
+      ],
+      "seconds": 0.02634990308433771,
+      "stages": {
+       "geometry": 0.0083,
+       "kernels": 0.0017,
+       "range": 0.011,
+       "azimuth": 0.0017,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       8138,
+       1468,
+       2936
+      ],
+      "formed": [
+       6040,
+       8202,
+       1404,
+       3000
+      ],
+      "seconds": 0.02768182009458542,
+      "stages": {
+       "geometry": 0.0086,
+       "kernels": 0.0016,
+       "range": 0.0111,
+       "azimuth": 0.0021,
+       "range transform": 0.0013,
+       "correction": 0.0014,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       8138,
+       2936,
+       4404
+      ],
+      "formed": [
+       6040,
+       8202,
+       2872,
+       4468
+      ],
+      "seconds": 0.027007625438272953,
+      "stages": {
+       "geometry": 0.0084,
+       "kernels": 0.0017,
+       "range": 0.0111,
+       "azimuth": 0.0017,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       8138,
+       4404,
+       5872
+      ],
+      "formed": [
+       6040,
+       8202,
+       4340,
+       5936
+      ],
+      "seconds": 0.02596921380609274,
+      "stages": {
+       "geometry": 0.0078,
+       "kernels": 0.0016,
+       "range": 0.0111,
+       "azimuth": 0.0018,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       8138,
+       5872,
+       7340
+      ],
+      "formed": [
+       6040,
+       8202,
+       5808,
+       7404
+      ],
+      "seconds": 0.025999694131314754,
+      "stages": {
+       "geometry": 0.0079,
+       "kernels": 0.0016,
+       "range": 0.0111,
+       "azimuth": 0.0017,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       8138,
+       7340,
+       8808
+      ],
+      "formed": [
+       6040,
+       8202,
+       7276,
+       8808
+      ],
+      "seconds": 0.02545343805104494,
+      "stages": {
+       "geometry": 0.0077,
+       "kernels": 0.0016,
+       "range": 0.011,
+       "azimuth": 0.0017,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       8138,
+       10172,
+       0,
+       1468
+      ],
+      "formed": [
+       8074,
+       10236,
+       0,
+       1532
+      ],
+      "seconds": 0.02554560825228691,
+      "stages": {
+       "geometry": 0.0078,
+       "kernels": 0.0016,
+       "range": 0.011,
+       "azimuth": 0.0017,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       8138,
+       10172,
+       1468,
+       2936
+      ],
+      "formed": [
+       8074,
+       10236,
+       1404,
+       3000
+      ],
+      "seconds": 0.027137866243720055,
+      "stages": {
+       "geometry": 0.0088,
+       "kernels": 0.0017,
+       "range": 0.0111,
+       "azimuth": 0.0019,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       8138,
+       10172,
+       2936,
+       4404
+      ],
+      "formed": [
+       8074,
+       10236,
+       2872,
+       4468
+      ],
+      "seconds": 0.026490317657589912,
+      "stages": {
+       "geometry": 0.008,
+       "kernels": 0.0018,
+       "range": 0.0111,
+       "azimuth": 0.0019,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       8138,
+       10172,
+       4404,
+       5872
+      ],
+      "formed": [
+       8074,
+       10236,
+       4340,
+       5936
+      ],
+      "seconds": 0.027161086909472942,
+      "stages": {
+       "geometry": 0.0088,
+       "kernels": 0.0018,
+       "range": 0.0111,
+       "azimuth": 0.0018,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       8138,
+       10172,
+       5872,
+       7340
+      ],
+      "formed": [
+       8074,
+       10236,
+       5808,
+       7404
+      ],
+      "seconds": 0.026960293762385845,
+      "stages": {
+       "geometry": 0.0087,
+       "kernels": 0.0017,
+       "range": 0.0111,
+       "azimuth": 0.0017,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       8138,
+       10172,
+       7340,
+       8808
+      ],
+      "formed": [
+       8074,
+       10236,
+       7276,
+       8808
+      ],
+      "seconds": 0.026416330598294735,
+      "stages": {
+       "geometry": 0.0083,
+       "kernels": 0.0019,
+       "range": 0.011,
+       "azimuth": 0.0016,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       10172,
+       12207,
+       0,
+       1468
+      ],
+      "formed": [
+       10108,
+       12207,
+       0,
+       1532
+      ],
+      "seconds": 0.025810156017541885,
+      "stages": {
+       "geometry": 0.0081,
+       "kernels": 0.0016,
+       "range": 0.011,
+       "azimuth": 0.0016,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       10172,
+       12207,
+       1468,
+       2936
+      ],
+      "formed": [
+       10108,
+       12207,
+       1404,
+       3000
+      ],
+      "seconds": 0.027261308394372463,
+      "stages": {
+       "geometry": 0.0088,
+       "kernels": 0.0019,
+       "range": 0.0111,
+       "azimuth": 0.0017,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       10172,
+       12207,
+       2936,
+       4404
+      ],
+      "formed": [
+       10108,
+       12207,
+       2872,
+       4468
+      ],
+      "seconds": 0.026581487618386745,
+      "stages": {
+       "geometry": 0.0084,
+       "kernels": 0.0018,
+       "range": 0.0111,
+       "azimuth": 0.0017,
+       "range transform": 0.001,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       10172,
+       12207,
+       4404,
+       5872
+      ],
+      "formed": [
+       10108,
+       12207,
+       4340,
+       5936
+      ],
+      "seconds": 0.027333703823387623,
+      "stages": {
+       "geometry": 0.0088,
+       "kernels": 0.0017,
+       "range": 0.0111,
+       "azimuth": 0.002,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       10172,
+       12207,
+       5872,
+       7340
+      ],
+      "formed": [
+       10108,
+       12207,
+       5808,
+       7404
+      ],
+      "seconds": 0.027515271678566933,
+      "stages": {
+       "geometry": 0.0091,
+       "kernels": 0.0018,
+       "range": 0.0111,
+       "azimuth": 0.0018,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       10172,
+       12207,
+       7340,
+       8808
+      ],
+      "formed": [
+       10108,
+       12207,
+       7276,
+       8808
+      ],
+      "seconds": 0.026563973166048527,
+      "stages": {
+       "geometry": 0.0087,
+       "kernels": 0.0017,
+       "range": 0.011,
+       "azimuth": 0.0016,
+       "range transform": 0.0009,
+       "correction": 0.0013,
+       "layout": 0.0001
+      }
+     }
+    ],
+    "download": 0.015323604457080364
+   },
+   "tiles": 36,
+   "time_over_released": 3.398203214595684,
+   "time_over_ffbp32": 1.5627981428359825
+  },
+  "sub8": {
+   "first_s": 1.9019502503797412,
+   "runs": [
+    1.8786216899752617,
+    1.9031562423333526
+   ],
+   "run_s": 1.8786216899752617,
+   "usd_per_1000": 0.36894042633680835,
+   "gpu_memory_after": {
+    "pool_used_gb": 8.2944e-05,
+    "pool_total_gb": 18.754079232,
+    "device_free_gb": 82.574508032,
+    "device_total_gb": 101.970345984
+   },
+   "image_energy": 59066687488.0,
+   "detailed_call_s": 1.8853434547781944,
+   "detail": {
+    "upload": 0.2269504638388753,
+    "tiles": [
+     {
+      "kept": [
+       0,
+       1526,
+       0,
+       1101
+      ],
+      "formed": [
+       0,
+       1590,
+       0,
+       1165
+      ],
+      "seconds": 0.027420838363468647,
+      "stages": {
+       "geometry": 0.0111,
+       "kernels": 0.0016,
+       "range": 0.0109,
+       "azimuth": 0.0012,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       1526,
+       1101,
+       2202
+      ],
+      "formed": [
+       0,
+       1590,
+       1037,
+       2266
+      ],
+      "seconds": 0.02444517519325018,
+      "stages": {
+       "geometry": 0.0079,
+       "kernels": 0.0016,
+       "range": 0.0109,
+       "azimuth": 0.0014,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       1526,
+       2202,
+       3303
+      ],
+      "formed": [
+       0,
+       1590,
+       2138,
+       3367
+      ],
+      "seconds": 0.02456033695489168,
+      "stages": {
+       "geometry": 0.008,
+       "kernels": 0.0016,
+       "range": 0.0109,
+       "azimuth": 0.0014,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       1526,
+       3303,
+       4404
+      ],
+      "formed": [
+       0,
+       1590,
+       3239,
+       4468
+      ],
+      "seconds": 0.024873817339539528,
+      "stages": {
+       "geometry": 0.0082,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0014,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       1526,
+       4404,
+       5505
+      ],
+      "formed": [
+       0,
+       1590,
+       4340,
+       5569
+      ],
+      "seconds": 0.024822300300002098,
+      "stages": {
+       "geometry": 0.0084,
+       "kernels": 0.0016,
+       "range": 0.0109,
+       "azimuth": 0.0013,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       1526,
+       5505,
+       6606
+      ],
+      "formed": [
+       0,
+       1590,
+       5441,
+       6670
+      ],
+      "seconds": 0.02457882184535265,
+      "stages": {
+       "geometry": 0.0078,
+       "kernels": 0.0016,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       1526,
+       6606,
+       7707
+      ],
+      "formed": [
+       0,
+       1590,
+       6542,
+       7771
+      ],
+      "seconds": 0.024605645798146725,
+      "stages": {
+       "geometry": 0.0081,
+       "kernels": 0.0016,
+       "range": 0.0109,
+       "azimuth": 0.0013,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       0,
+       1526,
+       7707,
+       8808
+      ],
+      "formed": [
+       0,
+       1590,
+       7643,
+       8808
+      ],
+      "seconds": 0.025354688055813313,
+      "stages": {
+       "geometry": 0.0088,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0012,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       1526,
+       3052,
+       0,
+       1101
+      ],
+      "formed": [
+       1462,
+       3116,
+       0,
+       1165
+      ],
+      "seconds": 0.02595986146479845,
+      "stages": {
+       "geometry": 0.0087,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0018,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       1526,
+       3052,
+       1101,
+       2202
+      ],
+      "formed": [
+       1462,
+       3116,
+       1037,
+       2266
+      ],
+      "seconds": 0.02564430795609951,
+      "stages": {
+       "geometry": 0.0089,
+       "kernels": 0.0016,
+       "range": 0.0109,
+       "azimuth": 0.0013,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       1526,
+       3052,
+       2202,
+       3303
+      ],
+      "formed": [
+       1462,
+       3116,
+       2138,
+       3367
+      ],
+      "seconds": 0.025355258956551552,
+      "stages": {
+       "geometry": 0.0087,
+       "kernels": 0.0015,
+       "range": 0.0109,
+       "azimuth": 0.0014,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       1526,
+       3052,
+       3303,
+       4404
+      ],
+      "formed": [
+       1462,
+       3116,
+       3239,
+       4468
+      ],
+      "seconds": 0.025920359417796135,
+      "stages": {
+       "geometry": 0.009,
+       "kernels": 0.0018,
+       "range": 0.0109,
+       "azimuth": 0.0013,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       1526,
+       3052,
+       4404,
+       5505
+      ],
+      "formed": [
+       1462,
+       3116,
+       4340,
+       5569
+      ],
+      "seconds": 0.025618573650717735,
+      "stages": {
+       "geometry": 0.0092,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0013,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       1526,
+       3052,
+       5505,
+       6606
+      ],
+      "formed": [
+       1462,
+       3116,
+       5441,
+       6670
+      ],
+      "seconds": 0.026385239325463772,
+      "stages": {
+       "geometry": 0.0089,
+       "kernels": 0.0023,
+       "range": 0.0109,
+       "azimuth": 0.0014,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       1526,
+       3052,
+       6606,
+       7707
+      ],
+      "formed": [
+       1462,
+       3116,
+       6542,
+       7771
+      ],
+      "seconds": 0.02670775167644024,
+      "stages": {
+       "geometry": 0.0101,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0012,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       1526,
+       3052,
+       7707,
+       8808
+      ],
+      "formed": [
+       1462,
+       3116,
+       7643,
+       8808
+      ],
+      "seconds": 0.02587001398205757,
+      "stages": {
+       "geometry": 0.0088,
+       "kernels": 0.0018,
+       "range": 0.0109,
+       "azimuth": 0.0016,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       3052,
+       4578,
+       0,
+       1101
+      ],
+      "formed": [
+       2988,
+       4642,
+       0,
+       1165
+      ],
+      "seconds": 0.02589623909443617,
+      "stages": {
+       "geometry": 0.0092,
+       "kernels": 0.0018,
+       "range": 0.0109,
+       "azimuth": 0.0012,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       3052,
+       4578,
+       1101,
+       2202
+      ],
+      "formed": [
+       2988,
+       4642,
+       1037,
+       2266
+      ],
+      "seconds": 0.025725824758410454,
+      "stages": {
+       "geometry": 0.009,
+       "kernels": 0.0018,
+       "range": 0.0109,
+       "azimuth": 0.0013,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       3052,
+       4578,
+       2202,
+       3303
+      ],
+      "formed": [
+       2988,
+       4642,
+       2138,
+       3367
+      ],
+      "seconds": 0.025818116031587124,
+      "stages": {
+       "geometry": 0.0086,
+       "kernels": 0.0022,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       3052,
+       4578,
+       3303,
+       4404
+      ],
+      "formed": [
+       2988,
+       4642,
+       3239,
+       4468
+      ],
+      "seconds": 0.02471059374511242,
+      "stages": {
+       "geometry": 0.008,
+       "kernels": 0.0016,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       3052,
+       4578,
+       4404,
+       5505
+      ],
+      "formed": [
+       2988,
+       4642,
+       4340,
+       5569
+      ],
+      "seconds": 0.028274737298488617,
+      "stages": {
+       "geometry": 0.0099,
+       "kernels": 0.0029,
+       "range": 0.0109,
+       "azimuth": 0.0014,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       3052,
+       4578,
+       5505,
+       6606
+      ],
+      "formed": [
+       2988,
+       4642,
+       5441,
+       6670
+      ],
+      "seconds": 0.025133417919278145,
+      "stages": {
+       "geometry": 0.0085,
+       "kernels": 0.0016,
+       "range": 0.0109,
+       "azimuth": 0.0014,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       3052,
+       4578,
+       6606,
+       7707
+      ],
+      "formed": [
+       2988,
+       4642,
+       6542,
+       7771
+      ],
+      "seconds": 0.024989369325339794,
+      "stages": {
+       "geometry": 0.0084,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0013,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       3052,
+       4578,
+       7707,
+       8808
+      ],
+      "formed": [
+       2988,
+       4642,
+       7643,
+       8808
+      ],
+      "seconds": 0.02518001850694418,
+      "stages": {
+       "geometry": 0.0084,
+       "kernels": 0.0017,
+       "range": 0.011,
+       "azimuth": 0.0013,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4578,
+       6104,
+       0,
+       1101
+      ],
+      "formed": [
+       4514,
+       6168,
+       0,
+       1165
+      ],
+      "seconds": 0.025010637007653713,
+      "stages": {
+       "geometry": 0.0084,
+       "kernels": 0.0016,
+       "range": 0.0109,
+       "azimuth": 0.0014,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4578,
+       6104,
+       1101,
+       2202
+      ],
+      "formed": [
+       4514,
+       6168,
+       1037,
+       2266
+      ],
+      "seconds": 0.024007441475987434,
+      "stages": {
+       "geometry": 0.0075,
+       "kernels": 0.0015,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4578,
+       6104,
+       2202,
+       3303
+      ],
+      "formed": [
+       4514,
+       6168,
+       2138,
+       3367
+      ],
+      "seconds": 0.025176433846354485,
+      "stages": {
+       "geometry": 0.0084,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0014,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4578,
+       6104,
+       3303,
+       4404
+      ],
+      "formed": [
+       4514,
+       6168,
+       3239,
+       4468
+      ],
+      "seconds": 0.02585413306951523,
+      "stages": {
+       "geometry": 0.0089,
+       "kernels": 0.0016,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4578,
+       6104,
+       4404,
+       5505
+      ],
+      "formed": [
+       4514,
+       6168,
+       4340,
+       5569
+      ],
+      "seconds": 0.02829883713275194,
+      "stages": {
+       "geometry": 0.011,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0016,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4578,
+       6104,
+       5505,
+       6606
+      ],
+      "formed": [
+       4514,
+       6168,
+       5441,
+       6670
+      ],
+      "seconds": 0.025400638580322266,
+      "stages": {
+       "geometry": 0.009,
+       "kernels": 0.0016,
+       "range": 0.0109,
+       "azimuth": 0.0012,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       4578,
+       6104,
+       6606,
+       7707
+      ],
+      "formed": [
+       4514,
+       6168,
+       6542,
+       7771
+      ],
+      "seconds": 0.02421734668314457,
+      "stages": {
+       "geometry": 0.0082,
+       "kernels": 0.0015,
+       "range": 0.0109,
+       "azimuth": 0.0012,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       4578,
+       6104,
+       7707,
+       8808
+      ],
+      "formed": [
+       4514,
+       6168,
+       7643,
+       8808
+      ],
+      "seconds": 0.02479935996234417,
+      "stages": {
+       "geometry": 0.0085,
+       "kernels": 0.0016,
+       "range": 0.0109,
+       "azimuth": 0.0012,
+       "range transform": 0.0006,
+       "correction": 0.0006,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       7629,
+       0,
+       1101
+      ],
+      "formed": [
+       6040,
+       7693,
+       0,
+       1165
+      ],
+      "seconds": 0.024322595447301865,
+      "stages": {
+       "geometry": 0.0082,
+       "kernels": 0.0016,
+       "range": 0.0109,
+       "azimuth": 0.0012,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       7629,
+       1101,
+       2202
+      ],
+      "formed": [
+       6040,
+       7693,
+       1037,
+       2266
+      ],
+      "seconds": 0.024949035607278347,
+      "stages": {
+       "geometry": 0.008,
+       "kernels": 0.0018,
+       "range": 0.0109,
+       "azimuth": 0.0016,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       7629,
+       2202,
+       3303
+      ],
+      "formed": [
+       6040,
+       7693,
+       2138,
+       3367
+      ],
+      "seconds": 0.025358271785080433,
+      "stages": {
+       "geometry": 0.0085,
+       "kernels": 0.0018,
+       "range": 0.0109,
+       "azimuth": 0.0013,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       7629,
+       3303,
+       4404
+      ],
+      "formed": [
+       6040,
+       7693,
+       3239,
+       4468
+      ],
+      "seconds": 0.02626690361648798,
+      "stages": {
+       "geometry": 0.0087,
+       "kernels": 0.0019,
+       "range": 0.0109,
+       "azimuth": 0.0016,
+       "range transform": 0.0007,
+       "correction": 0.0008,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       7629,
+       4404,
+       5505
+      ],
+      "formed": [
+       6040,
+       7693,
+       4340,
+       5569
+      ],
+      "seconds": 0.026783871464431286,
+      "stages": {
+       "geometry": 0.0093,
+       "kernels": 0.0019,
+       "range": 0.011,
+       "azimuth": 0.0016,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       7629,
+       5505,
+       6606
+      ],
+      "formed": [
+       6040,
+       7693,
+       5441,
+       6670
+      ],
+      "seconds": 0.025979988276958466,
+      "stages": {
+       "geometry": 0.0088,
+       "kernels": 0.0018,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       7629,
+       6606,
+       7707
+      ],
+      "formed": [
+       6040,
+       7693,
+       6542,
+       7771
+      ],
+      "seconds": 0.02610435150563717,
+      "stages": {
+       "geometry": 0.0089,
+       "kernels": 0.0018,
+       "range": 0.0109,
+       "azimuth": 0.0014,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       6104,
+       7629,
+       7707,
+       8808
+      ],
+      "formed": [
+       6040,
+       7693,
+       7643,
+       8808
+      ],
+      "seconds": 0.024431006982922554,
+      "stages": {
+       "geometry": 0.0078,
+       "kernels": 0.0016,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       7629,
+       9155,
+       0,
+       1101
+      ],
+      "formed": [
+       7565,
+       9219,
+       0,
+       1165
+      ],
+      "seconds": 0.02575650531798601,
+      "stages": {
+       "geometry": 0.0089,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       7629,
+       9155,
+       1101,
+       2202
+      ],
+      "formed": [
+       7565,
+       9219,
+       1037,
+       2266
+      ],
+      "seconds": 0.026133528910577297,
+      "stages": {
+       "geometry": 0.009,
+       "kernels": 0.0018,
+       "range": 0.0109,
+       "azimuth": 0.0017,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       7629,
+       9155,
+       2202,
+       3303
+      ],
+      "formed": [
+       7565,
+       9219,
+       2138,
+       3367
+      ],
+      "seconds": 0.026208648458123207,
+      "stages": {
+       "geometry": 0.009,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0017,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       7629,
+       9155,
+       3303,
+       4404
+      ],
+      "formed": [
+       7565,
+       9219,
+       3239,
+       4468
+      ],
+      "seconds": 0.025735586881637573,
+      "stages": {
+       "geometry": 0.0086,
+       "kernels": 0.0019,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0007,
+       "correction": 0.0008,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       7629,
+       9155,
+       4404,
+       5505
+      ],
+      "formed": [
+       7565,
+       9219,
+       4340,
+       5569
+      ],
+      "seconds": 0.02604447305202484,
+      "stages": {
+       "geometry": 0.0089,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0014,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       7629,
+       9155,
+       5505,
+       6606
+      ],
+      "formed": [
+       7565,
+       9219,
+       5441,
+       6670
+      ],
+      "seconds": 0.02466251142323017,
+      "stages": {
+       "geometry": 0.008,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0014,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       7629,
+       9155,
+       6606,
+       7707
+      ],
+      "formed": [
+       7565,
+       9219,
+       6542,
+       7771
+      ],
+      "seconds": 0.025532911531627178,
+      "stages": {
+       "geometry": 0.0085,
+       "kernels": 0.0018,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       7629,
+       9155,
+       7707,
+       8808
+      ],
+      "formed": [
+       7565,
+       9219,
+       7643,
+       8808
+      ],
+      "seconds": 0.02606441918760538,
+      "stages": {
+       "geometry": 0.0091,
+       "kernels": 0.0019,
+       "range": 0.0109,
+       "azimuth": 0.0012,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       9155,
+       10681,
+       0,
+       1101
+      ],
+      "formed": [
+       9091,
+       10745,
+       0,
+       1165
+      ],
+      "seconds": 0.025504625402390957,
+      "stages": {
+       "geometry": 0.0087,
+       "kernels": 0.0019,
+       "range": 0.0109,
+       "azimuth": 0.001,
+       "range transform": 0.0006,
+       "correction": 0.0006,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       9155,
+       10681,
+       1101,
+       2202
+      ],
+      "formed": [
+       9091,
+       10745,
+       1037,
+       2266
+      ],
+      "seconds": 0.02551223523914814,
+      "stages": {
+       "geometry": 0.0087,
+       "kernels": 0.0018,
+       "range": 0.0109,
+       "azimuth": 0.0013,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       9155,
+       10681,
+       2202,
+       3303
+      ],
+      "formed": [
+       9091,
+       10745,
+       2138,
+       3367
+      ],
+      "seconds": 0.025604845955967903,
+      "stages": {
+       "geometry": 0.0088,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       9155,
+       10681,
+       3303,
+       4404
+      ],
+      "formed": [
+       9091,
+       10745,
+       3239,
+       4468
+      ],
+      "seconds": 0.02644628845155239,
+      "stages": {
+       "geometry": 0.0096,
+       "kernels": 0.002,
+       "range": 0.0109,
+       "azimuth": 0.0012,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       9155,
+       10681,
+       4404,
+       5505
+      ],
+      "formed": [
+       9091,
+       10745,
+       4340,
+       5569
+      ],
+      "seconds": 0.027324741706252098,
+      "stages": {
+       "geometry": 0.0103,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0013,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       9155,
+       10681,
+       5505,
+       6606
+      ],
+      "formed": [
+       9091,
+       10745,
+       5441,
+       6670
+      ],
+      "seconds": 0.02743411436676979,
+      "stages": {
+       "geometry": 0.0098,
+       "kernels": 0.0021,
+       "range": 0.0109,
+       "azimuth": 0.0016,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       9155,
+       10681,
+       6606,
+       7707
+      ],
+      "formed": [
+       9091,
+       10745,
+       6542,
+       7771
+      ],
+      "seconds": 0.026536867953836918,
+      "stages": {
+       "geometry": 0.0096,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0014,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0
+      }
+     },
+     {
+      "kept": [
+       9155,
+       10681,
+       7707,
+       8808
+      ],
+      "formed": [
+       9091,
+       10745,
+       7643,
+       8808
+      ],
+      "seconds": 0.02440663520246744,
+      "stages": {
+       "geometry": 0.008,
+       "kernels": 0.0016,
+       "range": 0.0109,
+       "azimuth": 0.0013,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       10681,
+       12207,
+       0,
+       1101
+      ],
+      "formed": [
+       10617,
+       12207,
+       0,
+       1165
+      ],
+      "seconds": 0.02506929449737072,
+      "stages": {
+       "geometry": 0.0085,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0012,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       10681,
+       12207,
+       1101,
+       2202
+      ],
+      "formed": [
+       10617,
+       12207,
+       1037,
+       2266
+      ],
+      "seconds": 0.02583181392401457,
+      "stages": {
+       "geometry": 0.009,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       10681,
+       12207,
+       2202,
+       3303
+      ],
+      "formed": [
+       10617,
+       12207,
+       2138,
+       3367
+      ],
+      "seconds": 0.025466473773121834,
+      "stages": {
+       "geometry": 0.0085,
+       "kernels": 0.0018,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       10681,
+       12207,
+       3303,
+       4404
+      ],
+      "formed": [
+       10617,
+       12207,
+       3239,
+       4468
+      ],
+      "seconds": 0.025690509006381035,
+      "stages": {
+       "geometry": 0.0087,
+       "kernels": 0.0018,
+       "range": 0.0109,
+       "azimuth": 0.0013,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       10681,
+       12207,
+       4404,
+       5505
+      ],
+      "formed": [
+       10617,
+       12207,
+       4340,
+       5569
+      ],
+      "seconds": 0.025893734768033028,
+      "stages": {
+       "geometry": 0.0091,
+       "kernels": 0.0015,
+       "range": 0.0109,
+       "azimuth": 0.0015,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       10681,
+       12207,
+       5505,
+       6606
+      ],
+      "formed": [
+       10617,
+       12207,
+       5441,
+       6670
+      ],
+      "seconds": 0.025536986999213696,
+      "stages": {
+       "geometry": 0.0086,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0014,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       10681,
+       12207,
+       6606,
+       7707
+      ],
+      "formed": [
+       10617,
+       12207,
+       6542,
+       7771
+      ],
+      "seconds": 0.02554515842348337,
+      "stages": {
+       "geometry": 0.0088,
+       "kernels": 0.0017,
+       "range": 0.0109,
+       "azimuth": 0.0013,
+       "range transform": 0.0007,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     },
+     {
+      "kept": [
+       10681,
+       12207,
+       7707,
+       8808
+      ],
+      "formed": [
+       10617,
+       12207,
+       7643,
+       8808
+      ],
+      "seconds": 0.02510890644043684,
+      "stages": {
+       "geometry": 0.0081,
+       "kernels": 0.0018,
+       "range": 0.011,
+       "azimuth": 0.0014,
+       "range transform": 0.0006,
+       "correction": 0.0007,
+       "layout": 0.0001
+      }
+     }
+    ],
+    "download": 0.016173779033124447
+   },
+   "tiles": 64,
+   "time_over_released": 5.376569794012405,
+   "time_over_ffbp32": 2.4726282562564026
+  },
+  "sub1_l8ov4": {
+   "first_s": 0.4635619977489114,
+   "runs": [
+    0.4122713878750801,
+    0.4119004514068365
+   ],
+   "run_s": 0.4119004514068365,
+   "usd_per_1000": 0.08089267198462038,
+   "gpu_memory_after": {
+    "pool_used_gb": 9.9328e-05,
+    "pool_total_gb": 12.46551552,
+    "device_free_gb": 88.87435264,
+    "device_total_gb": 101.970345984
+   },
+   "image_energy": 58961346560.0,
+   "tiles": 1,
+   "read": {
+    "lanczos_taps": 8,
+    "padding": 4
+   },
+   "time_over_released": 1.1788491195389288,
+   "time_over_ffbp32": 0.5421403895995276
+  },
+  "sub2_l8ov4": {
+   "first_s": 0.4617009265348315,
+   "runs": [
+    0.46070799324661493,
+    0.47845105174928904
+   ],
+   "run_s": 0.46070799324661493,
+   "usd_per_1000": 0.09047793089593244,
+   "gpu_memory_after": {
+    "pool_used_gb": 9.9328e-05,
+    "pool_total_gb": 12.46551552,
+    "device_free_gb": 88.87435264,
+    "device_total_gb": 101.970345984
+   },
+   "image_energy": 58820722688.0,
+   "tiles": 4,
+   "read": {
+    "lanczos_taps": 8,
+    "padding": 4
+   },
+   "time_over_released": 1.3185351226209037,
+   "time_over_ffbp32": 0.6063805225200849
+  },
+  "sub3_l8ov4": {
+   "first_s": 0.5952503122389317,
+   "runs": [
+    0.5989747755229473,
+    0.6057863179594278
+   ],
+   "run_s": 0.5989747755229473,
+   "usd_per_1000": 0.11763199063742324,
+   "gpu_memory_after": {
+    "pool_used_gb": 9.9328e-05,
+    "pool_total_gb": 12.46551552,
+    "device_free_gb": 88.87435264,
+    "device_total_gb": 101.970345984
+   },
+   "image_energy": 58903842816.0,
+   "tiles": 9,
+   "read": {
+    "lanczos_taps": 8,
+    "padding": 4
+   },
+   "time_over_released": 1.7142513059638138,
+   "time_over_ffbp32": 0.7883662595008036
+  },
+  "sub4_l8ov4": {
+   "first_s": 0.9391235895454884,
+   "runs": [
+    0.9805118925869465,
+    0.8334478754550219
+   ],
+   "run_s": 0.8334478754550219,
+   "usd_per_1000": 0.16367990220741677,
+   "gpu_memory_after": {
+    "pool_used_gb": 9.9328e-05,
+    "pool_total_gb": 12.46551552,
+    "device_free_gb": 88.872255488,
+    "device_total_gb": 101.970345984
+   },
+   "image_energy": 58905108480.0,
+   "tiles": 16,
+   "read": {
+    "lanczos_taps": 8,
+    "padding": 4
+   },
+   "time_over_released": 2.385307641217691,
+   "time_over_ffbp32": 1.0969780546897079
+  },
+  "sub6_l8ov4": {
+   "first_s": 1.286425362341106,
+   "runs": [
+    1.295409593731165,
+    1.2904276894405484
+   ],
+   "run_s": 1.2904276894405484,
+   "usd_per_1000": 0.2534256601206854,
+   "gpu_memory_after": {
+    "pool_used_gb": 9.9328e-05,
+    "pool_total_gb": 12.46551552,
+    "device_free_gb": 88.87435264,
+    "device_total_gb": 101.970345984
+   },
+   "image_energy": 58892861440.0,
+   "tiles": 36,
+   "read": {
+    "lanczos_taps": 8,
+    "padding": 4
+   },
+   "time_over_released": 3.693172805055091,
+   "time_over_ffbp32": 1.698451574679934
+  },
+  "ffbp32": {
+   "setup_s": 1.5963948899880052,
+   "first_s": 1.8370407931506634,
+   "runs": [
+    0.7967348024249077,
+    0.7597671365365386
+   ],
+   "run_s": 0.7597671365365386,
+   "usd_per_1000": 0.14920982375870356,
+   "gpu_memory_after": {
+    "pool_used_gb": 0.119565312,
+    "pool_total_gb": 15.707892224,
+    "device_free_gb": 85.621669888,
+    "device_total_gb": 101.970345984
+   },
+   "image_energy": 3.487750279156623e+19,
+   "time_over_released": 2.1744351502933217,
+   "time_over_ffbp32": 1.0
+  }
+ }
+}

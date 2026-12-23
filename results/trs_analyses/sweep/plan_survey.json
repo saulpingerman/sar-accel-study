@@ -1,0 +1,1649 @@
+{
+ "fastsar_version": "0.4.1",
+ "scene": "panama.npz",
+ "P": 15186,
+ "K": 14399,
+ "nx": 12207,
+ "ny": 8808,
+ "date": "2026-12-16",
+ "settings": {
+  "default": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "Nx": 12288,
+   "Ny": 8960,
+   "level": [
+    {
+     "split": [
+      8,
+      8
+     ],
+     "C": 64,
+     "Dk": 6,
+     "Dp": 4,
+     "Lk": 46,
+     "Lp": 30,
+     "pass_k": 0.390625,
+     "pass_p": 0.34375,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 2408,
+     "Po": 3805
+    },
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 7,
+     "Dp": 9,
+     "Lk": 53,
+     "Lp": 67,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 2408,
+     "P_in": 3805,
+     "Ko": 352,
+     "Po": 431
+    },
+    {
+     "split": [
+      6,
+      5
+     ],
+     "C": 30,
+     "Dk": 5,
+     "Dp": 6,
+     "Lk": 39,
+     "Lp": 46,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 352,
+     "P_in": 431,
+     "Ko": 79,
+     "Po": 80
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 586396160
+    },
+    {
+     "in_samples": 586396160,
+     "out_samples": 543735808
+    },
+    {
+     "in_samples": 543735808,
+     "out_samples": 679526400
+    }
+   ],
+   "final": {
+    "P": 80,
+    "K": 79,
+    "tiles": 107520
+   },
+   "final_smem_kb": 39.5,
+   "first_level_smem_kb": 10.1171875,
+   "first_level_fits": true,
+   "predicted_final_error_db": -81.55971589082519,
+   "full_speed_gb": 7.584030025600001
+  },
+  "atten30": {
+   "setting": {
+    "atten": 30.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "Nx": 12288,
+   "Ny": 8960,
+   "level": [
+    {
+     "split": [
+      8,
+      8
+     ],
+     "C": 64,
+     "Dk": 6,
+     "Dp": 4,
+     "Lk": 18,
+     "Lp": 12,
+     "pass_k": 0.390625,
+     "pass_p": 0.34375,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 2404,
+     "Po": 3801
+    },
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 7,
+     "Dp": 9,
+     "Lk": 21,
+     "Lp": 25,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 2404,
+     "P_in": 3801,
+     "Ko": 348,
+     "Po": 427
+    },
+    {
+     "split": [
+      6,
+      5
+     ],
+     "C": 30,
+     "Dk": 5,
+     "Dp": 6,
+     "Lk": 15,
+     "Lp": 18,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 348,
+     "P_in": 427,
+     "Ko": 74,
+     "Po": 76
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 584806656
+    },
+    {
+     "in_samples": 584806656,
+     "out_samples": 532568064
+    },
+    {
+     "in_samples": 532568064,
+     "out_samples": 604692480
+    }
+   ],
+   "final": {
+    "P": 76,
+    "K": 74,
+    "tiles": 107520
+   },
+   "final_smem_kb": 37.0,
+   "first_level_smem_kb": 8.2578125,
+   "first_level_fits": true,
+   "predicted_final_error_db": -81.55971589082519,
+   "full_speed_gb": 7.567995484799999
+  },
+  "atten40": {
+   "setting": {
+    "atten": 40.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "Nx": 12288,
+   "Ny": 8960,
+   "level": [
+    {
+     "split": [
+      8,
+      8
+     ],
+     "C": 64,
+     "Dk": 6,
+     "Dp": 4,
+     "Lk": 24,
+     "Lp": 16,
+     "pass_k": 0.390625,
+     "pass_p": 0.34375,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 2404,
+     "Po": 3801
+    },
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 7,
+     "Dp": 9,
+     "Lk": 29,
+     "Lp": 35,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 2404,
+     "P_in": 3801,
+     "Ko": 348,
+     "Po": 427
+    },
+    {
+     "split": [
+      6,
+      5
+     ],
+     "C": 30,
+     "Dk": 5,
+     "Dp": 6,
+     "Lk": 21,
+     "Lp": 24,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 348,
+     "P_in": 427,
+     "Ko": 76,
+     "Po": 76
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 584806656
+    },
+    {
+     "in_samples": 584806656,
+     "out_samples": 532568064
+    },
+    {
+     "in_samples": 532568064,
+     "out_samples": 621035520
+    }
+   ],
+   "final": {
+    "P": 76,
+    "K": 76,
+    "tiles": 107520
+   },
+   "final_smem_kb": 38.0,
+   "first_level_smem_kb": 8.65625,
+   "first_level_fits": true,
+   "predicted_final_error_db": -81.55971589082519,
+   "full_speed_gb": 7.567995484799999
+  },
+  "atten50": {
+   "setting": {
+    "atten": 50.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "Nx": 12288,
+   "Ny": 8960,
+   "level": [
+    {
+     "split": [
+      8,
+      8
+     ],
+     "C": 64,
+     "Dk": 6,
+     "Dp": 4,
+     "Lk": 32,
+     "Lp": 20,
+     "pass_k": 0.390625,
+     "pass_p": 0.34375,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 2406,
+     "Po": 3803
+    },
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 7,
+     "Dp": 9,
+     "Lk": 37,
+     "Lp": 47,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 2406,
+     "P_in": 3803,
+     "Ko": 350,
+     "Po": 429
+    },
+    {
+     "split": [
+      6,
+      5
+     ],
+     "C": 30,
+     "Dk": 5,
+     "Dp": 6,
+     "Lk": 27,
+     "Lp": 32,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 350,
+     "P_in": 429,
+     "Ko": 76,
+     "Po": 78
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 585601152
+    },
+    {
+     "in_samples": 585601152,
+     "out_samples": 538137600
+    },
+    {
+     "in_samples": 538137600,
+     "out_samples": 637378560
+    }
+   ],
+   "final": {
+    "P": 78,
+    "K": 76,
+    "tiles": 107520
+   },
+   "final_smem_kb": 38.0,
+   "first_level_smem_kb": 9.1875,
+   "first_level_fits": true,
+   "predicted_final_error_db": -81.55971589082519,
+   "full_speed_gb": 7.576009139200001
+  },
+  "atten60": {
+   "setting": {
+    "atten": 60.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "Nx": 12288,
+   "Ny": 8960,
+   "level": [
+    {
+     "split": [
+      8,
+      8
+     ],
+     "C": 64,
+     "Dk": 6,
+     "Dp": 4,
+     "Lk": 38,
+     "Lp": 26,
+     "pass_k": 0.390625,
+     "pass_p": 0.34375,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 2408,
+     "Po": 3805
+    },
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 7,
+     "Dp": 9,
+     "Lk": 45,
+     "Lp": 57,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 2408,
+     "P_in": 3805,
+     "Ko": 352,
+     "Po": 431
+    },
+    {
+     "split": [
+      6,
+      5
+     ],
+     "C": 30,
+     "Dk": 5,
+     "Dp": 6,
+     "Lk": 33,
+     "Lp": 38,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 352,
+     "P_in": 431,
+     "Ko": 79,
+     "Po": 80
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 586396160
+    },
+    {
+     "in_samples": 586396160,
+     "out_samples": 543735808
+    },
+    {
+     "in_samples": 543735808,
+     "out_samples": 679526400
+    }
+   ],
+   "final": {
+    "P": 80,
+    "K": 79,
+    "tiles": 107520
+   },
+   "final_smem_kb": 39.5,
+   "first_level_smem_kb": 9.5859375,
+   "first_level_fits": true,
+   "predicted_final_error_db": -81.55971589082519,
+   "full_speed_gb": 7.584030025600001
+  },
+  "atten80": {
+   "setting": {
+    "atten": 80.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "Nx": 12288,
+   "Ny": 8960,
+   "level": [
+    {
+     "split": [
+      8,
+      8
+     ],
+     "C": 64,
+     "Dk": 6,
+     "Dp": 4,
+     "Lk": 52,
+     "Lp": 34,
+     "pass_k": 0.390625,
+     "pass_p": 0.34375,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 2410,
+     "Po": 3807
+    },
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 7,
+     "Dp": 9,
+     "Lk": 61,
+     "Lp": 77,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 2410,
+     "P_in": 3807,
+     "Ko": 355,
+     "Po": 433
+    },
+    {
+     "split": [
+      6,
+      5
+     ],
+     "C": 30,
+     "Dk": 5,
+     "Dp": 6,
+     "Lk": 45,
+     "Lp": 52,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 355,
+     "P_in": 433,
+     "Ko": 81,
+     "Po": 83
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 587191680
+    },
+    {
+     "in_samples": 587191680,
+     "out_samples": 550914560
+    },
+    {
+     "in_samples": 550914560,
+     "out_samples": 722856960
+    }
+   ],
+   "final": {
+    "P": 83,
+    "K": 81,
+    "tiles": 107520
+   },
+   "final_smem_kb": 40.5,
+   "first_level_smem_kb": 10.515625,
+   "first_level_fits": true,
+   "predicted_final_error_db": -81.55971589082519,
+   "full_speed_gb": 7.593957664
+  },
+  "atten90": {
+   "setting": {
+    "atten": 90.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "Nx": 12288,
+   "Ny": 8960,
+   "level": [
+    {
+     "split": [
+      8,
+      8
+     ],
+     "C": 64,
+     "Dk": 6,
+     "Dp": 4,
+     "Lk": 60,
+     "Lp": 38,
+     "pass_k": 0.390625,
+     "pass_p": 0.34375,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 2410,
+     "Po": 3807
+    },
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 7,
+     "Dp": 9,
+     "Lk": 69,
+     "Lp": 87,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 2410,
+     "P_in": 3807,
+     "Ko": 355,
+     "Po": 433
+    },
+    {
+     "split": [
+      6,
+      5
+     ],
+     "C": 30,
+     "Dk": 5,
+     "Dp": 6,
+     "Lk": 49,
+     "Lp": 60,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 355,
+     "P_in": 433,
+     "Ko": 81,
+     "Po": 83
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 587191680
+    },
+    {
+     "in_samples": 587191680,
+     "out_samples": 550914560
+    },
+    {
+     "in_samples": 550914560,
+     "out_samples": 722856960
+    }
+   ],
+   "final": {
+    "P": 83,
+    "K": 81,
+    "tiles": 107520
+   },
+   "final_smem_kb": 40.5,
+   "first_level_smem_kb": 11.046875,
+   "first_level_fits": true,
+   "predicted_final_error_db": -81.55971589082519,
+   "full_speed_gb": 7.593957664
+  },
+  "pmax30": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.3,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "Nx": 12288,
+   "Ny": 8960,
+   "level": [
+    {
+     "split": [
+      8,
+      8
+     ],
+     "C": 64,
+     "Dk": 4,
+     "Dp": 3,
+     "Lk": 26,
+     "Lp": 21,
+     "pass_k": 0.265625,
+     "pass_p": 0.265625,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 3608,
+     "Po": 5070
+    },
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 8,
+     "Dp": 9,
+     "Lk": 52,
+     "Lp": 59,
+     "pass_k": 0.296875,
+     "pass_p": 0.296875,
+     "K_in": 3608,
+     "P_in": 5070,
+     "Ko": 459,
+     "Po": 572
+    },
+    {
+     "split": [
+      6,
+      5
+     ],
+     "C": 30,
+     "Dk": 5,
+     "Dp": 6,
+     "Lk": 33,
+     "Lp": 40,
+     "pass_k": 0.296875,
+     "pass_p": 0.296875,
+     "K_in": 459,
+     "P_in": 572,
+     "Ko": 100,
+     "Po": 104
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 1170723840
+    },
+    {
+     "in_samples": 1170723840,
+     "out_samples": 940972032
+    },
+    {
+     "in_samples": 940972032,
+     "out_samples": 1118208000
+    }
+   ],
+   "final": {
+    "P": 104,
+    "K": 100,
+    "tiles": 107520
+   },
+   "final_smem_kb": 50.0,
+   "first_level_smem_kb": 6.7890625,
+   "first_level_fits": true,
+   "predicted_final_error_db": -81.55971589082519,
+   "full_speed_gb": 10.2485591136
+  },
+  "pmax50": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.5,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "Nx": 12288,
+   "Ny": 8960,
+   "level": [
+    {
+     "split": [
+      8,
+      8
+     ],
+     "C": 64,
+     "Dk": 7,
+     "Dp": 5,
+     "Lk": 59,
+     "Lp": 41,
+     "pass_k": 0.453125,
+     "pass_p": 0.4375,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 2067,
+     "Po": 3048
+    },
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 7,
+     "Dp": 9,
+     "Lk": 59,
+     "Lp": 79,
+     "pass_k": 0.453125,
+     "pass_p": 0.484375,
+     "K_in": 2067,
+     "P_in": 3048,
+     "Ko": 306,
+     "Po": 349
+    },
+    {
+     "split": [
+      6,
+      5
+     ],
+     "C": 30,
+     "Dk": 5,
+     "Dp": 6,
+     "Lk": 43,
+     "Lp": 54,
+     "pass_k": 0.453125,
+     "pass_p": 0.484375,
+     "K_in": 306,
+     "P_in": 349,
+     "Ko": 72,
+     "Po": 69
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 403213824
+    },
+    {
+     "in_samples": 403213824,
+     "out_samples": 382749696
+    },
+    {
+     "in_samples": 382749696,
+     "out_samples": 534159360
+    }
+   ],
+   "final": {
+    "P": 69,
+    "K": 72,
+    "tiles": 107520
+   },
+   "final_smem_kb": 36.0,
+   "first_level_smem_kb": 11.91796875,
+   "first_level_fits": true,
+   "predicted_final_error_db": -81.55971589082519,
+   "full_speed_gb": 6.7622652383999995
+  },
+  "pmax60": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.6,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "Nx": 12288,
+   "Ny": 8960,
+   "level": [
+    {
+     "split": [
+      8,
+      8
+     ],
+     "C": 64,
+     "Dk": 9,
+     "Dp": 7,
+     "Lk": 95,
+     "Lp": 77,
+     "pass_k": 0.578125,
+     "pass_p": 0.59375,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 1612,
+     "Po": 2182
+    },
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 7,
+     "Dp": 8,
+     "Lk": 75,
+     "Lp": 92,
+     "pass_k": 0.578125,
+     "pass_p": 0.609375,
+     "K_in": 1612,
+     "P_in": 2182,
+     "Ko": 243,
+     "Po": 285
+    },
+    {
+     "split": [
+      6,
+      5
+     ],
+     "C": 30,
+     "Dk": 5,
+     "Dp": 6,
+     "Lk": 55,
+     "Lp": 70,
+     "pass_k": 0.578125,
+     "pass_p": 0.609375,
+     "K_in": 243,
+     "P_in": 285,
+     "Ko": 61,
+     "Po": 60
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 225112576
+    },
+    {
+     "in_samples": 225112576,
+     "out_samples": 248209920
+    },
+    {
+     "in_samples": 248209920,
+     "out_samples": 393523200
+    }
+   ],
+   "final": {
+    "P": 60,
+    "K": 61,
+    "tiles": 107520
+   },
+   "final_smem_kb": 30.5,
+   "first_level_smem_kb": 16.30859375,
+   "first_level_fits": true,
+   "predicted_final_error_db": -81.55971589082519,
+   "full_speed_gb": 5.7640572383999995
+  },
+  "T16": {
+   "setting": {
+    "atten": 70.0,
+    "T": 16,
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 16,
+   "levels": 3,
+   "Nx": 12800,
+   "Ny": 9072,
+   "level": [
+    {
+     "split": [
+      10,
+      9
+     ],
+     "C": 90,
+     "Dk": 6,
+     "Dp": 5,
+     "Lk": 44,
+     "Lp": 37,
+     "pass_k": 0.359375,
+     "pass_p": 0.359375,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 2408,
+     "Po": 3046
+    },
+    {
+     "split": [
+      10,
+      9
+     ],
+     "C": 90,
+     "Dk": 10,
+     "Dp": 11,
+     "Lk": 74,
+     "Lp": 81,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 2408,
+     "P_in": 3046,
+     "Ko": 249,
+     "Po": 285
+    },
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 7,
+     "Dp": 8,
+     "Lk": 53,
+     "Lp": 60,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 249,
+     "P_in": 285,
+     "Ko": 44,
+     "Po": 44
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 660129120
+    },
+    {
+     "in_samples": 660129120,
+     "out_samples": 574816500
+    },
+    {
+     "in_samples": 574816500,
+     "out_samples": 878169600
+    }
+   ],
+   "final": {
+    "P": 44,
+    "K": 44,
+    "tiles": 453600
+   },
+   "final_smem_kb": 22.0,
+   "first_level_smem_kb": 9.984375,
+   "first_level_fits": true,
+   "predicted_final_error_db": -93.59932101949565,
+   "full_speed_gb": 7.546759033600001
+  },
+  "T64": {
+   "setting": {
+    "atten": 70.0,
+    "T": 64,
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 64,
+   "levels": 3,
+   "Nx": 12288,
+   "Ny": 8960,
+   "level": [
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 5,
+     "Dp": 4,
+     "Lk": 37,
+     "Lp": 30,
+     "pass_k": 0.375,
+     "pass_p": 0.34375,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 2888,
+     "Po": 3805
+    },
+    {
+     "split": [
+      8,
+      5
+     ],
+     "C": 40,
+     "Dk": 5,
+     "Dp": 9,
+     "Lk": 37,
+     "Lp": 67,
+     "pass_k": 0.375,
+     "pass_p": 0.390625,
+     "K_in": 2888,
+     "P_in": 3805,
+     "Ko": 586,
+     "Po": 431
+    },
+    {
+     "split": [
+      3,
+      4
+     ],
+     "C": 12,
+     "Dk": 4,
+     "Dp": 3,
+     "Lk": 30,
+     "Lp": 25,
+     "pass_k": 0.375,
+     "pass_p": 0.390625,
+     "K_in": 586,
+     "P_in": 431,
+     "Ko": 155,
+     "Po": 152
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 615375040
+    },
+    {
+     "in_samples": 615375040,
+     "out_samples": 565747840
+    },
+    {
+     "in_samples": 565747840,
+     "out_samples": 633292800
+    }
+   ],
+   "final": {
+    "P": 152,
+    "K": 155,
+    "tiles": 26880
+   },
+   "final_smem_kb": 155.0,
+   "first_level_smem_kb": 8.45703125,
+   "first_level_fits": true,
+   "predicted_final_error_db": -69.51876923102286,
+   "full_speed_gb": 8.5647007456
+  },
+  "levels4": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": 4,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 4,
+   "Nx": 12288,
+   "Ny": 8960,
+   "level": [
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 5,
+     "Dp": 4,
+     "Lk": 37,
+     "Lp": 30,
+     "pass_k": 0.375,
+     "pass_p": 0.34375,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 2888,
+     "Po": 3805
+    },
+    {
+     "split": [
+      8,
+      5
+     ],
+     "C": 40,
+     "Dk": 5,
+     "Dp": 9,
+     "Lk": 37,
+     "Lp": 67,
+     "pass_k": 0.375,
+     "pass_p": 0.390625,
+     "K_in": 2888,
+     "P_in": 3805,
+     "Ko": 586,
+     "Po": 431
+    },
+    {
+     "split": [
+      3,
+      4
+     ],
+     "C": 12,
+     "Dk": 4,
+     "Dp": 3,
+     "Lk": 30,
+     "Lp": 25,
+     "pass_k": 0.375,
+     "pass_p": 0.390625,
+     "K_in": 586,
+     "P_in": 431,
+     "Ko": 155,
+     "Po": 152
+    },
+    {
+     "split": [
+      2,
+      2
+     ],
+     "C": 4,
+     "Dk": 2,
+     "Dp": 2,
+     "Lk": 16,
+     "Lp": 18,
+     "pass_k": 0.375,
+     "pass_p": 0.390625,
+     "K_in": 155,
+     "P_in": 152,
+     "Ko": 86,
+     "Po": 86
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 615375040
+    },
+    {
+     "in_samples": 615375040,
+     "out_samples": 565747840
+    },
+    {
+     "in_samples": 565747840,
+     "out_samples": 633292800
+    },
+    {
+     "in_samples": 633292800,
+     "out_samples": 795217920
+    }
+   ],
+   "final": {
+    "P": 86,
+    "K": 86,
+    "tiles": 107520
+   },
+   "final_smem_kb": 43.0,
+   "first_level_smem_kb": 8.45703125,
+   "first_level_fits": true,
+   "predicted_final_error_db": -81.55971589082519,
+   "full_speed_gb": 8.5647007456
+  },
+  "T64_levels2": {
+   "setting": {
+    "atten": 70.0,
+    "T": 64,
+    "levels": 2,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "tc3"
+   },
+   "T": 64,
+   "levels": 2,
+   "Nx": 12544,
+   "Ny": 9216,
+   "level": [
+    {
+     "split": [
+      14,
+      12
+     ],
+     "C": 168,
+     "Dk": 9,
+     "Dp": 8,
+     "Lk": 69,
+     "Lp": 62,
+     "pass_k": 0.40625,
+     "pass_p": 0.40625,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 1608,
+     "Po": 1907
+    },
+    {
+     "split": [
+      14,
+      12
+     ],
+     "C": 168,
+     "Dk": 12,
+     "Dp": 14,
+     "Lk": 90,
+     "Lp": 104,
+     "pass_k": 0.40625,
+     "pass_p": 0.40625,
+     "K_in": 1608,
+     "P_in": 1907,
+     "Ko": 142,
+     "Po": 145
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 515164608
+    },
+    {
+     "in_samples": 515164608,
+     "out_samples": 581132160
+    }
+   ],
+   "final": {
+    "P": 145,
+    "K": 142,
+    "tiles": 28224
+   },
+   "final_smem_kb": 142.0,
+   "first_level_smem_kb": 14.58203125,
+   "first_level_fits": true,
+   "predicted_final_error_db": -69.51876923102286,
+   "full_speed_gb": 5.9033804256
+  },
+  "final_fp32": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float32",
+    "final": "fp32"
+   },
+   "T": 32,
+   "levels": 3,
+   "Nx": 12288,
+   "Ny": 8960,
+   "level": [
+    {
+     "split": [
+      8,
+      8
+     ],
+     "C": 64,
+     "Dk": 6,
+     "Dp": 4,
+     "Lk": 46,
+     "Lp": 30,
+     "pass_k": 0.390625,
+     "pass_p": 0.34375,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 2408,
+     "Po": 3805
+    },
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 7,
+     "Dp": 9,
+     "Lk": 53,
+     "Lp": 67,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 2408,
+     "P_in": 3805,
+     "Ko": 352,
+     "Po": 431
+    },
+    {
+     "split": [
+      6,
+      5
+     ],
+     "C": 30,
+     "Dk": 5,
+     "Dp": 6,
+     "Lk": 39,
+     "Lp": 46,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 352,
+     "P_in": 431,
+     "Ko": 79,
+     "Po": 80
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 586396160
+    },
+    {
+     "in_samples": 586396160,
+     "out_samples": 543735808
+    },
+    {
+     "in_samples": 543735808,
+     "out_samples": 679526400
+    }
+   ],
+   "final": {
+    "P": 80,
+    "K": 79,
+    "tiles": 107520
+   },
+   "final_smem_kb": 39.5,
+   "first_level_smem_kb": 10.1171875,
+   "first_level_fits": true,
+   "predicted_final_error_db": -81.55971589082519,
+   "full_speed_gb": 7.584030025600001
+  },
+  "f16_default": {
+   "setting": {
+    "atten": 70.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float16",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "Nx": 12288,
+   "Ny": 8960,
+   "level": [
+    {
+     "split": [
+      8,
+      8
+     ],
+     "C": 64,
+     "Dk": 6,
+     "Dp": 4,
+     "Lk": 46,
+     "Lp": 30,
+     "pass_k": 0.390625,
+     "pass_p": 0.34375,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 2408,
+     "Po": 3805
+    },
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 7,
+     "Dp": 9,
+     "Lk": 53,
+     "Lp": 67,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 2408,
+     "P_in": 3805,
+     "Ko": 352,
+     "Po": 431
+    },
+    {
+     "split": [
+      6,
+      5
+     ],
+     "C": 30,
+     "Dk": 5,
+     "Dp": 6,
+     "Lk": 39,
+     "Lp": 46,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 352,
+     "P_in": 431,
+     "Ko": 79,
+     "Po": 80
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 586396160
+    },
+    {
+     "in_samples": 586396160,
+     "out_samples": 543735808
+    },
+    {
+     "in_samples": 543735808,
+     "out_samples": 679526400
+    }
+   ],
+   "final": {
+    "P": 80,
+    "K": 79,
+    "tiles": 107520
+   },
+   "final_smem_kb": 39.5,
+   "first_level_smem_kb": 10.1171875,
+   "first_level_fits": true,
+   "predicted_final_error_db": -81.55971589082519,
+   "full_speed_gb": 4.2324169328000005
+  },
+  "f16_atten50": {
+   "setting": {
+    "atten": 50.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float16",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "Nx": 12288,
+   "Ny": 8960,
+   "level": [
+    {
+     "split": [
+      8,
+      8
+     ],
+     "C": 64,
+     "Dk": 6,
+     "Dp": 4,
+     "Lk": 32,
+     "Lp": 20,
+     "pass_k": 0.390625,
+     "pass_p": 0.34375,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 2406,
+     "Po": 3803
+    },
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 7,
+     "Dp": 9,
+     "Lk": 37,
+     "Lp": 47,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 2406,
+     "P_in": 3803,
+     "Ko": 350,
+     "Po": 429
+    },
+    {
+     "split": [
+      6,
+      5
+     ],
+     "C": 30,
+     "Dk": 5,
+     "Dp": 6,
+     "Lk": 27,
+     "Lp": 32,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 350,
+     "P_in": 429,
+     "Ko": 76,
+     "Po": 78
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 585601152
+    },
+    {
+     "in_samples": 585601152,
+     "out_samples": 538137600
+    },
+    {
+     "in_samples": 538137600,
+     "out_samples": 637378560
+    }
+   ],
+   "final": {
+    "P": 78,
+    "K": 76,
+    "tiles": 107520
+   },
+   "final_smem_kb": 38.0,
+   "first_level_smem_kb": 9.1875,
+   "first_level_fits": true,
+   "predicted_final_error_db": -81.55971589082519,
+   "full_speed_gb": 4.2284064896
+  },
+  "f16_atten90": {
+   "setting": {
+    "atten": 90.0,
+    "T": "auto",
+    "levels": null,
+    "pmax": 0.4,
+    "precision": "float16",
+    "final": "tc3"
+   },
+   "T": 32,
+   "levels": 3,
+   "Nx": 12288,
+   "Ny": 8960,
+   "level": [
+    {
+     "split": [
+      8,
+      8
+     ],
+     "C": 64,
+     "Dk": 6,
+     "Dp": 4,
+     "Lk": 60,
+     "Lp": 38,
+     "pass_k": 0.390625,
+     "pass_p": 0.34375,
+     "K_in": 14399,
+     "P_in": 15186,
+     "Ko": 2410,
+     "Po": 3807
+    },
+    {
+     "split": [
+      8,
+      7
+     ],
+     "C": 56,
+     "Dk": 7,
+     "Dp": 9,
+     "Lk": 69,
+     "Lp": 87,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 2410,
+     "P_in": 3807,
+     "Ko": 355,
+     "Po": 433
+    },
+    {
+     "split": [
+      6,
+      5
+     ],
+     "C": 30,
+     "Dk": 5,
+     "Dp": 6,
+     "Lk": 49,
+     "Lp": 60,
+     "pass_k": 0.390625,
+     "pass_p": 0.390625,
+     "K_in": 355,
+     "P_in": 433,
+     "Ko": 81,
+     "Po": 83
+    }
+   ],
+   "work": [
+    {
+     "in_samples": 218663214,
+     "out_samples": 587191680
+    },
+    {
+     "in_samples": 587191680,
+     "out_samples": 550914560
+    },
+    {
+     "in_samples": 550914560,
+     "out_samples": 722856960
+    }
+   ],
+   "final": {
+    "P": 83,
+    "K": 81,
+    "tiles": 107520
+   },
+   "final_smem_kb": 40.5,
+   "first_level_smem_kb": 11.046875,
+   "first_level_fits": true,
+   "predicted_final_error_db": -81.55971589082519,
+   "full_speed_gb": 4.237380752
+  }
+ }
+}

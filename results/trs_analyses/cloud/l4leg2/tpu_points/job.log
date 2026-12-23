@@ -1,0 +1,16 @@
+[23:09:36] start on t1v-n-f3e2cda1-w-0, 24 vCPUs, 47 GiB
+guard: self-delete at 2026-12-18T23:54:36Z; after a reboot the job starts again once (crontab; cron daemon running)
+FastSAR f7d7e681d04caec9f9bc2aef0bea97537617dbb8 2026-12-14 02:56:30 +0000
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)] ~/w/FastSAR/fastsar/__init__.py 0.4.1 finufft 2.6.0
+Model name:                              AMD EPYC 7B13
+24
+script tpu_points.sh sha256 d7f3572528bc0dd6
+script sim_points.py sha256 ca7c2e5ce0b1174b
+script form_chips.py sha256 cada0b8632bbb4fe
+[23:09:58] install 21.2 s
+doctor: compiler g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "pfa_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0; AVX2'}
+snapshot: cupy none; distributions []
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+PREFLIGHT OK
+[23:10:13] panama.npz in 5.5 s
+[23:11:23] tpu_points.sh exit 0, 69.3 s

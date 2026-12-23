@@ -1,0 +1,66 @@
+{
+ "algorithm": "ffbp",
+ "read_seconds": 0.14806941500000903,
+ "signal_shape": [
+  15186,
+  14399
+ ],
+ "signal_dtype": "complex64",
+ "grid": {
+  "grid_type": "XRGYCR",
+  "range_resolution": 0.39965392760160506,
+  "azimuth_resolution": 0.39808162194269986,
+  "range_sample_spacing": 0.45107666772190186,
+  "cross_range_sample_spacing": 0.19904081097134993,
+  "algorithm": "FFBP",
+  "graze_angle_deg": 42.595907028133865,
+  "side_of_track": "L",
+  "iarp_llh": [
+   8.973668270727698,
+   -79.58138191548134,
+   -0.3427461190149188
+  ]
+ },
+ "seconds": 77.50840211400003,
+ "algorithm_attrs": {
+  "_leaf_size": 8,
+  "_n_angular": 128,
+  "_xr_spacing": 0.19904081097134993,
+  "_apply_amp_sf": true,
+  "_trim_invalid": true,
+  "_use_numba": true,
+  "_verbose": true,
+  "_phase_sgn": -1,
+  "_npulses": 15076,
+  "_nsamples": 14399,
+  "_fc": 9600001094.921028,
+  "_wavelength": 0.03122837747993675,
+  "_bandwidth": 332307653.5016308,
+  "_pri": 0.00022157886678343393,
+  "_prf": 4513.065774351924,
+  "_speed": 7681.347864011817,
+  "_r0_center": 743703.0253174015,
+  "_ref_srp": [
+   1139389.375,
+   -6196703.0,
+   988285.625
+  ],
+  "_delta_r": 0.45107666772190186,
+  "_range_resolution": 0.39965392760160506,
+  "_azimuth_resolution": 0.39808162194269986,
+  "_u_range": [
+   0.7451438154167996,
+   -0.6048069644240478,
+   -0.28101464397832193
+  ],
+  "_u_cross_range": [
+   0.15338706999680993,
+   -0.25465106311513663,
+   0.9547906801033013
+  ]
+ },
+ "image_shape": [
+  114554,
+  14399
+ ]
+}

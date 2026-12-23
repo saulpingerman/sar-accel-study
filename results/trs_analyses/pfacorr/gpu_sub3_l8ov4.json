@@ -1,0 +1,73 @@
+{
+ "meta": {
+  "fastsar_version": "0.4.1",
+  "fastsar_src": "~/projects/FastSAR-v041",
+  "host": "workstation",
+  "date_utc": "2026-12-16T11:15:27Z",
+  "reference": "data_local/bp_numba_fp64.npy (float64 exact backprojection, 16x linear)",
+  "data": "data_local/panama.npz",
+  "image": "sub3_l8ov4",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "note": "formed by time_subimage_pfa_l4.py on the local GPU"
+ },
+ "score": {
+  "gain_real": 0.09298166675768503,
+  "gain_complex": [
+   0.09298092765505907,
+   4.81282858564262e-05
+  ],
+  "gain_complex_over_real_db": -6.788002095256913e-05,
+  "gain_complex_phase_deg": 0.029657129457027146,
+  "err_db": -47.9866258699413,
+  "err_complex_gain_db": -48.060457386355,
+  "rings": [
+   -49.66508434774517,
+   -47.32964503965402,
+   -49.210221910256635,
+   -47.32709900649134
+  ],
+  "rings_complex_gain": [
+   -49.67891861183634,
+   -47.384023013217316,
+   -49.29326412857048,
+   -47.403789969662625
+  ],
+  "rings_own_complex_gain": [
+   -49.70054940441469,
+   -47.385623329631045,
+   -49.2955473017811,
+   -47.40606940469334
+  ],
+  "amp_db": {
+   "p50": 0.011667136568576097,
+   "p99": 0.09325983397662613,
+   "p999": 0.17905632722378506,
+   "max": 2.350858449935913
+  },
+  "phase_bright_half_deg": {
+   "p50": 0.08549990504980087,
+   "p99": 0.6633626657724379,
+   "p999": 1.215643054842963,
+   "max": 22.662866592407227
+  },
+  "regions": {
+   "locks": -42.65350791593872,
+   "port": -53.51716470264893,
+   "ships": -50.01511073815023,
+   "corner": -45.35633230199991
+  },
+  "regions_pooled_scored_db": -51.60196301442872,
+  "phase_stat": {
+   "p99_deg": 0.3799589154840181,
+   "max_deg": 1.081638748327846,
+   "amp_p99_db": 0.05191467402146758,
+   "p99_deg_complex_region_gain": 0.31558126820763954,
+   "n": 10488
+  },
+  "grade": 1,
+  "passes": {
+   "phase": true,
+   "amplitude": true
+  }
+ }
+}

@@ -1,0 +1,27 @@
+NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 595.71.05, 97887 MiB, 300.00 W
+Build cuda_12.9.r12.9/compiler.36037853_0
+MatX 3f3cc13 Fri Oct 16 12:10:01 2026 -0700
+GPU idle 20:25:02
+wrote panama.sarbp: 15186 pulses, 14399 samples, image 12207 x 8808 at 0.4129 x 0.3556 m, range to the reference 737676 to 749869 m
+-- taylor_fast u1 run 1 exit 0 | Full reconstruction completed in 2.46975 s (incl. data transfers and iffts, if applied) BP kernels only      : 2.40971 s (summed over 12 blocks)   Rate                : 677.588 Gbp/s 
+{"label": "taylor_fast u1", "regions": {"locks": -16.733450855459658, "port": -17.043651338741878, "ships": -15.65568729402402}, "whole": -16.699886432496605}
+-- taylor_fast u1 run 2 exit 0 | Full reconstruction completed in 2.47983 s (incl. data transfers and iffts, if applied) BP kernels only      : 2.41977 s (summed over 12 blocks)   Rate                : 674.771 Gbp/s 
+-- taylor_fast u2 run 1 exit 0 | Full reconstruction completed in 2.59328 s (incl. data transfers and iffts, if applied) BP kernels only      : 2.52294 s (summed over 30 blocks)   Rate                : 647.178 Gbp/s 
+{"label": "taylor_fast u2", "regions": {"locks": -28.83101577786207, "port": -30.288979152564934, "ships": -29.793672744536437}, "whole": -29.213457252188864}
+-- taylor_fast u2 run 2 exit 0 | Full reconstruction completed in 2.59622 s (incl. data transfers and iffts, if applied) BP kernels only      : 2.52591 s (summed over 30 blocks)   Rate                : 646.415 Gbp/s 
+-- taylor_fast u4 run 1 exit 0 | Full reconstruction completed in 2.76782 s (incl. data transfers and iffts, if applied) BP kernels only      : 2.67382 s (summed over 60 blocks)   Rate                : 610.657 Gbp/s 
+{"label": "taylor_fast u4", "regions": {"locks": -33.138726695149465, "port": -36.94026450328916, "ships": -39.88356652985295}, "whole": -33.48080305240697}
+-- taylor_fast u4 run 2 exit 0 | Full reconstruction completed in 2.76918 s (incl. data transfers and iffts, if applied) BP kernels only      : 2.67515 s (summed over 60 blocks)   Rate                : 610.353 Gbp/s 
+-- taylor_fast u8 run 1 exit 0 | Full reconstruction completed in 3.03959 s (incl. data transfers and iffts, if applied) BP kernels only      : 2.89663 s (summed over 60 blocks)   Rate                : 563.685 Gbp/s 
+{"label": "taylor_fast u8", "regions": {"locks": -42.72821780995885, "port": -37.74708855235395, "ships": -43.22318101944851}, "whole": -33.93538059703277}
+-- taylor_fast u8 run 2 exit 0 | Full reconstruction completed in 3.05393 s (incl. data transfers and iffts, if applied) BP kernels only      : 2.91096 s (summed over 60 blocks)   Rate                : 560.911 Gbp/s 
+-- fltflt u8 run 1 exit 0 | Full reconstruction completed in 6.0192 s (incl. data transfers and iffts, if applied) BP kernels only      : 5.8762 s (summed over 60 blocks)   Rate                : 277.865 Gbp/s 
+{"label": "fltflt u8", "regions": {"locks": -42.72934220897152, "port": -37.74615470458848, "ships": -43.22334533810217}, "whole": -33.935156854321}
+-- fltflt u8 run 2 exit 0 | Full reconstruction completed in 6.03285 s (incl. data transfers and iffts, if applied) BP kernels only      : 5.88986 s (summed over 60 blocks)   Rate                : 277.22 Gbp/s 
+-- mixed u8 run 1 exit 0 | Full reconstruction completed in 36.2499 s (incl. data transfers and iffts, if applied) BP kernels only      : 36.1069 s (summed over 60 blocks)   Rate                : 45.2209 Gbp/s 
+{"label": "mixed u8", "regions": {"locks": -42.729351431295825, "port": -37.746170995614406, "ships": -43.22335287564664}, "whole": -33.93514043578881}
+-- mixed u8 run 2 exit 0 | Full reconstruction completed in 36.2324 s (incl. data transfers and iffts, if applied) BP kernels only      : 36.0895 s (summed over 60 blocks)   Rate                : 45.2427 Gbp/s 
+-- double u8 run 1 exit 0 | Full reconstruction completed in 118.654 s (incl. data transfers and iffts, if applied) BP kernels only      : 118.511 s (summed over 60 blocks)   Rate                : 13.7775 Gbp/s 
+{"label": "double u8", "regions": {"locks": -42.72930842571088, "port": -37.74617949725317, "ships": -43.2233536304572}, "whole": -33.9351411357918}
+-- double u8 run 2 exit 0 | Full reconstruction completed in 118.675 s (incl. data transfers and iffts, if applied) BP kernels only      : 118.532 s (summed over 60 blocks)   Rate                : 13.775 Gbp/s 
+DONE 20:32:09

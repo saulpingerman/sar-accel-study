@@ -8,128 +8,128 @@
   "L4 float16": {
    "image": "gpu-l4/ffbp_f16_cuda.npy",
    "regions": {
-    "locks": -55.31531407186166,
-    "port": -59.38785773906581,
-    "ships": -60.35333939481972
+    "locks": -55.39400589794384,
+    "port": -59.42055943643416,
+    "ships": -60.37072978532133
    },
-   "pooled_db": -59.68520458706068
+   "pooled_db": -59.71369678326491
   },
   "L4 float32": {
    "image": "gpu-l4/ffbp_fp32_cuda.npy",
    "regions": {
-    "locks": -56.681467151681595,
-    "port": -60.008831803411546,
-    "ships": -61.13360710235344
+    "locks": -56.769167491007366,
+    "port": -60.01063906414679,
+    "ships": -61.13955268879664
    },
-   "pooled_db": -60.37113608882943
+   "pooled_db": -60.375641108414506
   },
   "L4 polar format": {
    "image": "gpu-l4/pfa_fp32_taps_corr.npy",
    "regions": {
-    "locks": -30.54701529071908,
-    "port": -38.94733071014789,
-    "ships": -41.508201129907356
+    "locks": -30.570026291427833,
+    "port": -38.94122378687698,
+    "ships": -41.49859437794899
    },
-   "pooled_db": -39.5580104334448
+   "pooled_db": -39.55262258649352
   },
   "v6e single-pass": {
    "image": "tpu-v6e/ffbp_fp32_fast_pallas2_direct.npy",
    "regions": {
-    "locks": -40.78513147488323,
-    "port": -49.021340766580586,
-    "ships": -49.6244031070686
+    "locks": -40.78468256120571,
+    "port": -49.02241008265833,
+    "ships": -49.623708367719615
    },
-   "pooled_db": -49.07043871573105
+   "pooled_db": -49.070839732252466
   },
   "v6e three-pass": {
    "image": "tpu-v6e/ffbp_fp32_high_pallas2_direct.npy",
    "regions": {
-    "locks": -55.66743418593905,
-    "port": -57.201444572970814,
-    "ships": -57.69203724836401
+    "locks": -55.66738096981403,
+    "port": -57.20136326736661,
+    "ships": -57.69208459401068
    },
-   "pooled_db": -57.37086299325422
+   "pooled_db": -57.37082800606473
   },
   "v6e polar format": {
    "image": "tpu-v6e/pfa_fp32_taps_corr.npy",
    "regions": {
-    "locks": -30.547014465213003,
-    "port": -38.947329478784404,
-    "ships": -41.50820053348774
+    "locks": -30.547014133224767,
+    "port": -38.9473307710307,
+    "ships": -41.50820004964473
    },
-   "pooled_db": -39.55800938031406
+   "pooled_db": -39.55801014738025
   },
   "v5e single-pass": {
    "image": "tpu-v5e/ffbp_fp32_fast_pallas2_direct.npy",
    "regions": {
-    "locks": -40.780428877503276,
-    "port": -49.068639532774085,
-    "ships": -49.700706816796654
+    "locks": -40.78168048346022,
+    "port": -49.06912893721681,
+    "ships": -49.701503435888355
    },
-   "pooled_db": -49.1251381247703
+   "pooled_db": -49.12576679444599
   },
   "v5e three-pass": {
    "image": "tpu-v5e/ffbp_fp32_high_pallas2_direct.npy",
    "regions": {
-    "locks": -55.63726258208227,
-    "port": -57.58408826964599,
-    "ships": -58.31145780097361
+    "locks": -55.63734744967352,
+    "port": -57.58421788997445,
+    "ships": -58.311455532658975
    },
-   "pooled_db": -57.83229056635924
+   "pooled_db": -57.8323741720419
   },
   "v5e polar format": {
    "image": "tpu-v5e/pfa_fp32_taps_corr.npy",
    "regions": {
-    "locks": -30.547014655450525,
-    "port": -38.947330356772206,
-    "ships": -41.50819837065606
+    "locks": -30.547014317230644,
+    "port": -38.94733320534434,
+    "ships": -41.508198831485586
    },
-   "pooled_db": -39.558009473103255
+   "pooled_db": -39.55801156101417
   },
   "CPU float32": {
    "image": "cpu-c4d16/ffbp_fp32_cpp.npy",
    "regions": {
-    "locks": -56.774339579967645,
-    "port": -60.03689976393603,
-    "ships": -61.15937183189729
+    "locks": -56.774339858176994,
+    "port": -60.036956107227724,
+    "ships": -61.15936685374055
    },
-   "pooled_db": -60.39948779392628
+   "pooled_db": -60.39952341986801
   },
   "CPU polar format": {
    "image": "cpu-c4d16/pfa_fp32_taps_corr.npy",
    "regions": {
-    "locks": -30.54780904843672,
-    "port": -38.947427858131505,
-    "ships": -41.506649392076525
+    "locks": -30.57002526446459,
+    "port": -38.94121495351389,
+    "ships": -41.49858963101479
    },
-   "pooled_db": -39.55773997279606
+   "pooled_db": -39.552615181223274
   },
   "FastSAR exact, L4": {
    "image": "gpu-l4/bp_cubic.npy",
    "regions": {
-    "locks": -59.87271146311711,
-    "port": -73.76243601500292,
-    "ships": -70.72999501988734
+    "locks": -66.84480005232444,
+    "port": -68.48565776921257,
+    "ships": -67.28302223277801
    },
-   "pooled_db": -71.85963057422597
+   "pooled_db": -67.97001089506959
   },
   "FastSAR exact, CPU": {
    "image": "cpu-c4d16/bp_cubic.npy",
    "regions": {
-    "locks": -59.87274853339861,
-    "port": -73.76224486917401,
-    "ships": -70.73003173016718
+    "locks": -66.84474395087685,
+    "port": -68.48563076424293,
+    "ships": -67.28309270285624
    },
-   "pooled_db": -71.85957795165974
+   "pooled_db": -67.97002762469462
   },
   "FastSAR exact linear, L4": {
    "image": "gpu-l4/bp_linear.npy",
    "regions": {
-    "locks": -54.92441525940166,
-    "port": -58.70887208605025,
-    "ships": -56.29493359165936
+    "locks": -54.805202256871226,
+    "port": -58.70299726292905,
+    "ships": -56.291645934148924
    },
-   "pooled_db": -57.58307534549024
+   "pooled_db": -57.57709310647027
   },
   "RITSAR, 16x": {
    "regions": {
@@ -180,6 +180,24 @@
   "GRDL FFBP": {
    "pooled_db": 0.0,
    "note": "GRDL fast factorized backprojection (strip-map code) forms no focused image of the spotlight collection; registration correlation 0.03 to 0.22, see grdl_ffbp_scores.json and grdl_ffbp_quicklook.png"
+  },
+  "MatX, as shipped": {
+   "regions": {
+    "locks": -42.729929123965775,
+    "port": -37.74598335500622,
+    "ships": -43.22463398657044
+   },
+   "pooled_db": -39.17768019986746,
+   "note": "NVIDIA MatX examples/sarbp taylor_fast, 8 times oversampling, float32 pixel coordinates as shipped (cloud/matx/out_l4)"
+  },
+  "MatX, float64 coordinates": {
+   "regions": {
+    "locks": -54.86655022729014,
+    "port": -58.5534833442426,
+    "ships": -56.202044090848574
+   },
+   "pooled_db": -57.461194513293485,
+   "note": "the same with float64 pixel coordinates (cloud/matx/dvox.patch; cloud/matx/out_l4d)"
   }
  }
 }

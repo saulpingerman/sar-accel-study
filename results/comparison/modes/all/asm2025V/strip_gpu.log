@@ -1,0 +1,44 @@
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+12
+NVIDIA A100-SXM4-80GB, 580.178.04
+FastSAR 98006bd76e2b9a7267cd8b94e7169d9e3969b732 2026-10-19 04:40:24 +0000
+[4 s] setup done
+-rw-rw-r-- 1 user user 9921494144 Oct 19 05:40 c.cphd
+-rw-rw-r-- 1 user user 4524796233 Oct 19 05:40 c.ntf
+[24 s] data in
+[27 s] reference cache: 6 files
+== fastsar cuda
+grid 136197 8313 1132.2 Mpx
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+first mosaic 151.6 s
+mosaic 135.8 s, 1206 patches
+region 0: error -61.38 dB
+region 1: error -61.65 dB
+region 2: error -61.68 dB
+	Command being timed: "/opt/fastsar/env/bin/python -I modes_strip.py c.cphd c.ntf out fastsar cuda"
+	User time (seconds): 765.63
+	System time (seconds): 113.83
+	Percent of CPU this job got: 259%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:39.12
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 53700304
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 10012
+	Minor (reclaiming a frame) page faults: 2902070
+	Voluntary context switches: 8276971
+	Involuntary context switches: 6004
+	Swaps: 0
+	File system inputs: 1233256
+	File system outputs: 59320
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+[367 s] stage fastsar cuda done
+GPU utilization over the stage: mean 34%, 0% of samples at 90% or more, mean power 145 W (339 s)
+[372 s] end

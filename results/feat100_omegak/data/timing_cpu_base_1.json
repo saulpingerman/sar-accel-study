@@ -1,0 +1,129 @@
+{
+ "date": "2026-12-19T00:16:29.079368Z",
+ "host": "workstation",
+ "note": "Timings: FastSAR's omega-k and RDA as released (0.5.0: float64 phases in NumPy on\nthe host, JAX on its default device) and on the backends of 1.0, on the T-RS timing problem\n(trs_analyses/omegak/timing_l4.py: a straight-track Capella-like stripmap, 9.65 GHz, 200 MHz sampled at 256 MHz, PRF\n10,124 Hz, 7,301 m/s, 644 km, Hann over the processed band 0.012, random range-compressed echoes, the full P x N\nzero-Doppler grid), host memory to host memory. Each configuration runs in its own process: one call to compile and\nwarm up, then REPEAT timed calls; the minimum is reported with every call and the peak host memory.\n\n    python -I timing.py --out out.json --configs base:omegak,base:rda,new:omegak:cpu,new:rda:cuda,...\n                        [--sizes 16384x512,16384x2048,16384x4096] [--repeat 3]\nA config is TREE:ALGO[:BACKEND] with TREE base or new (--base, --new paths); BACKEND as stripmap.omegak's.\n",
+ "runs": [
+  {
+   "config": "base:omegak",
+   "pulses": 16384,
+   "samples": 512,
+   "pixels": 8388608,
+   "fastsar": "0.5.0",
+   "jax_platforms": "cpu",
+   "threads": 8,
+   "jax_default_backend": "cpu",
+   "first_call_s": 16.24896936211735,
+   "finite": true,
+   "calls_s": [
+    23.070662287063897
+   ],
+   "seconds": 23.070662287063897,
+   "mpixel_per_s": 0.3636049930263004,
+   "peak_host_rss_gb": 3.021664,
+   "wall_s": 41.026515485718846
+  },
+  {
+   "config": "base:rda",
+   "pulses": 16384,
+   "samples": 512,
+   "pixels": 8388608,
+   "fastsar": "0.5.0",
+   "jax_platforms": "cpu",
+   "threads": 8,
+   "jax_default_backend": "cpu",
+   "first_call_s": 15.403303635306656,
+   "finite": true,
+   "calls_s": [
+    11.956184616312385
+   ],
+   "seconds": 11.956184616312385,
+   "mpixel_per_s": 0.7016124515637729,
+   "peak_host_rss_gb": 1.99546,
+   "wall_s": 29.419760402292013
+  },
+  {
+   "config": "base:omegak",
+   "pulses": 16384,
+   "samples": 2048,
+   "pixels": 33554432,
+   "fastsar": "0.5.0",
+   "jax_platforms": "cpu",
+   "threads": 8,
+   "jax_default_backend": "cpu",
+   "first_call_s": 72.77313118427992,
+   "finite": true,
+   "calls_s": [
+    85.55741189327091
+   ],
+   "seconds": 85.55741189327091,
+   "mpixel_per_s": 0.3921861502993764,
+   "peak_host_rss_gb": 9.669124,
+   "wall_s": 162.13557771686465
+  },
+  {
+   "config": "base:rda",
+   "pulses": 16384,
+   "samples": 2048,
+   "pixels": 33554432,
+   "fastsar": "0.5.0",
+   "jax_platforms": "cpu",
+   "threads": 8,
+   "jax_default_backend": "cpu",
+   "first_call_s": 40.127783671952784,
+   "finite": true,
+   "calls_s": [
+    35.63568987045437
+   ],
+   "seconds": 35.63568987045437,
+   "mpixel_per_s": 0.9415962514540809,
+   "peak_host_rss_gb": 5.61176,
+   "wall_s": 79.65034149121493
+  },
+  {
+   "config": "base:omegak",
+   "pulses": 16384,
+   "samples": 4096,
+   "pixels": 67108864,
+   "fastsar": "0.5.0",
+   "jax_platforms": "cpu",
+   "threads": 8,
+   "jax_default_backend": "cpu",
+   "first_call_s": 143.2001054259017,
+   "finite": true,
+   "calls_s": [
+    145.31468221824616
+   ],
+   "seconds": 145.31468221824616,
+   "mpixel_per_s": 0.46181750512456893,
+   "peak_host_rss_gb": 18.589252,
+   "wall_s": 294.4045422738418
+  },
+  {
+   "config": "base:rda",
+   "pulses": 16384,
+   "samples": 4096,
+   "pixels": 67108864,
+   "fastsar": "0.5.0",
+   "jax_platforms": "cpu",
+   "threads": 8,
+   "jax_default_backend": "cpu",
+   "first_call_s": 70.7896874602884,
+   "finite": true,
+   "calls_s": [
+    69.04289119970053
+   ],
+   "seconds": 69.04289119970053,
+   "mpixel_per_s": 0.9719880328576257,
+   "peak_host_rss_gb": 10.439304,
+   "wall_s": 145.97437753994018
+  }
+ ],
+ "env": {
+  "JAX_PLATFORMS": "cpu",
+  "CUDA_VISIBLE_DEVICES": "",
+  "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+  "CUPY_GPU_MEMORY_LIMIT": null,
+  "OMP_NUM_THREADS": "8"
+ },
+ "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 97887 MiB, 595.71.05"
+}

@@ -1,0 +1,41 @@
+Model name:                           AMD EPYC 9B14
+44
+FastSAR 98006bd76e2b9a7267cd8b94e7169d9e3969b732 Mon Oct 19 04:40:24 2026 +0000
+E1019 08:08:54.273031    4645 hugepage_text.cc:344] RAW: File offset incorrectly aligned for file-backed THP: (600000 & ~ffffffffffe00000) = 0 != 1000 = (201000 & ~ffffffffffe00000)
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+-rw-rw-r-- 1 user user 1331593804 Oct 19 08:09 c.cphd
+-rw-rw-r-- 1 user user  286917663 Oct 19 08:09 c.ntf
+== fastsar tpu
+~/w/FastSAR/fastsar/io.py:348: UserWarning: valid delay window (TOA1 to TOA2) of 2962 m exceeds the unambiguous range c/(2 df) = 1311 m: the samples are not a plain frequency-domain phase history and images will alias
+  warnings.warn(msg)
+grid 12514 5771 72.2 Mpx
+E1019 08:09:09.106926    5266 hugepage_text.cc:344] RAW: File offset incorrectly aligned for file-backed THP: (600000 & ~ffffffffffe00000) = 0 != 1000 = (201000 & ~ffffffffffe00000)
+first mosaic 67.4 s
+mosaic 33.8 s, 78 patches
+region 0: error -62.01 dB
+region 1: error -61.69 dB
+region 2: error -61.47 dB
+	Command being timed: "env/bin/python -I modes_strip.py c.cphd c.ntf out fastsar tpu"
+	User time (seconds): 9232.87
+	System time (seconds): 22.79
+	Percent of CPU this job got: 2692%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:43.79
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 28317948
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 819478
+	Voluntary context switches: 1073116
+	Involuntary context switches: 160286
+	Swaps: 0
+	File system inputs: 656
+	File system outputs: 106488
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

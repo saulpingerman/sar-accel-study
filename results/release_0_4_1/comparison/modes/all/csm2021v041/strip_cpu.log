@@ -1,0 +1,47 @@
+Model name:                              AMD EPYC 9B45
+16
+FastSAR f7d7e681d04caec9f9bc2aef0bea97537617dbb8 2026-12-14 02:56:30 +0000
+before pip: cupy none; distributions []
+after pip:  cupy none; distributions []
+doctor: compiler g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "pfa_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; AVX-512, AVX2'}
+snapshot: cupy none; distributions []
+PREFLIGHT OK
+[4 s] setup done
+-rw-rw-r-- 1 user user 968280900 Dec 14 03:08 c.cphd
+-rw-rw-r-- 1 user user 332361111 Dec 14 03:08 c.ntf
+[8 s] data in
+[10 s] reference cache: 9 files
+== fastsar cpu
+grid 21040 3960 83.3 Mpx
+first mosaic 47.2 s
+mosaic 44.7 s, 84 patches
+region 0: error -61.33 dB
+region 1: error -62.49 dB
+region 2: error -61.98 dB
+	Command being timed: "/opt/fastsar/env/bin/python -I modes_strip.py c.cphd c.ntf out fastsar cpu"
+	User time (seconds): 1334.20
+	System time (seconds): 80.78
+	Percent of CPU this job got: 1482%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:35.44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7048040
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1512
+	Minor (reclaiming a frame) page faults: 684854
+	Voluntary context switches: 89596
+	Involuntary context switches: 57807
+	Swaps: 0
+	File system inputs: 367472
+	File system outputs: 45328
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+[106 s] stage fastsar cpu done
+[107 s] reference cache after the run: 9 files
+[108 s] end

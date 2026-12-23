@@ -70,5 +70,21 @@
   67.25558022599999,
   "FastSAR exact, L4",
   false
+ ],
+ [
+  "MatX sar_bp, as shipped",
+  "gpu-l4",
+  "bp",
+  12.4912,
+  "MatX, as shipped",
+  true
+ ],
+ [
+  "MatX sar_bp, float64 coordinates",
+  "gpu-l4",
+  "bp",
+  11.5516,
+  "MatX, float64 coordinates",
+  true
  ]
 ]

@@ -1,0 +1,35 @@
+Input file       : panama.sarbp
+Pulses           : 15186
+Sample format    : complex64
+Samples          : 14399 (FX domain)
+Image size       : 8808 x 12207
+Center frequency : 9.6 GHz
+del_r            : 0.444179 m
+Pixel spacing    : 0.41292 m
+Voxel start      : (-2520.25, -1566.19, 0) m
+Voxel stride     : (0.41292, 0.355629) m
+Output file      : img.raw
+Loaded 15186 pulses from .sarbp file
+Range compression:
+  FX samples     : 14399
+  Upsample factor: 1
+  FFT size       : 14399
+  SGN            : -1
+  Window         : none
+  Output bins    : 14399
+  del_r          : 0.444179 -> 0.444179 m
+Block size       : 512 pulses (auto, 30 blocks)
+  Auto heuristic : L2 48 MiB, target 24 MiB, limit 38.4 MiB, profiles 56.4609 KiB/pulse (7227/14399 range bins), phase LUT 0.0551376 MiB
+  Estimated set  : 28.2856 MiB after tiling
+BP precision     : taylor_fast (second order)
+Pixel-z mode     : zero
+Bulk mocomp      : disabled
+Image tiles      : 1 x 1 (auto)
+Warming up kernels... done
+Running backprojection (14399 range bins, del_r=0.444179 m)...
+  Block 1 / 30  Block 2 / 30  Block 3 / 30  Block 4 / 30  Block 5 / 30  Block 6 / 30  Block 7 / 30  Block 8 / 30  Block 9 / 30  Block 10 / 30  Block 11 / 30  Block 12 / 30  Block 13 / 30  Block 14 / 30  Block 15 / 30  Block 16 / 30  Block 17 / 30  Block 18 / 30  Block 19 / 30  Block 20 / 30  Block 21 / 30  Block 22 / 30  Block 23 / 30  Block 24 / 30  Block 25 / 30  Block 26 / 30  Block 27 / 30  Block 28 / 30  Block 29 / 30  Block 30 / 30
+Full reconstruction completed in 9.9508 s (incl. data transfers and iffts, if applied)
+  Giga Backprojections: 1632.79 (num_pixels * num_pulses)
+BP kernels only      : 9.65374 s (summed over 30 blocks)
+  Rate                : 169.135 Gbp/s
+Wrote 8808 x 12207 complex<float> image to img.raw

@@ -1,0 +1,30 @@
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+8
+               total        used        free      shared  buff/cache   available
+Mem:              31           0          30           0           0          30
+NVIDIA L4, 580.178.04, 23034 MiB
+Cuda compilation tools, release 12.9, V12.9.41
+Build cuda_12.9.r12.9/compiler.35813241_0
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+MatX 3f3cc133 Fri Oct 16 12:10:01 2026 -0700
+build exit 0 in 232 s
+binary MatX/build/examples/sarbp
+wrote panama.sarbp: 15186 pulses, 14399 samples, image 12207 x 8808 at 0.4129 x 0.3556 m, range to the reference 737676 to 749869 m
+-- taylor_fast u1 run 1 exit 0 | Block size       : 512 pulses (auto, 30 blocks) Full reconstruction completed in 9.9508 s (incl. data transfers and iffts, if applied) BP kernels only      : 9.65374 s (summed over 30 blocks)   Rate                : 169.135 Gbp/s 
+{"label": "taylor_fast u1", "regions": {"locks": -16.733450921735677, "port": -17.04365194898298, "ships": -15.655687458999957}, "whole": -16.699885864435778}
+-- taylor_fast u1 run 2 exit 0 | Block size       : 512 pulses (auto, 30 blocks) Full reconstruction completed in 10.0193 s (incl. data transfers and iffts, if applied) BP kernels only      : 9.72219 s (summed over 30 blocks)   Rate                : 167.944 Gbp/s 
+-- taylor_fast u2 run 1 exit 0 | Block size       : 256 pulses (auto, 60 blocks) Full reconstruction completed in 10.586 s (incl. data transfers and iffts, if applied) BP kernels only      : 10.2194 s (summed over 60 blocks)   Rate                : 159.774 Gbp/s 
+{"label": "taylor_fast u2", "regions": {"locks": -28.831015738607455, "port": -30.28897760466378, "ships": -29.793672166891355}, "whole": -29.21345650518765}
+-- taylor_fast u2 run 2 exit 0 | Block size       : 256 pulses (auto, 60 blocks) Full reconstruction completed in 10.6536 s (incl. data transfers and iffts, if applied) BP kernels only      : 10.287 s (summed over 60 blocks)   Rate                : 158.723 Gbp/s 
+-- taylor_fast u4 run 1 exit 0 | Block size       : 256 pulses (auto, 60 blocks) Full reconstruction completed in 11.1843 s (incl. data transfers and iffts, if applied) BP kernels only      : 10.6596 s (summed over 60 blocks)   Rate                : 153.175 Gbp/s 
+{"label": "taylor_fast u4", "regions": {"locks": -33.13802079663974, "port": -36.940503126353036, "ships": -39.88342683207649}, "whole": -33.48101406166586}
+-- taylor_fast u4 run 2 exit 0 | Block size       : 256 pulses (auto, 60 blocks) Full reconstruction completed in 11.2031 s (incl. data transfers and iffts, if applied) BP kernels only      : 10.678 s (summed over 60 blocks)   Rate                : 152.911 Gbp/s 
+-- taylor_fast u8 run 1 exit 0 | Block size       : 256 pulses (auto, 60 blocks) Full reconstruction completed in 12.4912 s (incl. data transfers and iffts, if applied) BP kernels only      : 11.6555 s (summed over 60 blocks)   Rate                : 140.087 Gbp/s 
+{"label": "taylor_fast u8", "regions": {"locks": -42.729929123965775, "port": -37.74598335500622, "ships": -43.22463398657044}, "whole": -33.93530787001629}
+-- taylor_fast u8 run 2 exit 0 | Block size       : 256 pulses (auto, 60 blocks) Full reconstruction completed in 12.5747 s (incl. data transfers and iffts, if applied) BP kernels only      : 11.739 s (summed over 60 blocks)   Rate                : 139.091 Gbp/s 
+-- fltflt u8 run 1 exit 0 | Block size       : 256 pulses (auto, 60 blocks) Full reconstruction completed in 25.0041 s (incl. data transfers and iffts, if applied) BP kernels only      : 24.1694 s (summed over 60 blocks)   Rate                : 67.556 Gbp/s 
+{"label": "fltflt u8", "regions": {"locks": -42.72934458464411, "port": -37.74615252354068, "ships": -43.22334567697175}, "whole": -33.93515616537276}
+-- fltflt u8 run 2 exit 0 | Block size       : 256 pulses (auto, 60 blocks) Full reconstruction completed in 24.9492 s (incl. data transfers and iffts, if applied) BP kernels only      : 24.1142 s (summed over 60 blocks)   Rate                : 67.7107 Gbp/s 
+-- mixed u8 run 1 exit 0 | Block size       : 256 pulses (auto, 60 blocks) Full reconstruction completed in 135.272 s (incl. data transfers and iffts, if applied) BP kernels only      : 134.441 s (summed over 60 blocks)   Rate                : 12.145 Gbp/s 
+{"label": "mixed u8", "regions": {"locks": -42.72935249778658, "port": -37.74617317878078, "ships": -43.22335382105123}, "whole": -33.93514046498312}
+-- mixed u8 run 2 exit 0 | Block size       : 256 pulses (auto, 60 blocks) Full reconstruction completed in 135.276 s (incl. data transfers and iffts, if applied) BP kernels only      : 134.445 s (summed over 60 blocks)   Rate                : 12.1447 Gbp/s 

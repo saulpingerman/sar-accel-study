@@ -19,82 +19,82 @@
   "pulses": 15186,
   "samples": 14399,
   "crop": "",
-  "fastsar": "5bb37384cdce70ce840c34cf51d2d1cf9d10476d",
-  "fastsar_version": "0.1.0",
-  "host": "t1v-n-3ddc3c7b-w-0",
+  "fastsar": "98006bd76e2b9a7267cd8b94e7169d9e3969b732",
+  "fastsar_version": "0.1.7",
+  "host": "t1v-n-9d9a638a-w-0",
   "protocol": "host memory to host memory, warm; loop back to back (JAX/TPU: next history staged on a worker thread)"
  },
  "ffbp/fp32_high_pallas2_direct": {
   "api": "ImageFormer(..., backend='tpu')",
-  "first_s": 10.534021994,
-  "run_s": 5.200995217000013,
+  "first_s": 10.343490285000001,
+  "run_s": 4.985378476000022,
   "runs": [
-   5.200995217000013,
-   5.512477474999969
+   5.063061603999984,
+   4.985378476000022
   ],
   "h2h": true,
   "h2h_stage": "release",
   "monitor": {
-   "cpu_util": 0.0275676257287725,
+   "cpu_util": 0.02123869234194085,
    "ncpu": 24
   },
   "stream": {
    "images": 16,
-   "seconds": 63.57685218300003,
-   "s_per_image": 3.9735532614375018,
-   "images_per_s": 0.2516639224909326,
+   "seconds": 62.703315202,
+   "s_per_image": 3.918957200125,
+   "images_per_s": 0.25516992121478227,
    "monitor": {
-    "cpu_util": 0.03642296357255146,
+    "cpu_util": 0.027009974406102224,
     "ncpu": 24
    }
   }
  },
  "ffbp/fp32_fast_pallas2_direct": {
   "api": "ImageFormer(..., backend='tpu', precision='single-pass')",
-  "first_s": 7.936804870999936,
-  "run_s": 3.6339986300001783,
+  "first_s": 7.310204164000027,
+  "run_s": 3.5345869610000022,
   "runs": [
-   3.7523716910000076,
-   3.6339986300001783
+   3.581966723999983,
+   3.5345869610000022
   ],
   "h2h": true,
   "h2h_stage": "release",
   "monitor": {
-   "cpu_util": 0.03416033945815169,
+   "cpu_util": 0.028959453003663534,
    "ncpu": 24
   },
   "stream": {
    "images": 25,
-   "seconds": 61.81578018699997,
-   "s_per_image": 2.4726312074799988,
-   "images_per_s": 0.404427476679451,
+   "seconds": 61.46395390399999,
+   "s_per_image": 2.4585581561599996,
+   "images_per_s": 0.4067424630548057,
    "monitor": {
-    "cpu_util": 0.05041451495982147,
+    "cpu_util": 0.04197234270789227,
     "ncpu": 24
    }
   }
  },
  "pfa/fp32_taps_corr": {
   "api": "form_image(..., algorithm='pfa')",
-  "first_s": 192.99051789600003,
-  "run_s": 103.35013104099994,
+  "first_s": 192.294380815,
+  "run_s": 103.31730469999997,
   "runs": [
-   103.35013104099994,
-   103.35083372500003
+   103.31730469999997,
+   103.32033677899994
   ],
   "h2h": true,
   "h2h_stage": "release",
   "monitor": {
-   "cpu_util": 0.0038198357875850676,
+   "cpu_util": 0.0037907630055108482,
    "ncpu": 24
   },
   "stream": {
    "images": 4,
-   "seconds": 413.341464998,
-   "s_per_image": 103.3353662495,
-   "images_per_s": 0.009677228971013965,
+   "seconds": 413.26648387599994,
+   "s_per_image": 103.31662096899998,
+   "images_per_s": 0.009678984761803705,
    "monitor": {
-    "cpu_util": 0.003807339406757673,
+    "cpu_util": 0.003806009971357001,
     "ncpu": 24
    }
   }

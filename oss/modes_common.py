@@ -16,7 +16,7 @@ def load(cphd, sicd, stripmap):
     """-> fx (FastSAR input), meta, sicd metadata and the processed-aperture description."""
     from sarpy.io.complex.converter import open_complex
     from sarpy.io.phase_history.converter import open_phase_history
-    col, meta = io.read_cphd(cphd, meta=True)
+    col, meta = io.read_cphd(cphd, meta=True, troposphere=False)      # as the 0.1.0 records were made
     S = col['S']; P, K = S.shape
     wk = taylor(K, nbar=4, sll=35.0, norm=False).astype(np.float32)
     wp = taylor(P, nbar=4, sll=35.0, norm=False).astype(np.float32) if not stripmap else np.ones(P, np.float32)
@@ -157,7 +157,9 @@ def cached_reference(fx, ant, pts, **kw):
             v = [v[q] for q in sorted(v)]
         h.update(repr(k).encode())
         for a in (v if isinstance(v, (list, tuple)) else [v]):
-            h.update(np.ascontiguousarray(np.asarray(a, dtype=object if np.isscalar(a) else None)).tobytes() if not np.isscalar(a) else repr(a).encode())
+            # None and scalars by their text: an object array of None would hash the object's address, which differs
+            # between processes and defeated the cache for spotlight collections (beam_ap=None) until 2026-10-13
+            h.update(repr(a).encode() if a is None or np.isscalar(a) else np.ascontiguousarray(np.asarray(a)).tobytes())
     path = None if not d else os.path.join(d, h.hexdigest() + '.npy')
     if path and os.path.exists(path):
         return np.load(path)

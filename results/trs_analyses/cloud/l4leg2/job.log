@@ -1,0 +1,17 @@
+[23:31:16] start on trs-l4leg2, 4 vCPUs, 15 GiB
+script l4_timing_sweep.py sha256 6cf85cabf922b6ae
+script time_subimage_pfa_l4.py sha256 a952d4f730bab263
+script timing_l4.py sha256 a198a89ee7a5a2b3
+[23:34:18] install 177.3 s
+FastSAR f7d7e681d04caec9f9bc2aef0bea97537617dbb8 2026-12-14 02:56:30 +0000
+before pip: cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+after pip:  cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+doctor: compiler g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "pfa_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; AVX-512, AVX2'}
+snapshot: cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+cupy devices 1 (23455727616, 23659151360)
+PREFLIGHT OK
+[23:34:36] panama.npz in 5.1 s
+[23:35:03] sweep crop test exit 0, 27.1 s
+[23:49:09] sweep exit 0, 836.4 s
+[23:50:45] pfacorr exit 0, 84.7 s
+[00:06:34] omegak exit 0, 938.2 s

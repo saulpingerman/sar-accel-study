@@ -1,0 +1,27 @@
+NVIDIA L4, 23034 MiB, 580.178.04
+FastSAR 98006bd76e2b9a7267cd8b94e7169d9e3969b732 2026-10-19 04:40:24 +0000
+jax 0.11.2 [CudaDevice(id=0)] /data/FastSAR/fastsar/__init__.py 0.1.7
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+4
+SKIPPED [1] tests/test_metal.py:35: no Metal device
+SKIPPED [1] tests/test_units.py:121: float64 planes need jax_enable_x64
+247 passed, 10 skipped, 106 warnings in 710.63s (0:11:50)
+tests exit 0
+panama gpu-l4 ffbp/fp32_cuda first 5.05 s, run 2.93 s, loop 3.00 s over 20 65.21636363636362
+panama gpu-l4 ffbp/f16_cuda first 4.40 s, run 2.54 s, loop 2.57 s over 24 60.06727272727273
+panama gpu-l4 pfa/fp32_taps_corr first 7.84 s, run 1.41 s, loop 1.41 s over 43 47.67142857142857
+panama gpu-l4 bp/cubic first 17.77 s, run 16.92 s, loop 16.98 s over 4 70.48969696969696
+panama gpu-l4 bp/linear first 11.34 s, run 10.91 s, loop 10.85 s over 6 69.75953488372093
+panama gpu-l4 bp/linear_ov16 first 14.10 s, run 13.85 s, loop 13.72 s over 5 70.15092592592593
+melbourne gpu-l4 ffbp/fp32_cuda first 4.42 s, run 3.00 s, loop 3.08 s over 20 65.03916666666667
+melbourne gpu-l4 ffbp/f16_cuda first 4.04 s, run 2.60 s, loop 2.63 s over 23 62.00090909090909
+melbourne gpu-l4 pfa/fp32_taps_corr first 8.01 s, run 1.52 s, loop 1.52 s over 40 46.92142857142857
+melbourne gpu-l4 bp/cubic first 17.95 s, run 17.18 s, loop 17.16 s over 4 70.63575757575758
+melbourne gpu-l4 bp/linear first 11.54 s, run 11.10 s, loop 11.06 s over 6 69.85581395348838
+melbourne gpu-l4 bp/linear_ov16 first 13.98 s, run 13.63 s, loop 13.55 s over 5 70.36396226415096
+iowa gpu-l4 ffbp/fp32_cuda first 3.31 s, run 1.90 s, loop 1.93 s over 32 67.005
+iowa gpu-l4 ffbp/f16_cuda first 3.08 s, run 1.65 s, loop 1.65 s over 37 59.72625
+iowa gpu-l4 pfa/fp32_taps_corr first 7.25 s, run 1.08 s, loop 1.08 s over 56 46.882
+iowa gpu-l4 bp/cubic first 11.50 s, run 10.88 s, loop 10.79 s over 6 70.0106976744186
+iowa gpu-l4 bp/linear first 7.16 s, run 6.69 s, loop 6.66 s over 10 67.99814814814815
+iowa gpu-l4 bp/linear_ov16 first 9.28 s, run 8.91 s, loop 8.88 s over 7 69.45057142857142

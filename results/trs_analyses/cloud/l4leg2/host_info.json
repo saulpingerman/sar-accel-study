@@ -1,0 +1,30 @@
+{
+ "date_utc": "2026-12-18T23:34:21Z",
+ "machine_type": "g2-standard-4",
+ "zone": "us-central1-c",
+ "host": "trs-l4leg2",
+ "ncpu": 4,
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+ "meminfo": {
+  "MemTotal": "16369296 kB",
+  "MemFree": "5098696 kB",
+  "MemAvailable": "14967876 kB"
+ },
+ "kernel": "7.0.0-1013-gcp",
+ "python": "3.12.15",
+ "nvidia_smi": {
+  "name": "NVIDIA L4",
+  "driver_version": "580.178.04",
+  "memory.total [MiB]": "23034 MiB",
+  "clocks.max.sm [MHz]": "2040 MHz",
+  "clocks.max.memory [MHz]": "6251 MHz",
+  "power.limit [W]": "72.00 W",
+  "pcie.link.gen.max": "3",
+  "pcie.link.width.max": "16",
+  "vbios_version": "95.04.29.00.07"
+ },
+ "cupy": "14.2.0",
+ "cuda_runtime": 12090,
+ "fastsar": "0.4.1",
+ "fastsar_path": "/data/FastSAR/fastsar"
+}

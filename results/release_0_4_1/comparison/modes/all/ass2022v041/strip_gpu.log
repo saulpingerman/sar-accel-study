@@ -1,0 +1,52 @@
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+12
+NVIDIA A100-SXM4-80GB, 580.178.04
+FastSAR f7d7e681d04caec9f9bc2aef0bea97537617dbb8 2026-12-14 02:56:30 +0000
+before pip: cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+after pip:  cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+doctor: compiler g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "pfa_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; AVX-512, AVX2'}
+snapshot: cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+cupy devices 1 (84645052416, 85093777408)
+PREFLIGHT OK
+[11 s] setup done
+-rw-rw-r-- 1 user user 1331593804 Dec 14 03:39 c.cphd
+-rw-rw-r-- 1 user user  286917663 Dec 14 03:39 c.ntf
+[19 s] data in
+[22 s] reference cache: 6 files
+== fastsar cuda
+/data/w/FastSAR/fastsar/io.py:1367: UserWarning: the delay window the file states (TOA1 to TOA2: 4146 to 7108 m of slant range from the scene reference point) is wider than the 1311 m its frequency spacing holds (c / (2 df)): the samples are taken to hold the 1311 m about each pulse's reference point, and form_cphd leaves an image empty beyond it
+  warnings.warn(wnote)
+grid 12514 5771 72.2 Mpx
+first mosaic 41.9 s
+mosaic 28.8 s, 78 patches
+region 0: error -62.46 dB
+region 1: error -62.16 dB
+region 2: error -61.94 dB
+	Command being timed: "/opt/fastsar/env/bin/python -I modes_strip.py c.cphd c.ntf out fastsar cuda"
+	User time (seconds): 174.23
+	System time (seconds): 31.64
+	Percent of CPU this job got: 266%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:17.38
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8338376
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4056
+	Minor (reclaiming a frame) page faults: 2136020
+	Voluntary context switches: 229617
+	Involuntary context switches: 941
+	Swaps: 0
+	File system inputs: 716168
+	File system outputs: 60936
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+[99 s] stage fastsar cuda done
+GPU utilization over the stage: mean 45%, 28% of samples at 90% or more, mean power 186 W (78 s)
+[101 s] reference cache after the run: 6 files
+[102 s] end

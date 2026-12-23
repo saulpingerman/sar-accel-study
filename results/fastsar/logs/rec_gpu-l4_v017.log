@@ -1,0 +1,27 @@
+NVIDIA L4, 23034 MiB, 580.178.04
+FastSAR 98006bd76e2b9a7267cd8b94e7169d9e3969b732 2026-10-19 04:40:24 +0000
+jax 0.11.2 [CudaDevice(id=0)] /data/FastSAR/fastsar/__init__.py 0.1.7
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+4
+SKIPPED [1] tests/test_metal.py:35: no Metal device
+SKIPPED [1] tests/test_units.py:121: float64 planes need jax_enable_x64
+247 passed, 10 skipped, 106 warnings in 702.04s (0:11:42)
+tests exit 0
+panama gpu-l4 ffbp/fp32_cuda first 4.84 s, run 3.00 s, loop 3.01 s over 20 65.48333333333333
+panama gpu-l4 ffbp/f16_cuda first 4.35 s, run 2.53 s, loop 2.56 s over 24 61.3890909090909
+panama gpu-l4 pfa/fp32_taps_corr first 7.76 s, run 1.40 s, loop 1.40 s over 43 48.787142857142854
+panama gpu-l4 bp/cubic first 17.74 s, run 16.83 s, loop 16.90 s over 4 70.52348484848484
+panama gpu-l4 bp/linear first 11.28 s, run 10.87 s, loop 10.80 s over 6 69.89976744186048
+panama gpu-l4 bp/linear_ov16 first 14.06 s, run 13.76 s, loop 13.64 s over 5 70.15056603773584
+melbourne gpu-l4 ffbp/fp32_cuda first 4.40 s, run 3.01 s, loop 3.07 s over 20 65.40583333333335
+melbourne gpu-l4 ffbp/f16_cuda first 4.00 s, run 2.59 s, loop 2.62 s over 23 61.81272727272728
+melbourne gpu-l4 pfa/fp32_taps_corr first 7.94 s, run 1.49 s, loop 1.51 s over 40 48.220000000000006
+melbourne gpu-l4 bp/cubic first 17.99 s, run 17.03 s, loop 17.10 s over 4 70.68378787878788
+melbourne gpu-l4 bp/linear first 11.50 s, run 11.06 s, loop 11.02 s over 6 69.87023255813953
+melbourne gpu-l4 bp/linear_ov16 first 13.90 s, run 13.59 s, loop 13.44 s over 5 70.23962264150943
+iowa gpu-l4 ffbp/fp32_cuda first 3.30 s, run 1.89 s, loop 1.93 s over 32 62.95625
+iowa gpu-l4 ffbp/f16_cuda first 3.07 s, run 1.64 s, loop 1.65 s over 37 60.30625
+iowa gpu-l4 pfa/fp32_taps_corr first 7.09 s, run 1.07 s, loop 1.07 s over 56 47.184000000000005
+iowa gpu-l4 bp/cubic first 11.54 s, run 10.81 s, loop 10.72 s over 6 70.1986046511628
+iowa gpu-l4 bp/linear first 7.13 s, run 6.67 s, loop 6.63 s over 10 69.59000000000002
+iowa gpu-l4 bp/linear_ov16 first 9.21 s, run 8.84 s, loop 8.83 s over 7 69.46057142857143

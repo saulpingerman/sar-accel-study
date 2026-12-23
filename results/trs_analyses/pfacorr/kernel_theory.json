@@ -1,0 +1,37 @@
+{
+ "meta": {
+  "fastsar_version": "0.4.1",
+  "fastsar_src": "~/projects/FastSAR-v041",
+  "host": "workstation",
+  "date_utc": "2026-12-16T10:59:26Z",
+  "reference": "data_local/bp_numba_fp64.npy (float64 exact backprojection, 16x linear)",
+  "data": "data_local/panama.npz",
+  "note": "occupancies from quick._geometry on Panama: raster 10308 x 7403 of periods 12500 x 9216; stage gates at PASS"
+ },
+ "predicted_db": {
+  "stage kaiser16 PASS 0.65 (flat)": -85.99695287945008,
+  "stage kaiser16 PASS 0.5 (flat)": -87.98117298701372,
+  "stage kaiser16 PASS 0.45 (flat)": -88.64993871900543,
+  "stage kaiser16 PASS 0.4 (flat)": -88.91788789840832,
+  "final lanczos6 ov 2: azimuth, range, sum": [
+   -47.705550756898994,
+   -47.968849887045295,
+   -44.824905295741495
+  ],
+  "final lanczos8 ov 2: azimuth, range, sum": [
+   -51.947663173668666,
+   -52.13563284096458,
+   -49.03033117618882
+  ],
+  "final lanczos6 ov 4: azimuth, range, sum": [
+   -51.74654089456691,
+   -51.88706597066081,
+   -48.80593512787059
+  ],
+  "final lanczos8 ov 4: azimuth, range, sum": [
+   -55.59640445986005,
+   -55.69820684252474,
+   -52.636707409394646
+  ]
+ }
+}

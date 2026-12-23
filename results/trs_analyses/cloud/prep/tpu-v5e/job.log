@@ -1,0 +1,33 @@
+[11:27:14] start on t1v-n-f2182cf0-w-0, 24 vCPUs, 47 GiB
+guard: self-delete at 2026-12-16T12:42:14Z; after a reboot the job starts again once (crontab; cron daemon running)
+cache at start: ~/.cache/fastsar 0 files
+cache at start: ~/.cache/jax 0 files
+FastSAR f7d7e681d04caec9f9bc2aef0bea97537617dbb8 2026-12-14 02:56:30 +0000
+harness prep_record_trs.py sha256 1dce5b256b3c07e1
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)] ~/w/FastSAR/fastsar/__init__.py 0.4.1
+Model name:                         AMD EPYC 7B13
+24
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+[11:27:26] install 11.9 s
+doctor: compiler g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "pfa_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0; AVX2'}
+snapshot: cupy none; distributions []
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+PREFLIGHT OK
+[11:27:51] panama.npz in 4.4 s
+panama tpu-v5e pass1 ffbp_tpu3 init 0.98 setup 6.40 first 11.38 run 4.91 s (runs 4.99 4.91); rss 11.9 GiB
+panama tpu-v5e pass1 ffbp_tpu1 init 0.99 setup 5.18 first 8.51 run 3.49 s (runs 3.56 3.49); rss 12.6 GiB
+panama tpu-v5e pass1 pfa_tpu init 0.96 setup 0.00 first 27.77 run 2.23 s (runs 2.23 2.27); rss 8.5 GiB
+panama tpu-v5e pass2 ffbp_tpu3 init 1.01 setup 5.18 first 6.07 run 4.94 s (runs 5.04 4.94); rss 11.9 GiB
+panama tpu-v5e pass2 ffbp_tpu1 init 0.96 setup 5.21 first 4.63 run 3.55 s (runs 3.55 3.55); rss 11.7 GiB
+panama tpu-v5e pass2 pfa_tpu init 1.02 setup 0.00 first 3.92 run 2.23 s (runs 2.23 2.26); rss 8.0 GiB
+[11:30:31] melbourne.npz in 4.6 s
+melbourne tpu-v5e pass1 ffbp_tpu3 init 0.96 setup 5.82 first 13.17 run 5.21 s (runs 5.28 5.21); rss 12.7 GiB
+melbourne tpu-v5e pass1 ffbp_tpu1 init 1.02 setup 5.64 first 9.13 run 3.52 s (runs 3.64 3.52); rss 12.5 GiB
+melbourne tpu-v5e pass1 pfa_tpu init 0.99 setup 0.00 first 24.64 run 2.55 s (runs 2.55 2.58); rss 8.3 GiB
+[11:32:14] iowa.npz in 4.0 s
+iowa tpu-v5e pass1 ffbp_tpu3 init 0.99 setup 4.17 first 9.31 run 3.39 s (runs 3.43 3.39); rss 10.0 GiB
+iowa tpu-v5e pass1 ffbp_tpu1 init 0.97 setup 4.16 first 7.17 run 2.41 s (runs 2.49 2.41); rss 10.0 GiB
+iowa tpu-v5e pass1 pfa_tpu init 1.03 setup 0.00 first 21.77 run 1.77 s (runs 1.77 1.77); rss 7.2 GiB
+cache at end: ~/.cache/fastsar 96 files, 60663007 bytes
+cache at end: ~/.cache/fastsar/jax 95 files, 60619655 bytes
+cache at end: ~/.cache/jax 0 files,  bytes

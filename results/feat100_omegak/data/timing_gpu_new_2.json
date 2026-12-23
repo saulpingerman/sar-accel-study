@@ -1,0 +1,267 @@
+{
+ "date": "2026-12-19T05:54:23.816892Z",
+ "host": "workstation",
+ "note": "Timings: FastSAR's omega-k and RDA as released (0.5.0: float64 phases in NumPy on\nthe host, JAX on its default device) and on the backends of 1.0, on the T-RS timing problem\n(trs_analyses/omegak/timing_l4.py: a straight-track Capella-like stripmap, 9.65 GHz, 200 MHz sampled at 256 MHz, PRF\n10,124 Hz, 7,301 m/s, 644 km, Hann over the processed band 0.012, random range-compressed echoes, the full P x N\nzero-Doppler grid), host memory to host memory. Each configuration runs in its own process: one call to compile and\nwarm up, then REPEAT timed calls; the minimum is reported with every call and the peak host memory.\n\n    python -I timing.py --out out.json --configs base:omegak,base:rda,new:omegak:cpu,new:rda:cuda,...\n                        [--sizes 16384x512,16384x2048,16384x4096] [--repeat 3]\nA config is TREE:ALGO[:BACKEND] with TREE base or new (--base, --new paths); BACKEND as stripmap.omegak's.\n",
+ "runs": [
+  {
+   "config": "new:omegak:jax",
+   "pulses": 16384,
+   "samples": 512,
+   "pixels": 8388608,
+   "fastsar": "0.5.0",
+   "jax_platforms": "",
+   "threads": 8,
+   "jax_default_backend": "gpu",
+   "first_call_s": 3.2251524003222585,
+   "finite": true,
+   "calls_s": [
+    0.1654047565534711,
+    0.07951238006353378,
+    0.07908346597105265
+   ],
+   "seconds": 0.07908346597105265,
+   "mpixel_per_s": 106.07284211684056,
+   "peak_host_rss_gb": 1.523292,
+   "wall_s": 4.894991369917989
+  },
+  {
+   "config": "new:rda:jax",
+   "pulses": 16384,
+   "samples": 512,
+   "pixels": 8388608,
+   "fastsar": "0.5.0",
+   "jax_platforms": "",
+   "threads": 8,
+   "jax_default_backend": "gpu",
+   "first_call_s": 3.594217451289296,
+   "finite": true,
+   "calls_s": [
+    0.10925270710140467,
+    0.07868270110338926,
+    0.07813397515565157
+   ],
+   "seconds": 0.07813397515565157,
+   "mpixel_per_s": 107.36184845694795,
+   "peak_host_rss_gb": 1.50052,
+   "wall_s": 5.171255310997367
+  },
+  {
+   "config": "new:omegak:cuda",
+   "pulses": 16384,
+   "samples": 512,
+   "pixels": 8388608,
+   "fastsar": "0.5.0",
+   "jax_platforms": "",
+   "threads": 8,
+   "jax_default_backend": "gpu",
+   "first_call_s": 0.1782038426026702,
+   "finite": true,
+   "calls_s": [
+    0.045810794457793236,
+    0.04593263007700443,
+    0.04549973085522652
+   ],
+   "seconds": 0.04549973085522652,
+   "mpixel_per_s": 184.36610156423393,
+   "peak_host_rss_gb": 1.0836,
+   "wall_s": 1.6047823680564761
+  },
+  {
+   "config": "new:rda:cuda",
+   "pulses": 16384,
+   "samples": 512,
+   "pixels": 8388608,
+   "fastsar": "0.5.0",
+   "jax_platforms": "",
+   "threads": 8,
+   "jax_default_backend": "gpu",
+   "first_call_s": 0.19179308507591486,
+   "finite": true,
+   "calls_s": [
+    0.04257642570883036,
+    0.041831932961940765,
+    0.042635475285351276
+   ],
+   "seconds": 0.041831932961940765,
+   "mpixel_per_s": 200.53120680873306,
+   "peak_host_rss_gb": 1.08452,
+   "wall_s": 1.6009133867919445
+  },
+  {
+   "config": "new:omegak:jax",
+   "pulses": 16384,
+   "samples": 2048,
+   "pixels": 33554432,
+   "fastsar": "0.5.0",
+   "jax_platforms": "",
+   "threads": 8,
+   "jax_default_backend": "gpu",
+   "first_call_s": 4.458135521039367,
+   "finite": true,
+   "calls_s": [
+    0.5577060412615538,
+    0.29536943417042494,
+    0.2922323066741228
+   ],
+   "seconds": 0.2922323066741228,
+   "mpixel_per_s": 114.82109004949126,
+   "peak_host_rss_gb": 2.598428,
+   "wall_s": 7.9864514814689755
+  },
+  {
+   "config": "new:rda:jax",
+   "pulses": 16384,
+   "samples": 2048,
+   "pixels": 33554432,
+   "fastsar": "0.5.0",
+   "jax_platforms": "",
+   "threads": 8,
+   "jax_default_backend": "gpu",
+   "first_call_s": 4.427043064497411,
+   "finite": true,
+   "calls_s": [
+    0.45600686967372894,
+    0.3697179015725851,
+    0.4093055445700884
+   ],
+   "seconds": 0.3697179015725851,
+   "mpixel_per_s": 90.75684963394288,
+   "peak_host_rss_gb": 2.529576,
+   "wall_s": 8.619585437700152
+  },
+  {
+   "config": "new:omegak:cuda",
+   "pulses": 16384,
+   "samples": 2048,
+   "pixels": 33554432,
+   "fastsar": "0.5.0",
+   "jax_platforms": "",
+   "threads": 8,
+   "jax_default_backend": "gpu",
+   "first_call_s": 0.43731408659368753,
+   "finite": true,
+   "calls_s": [
+    0.1880580373108387,
+    0.19134285487234592,
+    0.19708346296101809
+   ],
+   "seconds": 0.1880580373108387,
+   "mpixel_per_s": 178.42593956533915,
+   "peak_host_rss_gb": 1.698172,
+   "wall_s": 3.66882199421525
+  },
+  {
+   "config": "new:rda:cuda",
+   "pulses": 16384,
+   "samples": 2048,
+   "pixels": 33554432,
+   "fastsar": "0.5.0",
+   "jax_platforms": "",
+   "threads": 8,
+   "jax_default_backend": "gpu",
+   "first_call_s": 0.4204183295369148,
+   "finite": true,
+   "calls_s": [
+    0.2049179282039404,
+    0.1920477543026209,
+    0.19817082211375237
+   ],
+   "seconds": 0.1920477543026209,
+   "mpixel_per_s": 174.71921044765938,
+   "peak_host_rss_gb": 1.699004,
+   "wall_s": 3.7572907423600554
+  },
+  {
+   "config": "new:omegak:jax",
+   "pulses": 16384,
+   "samples": 4096,
+   "pixels": 67108864,
+   "fastsar": "0.5.0",
+   "jax_platforms": "",
+   "threads": 8,
+   "jax_default_backend": "gpu",
+   "first_call_s": 5.5124796545132995,
+   "finite": true,
+   "calls_s": [
+    1.0096938265487552,
+    0.7204382047057152,
+    0.805914937518537
+   ],
+   "seconds": 0.7204382047057152,
+   "mpixel_per_s": 93.15006278354248,
+   "peak_host_rss_gb": 3.918392,
+   "wall_s": 12.030419198796153
+  },
+  {
+   "config": "new:rda:jax",
+   "pulses": 16384,
+   "samples": 4096,
+   "pixels": 67108864,
+   "fastsar": "0.5.0",
+   "jax_platforms": "",
+   "threads": 8,
+   "jax_default_backend": "gpu",
+   "first_call_s": 4.489581708796322,
+   "finite": true,
+   "calls_s": [
+    0.9031804082915187,
+    0.6813350263983011,
+    0.7529564453288913
+   ],
+   "seconds": 0.6813350263983011,
+   "mpixel_per_s": 98.49613097796161,
+   "peak_host_rss_gb": 3.923708,
+   "wall_s": 11.055661614984274
+  },
+  {
+   "config": "new:omegak:cuda",
+   "pulses": 16384,
+   "samples": 4096,
+   "pixels": 67108864,
+   "fastsar": "0.5.0",
+   "jax_platforms": "",
+   "threads": 8,
+   "jax_default_backend": "gpu",
+   "first_call_s": 0.6976112145930529,
+   "finite": true,
+   "calls_s": [
+    0.3875600155442953,
+    0.4026238042861223,
+    0.40811775624752045
+   ],
+   "seconds": 0.3875600155442953,
+   "mpixel_per_s": 173.15734675506005,
+   "peak_host_rss_gb": 2.51734,
+   "wall_s": 5.787794688716531
+  },
+  {
+   "config": "new:rda:cuda",
+   "pulses": 16384,
+   "samples": 4096,
+   "pixels": 67108864,
+   "fastsar": "0.5.0",
+   "jax_platforms": "",
+   "threads": 8,
+   "jax_default_backend": "gpu",
+   "first_call_s": 0.8014079770073295,
+   "finite": true,
+   "calls_s": [
+    0.34480738081038,
+    0.3489904096350074,
+    0.3417821377515793
+   ],
+   "seconds": 0.3417821377515793,
+   "mpixel_per_s": 196.3498281141227,
+   "peak_host_rss_gb": 2.518448,
+   "wall_s": 5.638643349520862
+  }
+ ],
+ "env": {
+  "JAX_PLATFORMS": null,
+  "CUDA_VISIBLE_DEVICES": null,
+  "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.2",
+  "CUPY_GPU_MEMORY_LIMIT": "20%",
+  "OMP_NUM_THREADS": "8"
+ },
+ "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 97887 MiB, 595.71.05"
+}

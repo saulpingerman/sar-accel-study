@@ -15,3 +15,8 @@ paper/supplement_tables.log
 paper/supplement_tables.out
 paper/gen/
 .venv/
+paper/trs/*.aux
+paper/trs/*.log
+paper/trs/*.out
+paper/trs/main_markup.*
+data_local/

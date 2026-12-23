@@ -1,0 +1,52 @@
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+16
+MemTotal:       65836536 kB
+NVIDIA L4, 580.178.04
+FastSAR f7d7e681d04caec9f9bc2aef0bea97537617dbb8 2026-12-14 02:56:30 +0000
+before pip: cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+after pip:  cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+harness modes_strip_trs.py sha256 1622814f6605176b
+doctor: compiler g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "pfa_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; AVX-512, AVX2'}
+snapshot: cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+cupy devices 1 (23455727616, 23659151360)
+PREFLIGHT OK
+[9 s] setup done
+-rw-rw-r-- 1 user user 968280900 Dec 16 11:56 c.cphd
+-rw-rw-r-- 1 user user 332361111 Dec 16 11:56 c.ntf
+[17 s] data in
+[20 s] reference cache: 9 files
+== fastsar cuda
+grid 21040 3960 83.3 Mpx
+first mosaic 18.9 s
+mosaic 9.3 s, 84 patches
+region 0: error -61.27 dB
+region 1: error -62.42 dB
+region 2: error -61.90 dB
+	Command being timed: "/opt/fastsar/env/bin/python -I modes_strip_trs.py c.cphd c.ntf out fastsar cuda"
+	User time (seconds): 74.62
+	System time (seconds): 9.52
+	Percent of CPU this job got: 246%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:34.18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6935192
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2895
+	Minor (reclaiming a frame) page faults: 304684
+	Voluntary context switches: 690789
+	Involuntary context switches: 519
+	Swaps: 0
+	File system inputs: 577464
+	File system outputs: 53112
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+[54 s] stage fastsar cuda done
+GPU utilization over the stage: mean 44%, 43% of samples at 90% or more, mean power 44 W (35 s)
+host MemAvailable over the stage: minimum 54.7 GiB
+[57 s] end

@@ -1,21 +1,23 @@
 # Release records (paper inputs)
 
-Every time and image of the paper's results comes from FastSAR's public interface (`ImageFormer`, `ExactFormer`,
-`form_image`) at a release-candidate tag of the FastSAR repository. The library code of each tag differs from
-release 0.1.0 only where noted, and each record names its commit.
+Every time and image here comes from FastSAR's public interface (`ImageFormer`, `ExactFormer`, `form_image`). The release
+records are of FastSAR 0.1.7 (tag `v0.1.7`, commit 98006bd), the version of the arXiv paper; each names its commit. The
+T-RS paper reads the FastSAR 0.4.1 records in `../release_0_4_1`, in the same formats, and takes from this directory the
+files that do not depend on the release.
 
-| Records | Device | Tag | Differs from 0.1.0 in |
-|---|---|---|---|
-| `timing/*_cpu-c4d16.json`, `timing/*_tpu-v6e.json`, `timing/*_tpu-v5e.json` | c4d-highmem-16, TPU v6e, TPU v5e | `rel-rc3-20261009` | CUDA path, GPU memory settings |
-| `timing/*_gpu-l4.json` | L4 (g2-standard-4) | `rel-rc5-20261009`; `bp/cubic` rows `rel-rc6-20261009` (d20d650) | one docstring; rc6: `ExactFormer` default `upsample=8` |
-| `timing/panama_cpu-c4d16.json` `bp/cubic` row | c4d-highmem-16 | `rel-rc7-20261009` (4f14e4b) | `upsample=8` default, CPHD reading fixes (changelog 0.1.1) |
-| Capella `../oss/modes/all/c*X`, `*X` (CPU, v6e) | c4d-highmem-16, v6e | `rel-rc2-20261009` | CUDA path, GPU memory settings |
-| Capella `../oss/modes/all/g*Y` (L4) | L4 (g2-standard-32) | `rel-rc5-20261009` | one docstring |
-| `crossover/crossover_{cpu,gpu}.json` | c4d-highmem-16, L4 (g2-standard-4) | `rel-rc7-20261009` (4f14e4b) | `upsample=8` default, CPHD reading fixes |
-| `exact_regions.json` | c4d-highmem-16 | `rel-rc7-20261009` (4f14e4b) | `upsample=8` default, CPHD reading fixes |
-| `truth64/`, `tpu_exact/rc6` | c4d-highmem-16, v5e, v6e | `rel-rc6-20261009` (version 0.1.1) | `upsample=8` default |
+| Records | Device | Release |
+|---|---|---|
+| `timing/<scene>_<device>.json`, `logs/rec_<device>_v017.log` | c4d-highmem-16, L4 (g2-standard-4), A100 (a2-ultragpu-1g), H100 (a3-highgpu-1g), TPU v5e, TPU v6e | 0.1.7 |
+| `*_metrics.json`, `exact_regions.json`, `pareto_regions_v3.json`, `fastsar_pfa_scores_v3.json`, `logs/metrics_*.log` | c4d-highmem-16 | 0.1.7 |
+| Capella `../comparison/modes/all/{c,g,a,h,}<collection>V` | c4d-highmem-16, L4 (g2-standard-32), A100, H100, v6e | 0.1.7 |
+| `determinism_cost/<scene>_<device>_<release>.json` | A100, H100 (0.1.4, 0.1.6rc1); L4 (0.1.4, 0.1.6 on two other instances) | the CUDA kernel before and after its images became independent of the free memory |
+| `truth64/`, `tpu_exact/rc6` | c4d-highmem-16, v5e, v6e | `rel-rc6-20261009` (version 0.1.1) |
+| `crossover/crossover_{cpu,gpu}.json` | c4d-highmem-16, L4 (g2-standard-4) | `rel-rc7-20261009` (4f14e4b) |
+| `logs/arm2/` | c4a-highmem-16 (Neoverse V2) | 0.1.1 |
 
-`git diff <tag> v0.1.0 -- fastsar/` in the FastSAR repository shows each difference.
+The records of the 0.1.0 release candidates that stood here before, `pareto_regions_v3.json` of the pre-release build
+among them, are in this repository's history at commit 26916b1; `logs/rec_<device>.log`, `logs/tests_*` and
+`logs/xover_*` are theirs.
 
 Produced by the scripts in `../../oss`:
 
@@ -31,7 +33,7 @@ Produced by the scripts in `../../oss`:
 - `geometry_facts.json`: `geometry_facts.py`, the plan and polar-format geometry of the released code.
 - `logs/`: test-suite and record logs of each device, metrics logs.
 
-Historical files, kept from the development records and used only where the paper says so:
+Historical files, kept from the development records and used only where the papers say so:
 `kernels.json` (device times of the development builds), `bounds.json` and `profiles/` (stage bounds of the profiled
 builds), `logs/profile_*.json` (stage profile of the JAX program), `edge_panama.json` and `ptaps_panama.json`
 (polar-format resampling variants), `pfa_center_crop.json`, `timing/*_ref.json` (the float64 reference's own time),

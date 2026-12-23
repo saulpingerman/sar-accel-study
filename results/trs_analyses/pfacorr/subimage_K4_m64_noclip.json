@@ -1,0 +1,642 @@
+{
+ "meta": {
+  "fastsar_version": "0.4.1",
+  "fastsar_src": "~/projects/FastSAR-v041",
+  "host": "workstation",
+  "date_utc": "2026-12-16T11:31:16Z",
+  "reference": "data_local/bp_numba_fp64.npy (float64 exact backprojection, 16x linear)",
+  "data": "data_local/panama.npz",
+  "config": {
+   "K": 4,
+   "margin": 64,
+   "clip": false,
+   "backend": "cpu",
+   "method": "subimage polar format: fastsar.quick._pfa per tile about its center, phase= re-reference, full-picture scale",
+   "overrides": "none (released constants)"
+  },
+  "device": "cpu (local, 16 threads), shared machine: times indicative only"
+ },
+ "seconds_total": 127.55757618416101,
+ "tiles": [
+  {
+   "kept": [
+    0,
+    3052,
+    0,
+    2202
+   ],
+   "formed": [
+    -64,
+    3116,
+    -64,
+    2266
+   ],
+   "shift_px": [
+    1.2649651733630247,
+    0.8178173737051904
+   ],
+   "raster": [
+    1955,
+    2784
+   ],
+   "fft": [
+    2430,
+    3375
+   ],
+   "seconds": {
+    "geometry": 0.02,
+    "range": 1.1861,
+    "azimuth": 0.3514,
+    "range transform": 0.064,
+    "azimuth transform": 0.2155,
+    "correction": 0.083,
+    "layout": 0.0367
+   }
+  },
+  {
+   "kept": [
+    0,
+    3052,
+    2202,
+    4404
+   ],
+   "formed": [
+    -64,
+    3116,
+    2138,
+    4468
+   ],
+   "shift_px": [
+    1.2636308195919619,
+    0.8169540529907121
+   ],
+   "raster": [
+    1955,
+    2781
+   ],
+   "fft": [
+    2430,
+    3375
+   ],
+   "seconds": {
+    "geometry": 0.0077,
+    "range": 0.759,
+    "azimuth": 0.1142,
+    "range transform": 0.0295,
+    "azimuth transform": 0.0985,
+    "correction": 0.0458,
+    "layout": 0.0146
+   }
+  },
+  {
+   "kept": [
+    0,
+    3052,
+    4404,
+    6606
+   ],
+   "formed": [
+    -64,
+    3116,
+    4340,
+    6670
+   ],
+   "shift_px": [
+    1.2622992772561743,
+    0.8160925530392189
+   ],
+   "raster": [
+    1955,
+    2778
+   ],
+   "fft": [
+    2430,
+    3375
+   ],
+   "seconds": {
+    "geometry": 0.0122,
+    "range": 1.3397,
+    "azimuth": 0.275,
+    "range transform": 0.0667,
+    "azimuth transform": 0.2569,
+    "correction": 0.1384,
+    "layout": 0.0281
+   }
+  },
+  {
+   "kept": [
+    0,
+    3052,
+    6606,
+    8808
+   ],
+   "formed": [
+    -64,
+    3116,
+    6542,
+    8872
+   ],
+   "shift_px": [
+    1.2609705378946672,
+    0.815232868148455
+   ],
+   "raster": [
+    1955,
+    2775
+   ],
+   "fft": [
+    2430,
+    3375
+   ],
+   "seconds": {
+    "geometry": 0.006,
+    "range": 1.9413,
+    "azimuth": 0.2847,
+    "range transform": 0.0966,
+    "azimuth transform": 0.2973,
+    "correction": 0.1146,
+    "layout": 0.0424
+   }
+  },
+  {
+   "kept": [
+    3052,
+    6104,
+    0,
+    2202
+   ],
+   "formed": [
+    2988,
+    6168,
+    -64,
+    2266
+   ],
+   "shift_px": [
+    1.2640054674820362,
+    0.8170742935712308
+   ],
+   "raster": [
+    1953,
+    2787
+   ],
+   "fft": [
+    2430,
+    3375
+   ],
+   "seconds": {
+    "geometry": 0.0408,
+    "range": 1.8447,
+    "azimuth": 0.2463,
+    "range transform": 0.058,
+    "azimuth transform": 0.1839,
+    "correction": 0.1248,
+    "layout": 0.0254
+   }
+  },
+  {
+   "kept": [
+    3052,
+    6104,
+    2202,
+    4404
+   ],
+   "formed": [
+    2988,
+    6168,
+    2138,
+    4468
+   ],
+   "shift_px": [
+    1.2626731201761456,
+    0.8162125398454557
+   ],
+   "raster": [
+    1953,
+    2784
+   ],
+   "fft": [
+    2430,
+    3375
+   ],
+   "seconds": {
+    "geometry": 0.0107,
+    "range": 1.8228,
+    "azimuth": 0.3087,
+    "range transform": 0.095,
+    "azimuth transform": 0.3137,
+    "correction": 0.1194,
+    "layout": 0.0432
+   }
+  },
+  {
+   "kept": [
+    3052,
+    6104,
+    4404,
+    6606
+   ],
+   "formed": [
+    2988,
+    6168,
+    4340,
+    6670
+   ],
+   "shift_px": [
+    1.2613435841070213,
+    0.8153526019610634
+   ],
+   "raster": [
+    1953,
+    2781
+   ],
+   "fft": [
+    2430,
+    3375
+   ],
+   "seconds": {
+    "geometry": 0.014,
+    "range": 1.4422,
+    "azimuth": 0.4171,
+    "range transform": 0.1045,
+    "azimuth transform": 0.2918,
+    "correction": 0.1522,
+    "layout": 0.0575
+   }
+  },
+  {
+   "kept": [
+    3052,
+    6104,
+    6606,
+    8808
+   ],
+   "formed": [
+    2988,
+    6168,
+    6542,
+    8872
+   ],
+   "shift_px": [
+    1.2600168393064846,
+    0.8144944741827115
+   ],
+   "raster": [
+    1953,
+    2778
+   ],
+   "fft": [
+    2430,
+    3375
+   ],
+   "seconds": {
+    "geometry": 0.0161,
+    "range": 1.8136,
+    "azimuth": 0.2492,
+    "range transform": 0.0906,
+    "azimuth transform": 0.2115,
+    "correction": 0.0979,
+    "layout": 0.0151
+   }
+  },
+  {
+   "kept": [
+    6104,
+    9155,
+    0,
+    2202
+   ],
+   "formed": [
+    6040,
+    9219,
+    -64,
+    2266
+   ],
+   "shift_px": [
+    1.2625138391430935,
+    0.815818991000409
+   ],
+   "raster": [
+    1953,
+    2789
+   ],
+   "fft": [
+    2430,
+    3375
+   ],
+   "seconds": {
+    "geometry": 0.0199,
+    "range": 1.8452,
+    "azimuth": 0.3598,
+    "range transform": 0.0837,
+    "azimuth transform": 0.267,
+    "correction": 0.1562,
+    "layout": 0.0542
+   }
+  },
+  {
+   "kept": [
+    6104,
+    9155,
+    2202,
+    4404
+   ],
+   "formed": [
+    6040,
+    9219,
+    2138,
+    4468
+   ],
+   "shift_px": [
+    1.2611840991398031,
+    0.8149593418801718
+   ],
+   "raster": [
+    1953,
+    2786
+   ],
+   "fft": [
+    2430,
+    3375
+   ],
+   "seconds": {
+    "geometry": 0.0077,
+    "range": 1.9106,
+    "azimuth": 0.3561,
+    "range transform": 0.1414,
+    "azimuth transform": 0.2638,
+    "correction": 0.1179,
+    "layout": 0.0368
+   }
+  },
+  {
+   "kept": [
+    6104,
+    9155,
+    4404,
+    6606
+   ],
+   "formed": [
+    6040,
+    9219,
+    4340,
+    6670
+   ],
+   "shift_px": [
+    1.2598571578608855,
+    0.8141015024719719
+   ],
+   "raster": [
+    1953,
+    2783
+   ],
+   "fft": [
+    2430,
+    3375
+   ],
+   "seconds": {
+    "geometry": 0.0314,
+    "range": 1.9718,
+    "azimuth": 0.2397,
+    "range transform": 0.08,
+    "azimuth transform": 0.2125,
+    "correction": 0.0823,
+    "layout": 0.0534
+   }
+  },
+  {
+   "kept": [
+    6104,
+    9155,
+    6606,
+    8808
+   ],
+   "formed": [
+    6040,
+    9219,
+    6542,
+    8872
+   ],
+   "shift_px": [
+    1.2585330049866315,
+    0.8132454671848013
+   ],
+   "raster": [
+    1953,
+    2780
+   ],
+   "fft": [
+    2430,
+    3375
+   ],
+   "seconds": {
+    "geometry": 0.0114,
+    "range": 1.8412,
+    "azimuth": 0.2768,
+    "range transform": 0.0756,
+    "azimuth transform": 0.2481,
+    "correction": 0.1378,
+    "layout": 0.033
+   }
+  },
+  {
+   "kept": [
+    9155,
+    12207,
+    0,
+    2202
+   ],
+   "formed": [
+    9091,
+    12271,
+    -64,
+    2266
+   ],
+   "shift_px": [
+    1.2620339029564749,
+    0.8155913732146461
+   ],
+   "raster": [
+    1955,
+    2792
+   ],
+   "fft": [
+    2430,
+    3375
+   ],
+   "seconds": {
+    "geometry": 0.0786,
+    "range": 1.9506,
+    "azimuth": 0.3232,
+    "range transform": 0.0916,
+    "azimuth transform": 0.2379,
+    "correction": 0.0933,
+    "layout": 0.0345
+   }
+  },
+  {
+   "kept": [
+    9155,
+    12207,
+    2202,
+    4404
+   ],
+   "formed": [
+    9091,
+    12271,
+    2138,
+    4468
+   ],
+   "shift_px": [
+    1.2607057421834302,
+    0.8147327435421942
+   ],
+   "raster": [
+    1955,
+    2789
+   ],
+   "fft": [
+    2430,
+    3375
+   ],
+   "seconds": {
+    "geometry": 0.0357,
+    "range": 1.6513,
+    "azimuth": 0.2688,
+    "range transform": 0.0672,
+    "azimuth transform": 0.176,
+    "correction": 0.0882,
+    "layout": 0.0221
+   }
+  },
+  {
+   "kept": [
+    9155,
+    12207,
+    4404,
+    6606
+   ],
+   "formed": [
+    9091,
+    12271,
+    4340,
+    6670
+   ],
+   "shift_px": [
+    1.2593803742309775,
+    0.8138759198807078
+   ],
+   "raster": [
+    1955,
+    2786
+   ],
+   "fft": [
+    2430,
+    3375
+   ],
+   "seconds": {
+    "geometry": 0.016,
+    "range": 1.9894,
+    "azimuth": 0.2072,
+    "range transform": 0.0574,
+    "azimuth transform": 0.2512,
+    "correction": 0.1049,
+    "layout": 0.0347
+   }
+  },
+  {
+   "kept": [
+    9155,
+    12207,
+    6606,
+    8808
+   ],
+   "formed": [
+    9091,
+    12271,
+    6542,
+    8872
+   ],
+   "shift_px": [
+    1.2580577865905778,
+    0.8130208965153037
+   ],
+   "raster": [
+    1955,
+    2783
+   ],
+   "fft": [
+    2430,
+    3375
+   ],
+   "seconds": {
+    "geometry": 0.0503,
+    "range": 2.1615,
+    "azimuth": 0.3161,
+    "range transform": 0.0845,
+    "azimuth transform": 0.3325,
+    "correction": 0.1283,
+    "layout": 0.0389
+   }
+  }
+ ],
+ "score": {
+  "gain_real": 0.09283958049472373,
+  "gain_complex": [
+   0.0928382025229935,
+   2.4800558867859403e-05
+  ],
+  "gain_complex_over_real_db": -0.00012861137474858646,
+  "gain_complex_phase_deg": 0.015305846949599659,
+  "err_db": -45.27462866260898,
+  "err_complex_gain_db": -45.28511361790038,
+  "rings": [
+   -44.93758765886931,
+   -44.50338143691923,
+   -44.58429895221733,
+   -46.29121253269087
+  ],
+  "rings_complex_gain": [
+   -44.932605836772936,
+   -44.54340417447903,
+   -44.6016525877479,
+   -46.28143327749597
+  ],
+  "rings_own_complex_gain": [
+   -44.94972190781594,
+   -44.57664852452562,
+   -44.61009156210036,
+   -46.30504203366498
+  ],
+  "amp_db": {
+   "p50": 0.019907346926629543,
+   "p99": 0.1267170406877992,
+   "p999": 0.2279500716477637,
+   "max": 5.129838943481445
+  },
+  "phase_bright_half_deg": {
+   "p50": 0.12480911985039711,
+   "p99": 0.8316664808988565,
+   "p999": 1.4835637589693187,
+   "max": 34.030303955078125
+  },
+  "regions": {
+   "locks": -43.76903553669629,
+   "port": -44.166592888077204,
+   "ships": -43.97303503030323,
+   "corner": -44.14816939636913
+  },
+  "regions_pooled_scored_db": -44.088195765989234,
+  "phase_stat": {
+   "p99_deg": 0.6897378997183529,
+   "max_deg": 2.7483387300016444,
+   "amp_p99_db": 0.10912802095140142,
+   "p99_deg_complex_region_gain": 0.6630944821516314,
+   "n": 10488
+  },
+  "grade": 2,
+  "passes": {
+   "phase": true,
+   "amplitude": false
+  }
+ }
+}

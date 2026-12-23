@@ -1,0 +1,735 @@
+{
+ "_meta": {
+  "what": "CRC32C checksums (base64, as Google Cloud Storage reports them) and sizes of every image of the FastSAR 0.4.1 records, listed on 2026-12-23. The images themselves (NumPy .npy, 560 to 860 MB each) are not in this repository.",
+  "umbra": "<scene>/<device>/<configuration>.npy: whole images of cloud/r041/release_record_v041.py",
+  "umbra_second_l4": "the same configurations on the second L4 instance (results/release_0_4_1/fastsar/timing/l4_second_instance_v041)",
+  "capella": "<tag>/fastsar_<backend>_r<region>.npz: the three scored regions of each Capella run (oss/modes_strip.py)",
+  "compare": "cloud/r041/compare_v041.txt: every image compared with FastSAR 0.4.0's and the second L4 instance's by these checksums"
+ },
+ "umbra": {
+  "iowa/cpu-c4d16/ffbp_fp32_cpp.npy": {
+   "bytes": 577042248,
+   "crc32c": "LHTbDQ=="
+  },
+  "iowa/cpu-c4d16/pfa_fp32_taps_corr.npy": {
+   "bytes": 577042248,
+   "crc32c": "TL6L6Q=="
+  },
+  "iowa/gpu-a100/bp_cubic.npy": {
+   "bytes": 577042248,
+   "crc32c": "OYLDDQ=="
+  },
+  "iowa/gpu-a100/bp_linear.npy": {
+   "bytes": 577042248,
+   "crc32c": "GBloYg=="
+  },
+  "iowa/gpu-a100/bp_linear_ov16.npy": {
+   "bytes": 577042248,
+   "crc32c": "W99wAA=="
+  },
+  "iowa/gpu-a100/ffbp_f16_cuda.npy": {
+   "bytes": 577042248,
+   "crc32c": "anD50Q=="
+  },
+  "iowa/gpu-a100/ffbp_fp32_cuda.npy": {
+   "bytes": 577042248,
+   "crc32c": "ub3ByA=="
+  },
+  "iowa/gpu-a100/pfa_fp32_taps_corr.npy": {
+   "bytes": 577042248,
+   "crc32c": "b2+HGg=="
+  },
+  "iowa/gpu-h100/bp_cubic.npy": {
+   "bytes": 577042248,
+   "crc32c": "OYLDDQ=="
+  },
+  "iowa/gpu-h100/bp_linear.npy": {
+   "bytes": 577042248,
+   "crc32c": "GBloYg=="
+  },
+  "iowa/gpu-h100/bp_linear_ov16.npy": {
+   "bytes": 577042248,
+   "crc32c": "W99wAA=="
+  },
+  "iowa/gpu-h100/ffbp_f16_cuda.npy": {
+   "bytes": 577042248,
+   "crc32c": "V2Wg9g=="
+  },
+  "iowa/gpu-h100/ffbp_fp32_cuda.npy": {
+   "bytes": 577042248,
+   "crc32c": "cV04Uw=="
+  },
+  "iowa/gpu-h100/pfa_fp32_taps_corr.npy": {
+   "bytes": 577042248,
+   "crc32c": "OnOiVQ=="
+  },
+  "iowa/gpu-l4/bp_cubic.npy": {
+   "bytes": 577042248,
+   "crc32c": "OYLDDQ=="
+  },
+  "iowa/gpu-l4/bp_linear.npy": {
+   "bytes": 577042248,
+   "crc32c": "GBloYg=="
+  },
+  "iowa/gpu-l4/bp_linear_ov16.npy": {
+   "bytes": 577042248,
+   "crc32c": "W99wAA=="
+  },
+  "iowa/gpu-l4/ffbp_f16_cuda.npy": {
+   "bytes": 577042248,
+   "crc32c": "frj16w=="
+  },
+  "iowa/gpu-l4/ffbp_fp32_cuda.npy": {
+   "bytes": 577042248,
+   "crc32c": "ub3ByA=="
+  },
+  "iowa/gpu-l4/pfa_fp32_taps_corr.npy": {
+   "bytes": 577042248,
+   "crc32c": "P+DGng=="
+  },
+  "iowa/tpu-v5e/ffbp_fp32_fast_pallas2_direct.npy": {
+   "bytes": 577042248,
+   "crc32c": "uoALXQ=="
+  },
+  "iowa/tpu-v5e/ffbp_fp32_high_pallas2_direct.npy": {
+   "bytes": 577042248,
+   "crc32c": "pJaQhA=="
+  },
+  "iowa/tpu-v5e/pfa_fp32_taps_corr.npy": {
+   "bytes": 577042248,
+   "crc32c": "eVBClw=="
+  },
+  "iowa/tpu-v5e/pfa_fp32_taps_corr_auto.npy": {
+   "bytes": 577042248,
+   "crc32c": "uKJc4A=="
+  },
+  "iowa/tpu-v6e/ffbp_fp32_fast_pallas2_direct.npy": {
+   "bytes": 577042248,
+   "crc32c": "6uu7Fg=="
+  },
+  "iowa/tpu-v6e/ffbp_fp32_high_pallas2_direct.npy": {
+   "bytes": 577042248,
+   "crc32c": "gXJeVw=="
+  },
+  "iowa/tpu-v6e/pfa_fp32_taps_corr.npy": {
+   "bytes": 577042248,
+   "crc32c": "IpF7ng=="
+  },
+  "iowa/tpu-v6e/pfa_fp32_taps_corr_auto.npy": {
+   "bytes": 577042248,
+   "crc32c": "e8886Q=="
+  },
+  "melbourne/cpu-c4d16/ffbp_fp32_cpp.npy": {
+   "bytes": 828168296,
+   "crc32c": "lv9E4A=="
+  },
+  "melbourne/cpu-c4d16/pfa_fp32_taps_corr.npy": {
+   "bytes": 828168296,
+   "crc32c": "OOWBnA=="
+  },
+  "melbourne/gpu-a100/bp_cubic.npy": {
+   "bytes": 828168296,
+   "crc32c": "LD5mPQ=="
+  },
+  "melbourne/gpu-a100/bp_linear.npy": {
+   "bytes": 828168296,
+   "crc32c": "40YVGQ=="
+  },
+  "melbourne/gpu-a100/bp_linear_ov16.npy": {
+   "bytes": 828168296,
+   "crc32c": "yc3ZbA=="
+  },
+  "melbourne/gpu-a100/ffbp_f16_cuda.npy": {
+   "bytes": 828168296,
+   "crc32c": "6GWilQ=="
+  },
+  "melbourne/gpu-a100/ffbp_fp32_cuda.npy": {
+   "bytes": 828168296,
+   "crc32c": "eVv3TQ=="
+  },
+  "melbourne/gpu-a100/pfa_fp32_taps_corr.npy": {
+   "bytes": 828168296,
+   "crc32c": "HeCEig=="
+  },
+  "melbourne/gpu-h100/bp_cubic.npy": {
+   "bytes": 828168296,
+   "crc32c": "LD5mPQ=="
+  },
+  "melbourne/gpu-h100/bp_linear.npy": {
+   "bytes": 828168296,
+   "crc32c": "40YVGQ=="
+  },
+  "melbourne/gpu-h100/bp_linear_ov16.npy": {
+   "bytes": 828168296,
+   "crc32c": "yc3ZbA=="
+  },
+  "melbourne/gpu-h100/ffbp_f16_cuda.npy": {
+   "bytes": 828168296,
+   "crc32c": "bSIIcQ=="
+  },
+  "melbourne/gpu-h100/ffbp_fp32_cuda.npy": {
+   "bytes": 828168296,
+   "crc32c": "yOE0CA=="
+  },
+  "melbourne/gpu-h100/pfa_fp32_taps_corr.npy": {
+   "bytes": 828168296,
+   "crc32c": "oZn/FA=="
+  },
+  "melbourne/gpu-l4/bp_cubic.npy": {
+   "bytes": 828168296,
+   "crc32c": "LD5mPQ=="
+  },
+  "melbourne/gpu-l4/bp_linear.npy": {
+   "bytes": 828168296,
+   "crc32c": "40YVGQ=="
+  },
+  "melbourne/gpu-l4/bp_linear_ov16.npy": {
+   "bytes": 828168296,
+   "crc32c": "yc3ZbA=="
+  },
+  "melbourne/gpu-l4/ffbp_f16_cuda.npy": {
+   "bytes": 828168296,
+   "crc32c": "S4QQvg=="
+  },
+  "melbourne/gpu-l4/ffbp_fp32_cuda.npy": {
+   "bytes": 828168296,
+   "crc32c": "eVv3TQ=="
+  },
+  "melbourne/gpu-l4/pfa_fp32_taps_corr.npy": {
+   "bytes": 828168296,
+   "crc32c": "goIL3w=="
+  },
+  "melbourne/tpu-v5e/ffbp_fp32_fast_pallas2_direct.npy": {
+   "bytes": 828168296,
+   "crc32c": "EozNhg=="
+  },
+  "melbourne/tpu-v5e/ffbp_fp32_high_pallas2_direct.npy": {
+   "bytes": 828168296,
+   "crc32c": "f3wBow=="
+  },
+  "melbourne/tpu-v5e/pfa_fp32_taps_corr.npy": {
+   "bytes": 828168296,
+   "crc32c": "X1nf3Q=="
+  },
+  "melbourne/tpu-v5e/pfa_fp32_taps_corr_auto.npy": {
+   "bytes": 828168296,
+   "crc32c": "s6tw6g=="
+  },
+  "melbourne/tpu-v6e/ffbp_fp32_fast_pallas2_direct.npy": {
+   "bytes": 828168296,
+   "crc32c": "R1kf1A=="
+  },
+  "melbourne/tpu-v6e/ffbp_fp32_high_pallas2_direct.npy": {
+   "bytes": 828168296,
+   "crc32c": "SFzLvg=="
+  },
+  "melbourne/tpu-v6e/pfa_fp32_taps_corr.npy": {
+   "bytes": 828168296,
+   "crc32c": "MBUvOA=="
+  },
+  "melbourne/tpu-v6e/pfa_fp32_taps_corr_auto.npy": {
+   "bytes": 828168296,
+   "crc32c": "rQ0hNA=="
+  },
+  "panama/cpu-c4d16/bp_cubic.npy": {
+   "bytes": 860154176,
+   "crc32c": "JKrHzA=="
+  },
+  "panama/cpu-c4d16/bp_linear.npy": {
+   "bytes": 860154176,
+   "crc32c": "JFZv3w=="
+  },
+  "panama/cpu-c4d16/ffbp_fp32.npy": {
+   "bytes": 860154176,
+   "crc32c": "EchJhA=="
+  },
+  "panama/cpu-c4d16/ffbp_fp32_cpp.npy": {
+   "bytes": 860154176,
+   "crc32c": "i1glfA=="
+  },
+  "panama/cpu-c4d16/pfa_fp32_taps_corr.npy": {
+   "bytes": 860154176,
+   "crc32c": "R+JcCA=="
+  },
+  "panama/gpu-a100/bp_cubic.npy": {
+   "bytes": 860154176,
+   "crc32c": "DOcs/A=="
+  },
+  "panama/gpu-a100/bp_linear.npy": {
+   "bytes": 860154176,
+   "crc32c": "B7zOFA=="
+  },
+  "panama/gpu-a100/bp_linear_ov16.npy": {
+   "bytes": 860154176,
+   "crc32c": "hiLQ2g=="
+  },
+  "panama/gpu-a100/ffbp_f16_cuda.npy": {
+   "bytes": 860154176,
+   "crc32c": "6bJCGg=="
+  },
+  "panama/gpu-a100/ffbp_fp32_cuda.npy": {
+   "bytes": 860154176,
+   "crc32c": "rL0Flg=="
+  },
+  "panama/gpu-a100/pfa_fp32_taps_corr.npy": {
+   "bytes": 860154176,
+   "crc32c": "62a65Q=="
+  },
+  "panama/gpu-h100/bp_cubic.npy": {
+   "bytes": 860154176,
+   "crc32c": "DOcs/A=="
+  },
+  "panama/gpu-h100/bp_linear.npy": {
+   "bytes": 860154176,
+   "crc32c": "B7zOFA=="
+  },
+  "panama/gpu-h100/bp_linear_ov16.npy": {
+   "bytes": 860154176,
+   "crc32c": "hiLQ2g=="
+  },
+  "panama/gpu-h100/ffbp_f16_cuda.npy": {
+   "bytes": 860154176,
+   "crc32c": "g1Uxtg=="
+  },
+  "panama/gpu-h100/ffbp_fp32_cuda.npy": {
+   "bytes": 860154176,
+   "crc32c": "g8gtLQ=="
+  },
+  "panama/gpu-h100/pfa_fp32_taps_corr.npy": {
+   "bytes": 860154176,
+   "crc32c": "7b8xwg=="
+  },
+  "panama/gpu-l4/bp_cubic.npy": {
+   "bytes": 860154176,
+   "crc32c": "DOcs/A=="
+  },
+  "panama/gpu-l4/bp_linear.npy": {
+   "bytes": 860154176,
+   "crc32c": "B7zOFA=="
+  },
+  "panama/gpu-l4/bp_linear_ov16.npy": {
+   "bytes": 860154176,
+   "crc32c": "hiLQ2g=="
+  },
+  "panama/gpu-l4/ffbp_f16_cuda.npy": {
+   "bytes": 860154176,
+   "crc32c": "WjxO/w=="
+  },
+  "panama/gpu-l4/ffbp_fp32_cuda.npy": {
+   "bytes": 860154176,
+   "crc32c": "rL0Flg=="
+  },
+  "panama/gpu-l4/pfa_fp32_taps_corr.npy": {
+   "bytes": 860154176,
+   "crc32c": "z+LfUg=="
+  },
+  "panama/tpu-v5e/ffbp_fp32_fast_pallas2_direct.npy": {
+   "bytes": 860154176,
+   "crc32c": "4jPn3w=="
+  },
+  "panama/tpu-v5e/ffbp_fp32_high_pallas2_direct.npy": {
+   "bytes": 860154176,
+   "crc32c": "9ZfgjQ=="
+  },
+  "panama/tpu-v5e/pfa_fp32_taps_corr.npy": {
+   "bytes": 860154176,
+   "crc32c": "gWSaqg=="
+  },
+  "panama/tpu-v5e/pfa_fp32_taps_corr_auto.npy": {
+   "bytes": 860154176,
+   "crc32c": "NHGLZw=="
+  },
+  "panama/tpu-v6e/ffbp_fp32_fast_pallas2_direct.npy": {
+   "bytes": 860154176,
+   "crc32c": "LkT/EA=="
+  },
+  "panama/tpu-v6e/ffbp_fp32_high_pallas2_direct.npy": {
+   "bytes": 860154176,
+   "crc32c": "o1W+Fw=="
+  },
+  "panama/tpu-v6e/pfa_fp32_taps_corr.npy": {
+   "bytes": 860154176,
+   "crc32c": "p69Jog=="
+  },
+  "panama/tpu-v6e/pfa_fp32_taps_corr_auto.npy": {
+   "bytes": 860154176,
+   "crc32c": "9XKleg=="
+  }
+ },
+ "umbra_second_l4": {
+  "iowa/gpu-l4/bp_cubic.npy": {
+   "bytes": 577042248,
+   "crc32c": "OYLDDQ=="
+  },
+  "iowa/gpu-l4/bp_linear.npy": {
+   "bytes": 577042248,
+   "crc32c": "GBloYg=="
+  },
+  "iowa/gpu-l4/bp_linear_ov16.npy": {
+   "bytes": 577042248,
+   "crc32c": "W99wAA=="
+  },
+  "iowa/gpu-l4/ffbp_f16_cuda.npy": {
+   "bytes": 577042248,
+   "crc32c": "frj16w=="
+  },
+  "iowa/gpu-l4/ffbp_fp32_cuda.npy": {
+   "bytes": 577042248,
+   "crc32c": "ub3ByA=="
+  },
+  "iowa/gpu-l4/pfa_fp32_taps_corr.npy": {
+   "bytes": 577042248,
+   "crc32c": "P+DGng=="
+  },
+  "melbourne/gpu-l4/bp_cubic.npy": {
+   "bytes": 828168296,
+   "crc32c": "LD5mPQ=="
+  },
+  "melbourne/gpu-l4/bp_linear.npy": {
+   "bytes": 828168296,
+   "crc32c": "40YVGQ=="
+  },
+  "melbourne/gpu-l4/bp_linear_ov16.npy": {
+   "bytes": 828168296,
+   "crc32c": "yc3ZbA=="
+  },
+  "melbourne/gpu-l4/ffbp_f16_cuda.npy": {
+   "bytes": 828168296,
+   "crc32c": "S4QQvg=="
+  },
+  "melbourne/gpu-l4/ffbp_fp32_cuda.npy": {
+   "bytes": 828168296,
+   "crc32c": "eVv3TQ=="
+  },
+  "melbourne/gpu-l4/pfa_fp32_taps_corr.npy": {
+   "bytes": 828168296,
+   "crc32c": "goIL3w=="
+  },
+  "panama/gpu-l4/bp_cubic.npy": {
+   "bytes": 860154176,
+   "crc32c": "DOcs/A=="
+  },
+  "panama/gpu-l4/bp_linear.npy": {
+   "bytes": 860154176,
+   "crc32c": "B7zOFA=="
+  },
+  "panama/gpu-l4/bp_linear_ov16.npy": {
+   "bytes": 860154176,
+   "crc32c": "hiLQ2g=="
+  },
+  "panama/gpu-l4/ffbp_f16_cuda.npy": {
+   "bytes": 860154176,
+   "crc32c": "WjxO/w=="
+  },
+  "panama/gpu-l4/ffbp_fp32_cuda.npy": {
+   "bytes": 860154176,
+   "crc32c": "rL0Flg=="
+  },
+  "panama/gpu-l4/pfa_fp32_taps_corr.npy": {
+   "bytes": 860154176,
+   "crc32c": "z+LfUg=="
+  }
+ },
+ "capella": {
+  "asm2021v041/fastsar_cuda_r0.npz": {
+   "bytes": 7381746,
+   "crc32c": "Ks9Xfw=="
+  },
+  "asm2021v041/fastsar_cuda_r1.npz": {
+   "bytes": 7428553,
+   "crc32c": "ZqKyOQ=="
+  },
+  "asm2021v041/fastsar_cuda_r2.npz": {
+   "bytes": 7383165,
+   "crc32c": "Yay+SA=="
+  },
+  "asm2025v041/fastsar_cuda_r0.npz": {
+   "bytes": 7111397,
+   "crc32c": "RoYzqA=="
+  },
+  "asm2025v041/fastsar_cuda_r1.npz": {
+   "bytes": 7143124,
+   "crc32c": "EemD3A=="
+  },
+  "asm2025v041/fastsar_cuda_r2.npz": {
+   "bytes": 7107171,
+   "crc32c": "AEwKqg=="
+  },
+  "asp2024v041/fastsar_cuda_r0.npz": {
+   "bytes": 7477846,
+   "crc32c": "L759Fw=="
+  },
+  "asp2024v041/fastsar_cuda_r1.npz": {
+   "bytes": 7432240,
+   "crc32c": "hLsczw=="
+  },
+  "asp2024v041/fastsar_cuda_r2.npz": {
+   "bytes": 7495249,
+   "crc32c": "eRdHeQ=="
+  },
+  "asp2025v041/fastsar_cuda_r0.npz": {
+   "bytes": 7484677,
+   "crc32c": "HPjKJw=="
+  },
+  "asp2025v041/fastsar_cuda_r1.npz": {
+   "bytes": 7458227,
+   "crc32c": "D4TwNA=="
+  },
+  "asp2025v041/fastsar_cuda_r2.npz": {
+   "bytes": 7485553,
+   "crc32c": "IkoAAw=="
+  },
+  "ass2022v041/fastsar_cuda_r0.npz": {
+   "bytes": 7579967,
+   "crc32c": "NuCGlg=="
+  },
+  "ass2022v041/fastsar_cuda_r1.npz": {
+   "bytes": 7611811,
+   "crc32c": "I7xywg=="
+  },
+  "ass2022v041/fastsar_cuda_r2.npz": {
+   "bytes": 7582212,
+   "crc32c": "sUw+xA=="
+  },
+  "csm2021v041/fastsar_cpu_r0.npz": {
+   "bytes": 7382146,
+   "crc32c": "tavBCw=="
+  },
+  "csm2021v041/fastsar_cpu_r1.npz": {
+   "bytes": 7428781,
+   "crc32c": "l6Ge5g=="
+  },
+  "csm2021v041/fastsar_cpu_r2.npz": {
+   "bytes": 7383628,
+   "crc32c": "NbbS5Q=="
+  },
+  "csm2025v041/fastsar_cpu_r0.npz": {
+   "bytes": 7111851,
+   "crc32c": "HDGCcQ=="
+  },
+  "csm2025v041/fastsar_cpu_r1.npz": {
+   "bytes": 7143338,
+   "crc32c": "Iiqnbg=="
+  },
+  "csm2025v041/fastsar_cpu_r2.npz": {
+   "bytes": 7107434,
+   "crc32c": "xBnpFw=="
+  },
+  "csp2024v041/fastsar_cpu_r0.npz": {
+   "bytes": 7477847,
+   "crc32c": "4OKZ6g=="
+  },
+  "csp2024v041/fastsar_cpu_r1.npz": {
+   "bytes": 7432426,
+   "crc32c": "0S2inQ=="
+  },
+  "csp2024v041/fastsar_cpu_r2.npz": {
+   "bytes": 7495362,
+   "crc32c": "MGxDHQ=="
+  },
+  "csp2025v041/fastsar_cpu_r0.npz": {
+   "bytes": 7484682,
+   "crc32c": "Es4Zog=="
+  },
+  "csp2025v041/fastsar_cpu_r1.npz": {
+   "bytes": 7458307,
+   "crc32c": "aCq70g=="
+  },
+  "csp2025v041/fastsar_cpu_r2.npz": {
+   "bytes": 7485632,
+   "crc32c": "tq1H3w=="
+  },
+  "css2022v041/fastsar_cpu_r0.npz": {
+   "bytes": 7580185,
+   "crc32c": "EGYC7w=="
+  },
+  "css2022v041/fastsar_cpu_r1.npz": {
+   "bytes": 7611820,
+   "crc32c": "YXqv/g=="
+  },
+  "css2022v041/fastsar_cpu_r2.npz": {
+   "bytes": 7582435,
+   "crc32c": "Vkvdpw=="
+  },
+  "gsm2021v041/fastsar_cuda_r0.npz": {
+   "bytes": 7381699,
+   "crc32c": "u/FLoQ=="
+  },
+  "gsm2021v041/fastsar_cuda_r1.npz": {
+   "bytes": 7428507,
+   "crc32c": "MdRXJQ=="
+  },
+  "gsm2021v041/fastsar_cuda_r2.npz": {
+   "bytes": 7383145,
+   "crc32c": "h+Gw4w=="
+  },
+  "gsm2025v041/fastsar_cuda_r0.npz": {
+   "bytes": 7111643,
+   "crc32c": "rDtSyg=="
+  },
+  "gsm2025v041/fastsar_cuda_r1.npz": {
+   "bytes": 7143023,
+   "crc32c": "26oQ3w=="
+  },
+  "gsm2025v041/fastsar_cuda_r2.npz": {
+   "bytes": 7107187,
+   "crc32c": "RS++dA=="
+  },
+  "gsp2024v041/fastsar_cuda_r0.npz": {
+   "bytes": 7477787,
+   "crc32c": "+Qu9Lg=="
+  },
+  "gsp2024v041/fastsar_cuda_r1.npz": {
+   "bytes": 7432223,
+   "crc32c": "GN2Pyg=="
+  },
+  "gsp2024v041/fastsar_cuda_r2.npz": {
+   "bytes": 7494986,
+   "crc32c": "JGsojA=="
+  },
+  "gsp2025v041/fastsar_cuda_r0.npz": {
+   "bytes": 7484710,
+   "crc32c": "JoBkeg=="
+  },
+  "gsp2025v041/fastsar_cuda_r1.npz": {
+   "bytes": 7458135,
+   "crc32c": "1qkdlw=="
+  },
+  "gsp2025v041/fastsar_cuda_r2.npz": {
+   "bytes": 7485389,
+   "crc32c": "plvAtw=="
+  },
+  "gss2022v041/fastsar_cuda_r0.npz": {
+   "bytes": 7579914,
+   "crc32c": "bf+o+Q=="
+  },
+  "gss2022v041/fastsar_cuda_r1.npz": {
+   "bytes": 7611716,
+   "crc32c": "PAMs4w=="
+  },
+  "gss2022v041/fastsar_cuda_r2.npz": {
+   "bytes": 7581896,
+   "crc32c": "92nZuQ=="
+  },
+  "hsm2021v041/fastsar_cuda_r0.npz": {
+   "bytes": 7381884,
+   "crc32c": "xLSNKg=="
+  },
+  "hsm2021v041/fastsar_cuda_r1.npz": {
+   "bytes": 7428590,
+   "crc32c": "DCJOhg=="
+  },
+  "hsm2021v041/fastsar_cuda_r2.npz": {
+   "bytes": 7383129,
+   "crc32c": "SeKjqg=="
+  },
+  "hsm2025v041/fastsar_cuda_r0.npz": {
+   "bytes": 7111606,
+   "crc32c": "D7WEgg=="
+  },
+  "hsm2025v041/fastsar_cuda_r1.npz": {
+   "bytes": 7142949,
+   "crc32c": "w+o5Iw=="
+  },
+  "hsm2025v041/fastsar_cuda_r2.npz": {
+   "bytes": 7107294,
+   "crc32c": "Ti3vJw=="
+  },
+  "hsp2024v041/fastsar_cuda_r0.npz": {
+   "bytes": 7477631,
+   "crc32c": "l95y+w=="
+  },
+  "hsp2024v041/fastsar_cuda_r1.npz": {
+   "bytes": 7432191,
+   "crc32c": "R/AwSA=="
+  },
+  "hsp2024v041/fastsar_cuda_r2.npz": {
+   "bytes": 7495095,
+   "crc32c": "k44IaQ=="
+  },
+  "hsp2025v041/fastsar_cuda_r0.npz": {
+   "bytes": 7484784,
+   "crc32c": "K+3VKw=="
+  },
+  "hsp2025v041/fastsar_cuda_r1.npz": {
+   "bytes": 7458316,
+   "crc32c": "isnIUw=="
+  },
+  "hsp2025v041/fastsar_cuda_r2.npz": {
+   "bytes": 7485430,
+   "crc32c": "pOx2gQ=="
+  },
+  "hss2022v041/fastsar_cuda_r0.npz": {
+   "bytes": 7579831,
+   "crc32c": "sKKIYQ=="
+  },
+  "hss2022v041/fastsar_cuda_r1.npz": {
+   "bytes": 7611733,
+   "crc32c": "2BfOgA=="
+  },
+  "hss2022v041/fastsar_cuda_r2.npz": {
+   "bytes": 7582200,
+   "crc32c": "2FwhBg=="
+  },
+  "sm2021v041/fastsar_tpu_r0.npz": {
+   "bytes": 7382197,
+   "crc32c": "44mJgA=="
+  },
+  "sm2021v041/fastsar_tpu_r1.npz": {
+   "bytes": 7428909,
+   "crc32c": "vt5BGw=="
+  },
+  "sm2021v041/fastsar_tpu_r2.npz": {
+   "bytes": 7383634,
+   "crc32c": "trFGZw=="
+  },
+  "sm2025v041/fastsar_tpu_r0.npz": {
+   "bytes": 7111762,
+   "crc32c": "dI9H3A=="
+  },
+  "sm2025v041/fastsar_tpu_r1.npz": {
+   "bytes": 7143443,
+   "crc32c": "2FULEw=="
+  },
+  "sm2025v041/fastsar_tpu_r2.npz": {
+   "bytes": 7107706,
+   "crc32c": "w1n0vA=="
+  },
+  "sp2024v041/fastsar_tpu_r0.npz": {
+   "bytes": 7477889,
+   "crc32c": "lxzKoQ=="
+  },
+  "sp2024v041/fastsar_tpu_r1.npz": {
+   "bytes": 7432251,
+   "crc32c": "FY4DDQ=="
+  },
+  "sp2024v041/fastsar_tpu_r2.npz": {
+   "bytes": 7495040,
+   "crc32c": "W9dNLA=="
+  },
+  "sp2025v041/fastsar_tpu_r0.npz": {
+   "bytes": 7484941,
+   "crc32c": "oVB+Gw=="
+  },
+  "sp2025v041/fastsar_tpu_r1.npz": {
+   "bytes": 7458409,
+   "crc32c": "RVralg=="
+  },
+  "sp2025v041/fastsar_tpu_r2.npz": {
+   "bytes": 7485763,
+   "crc32c": "NNYXPw=="
+  },
+  "ss2022v041/fastsar_tpu_r0.npz": {
+   "bytes": 7580252,
+   "crc32c": "UjxW0w=="
+  },
+  "ss2022v041/fastsar_tpu_r1.npz": {
+   "bytes": 7612090,
+   "crc32c": "oSIB0w=="
+  },
+  "ss2022v041/fastsar_tpu_r2.npz": {
+   "bytes": 7582454,
+   "crc32c": "39Ru/A=="
+  }
+ }
+}

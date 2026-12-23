@@ -1,0 +1,1 @@
+o_dr300 o_dr600 o_dr1200 o_dr2500 o_drm2500 o_dr5000 sq0.5_o_dr2500 sq1_o_dr2500 sq2_o_dr2500 sq4_o_dr2500 ap0.006_o_dr1200 ap0.006_o_dr2500 ap0.012_o_dr1200 ap0.012_o_dr2500 ap0.024_o_dr1200 ap0.024_o_dr2500

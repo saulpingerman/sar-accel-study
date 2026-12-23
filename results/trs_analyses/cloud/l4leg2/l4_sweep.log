@@ -1,0 +1,12 @@
+default {'setup_s': 2.103, 'first_s': 5.693, 'run_s': 2.819} loop 2.880 s/image over 21
+atten60 {'setup_s': 0.784, 'first_s': 2.73, 'run_s': 2.727} loop 2.788 s/image over 22
+atten80 {'setup_s': 0.814, 'first_s': 3.565, 'run_s': 3.569} loop 3.611 s/image over 17
+pmax60 {'setup_s': 0.577, 'first_s': 2.218, 'run_s': 2.217} loop 2.239 s/image over 27
+pmax65 {'setup_s': 0.462, 'first_s': 2.743, 'run_s': 2.243} loop 2.267 s/image over 27
+pmax70 {'setup_s': 0.44, 'first_s': 2.235, 'run_s': 2.226} loop 2.248 s/image over 27
+pmax70_atten55 {'setup_s': 0.446, 'first_s': 1.927, 'run_s': 1.934} loop 1.953 s/image over 31
+pmax70_atten60 {'setup_s': 0.457, 'first_s': 2.017, 'run_s': 2.023} loop 2.036 s/image over 30
+pmax70_atten80 {'setup_s': 0.464, 'first_s': 2.41, 'run_s': 2.414} loop 2.419 s/image over 25
+f16_default {'setup_s': 0.78, 'first_s': 3.262, 'run_s': 2.55} loop 2.556 s/image over 24
+f16_pmax70 {'setup_s': 0.412, 'first_s': 2.552, 'run_s': 2.057} loop 2.066 s/image over 30
+f16_pmax70_atten60 {'setup_s': 0.406, 'first_s': 1.873, 'run_s': 1.877} loop 1.880 s/image over 32

@@ -1,0 +1,570 @@
+{
+ "_meta": {
+  "label": "gpu-h100",
+  "fastsar": "f7d7e681d04caec9f9bc2aef0bea97537617dbb8",
+  "fastsar_version": "0.4.1",
+  "host": "trs-gpu-h100",
+  "ncpu": 26,
+  "date": "2026-12-16T11:26:40Z",
+  "harness": "cloud/trs/prep_record_trs.py",
+  "protocol": "one process per configuration; setup = the former's construction; first = the first call after it; run_s = the shorter of two warm calls, host memory to host memory"
+ },
+ "pass1": {
+  "ffbp_cuda32": {
+   "tag": "ffbp/fp32_cuda",
+   "api": "ImageFormer(..., backend='cuda')",
+   "scene": "panama",
+   "pulses": 15186,
+   "samples": 14399,
+   "nx": 12207,
+   "ny": 8808,
+   "import_s": 0.20467292899999734,
+   "load_s": 1.2818910839999944,
+   "device_init_s": 0.43880465200001595,
+   "setup_s": 1.7941730100000086,
+   "first_s": 5.0778454919999945,
+   "runs": [
+    0.6128063259999976,
+    0.604409813000018
+   ],
+   "run_s": 0.604409813000018,
+   "first_minus_run_s": 4.4734356789999765,
+   "setup_parts": {
+    "ffbp2.final_phase_error": 0.019362075000003642,
+    "ffbp2.choose_T": 0.01936780100001556,
+    "ffbp2.make_plan": 0.039853127000014865,
+    "ffbp2.collection_arrays": 0.4561119570000187,
+    "api._window": 0.7348103779999917,
+    "ffbp_cuda.make_ffbp_cuda": 0.540781872999986
+   },
+   "parts_by_step": {
+    "setup": {
+     "ffbp2.final_phase_error": 0.019362075000003642,
+     "ffbp2.choose_T": 0.01936780100001556,
+     "ffbp2.make_plan": 0.039853127000014865,
+     "ffbp2.collection_arrays": 0.4561119570000187,
+     "api._window": 0.7348103779999917,
+     "ffbp_cuda.make_ffbp_cuda": 0.540781872999986
+    }
+   },
+   "pfa_geometry_s": null,
+   "jax_events": null,
+   "caches_before": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 0,
+     "bytes": 0
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 0,
+     "bytes": 0
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "caches_after": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 35,
+     "bytes": 347366
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 71,
+     "bytes": 1500282
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "peak_rss_gib": 4.404594421386719,
+   "device": {
+    "cupy": "14.2.0",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "mem_info": [
+     84460896256,
+     85017493504
+    ]
+   },
+   "T": 32,
+   "levels": 3,
+   "range_gate": null,
+   "predicted_error_db": -81.55971589082519
+  },
+  "ffbp_cuda16": {
+   "tag": "ffbp/f16_cuda",
+   "api": "ImageFormer(..., backend='cuda', precision='float16')",
+   "scene": "panama",
+   "pulses": 15186,
+   "samples": 14399,
+   "nx": 12207,
+   "ny": 8808,
+   "import_s": 0.2081181460000039,
+   "load_s": 1.317621800000012,
+   "device_init_s": 0.4175662370000168,
+   "setup_s": 1.4510496910000086,
+   "first_s": 5.523349800000005,
+   "runs": [
+    0.5580969309999944,
+    0.5578571449999856
+   ],
+   "run_s": 0.5578571449999856,
+   "first_minus_run_s": 4.96549265500002,
+   "setup_parts": {
+    "ffbp2.final_phase_error": 0.018310205999995333,
+    "ffbp2.make_plan": 0.031656572000002825,
+    "ffbp2.collection_arrays": 0.4370913479999956,
+    "api._window": 0.4364147249999917,
+    "ffbp_cuda.make_ffbp_cuda": 0.5254238730000225
+   },
+   "parts_by_step": {
+    "setup": {
+     "ffbp2.final_phase_error": 0.018310205999995333,
+     "ffbp2.make_plan": 0.031656572000002825,
+     "ffbp2.collection_arrays": 0.4370913479999956,
+     "api._window": 0.4364147249999917,
+     "ffbp_cuda.make_ffbp_cuda": 0.5254238730000225
+    }
+   },
+   "pfa_geometry_s": null,
+   "jax_events": null,
+   "caches_before": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 35,
+     "bytes": 347366
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 71,
+     "bytes": 1500282
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "caches_after": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 47,
+     "bytes": 895627
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 93,
+     "bytes": 3651291
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "peak_rss_gib": 4.559436798095703,
+   "device": {
+    "cupy": "14.2.0",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "mem_info": [
+     84460896256,
+     85017493504
+    ]
+   },
+   "T": 32,
+   "levels": 3,
+   "range_gate": null,
+   "predicted_error_db": -81.55971589082519
+  },
+  "pfa": {
+   "tag": "pfa/fp32_taps_corr",
+   "api": "form_image(..., algorithm='pfa')",
+   "scene": "panama",
+   "pulses": 15186,
+   "samples": 14399,
+   "nx": 12207,
+   "ny": 8808,
+   "import_s": 0.20062812899999471,
+   "load_s": 1.2611907920000078,
+   "device_init_s": 0.4201898720000088,
+   "setup_s": 0.0,
+   "first_s": 1.4467606630000205,
+   "runs": [
+    0.17314312299998846,
+    0.17253405700000712
+   ],
+   "run_s": 0.17253405700000712,
+   "first_minus_run_s": 1.2742266060000134,
+   "setup_parts": {},
+   "parts_by_step": {
+    "first": {
+     "quick._geometry": 0.021939256999985446
+    },
+    "warm1": {
+     "quick._geometry": 0.010377621999992925
+    },
+    "warm2": {
+     "quick._geometry": 0.009623352000005525
+    }
+   },
+   "pfa_geometry_s": {
+    "first": 0.021939256999985446,
+    "warm1": 0.010377621999992925,
+    "warm2": 0.009623352000005525
+   },
+   "jax_events": null,
+   "caches_before": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 47,
+     "bytes": 895627
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 93,
+     "bytes": 3651291
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "caches_after": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 49,
+     "bytes": 1001033
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 99,
+     "bytes": 4208154
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "peak_rss_gib": 3.4452590942382812,
+   "device": {
+    "cupy": "14.2.0",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "mem_info": [
+     84460896256,
+     85017493504
+    ]
+   }
+  }
+ },
+ "pass2": {
+  "ffbp_cuda32": {
+   "tag": "ffbp/fp32_cuda",
+   "api": "ImageFormer(..., backend='cuda')",
+   "scene": "panama",
+   "pulses": 15186,
+   "samples": 14399,
+   "nx": 12207,
+   "ny": 8808,
+   "import_s": 0.20221747400000822,
+   "load_s": 1.2704288759999827,
+   "device_init_s": 0.3250418570000022,
+   "setup_s": 1.0008056890000034,
+   "first_s": 1.5054188359999898,
+   "runs": [
+    0.6108125179999888,
+    0.6036378580000132
+   ],
+   "run_s": 0.6036378580000132,
+   "first_minus_run_s": 0.9017809779999766,
+   "setup_parts": {
+    "ffbp2.final_phase_error": 0.01741724300001124,
+    "ffbp2.choose_T": 0.017422230999983412,
+    "ffbp2.make_plan": 0.030547807000004923,
+    "ffbp2.collection_arrays": 0.4288059820000001,
+    "api._window": 0.4348552630000029,
+    "ffbp_cuda.make_ffbp_cuda": 0.08715048000001957
+   },
+   "parts_by_step": {
+    "setup": {
+     "ffbp2.final_phase_error": 0.01741724300001124,
+     "ffbp2.choose_T": 0.017422230999983412,
+     "ffbp2.make_plan": 0.030547807000004923,
+     "ffbp2.collection_arrays": 0.4288059820000001,
+     "api._window": 0.4348552630000029,
+     "ffbp_cuda.make_ffbp_cuda": 0.08715048000001957
+    }
+   },
+   "pfa_geometry_s": null,
+   "jax_events": null,
+   "caches_before": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 49,
+     "bytes": 1001033
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 99,
+     "bytes": 4208154
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "caches_after": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 49,
+     "bytes": 1001033
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 99,
+     "bytes": 4208154
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "peak_rss_gib": 4.378959655761719,
+   "device": {
+    "cupy": "14.2.0",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "mem_info": [
+     84460896256,
+     85017493504
+    ]
+   },
+   "T": 32,
+   "levels": 3,
+   "range_gate": null,
+   "predicted_error_db": -81.55971589082519
+  },
+  "ffbp_cuda16": {
+   "tag": "ffbp/f16_cuda",
+   "api": "ImageFormer(..., backend='cuda', precision='float16')",
+   "scene": "panama",
+   "pulses": 15186,
+   "samples": 14399,
+   "nx": 12207,
+   "ny": 8808,
+   "import_s": 0.20652013000000125,
+   "load_s": 1.297639705000023,
+   "device_init_s": 0.4203648639999926,
+   "setup_s": 1.0182323420000046,
+   "first_s": 1.4764480260000141,
+   "runs": [
+    0.5582104270000059,
+    0.557583808000004
+   ],
+   "run_s": 0.557583808000004,
+   "first_minus_run_s": 0.9188642180000102,
+   "setup_parts": {
+    "ffbp2.final_phase_error": 0.018916783999998188,
+    "ffbp2.make_plan": 0.03320060799998714,
+    "ffbp2.collection_arrays": 0.4428122130000247,
+    "api._window": 0.4339815310000006,
+    "ffbp_cuda.make_ffbp_cuda": 0.08714550999999915
+   },
+   "parts_by_step": {
+    "setup": {
+     "ffbp2.final_phase_error": 0.018916783999998188,
+     "ffbp2.make_plan": 0.03320060799998714,
+     "ffbp2.collection_arrays": 0.4428122130000247,
+     "api._window": 0.4339815310000006,
+     "ffbp_cuda.make_ffbp_cuda": 0.08714550999999915
+    }
+   },
+   "pfa_geometry_s": null,
+   "jax_events": null,
+   "caches_before": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 49,
+     "bytes": 1001033
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 99,
+     "bytes": 4208154
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "caches_after": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 49,
+     "bytes": 1001033
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 99,
+     "bytes": 4208154
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "peak_rss_gib": 4.380123138427734,
+   "device": {
+    "cupy": "14.2.0",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "mem_info": [
+     84460896256,
+     85017493504
+    ]
+   },
+   "T": 32,
+   "levels": 3,
+   "range_gate": null,
+   "predicted_error_db": -81.55971589082519
+  },
+  "pfa": {
+   "tag": "pfa/fp32_taps_corr",
+   "api": "form_image(..., algorithm='pfa')",
+   "scene": "panama",
+   "pulses": 15186,
+   "samples": 14399,
+   "nx": 12207,
+   "ny": 8808,
+   "import_s": 0.21978833500000405,
+   "load_s": 1.275829253000012,
+   "device_init_s": 0.4103013969999836,
+   "setup_s": 0.0,
+   "first_s": 0.635211384999991,
+   "runs": [
+    0.17203289099998642,
+    0.17184234199999082
+   ],
+   "run_s": 0.17184234199999082,
+   "first_minus_run_s": 0.46336904300000015,
+   "setup_parts": {},
+   "parts_by_step": {
+    "first": {
+     "quick._geometry": 0.014229572000004964
+    },
+    "warm1": {
+     "quick._geometry": 0.00975598299999092
+    },
+    "warm2": {
+     "quick._geometry": 0.009343795000006594
+    }
+   },
+   "pfa_geometry_s": {
+    "first": 0.014229572000004964,
+    "warm1": 0.00975598299999092,
+    "warm2": 0.009343795000006594
+   },
+   "jax_events": null,
+   "caches_before": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 49,
+     "bytes": 1001033
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 99,
+     "bytes": 4208154
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "caches_after": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 0,
+     "bytes": 0
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 49,
+     "bytes": 1001033
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 99,
+     "bytes": 4208154
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 0
+    }
+   },
+   "peak_rss_gib": 3.4078826904296875,
+   "device": {
+    "cupy": "14.2.0",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "mem_info": [
+     84460896256,
+     85017493504
+    ]
+   }
+  }
+ }
+}

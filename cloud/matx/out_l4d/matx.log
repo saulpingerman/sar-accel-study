@@ -1,0 +1,22 @@
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+8
+               total        used        free      shared  buff/cache   available
+Mem:              31           0          30           0           0          30
+NVIDIA L4, 580.178.04, 23034 MiB
+Cuda compilation tools, release 12.9, V12.9.41
+Build cuda_12.9.r12.9/compiler.35813241_0
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+MatX 3f3cc133 Fri Oct 16 12:10:01 2026 -0700
+build exit 0 in 231 s
+binary MatX/build/examples/sarbp
+dvox build exit 0
+wrote panama.sarbp: 15186 pulses, 14399 samples, image 12207 x 8808 at 0.4129 x 0.3556 m, range to the reference 737676 to 749869 m
+-- dvox taylor_fast u8 run 1 exit 0 | Full reconstruction completed in 11.5516 s (incl. data transfers and iffts, if applied) BP kernels only      : 10.7172 s (summed over 60 blocks)   Rate                : 152.351 Gbp/s 
+{"label": "dvox taylor_fast u8", "regions": {"locks": -54.86655022729014, "port": -58.5534833442426, "ships": -56.202044090848574}, "whole": -56.78677000807106}
+-- dvox taylor_fast u8 run 2 exit 0 | Full reconstruction completed in 11.5948 s (incl. data transfers and iffts, if applied) BP kernels only      : 10.7608 s (summed over 60 blocks)   Rate                : 151.735 Gbp/s 
+-- dvox fltflt u8 run 1 exit 0 | Full reconstruction completed in 23.5983 s (incl. data transfers and iffts, if applied) BP kernels only      : 22.7623 s (summed over 60 blocks)   Rate                : 71.732 Gbp/s 
+{"label": "dvox fltflt u8", "regions": {"locks": -42.81292201170448, "port": -38.35542448121541, "ships": -43.242361053707285}, "whole": -38.73509650197812}
+-- dvox fltflt u8 run 2 exit 0 | Full reconstruction completed in 23.8468 s (incl. data transfers and iffts, if applied) BP kernels only      : 23.0118 s (summed over 60 blocks)   Rate                : 70.9545 Gbp/s 
+-- dvox mixed u8 run 1 exit 0 | Full reconstruction completed in 135.252 s (incl. data transfers and iffts, if applied) BP kernels only      : 134.419 s (summed over 60 blocks)   Rate                : 12.147 Gbp/s 
+{"label": "dvox mixed u8", "regions": {"locks": -42.81290985205749, "port": -38.35542236172715, "ships": -43.24236093642468}, "whole": -38.73509347712008}
+-- dvox mixed u8 run 2 exit 0 | Full reconstruction completed in 135.25 s (incl. data transfers and iffts, if applied) BP kernels only      : 134.419 s (summed over 60 blocks)   Rate                : 12.147 Gbp/s 

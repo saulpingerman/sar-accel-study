@@ -1,0 +1,2321 @@
+{
+ "meta": {
+  "fastsar_version": "0.4.1",
+  "fastsar_src": "~/projects/FastSAR-v041",
+  "host": "workstation",
+  "date_utc": "2026-12-16T11:05:11Z",
+  "reference": "data_local/bp_numba_fp64.npy (float64 exact backprojection, 16x linear)",
+  "data": "data_local/panama.npz",
+  "config": {
+   "K": 8,
+   "margin": 64,
+   "clip": true,
+   "backend": "cpu",
+   "method": "subimage polar format: fastsar.quick._pfa per tile about its center, phase= re-reference, full-picture scale"
+  },
+  "device": "cpu (local, 16 threads), shared machine: times indicative only"
+ },
+ "seconds_total": 154.21190468780696,
+ "tiles": [
+  {
+   "kept": [
+    0,
+    1526,
+    0,
+    1101
+   ],
+   "formed": [
+    0,
+    1590,
+    0,
+    1165
+   ],
+   "shift_px": [
+    0.3163390745244847,
+    0.20449262830624906
+   ],
+   "raster": [
+    978,
+    1426
+   ],
+   "fft": [
+    1215,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0057,
+    "range": 0.3075,
+    "azimuth": 0.0333,
+    "range transform": 0.006,
+    "azimuth transform": 0.0269,
+    "correction": 0.0155,
+    "layout": 0.0032
+   }
+  },
+  {
+   "kept": [
+    0,
+    1526,
+    1101,
+    2202
+   ],
+   "formed": [
+    0,
+    1590,
+    1037,
+    2266
+   ],
+   "shift_px": [
+    0.32830115250548636,
+    0.20439150592880095
+   ],
+   "raster": [
+    1030,
+    1425
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0056,
+    "range": 0.3786,
+    "azimuth": 0.0361,
+    "range transform": 0.0036,
+    "azimuth transform": 0.0287,
+    "correction": 0.0092,
+    "layout": 0.0039
+   }
+  },
+  {
+   "kept": [
+    0,
+    1526,
+    2202,
+    3303
+   ],
+   "formed": [
+    0,
+    1590,
+    2138,
+    3367
+   ],
+   "shift_px": [
+    0.3281279812732924,
+    0.20428359987884542
+   ],
+   "raster": [
+    1030,
+    1424
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.5743,
+    "azimuth": 0.0636,
+    "range transform": 0.0058,
+    "azimuth transform": 0.0335,
+    "correction": 0.0062,
+    "layout": 0.0034
+   }
+  },
+  {
+   "kept": [
+    0,
+    1526,
+    3303,
+    4404
+   ],
+   "formed": [
+    0,
+    1590,
+    3239,
+    4468
+   ],
+   "shift_px": [
+    0.3279549906208714,
+    0.20417580766014265
+   ],
+   "raster": [
+    1030,
+    1424
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0067,
+    "range": 0.4707,
+    "azimuth": 0.0281,
+    "range transform": 0.0031,
+    "azimuth transform": 0.0197,
+    "correction": 0.0098,
+    "layout": 0.0054
+   }
+  },
+  {
+   "kept": [
+    0,
+    1526,
+    4404,
+    5505
+   ],
+   "formed": [
+    0,
+    1590,
+    4340,
+    5569
+   ],
+   "shift_px": [
+    0.3277821837399217,
+    0.20406812917063544
+   ],
+   "raster": [
+    1030,
+    1423
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0057,
+    "range": 0.318,
+    "azimuth": 0.0266,
+    "range transform": 0.0033,
+    "azimuth transform": 0.019,
+    "correction": 0.0094,
+    "layout": 0.0053
+   }
+  },
+  {
+   "kept": [
+    0,
+    1526,
+    5505,
+    6606
+   ],
+   "formed": [
+    0,
+    1590,
+    5441,
+    6670
+   ],
+   "shift_px": [
+    0.32760955845551804,
+    0.20396056421140418
+   ],
+   "raster": [
+    1030,
+    1422
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.3361,
+    "azimuth": 0.0262,
+    "range transform": 0.0035,
+    "azimuth transform": 0.02,
+    "correction": 0.0091,
+    "layout": 0.0033
+   }
+  },
+  {
+   "kept": [
+    0,
+    1526,
+    6606,
+    7707
+   ],
+   "formed": [
+    0,
+    1590,
+    6542,
+    7771
+   ],
+   "shift_px": [
+    0.3274371152580132,
+    0.20385311253310004
+   ],
+   "raster": [
+    1030,
+    1421
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0056,
+    "range": 0.329,
+    "azimuth": 0.0329,
+    "range transform": 0.0032,
+    "azimuth transform": 0.014,
+    "correction": 0.0089,
+    "layout": 0.0065
+   }
+  },
+  {
+   "kept": [
+    0,
+    1526,
+    7707,
+    8808
+   ],
+   "formed": [
+    0,
+    1590,
+    7643,
+    8808
+   ],
+   "shift_px": [
+    0.3151835132511623,
+    0.2037451652273433
+   ],
+   "raster": [
+    978,
+    1421
+   ],
+   "fft": [
+    1215,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0055,
+    "range": 0.3443,
+    "azimuth": 0.0256,
+    "range transform": 0.0045,
+    "azimuth transform": 0.0183,
+    "correction": 0.0126,
+    "layout": 0.0029
+   }
+  },
+  {
+   "kept": [
+    1526,
+    3052,
+    0,
+    1101
+   ],
+   "formed": [
+    1462,
+    3116,
+    0,
+    1165
+   ],
+   "shift_px": [
+    0.33293266131208527,
+    0.22118727365509297
+   ],
+   "raster": [
+    977,
+    1426
+   ],
+   "fft": [
+    1215,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0056,
+    "range": 0.2943,
+    "azimuth": 0.0274,
+    "range transform": 0.0037,
+    "azimuth transform": 0.0187,
+    "correction": 0.0091,
+    "layout": 0.0038
+   }
+  },
+  {
+   "kept": [
+    1526,
+    3052,
+    1101,
+    2202
+   ],
+   "formed": [
+    1462,
+    3116,
+    1037,
+    2266
+   ],
+   "shift_px": [
+    0.34539519774096716,
+    0.22107797941152613
+   ],
+   "raster": [
+    1030,
+    1426
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0054,
+    "range": 0.3563,
+    "azimuth": 0.0345,
+    "range transform": 0.0039,
+    "azimuth transform": 0.02,
+    "correction": 0.0096,
+    "layout": 0.005
+   }
+  },
+  {
+   "kept": [
+    1526,
+    3052,
+    2202,
+    3303
+   ],
+   "formed": [
+    1462,
+    3116,
+    2138,
+    3367
+   ],
+   "shift_px": [
+    0.3452130365045441,
+    0.22096131624452092
+   ],
+   "raster": [
+    1030,
+    1425
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.3456,
+    "azimuth": 0.0308,
+    "range transform": 0.003,
+    "azimuth transform": 0.013,
+    "correction": 0.0093,
+    "layout": 0.0037
+   }
+  },
+  {
+   "kept": [
+    1526,
+    3052,
+    3303,
+    4404
+   ],
+   "formed": [
+    1462,
+    3116,
+    3239,
+    4468
+   ],
+   "shift_px": [
+    0.34503107178477216,
+    0.2208447761427467
+   ],
+   "raster": [
+    1030,
+    1424
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.2848,
+    "azimuth": 0.0292,
+    "range transform": 0.0045,
+    "azimuth transform": 0.019,
+    "correction": 0.012,
+    "layout": 0.0057
+   }
+  },
+  {
+   "kept": [
+    1526,
+    3052,
+    4404,
+    5505
+   ],
+   "formed": [
+    1462,
+    3116,
+    4340,
+    5569
+   ],
+   "shift_px": [
+    0.3448492981316046,
+    0.220728358945805
+   ],
+   "raster": [
+    1030,
+    1423
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0057,
+    "range": 0.3075,
+    "azimuth": 0.0366,
+    "range transform": 0.0027,
+    "azimuth transform": 0.0216,
+    "correction": 0.012,
+    "layout": 0.0029
+   }
+  },
+  {
+   "kept": [
+    1526,
+    3052,
+    5505,
+    6606
+   ],
+   "formed": [
+    1462,
+    3116,
+    5441,
+    6670
+   ],
+   "shift_px": [
+    0.3446677150355536,
+    0.22061206439379766
+   ],
+   "raster": [
+    1030,
+    1423
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0057,
+    "range": 0.3447,
+    "azimuth": 0.0289,
+    "range transform": 0.0032,
+    "azimuth transform": 0.019,
+    "correction": 0.0061,
+    "layout": 0.0035
+   }
+  },
+  {
+   "kept": [
+    1526,
+    3052,
+    6606,
+    7707
+   ],
+   "formed": [
+    1462,
+    3116,
+    6542,
+    7771
+   ],
+   "shift_px": [
+    0.34448632395666456,
+    0.22049589232792463
+   ],
+   "raster": [
+    1030,
+    1422
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0057,
+    "range": 0.312,
+    "azimuth": 0.0267,
+    "range transform": 0.0035,
+    "azimuth transform": 0.0192,
+    "correction": 0.0094,
+    "layout": 0.0049
+   }
+  },
+  {
+   "kept": [
+    1526,
+    3052,
+    7707,
+    8808
+   ],
+   "formed": [
+    1462,
+    3116,
+    7643,
+    8808
+   ],
+   "shift_px": [
+    0.3317167839264282,
+    0.2203791500906504
+   ],
+   "raster": [
+    977,
+    1421
+   ],
+   "fft": [
+    1215,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0055,
+    "range": 0.2692,
+    "azimuth": 0.0262,
+    "range transform": 0.0046,
+    "azimuth transform": 0.0188,
+    "correction": 0.009,
+    "layout": 0.0023
+   }
+  },
+  {
+   "kept": [
+    3052,
+    4578,
+    0,
+    1101
+   ],
+   "formed": [
+    2988,
+    4642,
+    0,
+    1165
+   ],
+   "shift_px": [
+    0.3327890848416605,
+    0.22108673042656263
+   ],
+   "raster": [
+    977,
+    1427
+   ],
+   "fft": [
+    1215,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0055,
+    "range": 0.3181,
+    "azimuth": 0.0274,
+    "range transform": 0.0038,
+    "azimuth transform": 0.0215,
+    "correction": 0.0095,
+    "layout": 0.0034
+   }
+  },
+  {
+   "kept": [
+    3052,
+    4578,
+    1101,
+    2202
+   ],
+   "formed": [
+    2988,
+    4642,
+    1037,
+    2266
+   ],
+   "shift_px": [
+    0.34527101347832523,
+    0.2209775863084877
+   ],
+   "raster": [
+    1029,
+    1426
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0057,
+    "range": 0.332,
+    "azimuth": 0.0295,
+    "range transform": 0.003,
+    "azimuth transform": 0.0208,
+    "correction": 0.0096,
+    "layout": 0.0048
+   }
+  },
+  {
+   "kept": [
+    3052,
+    4578,
+    2202,
+    3303
+   ],
+   "formed": [
+    2988,
+    4642,
+    2138,
+    3367
+   ],
+   "shift_px": [
+    0.3450889854695938,
+    0.22086102902378263
+   ],
+   "raster": [
+    1029,
+    1426
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.32,
+    "azimuth": 0.0248,
+    "range transform": 0.0034,
+    "azimuth transform": 0.0191,
+    "correction": 0.0066,
+    "layout": 0.0022
+   }
+  },
+  {
+   "kept": [
+    3052,
+    4578,
+    3303,
+    4404
+   ],
+   "formed": [
+    2988,
+    4642,
+    3239,
+    4468
+   ],
+   "shift_px": [
+    0.34490714934132577,
+    0.22074459465405982
+   ],
+   "raster": [
+    1029,
+    1425
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0057,
+    "range": 0.3236,
+    "azimuth": 0.0334,
+    "range transform": 0.0038,
+    "azimuth transform": 0.0202,
+    "correction": 0.0099,
+    "layout": 0.0018
+   }
+  },
+  {
+   "kept": [
+    3052,
+    4578,
+    4404,
+    5505
+   ],
+   "formed": [
+    2988,
+    4642,
+    4340,
+    5569
+   ],
+   "shift_px": [
+    0.3447255045478281,
+    0.22062828295780262
+   ],
+   "raster": [
+    1029,
+    1424
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0057,
+    "range": 0.3427,
+    "azimuth": 0.0323,
+    "range transform": 0.0029,
+    "azimuth transform": 0.0217,
+    "correction": 0.0079,
+    "layout": 0.0029
+   }
+  },
+  {
+   "kept": [
+    3052,
+    4578,
+    5505,
+    6606
+   ],
+   "formed": [
+    2988,
+    4642,
+    5441,
+    6670
+   ],
+   "shift_px": [
+    0.34454405276555117,
+    0.22051209378164555
+   ],
+   "raster": [
+    1029,
+    1423
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0057,
+    "range": 0.2786,
+    "azimuth": 0.0302,
+    "range transform": 0.0035,
+    "azimuth transform": 0.0233,
+    "correction": 0.0111,
+    "layout": 0.0045
+   }
+  },
+  {
+   "kept": [
+    3052,
+    4578,
+    6606,
+    7707
+   ],
+   "formed": [
+    2988,
+    4642,
+    6542,
+    7771
+   ],
+   "shift_px": [
+    0.34436278960128097,
+    0.2203960269235521
+   ],
+   "raster": [
+    1029,
+    1423
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0059,
+    "range": 0.2955,
+    "azimuth": 0.037,
+    "range transform": 0.0041,
+    "azimuth transform": 0.0206,
+    "correction": 0.0096,
+    "layout": 0.0018
+   }
+  },
+  {
+   "kept": [
+    3052,
+    4578,
+    7707,
+    8808
+   ],
+   "formed": [
+    2988,
+    4642,
+    7643,
+    8808
+   ],
+   "shift_px": [
+    0.3315742447257071,
+    0.22027934000998783
+   ],
+   "raster": [
+    977,
+    1422
+   ],
+   "fft": [
+    1215,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0052,
+    "range": 0.3015,
+    "azimuth": 0.0295,
+    "range transform": 0.0034,
+    "azimuth transform": 0.0191,
+    "correction": 0.0092,
+    "layout": 0.0034
+   }
+  },
+  {
+   "kept": [
+    4578,
+    6104,
+    0,
+    1101
+   ],
+   "formed": [
+    4514,
+    6168,
+    0,
+    1165
+   ],
+   "shift_px": [
+    0.3326443609933815,
+    0.2209862695867984
+   ],
+   "raster": [
+    977,
+    1428
+   ],
+   "fft": [
+    1215,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0057,
+    "range": 0.3027,
+    "azimuth": 0.0258,
+    "range transform": 0.0035,
+    "azimuth transform": 0.0185,
+    "correction": 0.0095,
+    "layout": 0.0047
+   }
+  },
+  {
+   "kept": [
+    4578,
+    6104,
+    1101,
+    2202
+   ],
+   "formed": [
+    4514,
+    6168,
+    1037,
+    2266
+   ],
+   "shift_px": [
+    0.3451456342791168,
+    0.22087725079040146
+   ],
+   "raster": [
+    1029,
+    1427
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0056,
+    "range": 0.2972,
+    "azimuth": 0.0292,
+    "range transform": 0.0029,
+    "azimuth transform": 0.019,
+    "correction": 0.0094,
+    "layout": 0.0019
+   }
+  },
+  {
+   "kept": [
+    4578,
+    6104,
+    2202,
+    3303
+   ],
+   "formed": [
+    4514,
+    6168,
+    2138,
+    3367
+   ],
+   "shift_px": [
+    0.34496373708472094,
+    0.22076079926627906
+   ],
+   "raster": [
+    1029,
+    1426
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0054,
+    "range": 0.3067,
+    "azimuth": 0.0245,
+    "range transform": 0.0032,
+    "azimuth transform": 0.0201,
+    "correction": 0.0089,
+    "layout": 0.003
+   }
+  },
+  {
+   "kept": [
+    4578,
+    6104,
+    3303,
+    4404
+   ],
+   "formed": [
+    4514,
+    6168,
+    3239,
+    4468
+   ],
+   "shift_px": [
+    0.34478203295991455,
+    0.22064447051943767
+   ],
+   "raster": [
+    1029,
+    1425
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.4227,
+    "azimuth": 0.0322,
+    "range transform": 0.0031,
+    "azimuth transform": 0.0197,
+    "correction": 0.0061,
+    "layout": 0.0032
+   }
+  },
+  {
+   "kept": [
+    4578,
+    6104,
+    4404,
+    5505
+   ],
+   "formed": [
+    4514,
+    6168,
+    4340,
+    5569
+   ],
+   "shift_px": [
+    0.34460051993502683,
+    0.22052826427047878
+   ],
+   "raster": [
+    1029,
+    1425
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0057,
+    "range": 0.2925,
+    "azimuth": 0.0282,
+    "range transform": 0.0036,
+    "azimuth transform": 0.0195,
+    "correction": 0.0081,
+    "layout": 0.0036
+   }
+  },
+  {
+   "kept": [
+    4578,
+    6104,
+    5505,
+    6606
+   ],
+   "formed": [
+    4514,
+    6168,
+    5441,
+    6670
+   ],
+   "shift_px": [
+    0.344419198435434,
+    0.22041218037842436
+   ],
+   "raster": [
+    1029,
+    1424
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.4976,
+    "azimuth": 0.0285,
+    "range transform": 0.0031,
+    "azimuth transform": 0.0377,
+    "correction": 0.0141,
+    "layout": 0.0067
+   }
+  },
+  {
+   "kept": [
+    4578,
+    6104,
+    6606,
+    7707
+   ],
+   "formed": [
+    4514,
+    6168,
+    6542,
+    7771
+   ],
+   "shift_px": [
+    0.3442380675538044,
+    0.22029621866657245
+   ],
+   "raster": [
+    1029,
+    1423
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.5172,
+    "azimuth": 0.0337,
+    "range transform": 0.0047,
+    "azimuth transform": 0.0265,
+    "correction": 0.009,
+    "layout": 0.0019
+   }
+  },
+  {
+   "kept": [
+    4578,
+    6104,
+    7707,
+    8808
+   ],
+   "formed": [
+    4514,
+    6168,
+    7643,
+    8808
+   ],
+   "shift_px": [
+    0.3314305729557305,
+    0.22017961145472115
+   ],
+   "raster": [
+    977,
+    1422
+   ],
+   "fft": [
+    1215,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.5641,
+    "azimuth": 0.027,
+    "range transform": 0.0032,
+    "azimuth transform": 0.0235,
+    "correction": 0.0073,
+    "layout": 0.004
+   }
+  },
+  {
+   "kept": [
+    6104,
+    7629,
+    0,
+    1101
+   ],
+   "formed": [
+    6040,
+    7693,
+    0,
+    1165
+   ],
+   "shift_px": [
+    0.3322362410742676,
+    0.2206189226506929
+   ],
+   "raster": [
+    977,
+    1428
+   ],
+   "fft": [
+    1215,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0059,
+    "range": 0.3776,
+    "azimuth": 0.0361,
+    "range transform": 0.0037,
+    "azimuth transform": 0.0233,
+    "correction": 0.0071,
+    "layout": 0.0049
+   }
+  },
+  {
+   "kept": [
+    6104,
+    7629,
+    1101,
+    2202
+   ],
+   "formed": [
+    6040,
+    7693,
+    1037,
+    2266
+   ],
+   "shift_px": [
+    0.3447492615422894,
+    0.2205101364452768
+   ],
+   "raster": [
+    1029,
+    1428
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0059,
+    "range": 0.6101,
+    "azimuth": 0.0474,
+    "range transform": 0.0036,
+    "azimuth transform": 0.0272,
+    "correction": 0.0116,
+    "layout": 0.0039
+   }
+  },
+  {
+   "kept": [
+    6104,
+    7629,
+    2202,
+    3303
+   ],
+   "formed": [
+    6040,
+    7693,
+    2138,
+    3367
+   ],
+   "shift_px": [
+    0.3445676417029572,
+    0.22039393123926732
+   ],
+   "raster": [
+    1029,
+    1427
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.006,
+    "range": 0.6129,
+    "azimuth": 0.0324,
+    "range transform": 0.0035,
+    "azimuth transform": 0.0279,
+    "correction": 0.0099,
+    "layout": 0.0041
+   }
+  },
+  {
+   "kept": [
+    6104,
+    7629,
+    3303,
+    4404
+   ],
+   "formed": [
+    6040,
+    7693,
+    3239,
+    4468
+   ],
+   "shift_px": [
+    0.344386213823244,
+    0.22027784845921272
+   ],
+   "raster": [
+    1029,
+    1426
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.5695,
+    "azimuth": 0.0312,
+    "range transform": 0.0037,
+    "azimuth transform": 0.0274,
+    "correction": 0.0149,
+    "layout": 0.0037
+   }
+  },
+  {
+   "kept": [
+    6104,
+    7629,
+    4404,
+    5505
+   ],
+   "formed": [
+    6040,
+    7693,
+    4340,
+    5569
+   ],
+   "shift_px": [
+    0.3442049751687657,
+    0.22016188785416588
+   ],
+   "raster": [
+    1029,
+    1425
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.5437,
+    "azimuth": 0.0332,
+    "range transform": 0.0028,
+    "azimuth transform": 0.029,
+    "correction": 0.0098,
+    "layout": 0.0049
+   }
+  },
+  {
+   "kept": [
+    6104,
+    7629,
+    5505,
+    6606
+   ],
+   "formed": [
+    6040,
+    7693,
+    5441,
+    6670
+   ],
+   "shift_px": [
+    0.34402392733406345,
+    0.22004604929481703
+   ],
+   "raster": [
+    1029,
+    1425
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0062,
+    "range": 0.5714,
+    "azimuth": 0.0306,
+    "range transform": 0.004,
+    "azimuth transform": 0.0228,
+    "correction": 0.0098,
+    "layout": 0.0176
+   }
+  },
+  {
+   "kept": [
+    6104,
+    7629,
+    6606,
+    7707
+   ],
+   "formed": [
+    6040,
+    7693,
+    6542,
+    7771
+   ],
+   "shift_px": [
+    0.34384307044922807,
+    0.21993033261932915
+   ],
+   "raster": [
+    1029,
+    1424
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.3642,
+    "azimuth": 0.0559,
+    "range transform": 0.009,
+    "azimuth transform": 0.0415,
+    "correction": 0.016,
+    "layout": 0.0126
+   }
+  },
+  {
+   "kept": [
+    6104,
+    7629,
+    7707,
+    8808
+   ],
+   "formed": [
+    6040,
+    7693,
+    7643,
+    8808
+   ],
+   "shift_px": [
+    0.33102447305201704,
+    0.2198139697829077
+   ],
+   "raster": [
+    977,
+    1423
+   ],
+   "fft": [
+    1215,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0057,
+    "range": 0.3777,
+    "azimuth": 0.0848,
+    "range transform": 0.0098,
+    "azimuth transform": 0.0551,
+    "correction": 0.0162,
+    "layout": 0.0047
+   }
+  },
+  {
+   "kept": [
+    7629,
+    9155,
+    0,
+    1101
+   ],
+   "formed": [
+    7565,
+    9219,
+    0,
+    1165
+   ],
+   "shift_px": [
+    0.33235158368063794,
+    0.22078567041511363
+   ],
+   "raster": [
+    977,
+    1429
+   ],
+   "fft": [
+    1215,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0064,
+    "range": 0.5651,
+    "azimuth": 0.024,
+    "range transform": 0.0039,
+    "azimuth transform": 0.0243,
+    "correction": 0.0199,
+    "layout": 0.0107
+   }
+  },
+  {
+   "kept": [
+    7629,
+    9155,
+    1101,
+    2202
+   ],
+   "formed": [
+    7565,
+    9219,
+    1037,
+    2266
+   ],
+   "shift_px": [
+    0.34489137131154624,
+    0.22067682808175768
+   ],
+   "raster": [
+    1029,
+    1428
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0057,
+    "range": 0.3442,
+    "azimuth": 0.0616,
+    "range transform": 0.006,
+    "azimuth transform": 0.043,
+    "correction": 0.0165,
+    "layout": 0.0084
+   }
+  },
+  {
+   "kept": [
+    7629,
+    9155,
+    2202,
+    3303
+   ],
+   "formed": [
+    7565,
+    9219,
+    2138,
+    3367
+   ],
+   "shift_px": [
+    0.3447097439499382,
+    0.2205605878645365
+   ],
+   "raster": [
+    1029,
+    1427
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.4895,
+    "azimuth": 0.0287,
+    "range transform": 0.003,
+    "azimuth transform": 0.0217,
+    "correction": 0.0086,
+    "layout": 0.0037
+   }
+  },
+  {
+   "kept": [
+    7629,
+    9155,
+    3303,
+    4404
+   ],
+   "formed": [
+    7565,
+    9219,
+    3239,
+    4468
+   ],
+   "shift_px": [
+    0.34452830696345726,
+    0.2204444699540304
+   ],
+   "raster": [
+    1029,
+    1427
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.3577,
+    "azimuth": 0.0732,
+    "range transform": 0.01,
+    "azimuth transform": 0.0306,
+    "correction": 0.0213,
+    "layout": 0.0116
+   }
+  },
+  {
+   "kept": [
+    7629,
+    9155,
+    4404,
+    5505
+   ],
+   "formed": [
+    7565,
+    9219,
+    4340,
+    5569
+   ],
+   "shift_px": [
+    0.3443470620607668,
+    0.22032847429053945
+   ],
+   "raster": [
+    1029,
+    1426
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.4068,
+    "azimuth": 0.0281,
+    "range transform": 0.0026,
+    "azimuth transform": 0.0226,
+    "correction": 0.0093,
+    "layout": 0.0039
+   }
+  },
+  {
+   "kept": [
+    7629,
+    9155,
+    5505,
+    6606
+   ],
+   "formed": [
+    7565,
+    9219,
+    5441,
+    6670
+   ],
+   "shift_px": [
+    0.3441660107355017,
+    0.22021260059626355
+   ],
+   "raster": [
+    1029,
+    1425
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.488,
+    "azimuth": 0.0299,
+    "range transform": 0.0034,
+    "azimuth transform": 0.0191,
+    "correction": 0.0091,
+    "layout": 0.0026
+   }
+  },
+  {
+   "kept": [
+    7629,
+    9155,
+    6606,
+    7707
+   ],
+   "formed": [
+    7565,
+    9219,
+    6542,
+    7771
+   ],
+   "shift_px": [
+    0.3439851468199822,
+    0.22009684877042418
+   ],
+   "raster": [
+    1029,
+    1424
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.458,
+    "azimuth": 0.031,
+    "range transform": 0.0036,
+    "azimuth transform": 0.0251,
+    "correction": 0.0093,
+    "layout": 0.003
+   }
+  },
+  {
+   "kept": [
+    7629,
+    9155,
+    7707,
+    8808
+   ],
+   "formed": [
+    7565,
+    9219,
+    7643,
+    8808
+   ],
+   "shift_px": [
+    0.33113993464120717,
+    0.2199804735631045
+   ],
+   "raster": [
+    977,
+    1424
+   ],
+   "fft": [
+    1215,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0057,
+    "range": 0.4463,
+    "azimuth": 0.0316,
+    "range transform": 0.0112,
+    "azimuth transform": 0.0243,
+    "correction": 0.0096,
+    "layout": 0.0026
+   }
+  },
+  {
+   "kept": [
+    9155,
+    10681,
+    0,
+    1101
+   ],
+   "formed": [
+    9091,
+    10745,
+    0,
+    1165
+   ],
+   "shift_px": [
+    0.3322034311282953,
+    0.22068547109231185
+   ],
+   "raster": [
+    977,
+    1430
+   ],
+   "fft": [
+    1215,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.5146,
+    "azimuth": 0.0226,
+    "range transform": 0.0039,
+    "azimuth transform": 0.0413,
+    "correction": 0.018,
+    "layout": 0.0063
+   }
+  },
+  {
+   "kept": [
+    9155,
+    10681,
+    1101,
+    2202
+   ],
+   "formed": [
+    9091,
+    10745,
+    1037,
+    2266
+   ],
+   "shift_px": [
+    0.344762408007056,
+    0.2205766803096666
+   ],
+   "raster": [
+    1030,
+    1429
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.341,
+    "azimuth": 0.0621,
+    "range transform": 0.0117,
+    "azimuth transform": 0.0675,
+    "correction": 0.0156,
+    "layout": 0.0057
+   }
+  },
+  {
+   "kept": [
+    9155,
+    10681,
+    2202,
+    3303
+   ],
+   "formed": [
+    9091,
+    10745,
+    2138,
+    3367
+   ],
+   "shift_px": [
+    0.3445809205172682,
+    0.22046054547804586
+   ],
+   "raster": [
+    1030,
+    1428
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0057,
+    "range": 0.4126,
+    "azimuth": 0.0381,
+    "range transform": 0.0032,
+    "azimuth transform": 0.025,
+    "correction": 0.0062,
+    "layout": 0.0019
+   }
+  },
+  {
+   "kept": [
+    9155,
+    10681,
+    3303,
+    4404
+   ],
+   "formed": [
+    9091,
+    10745,
+    3239,
+    4468
+   ],
+   "shift_px": [
+    0.34439962230475146,
+    0.22034453294035306
+   ],
+   "raster": [
+    1030,
+    1427
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0059,
+    "range": 0.5955,
+    "azimuth": 0.0765,
+    "range transform": 0.0107,
+    "azimuth transform": 0.0574,
+    "correction": 0.024,
+    "layout": 0.0124
+   }
+  },
+  {
+   "kept": [
+    9155,
+    10681,
+    4404,
+    5505
+   ],
+   "formed": [
+    9091,
+    10745,
+    4340,
+    5569
+   ],
+   "shift_px": [
+    0.34421851476966814,
+    0.22022864241655027
+   ],
+   "raster": [
+    1030,
+    1427
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.006,
+    "range": 0.7344,
+    "azimuth": 0.0499,
+    "range transform": 0.0046,
+    "azimuth transform": 0.0384,
+    "correction": 0.0191,
+    "layout": 0.0193
+   }
+  },
+  {
+   "kept": [
+    9155,
+    10681,
+    5505,
+    6606
+   ],
+   "formed": [
+    9091,
+    10745,
+    5441,
+    6670
+   ],
+   "shift_px": [
+    0.34403759512697407,
+    0.22011287373129415
+   ],
+   "raster": [
+    1030,
+    1426
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.6638,
+    "azimuth": 0.0958,
+    "range transform": 0.0137,
+    "azimuth transform": 0.0544,
+    "correction": 0.0211,
+    "layout": 0.0098
+   }
+  },
+  {
+   "kept": [
+    9155,
+    10681,
+    6606,
+    7707
+   ],
+   "formed": [
+    9091,
+    10745,
+    6542,
+    7771
+   ],
+   "shift_px": [
+    0.3438568663516872,
+    0.21999722671843205
+   ],
+   "raster": [
+    1030,
+    1425
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0058,
+    "range": 0.61,
+    "azimuth": 0.063,
+    "range transform": 0.0078,
+    "azimuth transform": 0.0833,
+    "correction": 0.0249,
+    "layout": 0.0103
+   }
+  },
+  {
+   "kept": [
+    9155,
+    10681,
+    7707,
+    8808
+   ],
+   "formed": [
+    9091,
+    10745,
+    7643,
+    8808
+   ],
+   "shift_px": [
+    0.3309928723451636,
+    0.2198810036814245
+   ],
+   "raster": [
+    977,
+    1424
+   ],
+   "fft": [
+    1215,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0122,
+    "range": 0.7236,
+    "azimuth": 0.0385,
+    "range transform": 0.005,
+    "azimuth transform": 0.0202,
+    "correction": 0.0118,
+    "layout": 0.0076
+   }
+  },
+  {
+   "kept": [
+    10681,
+    12207,
+    0,
+    1101
+   ],
+   "formed": [
+    10617,
+    12207,
+    0,
+    1165
+   ],
+   "shift_px": [
+    0.31549116627355217,
+    0.20384730596343384
+   ],
+   "raster": [
+    978,
+    1430
+   ],
+   "fft": [
+    1215,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0214,
+    "range": 0.5645,
+    "azimuth": 0.0993,
+    "range transform": 0.0193,
+    "azimuth transform": 0.0698,
+    "correction": 0.0161,
+    "layout": 0.0087
+   }
+  },
+  {
+   "kept": [
+    10681,
+    12207,
+    1101,
+    2202
+   ],
+   "formed": [
+    10617,
+    12207,
+    1037,
+    2266
+   ],
+   "shift_px": [
+    0.3275857556999375,
+    0.20374683215521333
+   ],
+   "raster": [
+    1030,
+    1430
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0119,
+    "range": 0.5662,
+    "azimuth": 0.0705,
+    "range transform": 0.0072,
+    "azimuth transform": 0.0268,
+    "correction": 0.0095,
+    "layout": 0.0069
+   }
+  },
+  {
+   "kept": [
+    10681,
+    12207,
+    2202,
+    3303
+   ],
+   "formed": [
+    10617,
+    12207,
+    2138,
+    3367
+   ],
+   "shift_px": [
+    0.32741333862108263,
+    0.2036396055454677
+   ],
+   "raster": [
+    1030,
+    1429
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0059,
+    "range": 0.7298,
+    "azimuth": 0.0566,
+    "range transform": 0.0103,
+    "azimuth transform": 0.0594,
+    "correction": 0.0277,
+    "layout": 0.0092
+   }
+  },
+  {
+   "kept": [
+    10681,
+    12207,
+    3303,
+    4404
+   ],
+   "formed": [
+    10617,
+    12207,
+    3239,
+    4468
+   ],
+   "shift_px": [
+    0.32724110198392564,
+    0.20353249174040894
+   ],
+   "raster": [
+    1030,
+    1428
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0059,
+    "range": 0.5728,
+    "azimuth": 0.1025,
+    "range transform": 0.0195,
+    "azimuth transform": 0.078,
+    "correction": 0.0329,
+    "layout": 0.0187
+   }
+  },
+  {
+   "kept": [
+    10681,
+    12207,
+    4404,
+    5505
+   ],
+   "formed": [
+    10617,
+    12207,
+    4340,
+    5569
+   ],
+   "shift_px": [
+    0.3270690502082492,
+    0.20342549054463388
+   ],
+   "raster": [
+    1030,
+    1427
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0057,
+    "range": 0.7657,
+    "azimuth": 0.0827,
+    "range transform": 0.0084,
+    "azimuth transform": 0.0344,
+    "correction": 0.0121,
+    "layout": 0.0105
+   }
+  },
+  {
+   "kept": [
+    10681,
+    12207,
+    5505,
+    6606
+   ],
+   "formed": [
+    10617,
+    12207,
+    5441,
+    6670
+   ],
+   "shift_px": [
+    0.326897172650287,
+    0.2033186018416199
+   ],
+   "raster": [
+    1030,
+    1427
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0079,
+    "range": 0.6967,
+    "azimuth": 0.0565,
+    "range transform": 0.007,
+    "azimuth transform": 0.0456,
+    "correction": 0.0099,
+    "layout": 0.0037
+   }
+  },
+  {
+   "kept": [
+    10681,
+    12207,
+    6606,
+    7707
+   ],
+   "formed": [
+    10617,
+    12207,
+    6542,
+    7771
+   ],
+   "shift_px": [
+    0.3267254801960909,
+    0.20321182538377638
+   ],
+   "raster": [
+    1030,
+    1426
+   ],
+   "fft": [
+    1280,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.0059,
+    "range": 0.5841,
+    "azimuth": 0.0417,
+    "range transform": 0.0059,
+    "azimuth transform": 0.0216,
+    "correction": 0.0093,
+    "layout": 0.0051
+   }
+  },
+  {
+   "kept": [
+    10681,
+    12207,
+    7707,
+    8808
+   ],
+   "formed": [
+    10617,
+    12207,
+    7643,
+    8808
+   ],
+   "shift_px": [
+    0.3143417924393104,
+    0.20310454465031197
+   ],
+   "raster": [
+    978,
+    1425
+   ],
+   "fft": [
+    1215,
+    1728
+   ],
+   "seconds": {
+    "geometry": 0.006,
+    "range": 0.553,
+    "azimuth": 0.0827,
+    "range transform": 0.0127,
+    "azimuth transform": 0.0331,
+    "correction": 0.0148,
+    "layout": 0.0097
+   }
+  }
+ ],
+ "score": {
+  "gain_real": 0.09289145722308687,
+  "gain_complex": [
+   0.0928902409773869,
+   6.153527656695973e-06
+  ],
+  "gain_complex_over_real_db": -0.00011370770802099977,
+  "gain_complex_phase_deg": 0.003795567323544706,
+  "err_db": -45.81924462858207,
+  "err_complex_gain_db": -45.82000091501595,
+  "rings": [
+   -47.00496433078004,
+   -47.411819247932634,
+   -46.19702858205145,
+   -45.16119350168637
+  ],
+  "rings_complex_gain": [
+   -47.004597424777955,
+   -47.40664105361758,
+   -46.19789671286643,
+   -45.16293548513293
+  ],
+  "rings_own_complex_gain": [
+   -47.01544462730136,
+   -47.43046059045049,
+   -46.198713637088545,
+   -45.16606865391458
+  ],
+  "amp_db": {
+   "p50": 0.015043349005281925,
+   "p99": 0.11977441951632495,
+   "p999": 0.23381440116465158,
+   "max": 15.78209114074707
+  },
+  "phase_bright_half_deg": {
+   "p50": 0.09222453087568283,
+   "p99": 0.7784645593166308,
+   "p999": 1.5186293444633954,
+   "max": 66.50496673583984
+  },
+  "regions": {
+   "locks": -51.21645481226669,
+   "port": -51.51593552732339,
+   "ships": -51.427630588076866,
+   "corner": -51.02913507905587
+  },
+  "regions_pooled_scored_db": -51.47959701022012,
+  "phase_stat": {
+   "p99_deg": 0.2861058701489918,
+   "max_deg": 2.0713911936467784,
+   "amp_p99_db": 0.0463807446651176,
+   "p99_deg_complex_region_gain": 0.28024167089489865,
+   "n": 10488
+  },
+  "grade": 2,
+  "passes": {
+   "phase": true,
+   "amplitude": false
+  }
+ }
+}

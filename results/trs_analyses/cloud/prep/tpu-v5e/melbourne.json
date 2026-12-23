@@ -1,0 +1,334 @@
+{
+ "_meta": {
+  "label": "tpu-v5e",
+  "fastsar": "f7d7e681d04caec9f9bc2aef0bea97537617dbb8",
+  "fastsar_version": "0.4.1",
+  "host": "t1v-n-f2182cf0-w-0",
+  "ncpu": 24,
+  "date": "2026-12-16T11:32:02Z",
+  "harness": "cloud/trs/prep_record_trs.py",
+  "protocol": "one process per configuration; setup = the former's construction; first = the first call after it; run_s = the shorter of two warm calls, host memory to host memory"
+ },
+ "pass1": {
+  "ffbp_tpu3": {
+   "tag": "ffbp/fp32_high_pallas2_direct",
+   "api": "ImageFormer(..., backend='tpu')",
+   "scene": "melbourne",
+   "pulses": 15948,
+   "samples": 14399,
+   "nx": 10077,
+   "ny": 10273,
+   "import_s": 0.30440460799997027,
+   "load_s": 0.9951014110000074,
+   "device_init_s": 0.9606227400000193,
+   "setup_s": 5.818872705999979,
+   "first_s": 13.172307071999967,
+   "runs": [
+    5.280476311999962,
+    5.2080002239999885
+   ],
+   "run_s": 5.2080002239999885,
+   "first_minus_run_s": 7.964306847999978,
+   "setup_parts": {
+    "ffbp2.final_phase_error": 0.02769842600002903,
+    "ffbp2.choose_T": 0.027703505999966183,
+    "ffbp2.make_plan": 0.03674807499999133,
+    "ffbp2.collection_arrays": 0.4085027890000106,
+    "api._window": 0.5551964680000196,
+    "api.ImageFormer._program": 4.782735672000001,
+    "ffbp2.device_arrays": 0.00738490499998079
+   },
+   "parts_by_step": {
+    "setup": {
+     "ffbp2.final_phase_error": 0.02769842600002903,
+     "ffbp2.choose_T": 0.027703505999966183,
+     "ffbp2.make_plan": 0.03674807499999133,
+     "ffbp2.collection_arrays": 0.4085027890000106,
+     "api._window": 0.5551964680000196,
+     "api.ImageFormer._program": 4.782735672000001,
+     "ffbp2.device_arrays": 0.00738490499998079
+    }
+   },
+   "pfa_geometry_s": null,
+   "jax_events": {
+    "setup": {
+     "/jax/core/compile/jaxpr_trace_duration": 0.001348257064819336,
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": 0.02324509620666504,
+     "/jax/compilation_cache/tasks_using_cache (count)": 1,
+     "/jax/compilation_cache/compile_requests_use_cache (count)": 10,
+     "/jax/core/compile/backend_compile_duration": 0.6040079593658447
+    },
+    "first": {
+     "/jax/core/compile/jaxpr_trace_duration": 0.4224586486816406,
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": 0.191331148147583,
+     "/jax/compilation_cache/compile_requests_use_cache (count)": 4,
+     "/jax/core/compile/backend_compile_duration": 9.076635837554932,
+     "/jax/compilation_cache/cache_misses (count)": 2
+    }
+   },
+   "caches_before": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 32,
+     "bytes": 20784222
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 0,
+     "bytes": 0
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 0,
+     "bytes": 0
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 31
+    }
+   },
+   "caches_after": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 34,
+     "bytes": 26002125
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 0,
+     "bytes": 0
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 0,
+     "bytes": 0
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 33
+    }
+   },
+   "peak_rss_gib": 12.748786926269531,
+   "device": {
+    "jax": "0.11.2",
+    "devices": [
+     "TPU_0(process=0,(0,0,0,0))"
+    ]
+   },
+   "T": 32,
+   "levels": 3,
+   "range_gate": null,
+   "predicted_error_db": -85.48407588724302
+  },
+  "ffbp_tpu1": {
+   "tag": "ffbp/fp32_fast_pallas2_direct",
+   "api": "ImageFormer(..., backend='tpu', precision='single-pass')",
+   "scene": "melbourne",
+   "pulses": 15948,
+   "samples": 14399,
+   "nx": 10077,
+   "ny": 10273,
+   "import_s": 0.30846599000000197,
+   "load_s": 0.994926482999972,
+   "device_init_s": 1.0177814959999978,
+   "setup_s": 5.636229813,
+   "first_s": 9.12722351900004,
+   "runs": [
+    3.6390095419999966,
+    3.5155085170000007
+   ],
+   "run_s": 3.5155085170000007,
+   "first_minus_run_s": 5.6117150020000395,
+   "setup_parts": {
+    "ffbp2.final_phase_error": 0.027735233999976572,
+    "ffbp2.choose_T": 0.027740443999960007,
+    "ffbp2.make_plan": 0.036777571000015996,
+    "ffbp2.collection_arrays": 0.4080723210000201,
+    "api._window": 0.5551053109999771,
+    "api.ImageFormer._program": 4.601239013999987,
+    "ffbp2.device_arrays": 0.006665421999969112
+   },
+   "parts_by_step": {
+    "setup": {
+     "ffbp2.final_phase_error": 0.027735233999976572,
+     "ffbp2.choose_T": 0.027740443999960007,
+     "ffbp2.make_plan": 0.036777571000015996,
+     "ffbp2.collection_arrays": 0.4080723210000201,
+     "api._window": 0.5551053109999771,
+     "api.ImageFormer._program": 4.601239013999987,
+     "ffbp2.device_arrays": 0.006665421999969112
+    }
+   },
+   "pfa_geometry_s": null,
+   "jax_events": {
+    "setup": {
+     "/jax/core/compile/jaxpr_trace_duration": 0.0013780593872070312,
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": 0.022954225540161133,
+     "/jax/compilation_cache/tasks_using_cache (count)": 1,
+     "/jax/compilation_cache/compile_requests_use_cache (count)": 10,
+     "/jax/core/compile/backend_compile_duration": 0.6059529781341553
+    },
+    "first": {
+     "/jax/core/compile/jaxpr_trace_duration": 0.40237951278686523,
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": 0.18442749977111816,
+     "/jax/compilation_cache/compile_requests_use_cache (count)": 4,
+     "/jax/core/compile/backend_compile_duration": 4.9989542961120605,
+     "/jax/compilation_cache/cache_misses (count)": 1,
+     "/jax/compilation_cache/cache_hits (count)": 1,
+     "/jax/compilation_cache/compile_time_saved_sec": 0.9876461670000367,
+     "/jax/compilation_cache/cache_retrieval_time_sec": 0.012353832999963288
+    }
+   },
+   "caches_before": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 34,
+     "bytes": 26002125
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 0,
+     "bytes": 0
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 0,
+     "bytes": 0
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 33
+    }
+   },
+   "caches_after": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 35,
+     "bytes": 29873717
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 0,
+     "bytes": 0
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 0,
+     "bytes": 0
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 34
+    }
+   },
+   "peak_rss_gib": 12.526599884033203,
+   "device": {
+    "jax": "0.11.2",
+    "devices": [
+     "TPU_0(process=0,(0,0,0,0))"
+    ]
+   },
+   "T": 32,
+   "levels": 3,
+   "range_gate": null,
+   "predicted_error_db": -85.48407588724302
+  },
+  "pfa_tpu": {
+   "tag": "pfa/fp32_taps_corr",
+   "api": "form_image(..., algorithm='pfa', backend='tpu')",
+   "scene": "melbourne",
+   "pulses": 15948,
+   "samples": 14399,
+   "nx": 10077,
+   "ny": 10273,
+   "import_s": 0.3094591820000119,
+   "load_s": 0.9990878990000169,
+   "device_init_s": 0.9931749699999841,
+   "setup_s": 0.0,
+   "first_s": 24.64203431100003,
+   "runs": [
+    2.5473646759999724,
+    2.581139941999993
+   ],
+   "run_s": 2.5473646759999724,
+   "first_minus_run_s": 22.09466963500006,
+   "setup_parts": {},
+   "parts_by_step": {
+    "first": {
+     "quick._geometry": 0.015080420000003869,
+     "_build._native": 0.0002304800000274554
+    },
+    "warm1": {
+     "quick._geometry": 0.010507070000016938
+    },
+    "warm2": {
+     "quick._geometry": 0.010486369999966882
+    }
+   },
+   "pfa_geometry_s": {
+    "first": 0.015080420000003869,
+    "warm1": 0.010507070000016938,
+    "warm2": 0.010486369999966882
+   },
+   "jax_events": {
+    "first": {
+     "/jax/core/compile/jaxpr_trace_duration": 0.2796335220336914,
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": 0.2960691452026367,
+     "/jax/compilation_cache/tasks_using_cache (count)": 1,
+     "/jax/compilation_cache/compile_requests_use_cache (count)": 56,
+     "/jax/core/compile/backend_compile_duration": 21.472134828567505,
+     "/jax/compilation_cache/cache_misses (count)": 30
+    }
+   },
+   "caches_before": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 35,
+     "bytes": 29873717
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 0,
+     "bytes": 0
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 0,
+     "bytes": 0
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 34
+    }
+   },
+   "caches_after": {
+    "fastsar": {
+     "path": "~/.cache/fastsar",
+     "files": 65,
+     "bytes": 42406418
+    },
+    "cupy": {
+     "path": "~/.cupy/kernel_cache",
+     "files": 0,
+     "bytes": 0
+    },
+    "nv": {
+     "path": "~/.nv/ComputeCache",
+     "files": 0,
+     "bytes": 0
+    },
+    "fastsar_jax": {
+     "path": "~/.cache/fastsar/jax",
+     "files": 64
+    }
+   },
+   "peak_rss_gib": 8.34320068359375,
+   "device": {
+    "jax": "0.11.2",
+    "devices": [
+     "TPU_0(process=0,(0,0,0,0))"
+    ]
+   }
+  }
+ }
+}

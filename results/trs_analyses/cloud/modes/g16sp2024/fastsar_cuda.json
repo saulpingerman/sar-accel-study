@@ -1,0 +1,113 @@
+{
+ "collection": "c.cphd",
+ "pulses": 74203,
+ "samples": 17282,
+ "load_seconds": 62.505059429999996,
+ "sicd": {
+  "rows": 7210,
+  "cols": 35619,
+  "row_ss": 0.24982709093592534,
+  "col_ss": 0.1409623243876421,
+  "col_imp_resp_bw": 5.848922975407875,
+  "col_imp_resp_wid": 0.1512218307126175
+ },
+ "grid": {
+  "nx": 35678,
+  "ny": 7240,
+  "spx": 0.1409623243876421,
+  "spy": 0.6933957003433721,
+  "e1": [
+   -0.9999910803598684,
+   -0.004223647795817185,
+   0.0
+  ],
+  "e2": [
+   0.004223647795817185,
+   -0.9999910803598684,
+   0.0
+  ],
+  "origin": [
+   2504.002728802681,
+   2520.6909445053425,
+   -0.0
+  ],
+  "backend": "cuda",
+  "patch": 1024
+ },
+ "setup_seconds": 5.769071870000005,
+ "first_call_only_seconds": 19.760255293000014,
+ "first_call_seconds": 25.529333334,
+ "former": {
+  "T": 32,
+  "levels": 3,
+  "predicted_error_db": -83.15655753840831,
+  "range_gate": null
+ },
+ "warm_seconds": [
+  15.240003865999995,
+  15.126872502000026
+ ],
+ "seconds": 15.126872502000026,
+ "patches": 0,
+ "memory_fallbacks": [
+  "cuda: for lack of GPU memory FastSAR forms the first level in groups of 2 children instead of 8, which is slower; full speed needs about 35.8 GB of GPU memory, 23.0 GB is free",
+  "cuda: for lack of GPU memory FastSAR forms the first level in groups of 2 children instead of 8, which is slower; full speed needs about 35.8 GB of GPU memory, 23.0 GB is free",
+  "cuda: for lack of GPU memory FastSAR forms the first level in groups of 2 children instead of 8, which is slower; full speed needs about 35.8 GB of GPU memory, 23.0 GB is free"
+ ],
+ "full_speed": false,
+ "regions": {
+  "r0": {
+   "i0": 8678,
+   "j0": 3331,
+   "error_db": -60.24173087309342,
+   "reference_seconds": 0.020687005000013414,
+   "center": {
+    "row": 3605,
+    "col": 8904,
+    "local": [
+     1255.1852362393447,
+     28.26806937032583,
+     0.8623264505784589
+    ]
+   }
+  },
+  "r1": {
+   "i0": 17583,
+   "j0": 3317,
+   "error_db": -61.04765401943037,
+   "reference_seconds": 0.0175875719999965,
+   "center": {
+    "row": 3605,
+    "col": 17809,
+    "local": [
+     -0.13902236405041868,
+     32.53909596636074,
+     0.9850775504125329
+    ]
+   }
+  },
+  "r2": {
+   "i0": 26488,
+   "j0": 3316,
+   "error_db": -61.32127484136988,
+   "reference_seconds": 0.016972714000019096,
+   "center": {
+    "row": 3605,
+    "col": 26714,
+    "local": [
+     -1255.426569237551,
+     28.212614050422243,
+     0.8607090386695871
+    ]
+   }
+  }
+ },
+ "peak_rss_gib": 14.5400390625,
+ "host": {
+  "node": "trs-g16sp2024",
+  "ncpu": 16,
+  "fastsar_version": "0.4.1",
+  "harness": "cloud/trs/modes_strip_trs.py",
+  "date": "2026-12-16T11:37:49Z"
+ }
+}

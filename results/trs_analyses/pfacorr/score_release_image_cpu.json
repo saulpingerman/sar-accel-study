@@ -1,0 +1,71 @@
+{
+ "meta": {
+  "fastsar_version": "0.4.1",
+  "fastsar_src": "~/projects/FastSAR-v041",
+  "host": "workstation",
+  "date_utc": "2026-12-16T10:57:37Z",
+  "reference": "data_local/bp_numba_fp64.npy (float64 exact backprojection, 16x linear)",
+  "data": "data_local/panama.npz",
+  "image": "FastSAR 0.3.1 release image of the CPU (pfa031_records/pfa_cpu-c4d16.npy), bit for bit 0.4.1's polar format"
+ },
+ "score": {
+  "gain_real": 0.09280103409556106,
+  "gain_complex": [
+   0.09278109281256867,
+   -9.963583799714404e-05
+  ],
+  "gain_complex_over_real_db": -0.001861634577060553,
+  "gain_complex_phase_deg": -0.06152881624871618,
+  "err_db": -33.66769723283039,
+  "err_complex_gain_db": -33.67982953011755,
+  "rings": [
+   -44.68550330753608,
+   -40.297813716622,
+   -36.445893995191085,
+   -31.47703887049079
+  ],
+  "rings_complex_gain": [
+   -44.27259426065338,
+   -40.18019900994723,
+   -36.42814747897252,
+   -31.50411311604827
+  ],
+  "rings_own_complex_gain": [
+   -44.82182333515289,
+   -40.31655477563469,
+   -36.44645248762952,
+   -31.517593924121364
+  ],
+  "amp_db": {
+   "p50": 0.05384816601872444,
+   "p99": 0.6507522737979885,
+   "p999": 1.1453544610738815,
+   "max": 19.358301162719727
+  },
+  "phase_bright_half_deg": {
+   "p50": 0.4438609778881073,
+   "p99": 4.908009619712825,
+   "p999": 8.1572632713318,
+   "max": 79.10257720947266
+  },
+  "regions": {
+   "locks": -39.709989862894815,
+   "port": -40.345443301381884,
+   "ships": -43.16451179119162,
+   "corner": -23.905319357651663
+  },
+  "regions_pooled_scored_db": -41.222667242884555,
+  "phase_stat": {
+   "p99_deg": 4.32157510207943,
+   "max_deg": 13.588137275116575,
+   "amp_p99_db": 0.4341537023622812,
+   "p99_deg_complex_region_gain": 2.8582150346993758,
+   "n": 10488
+  },
+  "grade": 3,
+  "passes": {
+   "phase": false,
+   "amplitude": false
+  }
+ }
+}

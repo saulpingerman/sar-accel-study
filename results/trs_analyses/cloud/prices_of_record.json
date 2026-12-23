@@ -1,0 +1,303 @@
+{
+ "_meta": {
+  "date_of_prices": "2026-12-14",
+  "region": "us-central1",
+  "model": "on demand",
+  "source": "Cloud Billing Catalog API, service 6F81-5844-456A (Compute Engine), pricing in force on 2026-12-14 (Pacific day); snapshot written by --fetch, not kept here; cloud/trs/prices_of_record.py",
+  "rule": "vCPUs x core + memory x RAM (GiB for G2/A2/A3; decimal GB for C4D, unit GBy.h) + GPU + bundled local SSD x SSD backed Local Storage per GiB-month / 730 h",
+  "public_page_check": "https://cloud.google.com/products/compute/pricing/accelerator-optimized and .../general-purpose, read 2026-12-16: {\"g2-standard-4\": 0.706832276, \"g2-standard-8\": 0.853624312, \"g2-standard-12\": 1.000416348, \"g2-standard-16\": 1.147208384, \"g2-standard-32\": 1.734376528, \"c4d-highmem-16\": 0.996177886, \"a2-ultragpu-1g\": 5.06879789, \"a3-highgpu-8g/8\": 11.061250014875}",
+  "sku_rates": {
+   "g2_core": {
+    "sku": "D18E-3563-415F",
+    "description": "G2 Instance Core running in Americas",
+    "usd": 0.024988212,
+    "unit": "h",
+    "effective": "2026-12-14T08:00:00Z"
+   },
+   "g2_ram": {
+    "sku": "F0A4-E3D3-33BD",
+    "description": "G2 Instance Ram running in Americas",
+    "usd": 0.002927448,
+    "unit": "GiBy.h",
+    "effective": "2026-12-14T08:00:00Z"
+   },
+   "l4": {
+    "sku": "A88A-5A60-E821",
+    "description": "Nvidia L4 GPU running in Americas",
+    "usd": 0.560040239,
+    "unit": "h",
+    "effective": "2026-12-14T08:00:00Z"
+   },
+   "c4d_core": {
+    "sku": "80C2-B3C5-BD5E",
+    "description": "C4D Instance Core running in Americas",
+    "usd": 0.0327035,
+    "unit": "h",
+    "effective": "2026-12-14T08:00:00Z"
+   },
+   "c4d_ram": {
+    "sku": "159A-6F40-D544",
+    "description": "C4D Instance Ram running in Americas",
+    "usd": 0.003495578,
+    "unit": "GBy.h",
+    "effective": "2026-12-14T08:00:00Z"
+   },
+   "a2_core": {
+    "sku": "2922-40C5-B19F",
+    "description": "A2 Instance Core running in Americas",
+    "usd": 0.031611,
+    "unit": "h",
+    "effective": "2026-12-14T08:00:00Z"
+   },
+   "a2_ram": {
+    "sku": "2390-DCAF-DA38",
+    "description": "A2 Instance Ram running in Americas",
+    "usd": 0.004237,
+    "unit": "GiBy.h",
+    "effective": "2026-12-14T08:00:00Z"
+   },
+   "a100_80": {
+    "sku": "EDA0-3A70-3138",
+    "description": "Nvidia Tesla A100 80GB GPU running in Americas",
+    "usd": 3.92808,
+    "unit": "h",
+    "effective": "2026-12-14T08:00:00Z"
+   },
+   "a3_core": {
+    "sku": "A9CB-099C-53ED",
+    "description": "A3 Instance Core running in Americas",
+    "usd": 0.025498003,
+    "unit": "h",
+    "effective": "2026-12-14T08:00:00Z"
+   },
+   "a3_ram": {
+    "sku": "9633-B98B-1CFD",
+    "description": "A3 Instance Ram running in Americas",
+    "usd": 0.00222034,
+    "unit": "GiBy.h",
+    "effective": "2026-12-14T08:00:00Z"
+   },
+   "h100_80": {
+    "sku": "D4E2-451A-15B9",
+    "description": "Nvidia H100 80GB GPU running in Americas",
+    "usd": 9.796550569,
+    "unit": "h",
+    "effective": "2026-12-14T08:00:00Z"
+   },
+   "lssd": {
+    "sku": "62AF-A39E-269B",
+    "description": "SSD backed Local Storage",
+    "usd": 0.08,
+    "unit": "GiBy.mo",
+    "effective": "2026-12-14T08:00:00Z"
+   },
+   "v5e": {
+    "sku": "8CCB-D501-DA04",
+    "description": "TpuV5e running in Americas",
+    "usd": 1.2,
+    "unit": "h",
+    "effective": "2026-12-14T08:00:00Z"
+   },
+   "v6e": {
+    "sku": "446F-AA1E-245D",
+    "description": "TpuV6e running in Americas",
+    "usd": 2.7,
+    "unit": "h",
+    "effective": "2026-12-14T08:00:00Z"
+   },
+   "pd_balanced": {
+    "sku": "6AE1-525F-8B80",
+    "description": "Balanced PD Capacity",
+    "usd": 0.1,
+    "unit": "GiBy.mo",
+    "effective": "2026-12-14T08:00:00Z"
+   },
+   "hd_balanced": {
+    "sku": "83FF-9C17-D184",
+    "description": "Hyperdisk Balanced Capacity in Iowa",
+    "usd": 0.08,
+    "unit": "GiBy.mo",
+    "effective": "2026-12-14T08:00:00Z"
+   }
+  }
+ },
+ "g2-standard-4": {
+  "usd_per_hour": 0.706832,
+  "components": {
+   "vcpu": 0.099952848,
+   "memory": 0.046839168,
+   "gpu": 0.560040239
+  },
+  "vcpus": 4,
+  "memory_gib": 16.0,
+  "memory_billed": "16.000 GiB",
+  "bundled_local_ssd_gib": 0,
+  "skus": [
+   "D18E-3563-415F",
+   "F0A4-E3D3-33BD",
+   "A88A-5A60-E821"
+  ],
+  "october": 0.707,
+  "october_vs_record_pct": 0.02
+ },
+ "g2-standard-8": {
+  "usd_per_hour": 0.853624,
+  "components": {
+   "vcpu": 0.199905696,
+   "memory": 0.093678336,
+   "gpu": 0.560040239
+  },
+  "vcpus": 8,
+  "memory_gib": 32.0,
+  "memory_billed": "32.000 GiB",
+  "bundled_local_ssd_gib": 0,
+  "skus": [
+   "D18E-3563-415F",
+   "F0A4-E3D3-33BD",
+   "A88A-5A60-E821"
+  ]
+ },
+ "g2-standard-12": {
+  "usd_per_hour": 1.000416,
+  "components": {
+   "vcpu": 0.299858544,
+   "memory": 0.14051750400000002,
+   "gpu": 0.560040239
+  },
+  "vcpus": 12,
+  "memory_gib": 48.0,
+  "memory_billed": "48.000 GiB",
+  "bundled_local_ssd_gib": 0,
+  "skus": [
+   "D18E-3563-415F",
+   "F0A4-E3D3-33BD",
+   "A88A-5A60-E821"
+  ]
+ },
+ "g2-standard-16": {
+  "usd_per_hour": 1.147208,
+  "components": {
+   "vcpu": 0.399811392,
+   "memory": 0.187356672,
+   "gpu": 0.560040239
+  },
+  "vcpus": 16,
+  "memory_gib": 64.0,
+  "memory_billed": "64.000 GiB",
+  "bundled_local_ssd_gib": 0,
+  "skus": [
+   "D18E-3563-415F",
+   "F0A4-E3D3-33BD",
+   "A88A-5A60-E821"
+  ]
+ },
+ "g2-standard-32": {
+  "usd_per_hour": 1.734376,
+  "components": {
+   "vcpu": 0.799622784,
+   "memory": 0.374713344,
+   "gpu": 0.560040239
+  },
+  "vcpus": 32,
+  "memory_gib": 128.0,
+  "memory_billed": "128.000 GiB",
+  "bundled_local_ssd_gib": 0,
+  "skus": [
+   "D18E-3563-415F",
+   "F0A4-E3D3-33BD",
+   "A88A-5A60-E821"
+  ],
+  "october": 1.734,
+  "october_vs_record_pct": -0.02
+ },
+ "c4d-highmem-16": {
+  "usd_per_hour": 0.996178,
+  "components": {
+   "vcpu": 0.523256,
+   "memory": 0.47292188550443826
+  },
+  "vcpus": 16,
+  "memory_gib": 126.0,
+  "memory_billed": "135.291 GB",
+  "bundled_local_ssd_gib": 0,
+  "skus": [
+   "80C2-B3C5-BD5E",
+   "159A-6F40-D544"
+  ],
+  "october": 0.964,
+  "october_vs_record_pct": -3.23
+ },
+ "a2-ultragpu-1g": {
+  "usd_per_hour": 5.068798,
+  "components": {
+   "vcpu": 0.379332,
+   "memory": 0.7202900000000001,
+   "gpu": 3.92808,
+   "bundled_local_ssd": 0.0410958904109589
+  },
+  "vcpus": 12,
+  "memory_gib": 170.0,
+  "memory_billed": "170.000 GiB",
+  "bundled_local_ssd_gib": 375,
+  "skus": [
+   "2922-40C5-B19F",
+   "2390-DCAF-DA38",
+   "EDA0-3A70-3138",
+   "62AF-A39E-269B"
+  ],
+  "without_bundled_local_ssd": 5.027702,
+  "october": 5.02,
+  "october_vs_record_pct": -0.96
+ },
+ "a3-highgpu-1g": {
+  "usd_per_hour": 11.06125,
+  "components": {
+   "vcpu": 0.662948078,
+   "memory": 0.51955956,
+   "gpu": 9.796550569,
+   "bundled_local_ssd": 0.0821917808219178
+  },
+  "vcpus": 26,
+  "memory_gib": 234.0,
+  "memory_billed": "234.000 GiB",
+  "bundled_local_ssd_gib": 750,
+  "skus": [
+   "A9CB-099C-53ED",
+   "9633-B98B-1CFD",
+   "D4E2-451A-15B9",
+   "62AF-A39E-269B"
+  ],
+  "without_bundled_local_ssd": 10.979058,
+  "october": 10.97,
+  "october_vs_record_pct": -0.82
+ },
+ "v5litepod-1": {
+  "usd_per_hour": 1.2,
+  "components": {
+   "tpu_chip": 1.2
+  },
+  "skus": [
+   "8CCB-D501-DA04"
+  ],
+  "october": 1.2,
+  "october_vs_record_pct": 0.0,
+  "note": "one chip with its host VM; the 0.4.1 records ran the v5e in us-south1-a ($1.416 there) and the v6e in europe-west4-a ($2.97) and us-east5-b ($2.70); the paper prices us-central1"
+ },
+ "v6e-1": {
+  "usd_per_hour": 2.7,
+  "components": {
+   "tpu_chip": 2.7
+  },
+  "skus": [
+   "446F-AA1E-245D"
+  ],
+  "october": 2.7,
+  "october_vs_record_pct": 0.0,
+  "note": "one chip with its host VM; the 0.4.1 records ran the v5e in us-south1-a ($1.416 there) and the v6e in europe-west4-a ($2.97) and us-east5-b ($2.70); the paper prices us-central1"
+ },
+ "boot_disk_150GB": {
+  "pd_balanced": 0.02054794520547945,
+  "hyperdisk_balanced_capacity": 0.01643835616438356,
+  "note": "per hour; not part of the paper prices"
+ }
+}

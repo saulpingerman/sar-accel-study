@@ -9,3 +9,6 @@ GitHub releases) are made available under the Creative Commons Attribution 4.0 I
 
 The radar collections themselves are not redistributed: the Umbra, Capella and ICEYE open-data programs and the
 Copernicus Sentinel-2 program keep their own licenses, and the scripts fetch the files from their public sources.
+
+Three files come from others and keep their own terms: `paper/trs/IEEEtran.cls` (LaTeX Project Public License) and
+`paper/trs/cite.sty` (the notice at its head), and `cloud/matx/dvox.patch`, a patch to NVIDIA's MatX (BSD 3-Clause).

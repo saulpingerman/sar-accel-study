@@ -1,0 +1,18 @@
+E1019 05:02:37.880017    4732 hugepage_text.cc:344] RAW: File offset incorrectly aligned for file-backed THP: (600000 & ~ffffffffffe00000) = 0 != 1000 = (201000 & ~ffffffffffe00000)
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)] ~/w/FastSAR/fastsar/__init__.py
+SKIPPED [1] tests/test_metal.py:35: no Metal device
+SKIPPED [1] tests/test_units.py:121: float64 planes need jax_enable_x64
+207 passed, 50 skipped, 98 warnings in 776.13s (0:12:56)
+tests exit 0
+E1019 05:15:47.935942   35936 hugepage_text.cc:344] RAW: File offset incorrectly aligned for file-backed THP: (600000 & ~ffffffffffe00000) = 0 != 1000 = (201000 & ~ffffffffffe00000)
+panama tpu-v6e ffbp/fp32_high_pallas2_direct first 7.37 s, run 2.92 s, loop 2.07 s over 29 None
+panama tpu-v6e ffbp/fp32_fast_pallas2_direct first 6.29 s, run 2.54 s, loop 1.58 s over 38 None
+panama tpu-v6e pfa/fp32_taps_corr first 221.94 s, run 110.14 s, loop 110.20 s over 4 None
+E1019 05:33:23.481745   38541 hugepage_text.cc:344] RAW: File offset incorrectly aligned for file-backed THP: (600000 & ~ffffffffffe00000) = 0 != 1000 = (201000 & ~ffffffffffe00000)
+melbourne tpu-v6e ffbp/fp32_high_pallas2_direct first 7.35 s, run 2.93 s, loop 2.00 s over 31 None
+melbourne tpu-v6e ffbp/fp32_fast_pallas2_direct first 6.21 s, run 2.48 s, loop 1.51 s over 40 None
+melbourne tpu-v6e pfa/fp32_taps_corr first 201.68 s, run 106.42 s, loop 106.42 s over 4 None
+E1019 05:50:14.799734   40997 hugepage_text.cc:344] RAW: File offset incorrectly aligned for file-backed THP: (600000 & ~ffffffffffe00000) = 0 != 1000 = (201000 & ~ffffffffffe00000)
+iowa tpu-v6e ffbp/fp32_high_pallas2_direct first 5.75 s, run 2.06 s, loop 1.41 s over 43 None
+iowa tpu-v6e ffbp/fp32_fast_pallas2_direct first 4.53 s, run 1.73 s, loop 1.07 s over 57 None
+iowa tpu-v6e pfa/fp32_taps_corr first 155.34 s, run 61.07 s, loop 61.08 s over 4 None

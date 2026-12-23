@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Build the paper: tables and numbers from results/fastsar (release records of FastSAR through its public API, plus the
-development measurements kept there as historical files), spliced into paper.src.tex, then pdflatex.
+"""Tables and numbers of both papers from the records: writes paper/gen/*.tex and paper/numbers.json, which
+the build of the paper for IEEE Transactions on Radar Systems (paper/trs) reads, then splices them into paper.src.tex (the
+arXiv version, arXiv:2610.33932v2) and runs pdflatex.
 
-  python paper/build.py            (from the repository root; INTERIM=1 marks missing numbers as running)
+  python3 paper/build.py                          (from the repository root) FastSAR 0.4.1, the T-RS paper's records
+  PAPER_RECORDS=0.1.7 python3 paper/build.py      FastSAR 0.1.7, the arXiv version's records
 """
 import math
 import glob
@@ -14,8 +16,62 @@ import sys
 
 R = 'results/fastsar'
 OUT = 'paper'
-PRICE = {'tpu-v5e': 1.200, 'tpu-v6e': 2.700, 'gpu-l4': 0.707, 'cpu-c4d16': 0.964}
-DEV = {'tpu-v5e': 'TPU v5e', 'tpu-v6e': 'TPU v6e', 'gpu-l4': 'L4', 'cpu-c4d16': 'CPU'}
+# results/fastsar holds the FastSAR 0.1.7 records of the arXiv version and the files that do not depend on the release
+# (the reference, geometry, profiles, truth64); a newer release's records are read in place of a file of the same name
+# there:
+# - PAPER_RECORDS=0.4.1 (the default): results/release_0_4_1 for the Umbra collections (timing, metrics, region scores,
+#   bright-scatterer statistics) and the Capella collections (tags *v041), with results/release_0_3_1 for the
+#   polar-format statistics and region scores, whose images 0.4.1 left bit for bit unchanged;
+# - PAPER_RECORDS=0.1.7: the 0.1.7 records alone. The prices below are those of December 2026, so the dollar figures
+#   differ slightly from the arXiv version's, which used October's.
+RECORDS = os.environ.get('PAPER_RECORDS', '0.4.1')
+if RECORDS not in ('0.4.1', '0.1.7'):
+    raise SystemExit(f'PAPER_RECORDS={RECORDS}: 0.4.1 or 0.1.7')
+RELEASES = {'0.4.1': ['results/release_0_4_1', 'results/release_0_3_1'], '0.1.7': []}[RECORDS]   # newest first
+OVER = [f'{d}/fastsar' for d in RELEASES]
+QUALITY_OVER = [f'{d}/quality' for d in RELEASES]
+# region errors against exact backprojection laid over truth64/score_truth64.json for the images a release changed
+# (score_truth64), oldest first
+TRUTH_PROXIES = {'0.4.1': ['results/release_0_3_1/pfa_truth_proxy_v031.json', 'results/release_0_4_1/fastsar/truth_proxy_v041.json'],
+                 '0.1.7': []}[RECORDS]
+
+
+def rp(rel):
+    """Path of a record under results/fastsar, taken from the newest release that has it."""
+    for d in OVER:
+        if os.path.exists(f'{d}/{rel}'):
+            return f'{d}/{rel}'
+    return f'{R}/{rel}'
+
+
+def rglob(pat):
+    """Records matching pat (relative to results/fastsar), each name from the newest release that has it."""
+    found = {}
+    for d in [R] + OVER[::-1]:
+        for f in glob.glob(f'{d}/{pat}'):
+            found[os.path.relpath(f, d)] = f
+    return [found[k] for k in sorted(found)]
+
+
+def bright_scatterers():
+    """Bright-scatterer statistics (oss/bright_scatterer_errors.py) with the entries of the newer releases, oldest
+    first: the polar-format entries of 0.3.1 replace every older polar-format entry (a device whose newer image was
+    not scored, the A100 and H100, has none), and those of 0.4.1 (oss/v041_crops.py) replace the entries of the
+    images 0.4.0 changed (the TPUs' factorized images and the CPU's)."""
+    p = os.path.join(os.path.dirname(R), 'quality', 'bright_scatterers.json')
+    b = json.load(open(p)) if os.path.exists(p) else {}
+    for d in QUALITY_OVER[::-1]:
+        q = f'{d}/bright_scatterers_pfa.json'
+        if os.path.exists(q):
+            new = {k: v for k, v in json.load(open(q)).items() if not k.startswith('_')}
+            b = {k: v for k, v in b.items() if 'pfa' not in k}
+            b.update(new)
+        q = f'{d}/bright_scatterers_v041.json'
+        if os.path.exists(q):
+            b.update({k: v for k, v in json.load(open(q)).items() if not k.startswith('_')})
+    return b
+PRICE = {'tpu-v5e': 1.200, 'tpu-v6e': 2.700, 'gpu-l4': 0.707, 'cpu-c4d16': 0.996, 'gpu-a100': 5.069, 'gpu-h100': 11.061}   # on demand, us-central1, Cloud Billing Catalog in force 2026-12-14 (results/trs_analyses/cloud/prices_of_record.json): machine-type components and bundled local SSD
+DEV = {'tpu-v5e': 'TPU v5e', 'tpu-v6e': 'TPU v6e', 'gpu-l4': 'L4', 'cpu-c4d16': 'CPU', 'gpu-a100': 'A100', 'gpu-h100': 'H100'}
 SCENE = {'panama': 'Panama Canal', 'melbourne': 'Melbourne', 'iowa': 'Iowa farmland'}
 num = {}
 gen = {}
@@ -52,7 +108,7 @@ def db(v, d=1):
 def load_metrics():
     """One record per scene; per-device files (<scene>_<label>_metrics.json) are merged."""
     m = {}
-    for f in sorted(glob.glob(f'{R}/*_metrics.json')):
+    for f in rglob('*_metrics.json'):
         s = os.path.basename(f).split('_')[0]
         d = json.load(open(f))
         if s in m:
@@ -86,15 +142,21 @@ def config_name(tag, lab=''):
         return a, {'cubic': r'cubic interpolation, $8\times$ oversampled', 'linear': r'linear interpolation, $8\times$ oversampled',
                    'linear_ov16': r'linear interpolation, $16\times$ oversampled'}[rest]
     pol = parts[0] + ('_' + parts[1] if len(parts) > 1 and parts[1] in ('fast', 'high', 'mm') else '')
-    words = {'conv': 'conv. filters', 'taps': 'tap sums' if alg == 'ffbp' else 'gather', 'direct': 'direct ramps', 'pad256': 'padded',
-             'pallas': 'fused level kernel (v1)', 'pallas2': 'fused kernels', 'xlafinal': 'XLA final stage', 'final1': 'direct-trig final', 'cuda': 'CUDA kernels', 'cpp': 'C++ kernels'}
-    extra = [words[x] for x in parts if x in words and not (x == 'direct' and 'pallas2' in parts)]   # the kernels build their own ramps
     tpu = lab.startswith('tpu')
+    # the TPU kernels are named in parallel with 'float32, CUDA kernels': '<passes> bfloat16, TPU kernels'
+    words = {'conv': 'conv. filters', 'taps': 'tap sums' if alg == 'ffbp' else 'gather', 'direct': 'direct ramps', 'pad256': 'padded',
+             'pallas': 'fused level kernel (v1)', 'pallas2': 'TPU kernels' if tpu else 'fused kernels', 'xlafinal': 'XLA final stage', 'final1': 'direct-trig final', 'cuda': 'CUDA kernels', 'cpp': 'C++ kernels'}
+    extra = [words[x] for x in parts if x in words and not (x == 'direct' and 'pallas2' in parts)]   # the kernels build their own ramps
+    if alg == 'pfa' and RECORDS == '0.4.1':
+        # since 0.3.1 polar format runs the stages of the quick look on every backend (C++ on the CPU, CUDA kernels on
+        # the GPUs, compiled float32 programs on the TPUs; FastSAR docs/algorithms.md); with backend='auto' a TPU VM
+        # forms it on the host's cores (tag suffix _auto)
+        return a, 'float32 stages' + (', host CPU' if 'auto' in parts else '')
     if alg == 'pfa':
         base = {'fp32': 'float32', 'fp32_fast': 'single-pass product' if tpu else 'TF32 product', 'f16': 'float16 product'}.get(pol, pol)
     else:
-        base = {'fp64': 'float64', 'fp32': 'six-pass products' if tpu else 'float32', 'fp32_high': 'three-pass products',
-                'fp32_fast': 'single-pass products' if tpu else 'TF32 products',
+        base = {'fp64': 'float64', 'fp32': 'six-pass bfloat16' if tpu else 'float32', 'fp32_high': 'three-pass bfloat16',
+                'fp32_fast': 'single-pass bfloat16' if tpu else 'TF32 products',
                 'bf16_mm': 'single-pass, bfloat16 storage', 'f16': ('float16 throughout' if 'cuda' in parts else 'float16 products'), 'f16tc': 'float32, float16 final stage'}.get(pol, pol)
     if alg == 'ffbp' and not ({'cuda', 'cpp', 'pallas', 'pallas2'} & set(parts)):
         extra.append('JAX program')
@@ -110,13 +172,14 @@ def gen_power(num):
     rows = [('L4', r'Exact BP, cubic interpolation, $8\times$ oversampled', 'measured', need('pw.l4.bp.w'), need('t.panama.gpu-l4.bp.cubic.s'), need('pw.l4.bp.kj')),
             ('L4', 'Factorized BP, float16 throughout, CUDA kernels', 'measured', need('pw.l4.ffbp.w'), need('t.panama.gpu-l4.ffbp.f16_cuda.s'), need('pw.l4.ffbp.kj')),
             ('L4', 'Factorized BP, float32, CUDA kernels', 'measured', need('pw.l4.ffbp32.w'), need('t.panama.gpu-l4.ffbp.fp32_cuda.s'), need('pw.l4.ffbp32.kj')),
-            ('TPU v5e', 'Factorized BP, single-pass products, fused kernels', 'third-party design power', '120 to 200', need('t.panama.tpu-v5e.ffbp.fp32_fast_pallas2_direct.s'), f"{need('pw.v5e.lo')} to {need('pw.v5e.hi')}"),
-            ('TPU v5e', 'Factorized BP, three-pass products, fused kernels', 'third-party design power', '120 to 200', need('t.panama.tpu-v5e.ffbp.fp32_high_pallas2_direct.s'), f"{need('pw.v5e.3.lo')} to {need('pw.v5e.3.hi')}"),
-            ('TPU v6e', 'Factorized BP, single-pass products, fused kernels', 'third-party design power', '200 to 350', need('t.panama.tpu-v6e.ffbp.fp32_fast_pallas2_direct.s'), f"{need('pw.v6e.lo')} to {need('pw.v6e.hi')}"),
-            ('TPU v6e', 'Factorized BP, three-pass products, fused kernels', 'third-party design power', '200 to 350', need('t.panama.tpu-v6e.ffbp.fp32_high_pallas2_direct.s'), f"{need('pw.v6e.3.lo')} to {need('pw.v6e.3.hi')}"),
+            ('TPU v5e', 'Factorized BP, single-pass bfloat16, TPU kernels', 'third-party design power', '120 to 200', need('t.panama.tpu-v5e.ffbp.fp32_fast_pallas2_direct.s'), f"{need('pw.v5e.lo')} to {need('pw.v5e.hi')}"),
+            ('TPU v5e', 'Factorized BP, three-pass bfloat16, TPU kernels', 'third-party design power', '120 to 200', need('t.panama.tpu-v5e.ffbp.fp32_high_pallas2_direct.s'), f"{need('pw.v5e.3.lo')} to {need('pw.v5e.3.hi')}"),
+            ('TPU v6e', 'Factorized BP, single-pass bfloat16, TPU kernels', 'third-party design power', '200 to 350', need('t.panama.tpu-v6e.ffbp.fp32_fast_pallas2_direct.s'), f"{need('pw.v6e.lo')} to {need('pw.v6e.hi')}"),
+            ('TPU v6e', 'Factorized BP, three-pass bfloat16, TPU kernels', 'third-party design power', '200 to 350', need('t.panama.tpu-v6e.ffbp.fp32_high_pallas2_direct.s'), f"{need('pw.v6e.3.lo')} to {need('pw.v6e.3.hi')}"),
             ('CPU', 'Factorized BP, float32, C++ kernels', 'pro-rata estimate', f"25 at {need('pw.cpu.occ')}\\%", need('t.panama.cpu-c4d16.ffbp.fp32_cpp.s'), need('pw.cpu.kj'))]
     out = [r'\begin{table}[tbp]', r'\centering',
-           r'\caption{Energy per Panama image for the processor alone, over the single-image time (the kWh column of Table~\ref{tab:cost} uses the per-image time of the timed loop, which is shorter than the single-image time on the TPUs only). The L4 draw is the mean of \texttt{nvidia-smi} samples during the timed loop; the TPU figures are ranges based on design-power figures quoted by third parties (120 to 200~W for the v5e, 200 to 350~W for the v6e~\cite{introl2025,gpuadvisor2025}), since the announcement of the v6e~\cite{google2024trillium} gives no power figure, assuming the chip ran at that power throughout; the CPU figure is the pro-rata share of the 8 cores (25~W of the 400~W package) times their occupancy, the busy fraction of the 16 hardware threads doubled and capped at one. Hosts, memory and the other components of each instance are excluded.}',
+           r'\caption{The L4\textquoteright s factorized configurations use the least energy per image in the table, %s to %s~kJ against at least %s~kJ on the other devices; the TPU figures are estimates from design-power bands that span a factor of 1.7 to 1.8. '
+           r'Energy per Panama image for the processor alone over the single-image time: the power basis of each device and the energy of its configurations in Table~\ref{tab:cost}. Derivation in Appendix~\ref{app:protocol}.}' % (need('pw.l4.ffbp.kj'), need('pw.l4.ffbp32.kj'), min(need('pw.cpu.kj'), need('pw.v5e.lo'), key=float)),
            r'\label{tab:power}', r'\small', r'\setlength{\tabcolsep}{4pt}', r'\resizebox{\textwidth}{!}{\begin{tabular}{lllrrr}', r'\toprule',
            r'Device & Configuration & Basis & Power (W) & Time (s) & Energy (kJ) \\', r'\midrule']
     out += [' & '.join(r) + r' \\' for r in rows]
@@ -124,91 +187,77 @@ def gen_power(num):
     return out
 
 
-KERNEL_ROWS = {
-    'tpu': [('baseline', 'ffbp/fp32_fast_direct', 'ffbp/fp32_high_direct', 'XLA: ramps materialized, dense decimation products, XLA final stage'),
-            ('pallas', 'ffbp/fp32_fast_pallas_direct', 'ffbp/fp32_high_pallas_direct', 'Fused level-0 kernel, one child per load'),
-            ('pallas2', 'ffbp/fp32_fast_pallas2_direct', 'ffbp/fp32_high_pallas2_direct', 'Fused level kernels, children share a load, XLA final stage'),
-            ('pallas3', 'ffbp/fp32_fast_pallas2_direct_xlafinal', 'ffbp/fp32_high_pallas2_direct_xlafinal', 'Same, tile level batched over parents'),
-            ('pallas3', 'ffbp/fp32_fast_pallas2_direct_final1', 'ffbp/fp32_high_pallas2_direct_final1', 'Plus fused final stage, per-sample sines'),
-            ('pallas3', 'ffbp/fp32_fast_pallas2_direct', 'ffbp/fp32_high_pallas2_direct', 'Plus fused final stage, ramps by recurrence'),
-            ('pallas4', 'ffbp/fp32_fast_pallas2_direct', 'ffbp/fp32_high_pallas2_direct', 'Plus clipped windows, no halo at levels 1 and 2, precomputed fine tables'),
-            ('pallas5', 'ffbp/fp32_fast_pallas2_direct', 'ffbp/fp32_high_pallas2_direct', 'Fine tables by doubling instead (rejected)'),
-            ('pallas6', 'ffbp/fp32_fast_pallas2_direct_final2', 'ffbp/fp32_high_pallas2_direct_final2', 'Coarse tables precomputed too, pulse decimation fused into the kernel at levels 1 and 2'),
-            ('pallas6', 'ffbp/fp32_fast_pallas2_direct', 'ffbp/fp32_high_pallas2_direct', 'Four tiles per step in the final stage instead (3\\% faster on the v6e at three-pass precision only; not kept)'),
-            ('pallas7', 'ffbp/fp32_fast_pallas2_direct', 'ffbp/fp32_high_pallas2_direct', 'Coarse-table sines over the used lanes only, padded afterwards (rejected)'),
-            ('pallas8', 'ffbp/fp32_fast_pallas2_direct', 'ffbp/fp32_high_pallas2_direct', 'Level kernels of the row above, one-tile recurrence final stage (last development build)')],
-    'gpu': [('baseline', 'ffbp/f16_conv', 'ffbp/fp32_conv', 'XLA: ramps materialized, cuDNN convolutions, XLA final stage'),
-            ('pallas', 'ffbp/f16_pallas', 'ffbp/fp32_pallas', 'Triton level-0 kernel (Pallas), 16-column windows (not kept; the CUDA rows below are measured from it)'),
-            ('cuda', None, 'ffbp/fp32_cuda', 'CUDA: shared-memory FIR levels, one pixel per thread final'),
-            ('cuda2', None, 'ffbp/fp32_cuda', 'Final stage 2 by 2 pixels per thread'),
-            ('cuda3', 'ffbp/f16tc_cuda', 'ffbp/fp32_cuda', 'Pulse-major filter threads (conflict-free reads, scattered loads and stores), tiled pulse filter, 4 by 2 final'),
-            ('cuda4', 'ffbp/f16tc_cuda', 'ffbp/fp32_cuda', 'Coalesced window loads, children as in-place phase steps; float16 tensor-core final'),
-            ('cuda5', 'ffbp/f16tc_cuda', 'ffbp/fp32_cuda', 'Rotation as a geometric sequence per thread; interleaved complex tables in the final'),
-            ('cuda6', 'ffbp/f16tc_cuda', 'ffbp/fp32_cuda', 'Output tiles staged in shared memory for coalesced stores (last float32 development build)'),
-            ('cuda7', 'ffbp/f16_cuda', 'ffbp/fp32_cuda', 'Float16 phase history, intermediates and final-stage operands, float32 accumulation in the filters (float16 build, as released)')],
-    'cpu': [('baseline', None, 'ffbp/fp32_conv_direct', 'JAX program: conv. filters, direct ramps, one process'),
-            ('cpp', None, 'ffbp/fp32_cpp', 'C++ with OpenMP: polyphase filter vectorized along the output columns (stride-$D$ gathers)'),
-            ('cpp2', None, 'ffbp/fp32_cpp', 'Children in the vector lanes (no gathers), input rows read once in the pulse filter, final tables by two recurrences'),
-            ('cpp3', None, 'ffbp/fp32_cpp', 'Named accumulators, complex products as FMA pairs, 512-bit vectors, reused intermediates'),
-            ('cpp4', None, 'ffbp/fp32_cpp', 'Final-stage tables built and consumed three pulses at a time (second-level cache); released build')]}
-
-
 def gen_kernels():
-    """Each build of the factorized algorithm on Panama: the time it removed from (negative) or added to the build
-    before it, from the device-resident measurements of the development (results/fastsar/kernels.json; the transfers to
-    and from the device are the same for every build and cancel), with the JAX program and the build of record as
-    host-memory-to-host-memory times from the timing files."""
+    """The JAX program, the profiled kernels and the released library on the Panama image, per device: device time of
+    the JAX program and of the kernels (results/fastsar/kernels.json; the transfers to and from the device are the same
+    for both and cancel), and the released library's host-memory-to-host-memory time from the timing files. The
+    build-by-build ladder behind these rows is in the repository (results/fastsar/kernels.json)."""
     p = f'{R}/kernels.json'
     if not os.path.exists(p):
         return []
     k = json.load(open(p))
     base = {}
-    for f in glob.glob(f'{R}/timing/panama_*.json'):
+    for f in rglob('timing/panama_*.json'):
         lab = os.path.basename(f)[7:-5]
         base[lab] = json.load(open(f))
-    out = [r'\begin{table}[tbp]', r'\centering',
-           r'\caption{The builds of the factorized algorithm on Panama, two precisions per accelerator and float32 on the CPU: 16-bit means single-pass products on the TPUs and, on the L4, float16 products (JAX program), the float32 build with the float16 tensor-core final stage (CUDA builds four to six) or float16 storage throughout (build seven); float32-class means three-pass products on the TPUs and float32 on the L4. The first row of each device is the device time of the JAX program per image (s), measured in the development session of the first kernel build (on the CPU, which has no transfers, the JAX program of the released library); the rows between give the change each development build made to the device time of the build before it (s; negative is faster). Each change is relative to the nearest row above that is not marked rejected or instead. The last row is the time of the released library from host memory to host memory (Table~\ref{tab:cost}), which includes the transfers and the per-collection host work and is not directly comparable with the device time of the last build (on the CPU, which has no transfers, the release time is the shorter). On the CPU the changes add up from the first C++ build (51.8~s, Appendix~\ref{app:kernels}), the step from the JAX program to it being omitted.}',
-           r'\label{tab:kernels}', r'\small', r'\resizebox{\textwidth}{!}{\begin{tabular}{llrr}', r'\toprule', r'Device & Build & 16-bit (s) & float32-class (s) \\', r'\midrule']
-    final = {'tpu': ('ffbp/fp32_fast_pallas2_direct', 'ffbp/fp32_high_pallas2_direct'), 'gpu': ('ffbp/f16_cuda', 'ffbp/fp32_cuda'),
-             'cpu': (None, 'ffbp/fp32_cpp')}
 
-    def sgn(v):
-        if v is None:
-            return '--'
-        return '0.00' if abs(v) < 0.005 else f'${v:+.2f}$'
+    def dev(lab, sess, tag):               # device time of one configuration in one development session
+        return ((k.get(lab, {}).get(sess, {}).get(tag) or {}).get('run_s')) if tag else None
+
+    def host(lab, tag):                    # the released library, host memory to host memory
+        return ((base.get(lab, {}).get(tag) or {}).get('run_s')) if tag else None
+    # per device: (JAX program 16-bit, JAX program float32-class), (kernels 16-bit, kernels float32-class), (released 16-bit, released float32-class).
+    # The JAX program is timed on the accelerators in the session of the first kernel build; on the CPU it is the released
+    # library's own JAX program (no transfers there). The kernels are the profiled build of Table S4 (bounds.json): the
+    # last TPU build, the last float32 CUDA build (its float16 build was timed in a later session) and the released C++ build.
+    SRC = {'tpu-v6e': ((dev('tpu-v6e', 'pallas', 'ffbp/fp32_fast_direct'), dev('tpu-v6e', 'pallas', 'ffbp/fp32_high_direct')),
+                       (dev('tpu-v6e', 'pallas8', 'ffbp/fp32_fast_pallas2_direct'), dev('tpu-v6e', 'pallas8', 'ffbp/fp32_high_pallas2_direct')),
+                       (host('tpu-v6e', 'ffbp/fp32_fast_pallas2_direct'), host('tpu-v6e', 'ffbp/fp32_high_pallas2_direct'))),
+           'tpu-v5e': ((dev('tpu-v5e', 'pallas', 'ffbp/fp32_fast_direct'), dev('tpu-v5e', 'pallas', 'ffbp/fp32_high_direct')),
+                       (dev('tpu-v5e', 'pallas8', 'ffbp/fp32_fast_pallas2_direct'), dev('tpu-v5e', 'pallas8', 'ffbp/fp32_high_pallas2_direct')),
+                       (host('tpu-v5e', 'ffbp/fp32_fast_pallas2_direct'), host('tpu-v5e', 'ffbp/fp32_high_pallas2_direct'))),
+           'gpu-l4': ((dev('gpu-l4', 'cuda5', 'ffbp/f16_conv'), dev('gpu-l4', 'cuda5', 'ffbp/fp32_conv')),
+                      (dev('gpu-l4', 'cuda7', 'ffbp/f16_cuda'), dev('gpu-l4', 'cuda6', 'ffbp/fp32_cuda')),
+                      (host('gpu-l4', 'ffbp/f16_cuda'), host('gpu-l4', 'ffbp/fp32_cuda'))),
+           'cpu-c4d16': ((None, host('cpu-c4d16', 'ffbp/fp32')),
+                         (None, dev('cpu-c4d16', 'cpp4', 'ffbp/fp32_cpp')),
+                         (None, host('cpu-c4d16', 'ffbp/fp32_cpp')))}
+    KEY = {'tpu-v6e': 'v6e', 'tpu-v5e': 'v5e', 'gpu-l4': 'l4', 'cpu-c4d16': 'cpu'}
+    ROWS = ('JAX program', 'Profiled kernels', 'Released library, host memory to host memory')
+
+    def cell(v):
+        return fmt(v, 2) if v is not None else '--'
+    out = [r'\begin{table}[tbp]', r'\centering',
+           '',                                   # the caption, written once the gains are known (below)
+           r'\label{tab:kernels}', r'\small', r'\resizebox{\textwidth}{!}{\begin{tabular}{llrr}', r'\toprule', r'Device & Build & 16-bit (s) & float32-class (s) \\', r'\midrule']
+    gains = []                                   # float32-class device time of the JAX program over that of the profiled kernels
     for lab in ('tpu-v6e', 'tpu-v5e', 'gpu-l4', 'cpu-c4d16'):
-        kind = 'tpu' if lab.startswith('tpu') else ('cpu' if lab.startswith('cpu') else 'gpu')
-        rows = KERNEL_ROWS[kind]
-        first, prev = True, [None, None]
-        for build, t1, t2, name in rows:
-            if build == 'baseline':
-                # the JAX program: on the accelerators its device time in the session of the first kernel build
-                # (kernels.json), on the CPU the released library's JAX program (no transfers there)
-                src = base.get(lab, {}) if kind == 'cpu' else k.get(lab, {}).get('cuda5' if kind == 'gpu' else 'pallas', {})
-                v = [(src.get(t) or {}).get('run_s') if t else None for t in (t1, t2)]
-                if kind == 'cpu':
-                    v = [None, (src.get('ffbp/fp32') or {}).get('run_s')]
-                if v == [None, None]:
-                    continue
-                out.append(f"{DEV[lab]} & {name} & {fmt(v[0], 2) if v[0] is not None else '--'} & {fmt(v[1], 2) if v[1] is not None else '--'} \\\\")
-                prev = list(v) if kind != 'cpu' else [None, None]      # device times of the same sessions as the builds
-                first = False
-                continue
-            src = k.get(lab, {}).get(build, {})
-            v = [(src.get(t) or {}).get('run_s') if t else None for t in (t1, t2)]
-            if v == [None, None]:
-                continue
-            d = [v[i] - prev[i] if v[i] is not None and prev[i] is not None else None for i in range(2)]
-            out.append(f"{DEV[lab] if first else ''} & {name} & {sgn(d[0])} & {sgn(d[1])} \\\\")
-            first = False
-            if 'rejected' not in name and 'instead' not in name:
-                prev = [v[i] if v[i] is not None else prev[i] for i in range(2)]
-        src = base.get(lab, {})
-        v = [(src.get(t) or {}).get('run_s') if t else None for t in final[kind]]
-        out.append(f" & Release 0.1.0, host memory to host memory & {fmt(v[0], 2) if v[0] is not None else '--'} & {fmt(v[1], 2) if v[1] is not None else '--'} \\\\")
+        rows = SRC[lab]
+        if all(v is None for r in rows for v in r):
+            continue
+        for i, (name, (v16, v32)) in enumerate(zip(ROWS, rows)):
+            out.append(f"{DEV[lab] if i == 0 else ''} & {name} & {cell(v16)} & {cell(v32)} \\\\")
         out.append(r'\midrule')
+        jax32, kern32 = rows[0][1], rows[1][1]
+        if jax32 and kern32:
+            g = jax32 / kern32
+            gains.append(g)
+            key = KEY[lab]
+            num[f'kt.{key}.gain'] = f'{g:.0f}' if g >= 10 else f'{g:.1f}'
+            num[f'kt.{key}.jax.32.s'] = fmt(jax32, 2)
+            num[f'kt.{key}.kern.32.s'] = fmt(kern32, 2)
     out[-1] = r'\bottomrule'
-    out += [r'\end{tabular}}', r'\end{table}']
+    lo, hi = (min(gains), max(gains)) if gains else (float('nan'), float('nan'))
+    num['kt.gain.lo'], num['kt.gain.hi'] = f'{lo:.1f}', f'{hi:.0f}'
+    out[2] = (r'\caption{Fusing the stages and removing per-sample sines account for most of the %.1f to %.0f times gain over the JAX program. '
+              r'Device time per Panama image of the JAX program and of the profiled kernels (the build of Table~\ref{tab:bounds}; host time on the CPU, which has no transfers), and the released '
+              r'library\textquoteright s time from host memory to host memory (Table~\ref{tab:cost}).}' % (lo, hi))
+    out += [r'\end{tabular}}',
+            r'\par\vspace{3pt}\parbox{\textwidth}{\footnotesize 16-bit means single-pass bfloat16 on the TPUs and float16 throughout on the L4; float32-class as defined in Section~\ref{sec:fastsar}. '
+            r'Device times were recorded in the development sessions and exclude the transfers and the per-collection host work, which the released library\textquoteright s time includes; the last row of each device is therefore not directly comparable with the two above it. '
+            r'The L4\textquoteright s float16 kernels were timed in a separate session from its profiled float32 kernels. '
+            r'The build-by-build record behind these rows, with the profiles, is in the repository (\texttt{results/fastsar/kernels.json}).}',
+            r'\end{table}']
     return out
 
 
@@ -217,13 +266,22 @@ def gen_kernels():
 # memory; a MemoryWarning fallback is shown with an asterisk; results/comparison/modes/all/<tag>/ (synced from the bucket)
 MODES = [('sp2024', 'Spotlight, 2024'), ('sp2025', 'Spotlight, 2025'), ('ss2022', 'Sliding spotlight, 2022'),
          ('sm2021', 'Stripmap, 2021'), ('sm2025', 'Stripmap, 2025')]
-MODES_RECORD = {          # collection -> device -> (tag, hourly price of the instance used): c4d-highmem-16, g2-standard-32, v6e-1;
-    # the release records (X: rel-rc2-20261009 on the CPU and TPU, Y: rel-rc5-20261009 on the L4; the two differ only in
-    # the CUDA path and the GPU memory settings); mosaics timed on their second call
-    k: {'cpu': (f'c{k}X', 0.964), 'cuda': (f'g{k}Y', 1.734), 'tpu': (f'{k}X', 2.70)} for k in ('sp2024', 'sp2025', 'ss2022', 'sm2021', 'sm2025')}
+MODES_SFX = {'0.4.1': 'v041', '0.1.7': 'V'}[RECORDS]
+MODES_RECORD = {          # collection -> device -> (tag, hourly price of the instance used): c4d-highmem-16, g2-standard-32,
+    # a2-ultragpu-1g, a3-highgpu-1g, v6e-1; every record at release 0.4.1 (tags ending in v041; cloud/r041/queue_*_v041.sh;
+    # the first record of each tag), or at 0.1.7 with PAPER_RECORDS=0.1.7 (tags ending in V); the spotlights timed as the
+    # shorter of two warm calls, the mosaics on their second call
+    k: {'cpu': (f'c{k}{MODES_SFX}', 0.996), 'cuda': ((f'g16{k}', 1.147) if RECORDS == '0.4.1' else (f'g{k}{MODES_SFX}', 1.734)), 'a100': (f'a{k}{MODES_SFX}', 5.069), 'h100': (f'h{k}{MODES_SFX}', 11.061), 'tpu': (f'{k}{MODES_SFX}', 2.70)}
+    for k in ('sp2024', 'sp2025', 'ss2022', 'sm2021', 'sm2025')}
 MODES_ISCE3 = {'sp2024': 'sp2024e', 'sp2025': 'sp2025e', 'ss2022': 'ss2022ib', 'sm2021': 'sm2021e', 'sm2025': 'sm2025e'}
 MODES_GRDL = {'sp2024': ('sp2024', 'pfa'), 'sp2025': ('sp2025', 'pfa'), 'sm2021': ('sm2021g', 'rda'), 'sm2025': ('sm2025', 'smpfa')}
 MODES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results', 'comparison', 'modes', 'all')
+MODES_DIRS = ([os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results', 'release_0_4_1', 'comparison', 'modes', 'all')]
+              if RECORDS != '0.1.7' else []) + [MODES_DIR]
+# the L4's Capella records on a g2-standard-16 host (cloud/trs, 2026-12-16): the same FastSAR 0.4.1 images, timed on the smallest
+# G2 shape that holds the 2025 stripmap (51.2 GiB peak); results/trs_analyses/cloud/capella_g2s16_summary.json
+if RECORDS == '0.4.1':
+    MODES_DIRS = [os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results', 'trs_analyses', 'cloud', 'modes')] + MODES_DIRS      # the release's FastSAR records there; ISCE3, GRDL and the vendor checks here
 
 
 def _hms(s):
@@ -238,19 +296,27 @@ def gen_modes(num):
     """Table of the other Capella collections: FastSAR's time and cost per thousand images on each device, its
     error, and ISCE3's and GRDL's."""
     def load(tag, name):
-        f = os.path.join(MODES_DIR, tag, name)
-        return json.load(open(f)) if os.path.exists(f) else None
-    out = [r'\begin{table}[tbp]', r'\centering',
-           r'\caption{The five Capella collections. FastSAR time per image (host memory to host memory, Section~\ref{sec:protocol}) at float32-class accuracy and cost per thousand images (hourly price times the single-image time) on the CPU instance, the L4 and the v6e; the L4 runs used a g2-standard-32 instance at \$1.734 per hour. *~Run with smaller first-level groups (with a \texttt{MemoryWarning}), because full speed needs more than the roughly 23~GB free on the L4: 33.8~GB for the 2024 spotlight, 23.3~GB for the 2025 one. FastSAR error: the worst of three 512 by 512~pixel regions against the float64 reference over the three devices. ISCE3: whole-image time estimated from the three regions on the CPU instance, and worst-region error against a reference formed with ISCE3\textquoteright s receive model (Section~\ref{sec:general}) and against the reference with the per-pulse antenna positions of the CPHD file (CPHD), as for FastSAR. GRDL: algorithm (PFA, polar format; RDA, range-Doppler; SMPFA, GRDL\textquoteright s stripmap polar format) and time on the CPU instance; its slant-plane images are not scored against the reference.}',
-           r'\label{tab:modes}', r'\small', r'\setlength{\tabcolsep}{4pt}', r'\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrrrrrrrlr}', r'\toprule',
-           r' & & & \multicolumn{3}{c}{FastSAR time (s)} & \multicolumn{3}{c}{FastSAR cost (\$/1000)} & FastSAR & \multicolumn{3}{c}{ISCE3} & \multicolumn{2}{c}{GRDL} \\',
-           r'\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){11-13}\cmidrule(lr){14-15}',
-           r'Collection & Pulses & Mpx & CPU & L4 & v6e & CPU & L4 & v6e & error (dB) & time (h) & own model (dB) & CPHD (dB) & alg. & time (s) \\', r'\midrule']
-    ratios, ferrs, ierrs, cphd_margins, ief_all, own_better = [], [], [], [], [], []
+        for d in MODES_DIRS:
+            f = os.path.join(d, tag, name)
+            if os.path.exists(f):
+                return json.load(open(f))
+        return None
+    out = [r'\begin{table}[htbp]', r'\centering',
+           r'\caption{The H100 is fastest on every Capella collection and the L4 cheapest on every one, also on the two spotlights, whose first-level groups exceed the L4\textquoteright s memory. '
+           r'Top: pulses, megapixels (Mpx), and FastSAR\textquoteright s time per image and cost per thousand images at float32-class accuracy on five devices. '
+           r'Bottom: FastSAR\textquoteright s worst region error over the devices, the estimated time of ISCE3 on the CPU instance with its worst-region error under its own receive model and under the CPHD positions, and the algorithm and time of GRDL on the CPU instance (conventions in the note).}',
+           r'\label{tab:modes}', r'\footnotesize', r'\setlength{\tabcolsep}{3.5pt}', r'\fitwidth{\begin{tabular}{lrrrrrrrrrrrr}', r'\toprule',
+           r' & & & \multicolumn{5}{c}{FastSAR time (s)} & \multicolumn{5}{c}{FastSAR cost (\$/1000)} \\',
+           r'\cmidrule(lr){4-8}\cmidrule(lr){9-13}',
+           r'Collection & Pulses & Mpx & CPU & L4 & A100 & H100 & v6e & CPU & L4 & A100 & H100 & v6e \\', r'\midrule']
+    out2 = [r'\fitwidth{\begin{tabular}{lrrrrlr}', r'\toprule',
+            r' & FastSAR & \multicolumn{3}{c}{ISCE3} & \multicolumn{2}{c}{GRDL} \\', r'\cmidrule(lr){3-5}\cmidrule(lr){6-7}',
+            r'Collection & error (dB) & time (h) & own model (dB) & CPHD (dB) & alg. & time (s) \\', r'\midrule']
+    ratios, ferrs, ierrs, cphd_margins, ief_all, own_better, own_worse = [], [], [], [], [], [], []
     for key, label in MODES:
         rec = MODES_RECORD.get(key, {})
         cells, costs, errs, meta, cpu_s = [], [], [], None, None
-        for dev, fname in (('cpu', 'fastsar_cpu.json'), ('cuda', 'fastsar_cuda.json'), ('tpu', 'fastsar_tpu.json')):
+        for dev, fname in (('cpu', 'fastsar_cpu.json'), ('cuda', 'fastsar_cuda.json'), ('a100', 'fastsar_cuda.json'), ('h100', 'fastsar_cuda.json'), ('tpu', 'fastsar_tpu.json')):
             if dev not in rec:
                 cells.append('--'); costs.append('--'); continue
             tag, price = rec[dev]
@@ -282,6 +348,8 @@ def gen_modes(num):
             ierrs.append(ie)
             if errs and ie < max(errs):
                 own_better.append((label, max(errs) - ie))
+            elif errs:
+                own_worse.append((label, ie - max(errs)))
         g = MODES_GRDL.get(key)
         gd = load(g[0], f'grdl_{g[1]}.json') if g else None
         g_cell = f"{gd['algorithm'].upper()} & {gd['seconds']:.0f}" if gd else '-- & --'
@@ -289,12 +357,79 @@ def gen_modes(num):
         mpx = f"{meta['grid']['nx'] * meta['grid']['ny'] / 1e6:,.0f}".replace(',', '{,}') if meta else '--'
         err = f'${max(errs):.1f}$' if errs else '--'
         pc = f'{P:,}'.replace(',', '{,}') if P else '--'
-        out.append(f"{label} & {pc} & {mpx} & {' & '.join(cells)} & {' & '.join(costs)} & {err} & {isc_cell} & {g_cell} \\\\")
+        out.append(f"{label} & {pc} & {mpx} & {' & '.join(cells)} & {' & '.join(costs)} \\\\")
+        out2.append(f"{label} & {err} & {isc_cell} & {g_cell} \\\\")
         if errs:
             ferrs.append(max(errs))
         if gd:
             num[f'modes.{key}.grdl.s'] = f"{gd['seconds']:.1f}"
-    out += [r'\bottomrule', r'\end{tabular}}', r'\end{table}']
+    out += [r'\bottomrule', r'\end{tabular}}', r'\\[1.5ex]'] + out2 + [r'\bottomrule', r'\end{tabular}}',
+            r'\par\vspace{3pt}\parbox{\textwidth}{\footnotesize FastSAR\textquoteright s time per image is host memory to host memory (Section~\ref{sec:protocol}) and its cost the hourly price times the single-image time. '
+            r'The spotlights are timed as the shorter of two warm calls, which agree within 2\%, the mosaics as a single mosaic after a first one. '
+            r'The L4 ran on a g2-standard-16 instance (64~GB of host memory, the smallest G2 shape that holds the 2025 stripmap) at \$1.147 per hour, the A100 (80~GB) on an a2-ultragpu-1g at \$5.069 and the H100 (80~GB) on an a3-highgpu-1g at \$11.061. '
+            r'Rows marked with an asterisk ran with smaller first-level groups (with a \texttt{MemoryWarning}), because full speed needs more than the 23.0~GB (21.4~GiB) free on the L4: '
+            r'@@NEED_SP2024@@~GB for the 2024 spotlight and @@NEED_SP2025@@~GB for the 2025 one. '
+            r'FastSAR\textquoteright s error is the worst of three 512 by 512~pixel regions against the float64 reference over the five devices; ISCE3\textquoteright s whole-image time is estimated from the three regions on the CPU instance. '
+            r'GRDL\textquoteright s slant-plane images are not scored against the reference.}',
+            r'\end{table}']
+    # the L4's full-speed memory need on the two spotlights, from the MemoryWarning of its record
+    for key in ('sp2024', 'sp2025'):
+        d = load(MODES_RECORD[key]['cuda'][0], 'fastsar_cuda.json')
+        need = re.search(r'needs about ([0-9.]+) GB', ' '.join(d.get('memory_fallbacks') or [])) if d else None
+        out[2] = out[2].replace(f'@@NEED_{key.upper()}@@', need.group(1) if need else '--')
+        num[f'NEED_{key.upper()}'] = need.group(1) if need else '--'        # the figures also appear in the appendix text
+    # the cheapest device on each collection and its margin over the next (cost from the same records)
+    names = {'cpu': 'CPU', 'cuda': 'L4', 'a100': 'A100', 'h100': 'H100', 'tpu': 'v6e'}
+    cheapest, fastest = {}, {}
+    for key, _ in MODES:
+        rec = MODES_RECORD.get(key, {})
+        cost, secs = {}, {}
+        for dev in rec:
+            d = load(rec[dev][0], 'fastsar_cuda.json' if dev in ('cuda', 'a100', 'h100') else f'fastsar_{dev}.json')
+            if d:
+                cost[dev] = rec[dev][1] * d['seconds']
+                secs[dev] = d['seconds']
+        if len(cost) == len(rec):
+            (c1, d1), (c2, d2) = sorted((v, k) for k, v in cost.items())[:2]
+            num[f'modes.{key}.cheapest'], num[f'modes.{key}.second'] = names[d1], names[d2]
+            num[f'modes.{key}.cheapest.margin.pct'] = f'{100 * (1 - c1 / c2):.0f}'
+            cheapest[key], fastest[key] = d1, min(secs, key=secs.get)
+    if RECORDS == '0.4.1':
+        # the caption's takeaway, checked against the 0.4.1 records with the L4 on its g2-standard-16 host (on the
+        # g2-standard-32 host of the release records the A100 was the cheaper on both spotlights; at 0.3.0 on the 2025
+        # spotlight alone and the v6e on the sliding spotlight, by 1%)
+        if not (set(fastest.values()) == {'h100'} and set(cheapest.values()) == {'cuda'} and len(cheapest) == 5):   # the L4 on a g2-standard-16 host
+            raise SystemExit(f'modes table: the caption no longer matches the records (cheapest {cheapest}, fastest {fastest})')
+        out[2] = out[2].replace('the L4 is cheapest on both stripmaps and the A100 on the 2025 spotlight, whose first-level groups exceed',
+                                'the L4 is cheapest on both stripmaps and the sliding spotlight, and the A100 on both spotlights, whose first-level groups exceed')
+    # the two 80 GB GPUs against the v6e and the L4, over the five collections (times from the same records)
+    ratios_h, ratios_a, cost_h, cost_a = [], [], [], []
+    for key, _ in MODES:
+        rec = MODES_RECORD.get(key, {})
+        tt = {dev: load(rec[dev][0], 'fastsar_cuda.json' if dev in ('cuda', 'a100', 'h100') else f'fastsar_{dev}.json') for dev in rec}
+        if all(tt.get(d) for d in ('tpu', 'cuda', 'a100', 'h100')):
+            ratios_h.append(tt['tpu']['seconds'] / tt['h100']['seconds'])
+            ratios_a.append(tt['cuda']['seconds'] / tt['a100']['seconds'])
+            cost_h.append(rec['h100'][1] * tt['h100']['seconds'] / (rec['cuda'][1] * tt['cuda']['seconds']))
+            cost_a.append(rec['a100'][1] * tt['a100']['seconds'] / (rec['cuda'][1] * tt['cuda']['seconds']))
+    # the L4 against the A100 and H100, spotlights (single patches) and mosaics apart; no TPU record needed
+    split = {}
+    for key, _ in MODES:
+        rec = MODES_RECORD.get(key, {})
+        tt = {dev: load(rec[dev][0], 'fastsar_cuda.json') for dev in ('cuda', 'a100', 'h100')}
+        if all(tt.values()):
+            grp = 'spot' if key.startswith('sp') else 'mosaic'
+            cu = rec['cuda'][1] * tt['cuda']['seconds']
+            for k_, v_ in (('a100.vs.l4', tt['cuda']['seconds'] / tt['a100']['seconds']), ('a100.cost.vs.l4', rec['a100'][1] * tt['a100']['seconds'] / cu),
+                           ('h100.cost.vs.l4', rec['h100'][1] * tt['h100']['seconds'] / cu)):
+                split.setdefault(f'modes.{k_}.{grp}', []).append(v_)
+    for k_, vs in split.items():
+        num[k_ + '.lo'], num[k_ + '.hi'] = f'{min(vs):.1f}', f'{max(vs):.1f}'
+    if ratios_h:
+        num['modes.h100.vs.v6e.min'], num['modes.h100.vs.v6e.max'] = f'{min(ratios_h):.1f}', f'{max(ratios_h):.1f}'
+        num['modes.a100.vs.l4.min'], num['modes.a100.vs.l4.max'] = f'{min(ratios_a):.1f}', f'{max(ratios_a):.1f}'
+        num['modes.h100.cost.vs.l4.min'], num['modes.h100.cost.vs.l4.max'] = f'{min(cost_h):.1f}', f'{max(cost_h):.1f}'
+        num['modes.a100.cost.vs.l4.min'], num['modes.a100.cost.vs.l4.max'] = f'{min(cost_a):.1f}', f'{max(cost_a):.1f}'
     # the vendor checks of the release (capXsm: stripmap mosaic; capXsp: spotlight, exact backprojection, center window)
     for key, tag, pat in (('sm2021', 'capXsm', r'amplitude correlation with the vendor SICD ([0-9.]+)'),
                           ('sp2024', 'capXsp', r'center, SGN -1 .*?amplitude correlation with vendor ([0-9.]+)')):
@@ -314,6 +449,10 @@ def gen_modes(num):
         names = [f"the {l.split(', ')[1]} {l.split(', ')[0].lower()}" for l, _ in own_better]       # 'Spotlight, 2024' -> 'the 2024 spotlight'
         num['modes.isce3.own.which'] = names[0] if len(names) == 1 else ', '.join(names[:-1]) + ' and ' + names[-1]
         num['modes.isce3.own.n'] = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five'}[len(own_better)]
+    if own_worse:          # where ISCE3's error against its own model's reference is still above FastSAR's worst
+        num['modes.isce3.ownworse.list'] = ' and '.join(f'{v:.1f}' for _, v in own_worse)
+        names = [f"the {l.split(', ')[1]} {l.split(', ')[0].lower()}" for l, _ in own_worse]
+        num['modes.isce3.ownworse.which'] = names[0] if len(names) == 1 else ', '.join(names[:-1]) + ' and ' + names[-1]
     if cphd_margins:       # ISCE3's worst region against the CPHD-receiver reference, and its margin over FastSAR's worst
         num['modes.isce3.cphd.best'], num['modes.isce3.cphd.worst'] = f'{min(ief_all):.1f}', f'{max(ief_all):.1f}'
         num['modes.isce3.cphd.margin.min'], num['modes.isce3.cphd.margin.max'] = f'{min(cphd_margins):.0f}', f'{max(cphd_margins):.0f}'
@@ -325,8 +464,13 @@ def gen_bounds():
     if not os.path.exists(p):
         return []
     b = json.load(open(p))
+    ratios = [r['measured'] / r['bound'] for rows in b.values() for r in rows if r.get('bound')]
+    lo, hi = (min(ratios), max(ratios)) if ratios else (float('nan'), float('nan'))
+    num['bounds.ratio.lo'], num['bounds.ratio.hi'] = f'{lo:.1f}', f'{hi:.1f}'
     out = [r'\begin{table}[tbp]', r'\centering',
-           r'\caption{Each stage of the profiled development builds (on the TPUs and the CPU the last build of each device in Table~\ref{tab:kernels}, on the L4 the sixth, float32, build) against the lower bound set by the unit that binds it, Panama image, single-pass or float32 arithmetic. The bounds divide the inherent work of the stage by rates measured on the same device with microbenchmarks in the same framework (vector unit on the rotation mix of the kernel with data resident on chip, high-bandwidth memory copy, matrix units at the product shapes of the kernel, sines in XLA; on the L4 the inner mixes of the kernels on resident shared memory and the memory copy rate). Ratio is measured time over bound; the last column divides the measured time by the sum of all the bounds of the stage, the time it would take if none of its units overlapped. Stage times are measured on the device, excluding transfers.}',
+           r'\caption{Every stage runs within %.1f to %.1f times the bound of the unit that binds it. Each stage of the profiled kernels '
+           r'(the kernels row of Table~\ref{tab:kernels}; profiles in the repository) on the Panama image, single-pass bfloat16 on the TPUs and float32 elsewhere: '
+           r'the binding unit, its bound, the measured stage time, their ratio, and the measured time over the sum of all the bounds of the stage.}' % (lo, hi),
            r'\label{tab:bounds}', r'\small', r'\resizebox{\textwidth}{!}{\begin{tabular}{llrrrrr}', r'\toprule',
            r'Device & Stage & Binding unit & Bound (s) & Measured (s) & Ratio & To the sum \\', r'\midrule']
     for lab in ('tpu-v6e', 'tpu-v5e', 'gpu-l4', 'cpu-c4d16'):
@@ -346,13 +490,20 @@ def gen_bounds():
             first = False
         out.append(r'\midrule')
     out[-1] = r'\bottomrule'
-    out += [r'\end{tabular}}', r'\end{table}']
+    out += [r'\end{tabular}}',
+            r'\par\vspace{3pt}\parbox{\textwidth}{\footnotesize A bound divides the inherent work of a stage by a rate measured on the same device with microbenchmarks '
+            r'in the same framework (\texttt{ubench\_tpu.py} and \texttt{ubench\_gpu.py} in the repository): on the TPUs the vector unit on the rotation mix of the kernel '
+            r'with data resident on chip, the high-bandwidth memory copy, the matrix units at the product shapes of the kernel and sines in XLA; on the L4 and the CPU the '
+            r'inner mixes of the kernels on resident shared memory or cache and the memory copy rate. The sum of the bounds is the time the stage would take if none of its '
+            r'units overlapped; a dash marks a stage with one bound. Stage times are measured on the device, transfers excluded.}',
+            r'\end{table}']
     return out
 
 
 def gen_sicd(num):
     """The float64 reference against the vendor's SICD image, per collection (results/fastsar/sicd/sicd4_<scene>.json)."""
     rows = []
+    resid_max = 0.0
     for s_ in SCENE:
         f = f'{R}/sicd/sicd4_{s_}.json'
         if not os.path.exists(f):
@@ -366,6 +517,8 @@ def gen_sicd(num):
         rms = _np.sqrt(((meas - mod) ** 2).mean(0))
         ww = [x for x in r.get('windows_warped', []) if x.get('valid')]
         resid = _np.sqrt((_np.array([x['measured'] for x in ww]) ** 2).mean(0)) if ww else [float('nan')] * 2
+        if ww:
+            resid_max = max(resid_max, float(max(resid)))
         wa = r.get('warped', {})
         wcoh = float(_np.median([x['coh_mean'] for x in ww])) if ww else float('nan')
         wlog = float(_np.median([x['logamp_corr'] for x in ww])) if ww else float('nan')
@@ -374,6 +527,7 @@ def gen_sicd(num):
         num[f'sicd.{key}.meas.az'], num[f'sicd.{key}.meas.rg'] = f"{_np.abs(meas[:, 0]).max():.1f}", f"{_np.abs(meas[:, 1]).max():.1f}"
         num[f'sicd.{key}.model.az'], num[f'sicd.{key}.model.rg'] = f"{_np.abs(mod[:, 0]).max():.1f}", f"{_np.abs(mod[:, 1]).max():.1f}"
         num[f'sicd.{key}.rms.az'], num[f'sicd.{key}.rms.rg'] = f"{rms[0]:.2f}", f"{rms[1]:.2f}"
+        num[f'sicd.{key}.resid.az'], num[f'sicd.{key}.resid.rg'] = f"{resid[0]:.2f}", f"{resid[1]:.2f}"
         num[f'sicd.{key}.coh'] = f"{wa.get('coh_mean', float('nan')):.2f}"
         num[f'sicd.{key}.cohmed'] = f"{wa.get('coh_median', float('nan')):.3f}"
         num[f'sicd.{key}.wcoh'] = f"{wcoh:.2f}"
@@ -384,10 +538,17 @@ def gen_sicd(num):
         rows.append(f"{SCENE[s_]} & {len(w)} & {_np.abs(meas[:, 0]).max():.1f} / {_np.abs(meas[:, 1]).max():.1f} & {_np.abs(mod[:, 0]).max():.1f} / {_np.abs(mod[:, 1]).max():.1f} & {rms[0]:.2f} / {rms[1]:.2f} & {resid[0]:.2f} / {resid[1]:.2f} & {wa.get('coh_mean', float('nan')):.2f} & {wcoh:.2f} & {wlog:.2f} \\\\")
     if not rows:
         return []
+    num['sicd.resid.max'] = f'{resid_max:.2f}'
     return [r'\begin{table}[tbp]', r'\centering',
-            r'\caption{The reference (float64 exact backprojection) against the vendor\textquoteright s complex image (SICD) of the same collection, which Umbra forms by polar format. Columns: the number of 512 by 512 windows, centered on a grid with 1024-pixel spacing, with enough contrast for an amplitude cross-correlation; the largest displacement of the vendor image relative to the reference over the windows (azimuth / range, pixels); the largest displacement the planar-wavefront model of Appendix~\ref{app:pfa} predicts at the same windows; the root-mean-square difference between measured and predicted displacement; the root-mean-square residual displacement after the vendor image is resampled through the model; and, after that resampling and a local realignment and phase-ramp removal in each window, the 5 by 5 coherence of the two images (mean over all pixels of the scene; median of the window means) and the median over the windows of the correlation of their log amplitudes.}',
+            r'\caption{The vendor\textquoteright s image sits where the planar-wavefront model predicts, to %.2f pixel RMS. The reference (float64 exact backprojection) against the vendor\textquoteright s complex image (SICD) of the same collection, which Umbra forms by polar format: the windows compared, the measured and the predicted displacement of the vendor image, the residual after resampling through the model, and the coherence and log-amplitude correlation after it (columns defined in the note).}' % resid_max,
             r'\label{tab:sicd}', r'\small', r'\setlength{\tabcolsep}{4pt}', r'\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrrr}', r'\toprule',
-            r'Collection & Windows & Measured (px) & Model (px) & RMS difference (px) & Residual after resampling (px) & Coherence, scene mean & window median & Log-amplitude correlation \\', r'\midrule'] + rows + [r'\bottomrule', r'\end{tabular}}', r'\end{table}']
+            r'Collection & Windows & Measured (px) & Model (px) & RMS difference (px) & Residual after resampling (px) & Coherence, scene mean & window median & Log-amplitude correlation \\', r'\midrule'] + rows + [r'\bottomrule', r'\end{tabular}}',
+            r'\par\vspace{3pt}\parbox{\textwidth}{\footnotesize Windows: 512 by 512~pixel windows centered on a grid with 1024-pixel spacing that have enough contrast for an amplitude cross-correlation. '
+            r'Measured: the largest displacement of the vendor image relative to the reference over the windows (azimuth / range, pixels); Model: the largest displacement the planar-wavefront model of Appendix~\ref{app:pfa} predicts at the same windows. '
+            r'RMS difference: the root-mean-square difference between measured and predicted displacement; Residual: the root-mean-square displacement left after the vendor image is resampled through the model. '
+            r'Coherence: after that resampling and a local realignment and phase-ramp removal in each window, the 5 by 5 coherence of the two images as the mean over all pixels and as the median of the window means; '
+            r'Log-amplitude correlation: the median over the windows of the correlation of their log amplitudes.}',
+            r'\end{table}']
 
 
 def gen_pfaedge():
@@ -405,6 +566,17 @@ def gen_pfaedge():
         r = rows.get(tag)
         if r:
             out.append(f"{name} & {db(r['err_db'])} & " + ' & '.join(db(v) for v in r['rings']) + r' \\')
+    # the largest change a variation makes to the whole-image error and to the outermost ring, final-resampling
+    # variations (kernel length, raster oversampling) and pulse-interpolator variations apart
+    sel = rows.get('pfa/fp32_taps_corr')
+    if sel:
+        fin = [rows[t] for t in ('pfa/fp32_taps_corr_t4', 'pfa/fp32_taps_corr_t8', 'pfa/fp32_taps_corr_ov3') if t in rows]
+        pul = [rows[t] for t in ('pfa/fp32_taps_corr_p32', 'pfa/fp32_taps_corr_p48') if t in rows]
+        if fin:
+            num['pfaedge.final.maxdelta'] = f"{max(abs(r['err_db'] - sel['err_db']) for r in fin):.1f}"
+            num['pfaedge.final.ring4delta'] = f"{max(abs(r['rings'][-1] - sel['rings'][-1]) for r in fin):.1f}"
+        if pul:
+            num['pfaedge.pulse.maxdelta'] = f"{max(r['err_db'] - sel['err_db'] for r in pul):.1f}"
     return out
 
 
@@ -414,7 +586,7 @@ def release_numbers(m, timing, t_raw, usd_of):
     (pareto_regions_v3.json), exact backprojection on the regions (exact_regions.json), polar-format region scores,
     the plan and polar-format geometry of the released code (geometry_facts.json), and ratios of the timing records."""
     def J(f):
-        p = f'{R}/{f}'
+        p = rp(f)
         return json.load(open(p)) if os.path.exists(p) else None
 
     def rng(vals, d=1):             # worst to best, with true minus signs
@@ -482,11 +654,12 @@ def release_numbers(m, timing, t_raw, usd_of):
         num['exact.time.l4.lo'], num['exact.time.l4.hi'] = f'{min(tr):.1f}', f'{max(tr):.1f}'
     if t_raw('panama', 'gpu-l4', 'bp/cubic') and t_raw('panama', 'gpu-l4', 'ffbp/fp32_cuda'):
         num['exact.time.l4.panama'] = f"{t_raw('panama', 'gpu-l4', 'bp/cubic') / t_raw('panama', 'gpu-l4', 'ffbp/fp32_cuda'):.1f}"
+        num['exact.time.cpu.panama'] = f"{t_raw('panama', 'cpu-c4d16', 'bp/cubic') / t_raw('panama', 'cpu-c4d16', 'ffbp/fp32_cpp'):.0f}"
     f32c = [t_raw('panama', lab, tag) for lab, tag in (('cpu-c4d16', 'ffbp/fp32_cpp'), ('gpu-l4', 'ffbp/fp32_cuda'), ('tpu-v6e', 'ffbp/fp32_high_pallas2_direct'), ('tpu-v5e', 'ffbp/fp32_high_pallas2_direct'))]
     if all(f32c):
         num['concl.f32.lo'], num['concl.f32.hi'] = f'{min(f32c):.1f}', f'{max(f32c):.1f}'
     if tl4:
-        info = json.loads(open(f'{R}/panama.info').read()[open(f'{R}/panama.info').read().index('{'):])
+        info = json.loads(open(rp('panama.info')).read()[open(rp('panama.info')).read().index('{'):])
         num['exact.l4.rate'] = f"{info['nx'] * info['ny'] * info['vectors'] / tl4 / 1e9:.0f}"
     if gains:
         num['exact.gain.lo'], num['exact.gain.hi'] = f'{min(gains):.1f}', f'{max(gains):.1f}'
@@ -497,7 +670,7 @@ def release_numbers(m, timing, t_raw, usd_of):
         num['exact.l4.usd'] = f'{u1:.2f}'
     u1 = usd_of('panama', 'gpu-l4', 'bp/linear_ov16')
     if u1:
-        num['c16.usd'] = f'{u1:.1f}'
+        num['c16.usd'] = f'{u1:.2f}'
     # polar format: region scores, rings, time against factorized on the accelerators
     ps = J('fastsar_pfa_scores_v3.json')
     if ps:
@@ -517,8 +690,8 @@ def release_numbers(m, timing, t_raw, usd_of):
             num[f'p.{s_}.pfacorr.err'] = f"{r['err_db']:.1f}"
     v = [t_raw('panama', lab, 'pfa/fp32_taps_corr') / t_raw('panama', lab, 'ffbp/fp32_high_pallas2_direct')
          for lab in ('tpu-v5e', 'tpu-v6e') if t_raw('panama', lab, 'pfa/fp32_taps_corr') and t_raw('panama', lab, 'ffbp/fp32_high_pallas2_direct')]
-    if v:
-        num['pfa.tpu.vs.ffbp.lo'], num['pfa.tpu.vs.ffbp.hi'] = f'{min(v):.0f}', f'{max(v):.0f}'
+    if v:          # whole numbers while polar format was the slower (0.1.7: 21 to 38); two decimals once it is the faster (0.3.1)
+        num['pfa.tpu.vs.ffbp.lo'], num['pfa.tpu.vs.ffbp.hi'] = (f'{min(v):.0f}', f'{max(v):.0f}') if min(v) >= 1 else (f'{min(v):.2f}', f'{max(v):.2f}')
     # plan and polar-format geometry of the released code
     g = J('geometry_facts.json')
     if g:
@@ -551,7 +724,7 @@ def release_numbers(m, timing, t_raw, usd_of):
             if k[1].startswith('ffbp/') and k in pan:
                 diffs.append(abs(r['err_db'] - pan[k]['err_db']))
     if diffs:
-        num['other.ffbp.maxdiff'] = f'{max(diffs):.1f}'
+        num['other.ffbp.maxdiff'] = f'{math.ceil(max(diffs) * 10) / 10:.1f}'          # an upper bound: rounded up
     e3 = [pan[(lab, 'ffbp/fp32_high_pallas2_direct')]['err_db'] for lab in ('tpu-v6e', 'tpu-v5e') if (lab, 'ffbp/fp32_high_pallas2_direct') in pan]
     e32 = [pan[k]['err_db'] for k in (('gpu-l4', 'ffbp/fp32_cuda'), ('cpu-c4d16', 'ffbp/fp32_cpp')) if k in pan]
     if e3 and e32:
@@ -563,6 +736,23 @@ TRUTH_KEYS = {'cpu32': 'cpu-c4d16_ffbp_fp32_cpp', 'l432': 'gpu-l4_ffbp_fp32_cuda
               'v6e1': 'tpu-v6e_ffbp_fp32_fast_pallas2_direct', 'v5e1': 'tpu-v5e_ffbp_fp32_fast_pallas2_direct',
               'l4pfa': 'gpu-l4_pfa_fp32_taps_corr', 'l4exact': 'gpu-l4_bp_cubic8', 'cpuexact': 'cpu-c4d16_bp_cubic8',
               'l4exactlin': 'gpu-l4_bp_linear', 'l4exact4': 'gpu-l4_bp_cubic'}
+
+
+def score_truth64():
+    """Region errors of the release images against the 64-times computation (truth64/score_truth64.json). The
+    computation was not kept as images, so a release whose polar format changed scores its polar-format images against
+    FastSAR's exact backprojection of the regions instead (results/release_0_3_1/pfa_truth_proxy_v031.json,
+    oss/pfa_truth_proxy.py: CPU, L4, v5e, v6e), as the FastSAR 0.3.1 documentation does; on 0.3.0's polar-format image
+    the two scorings agree to 0.03 dB per region (pooled -39.62 dB both). At 0.4.1 the factorized images 0.4.0 changed
+    (the TPUs' and the CPU's C++ image) are scored the same way (results/release_0_4_1/fastsar/truth_proxy_v041.json,
+    cloud/r041/truth_proxy_v041.py)."""
+    p = f'{R}/truth64/score_truth64.json'
+    sc = json.load(open(p)) if os.path.exists(p) else None
+    for q in TRUTH_PROXIES:
+        if sc and os.path.exists(q):
+            sc = dict(sc)
+            sc.update({k: v for k, v in json.load(open(q)).items() if not k.startswith('_')})
+    return sc
 
 
 def truth_numbers():
@@ -578,7 +768,7 @@ def truth_numbers():
         num['truth.ref.worst'], num['truth.ref.best'] = f'{max(v):.1f}', f'{min(v):.1f}'
         v = [r['ExactFormer cubic 4x'] for r in t['regions'].values()]
         num['truth.cubic4.worst'], num['truth.cubic4.best'] = f'{max(v):.1f}', f'{min(v):.1f}'
-    sc = J('truth64/score_truth64.json')
+    sc = score_truth64()
     if sc:
         E = sc['_energy']
         for k, key in TRUTH_KEYS.items():
@@ -587,7 +777,7 @@ def truth_numbers():
                 num[f'truth.{k}.range'] = f'${max(v.values()):.1f}$ to ${min(v.values()):.1f}$'
                 num[f'truth.{k}.worst'], num[f'truth.{k}.best'] = f'{max(v.values()):.1f}', f'{min(v.values()):.1f}'
                 num[f'truth.{k}.pooled'] = f"{10 * math.log10(sum(10 ** (v[r] / 10) * E[r] for r in E) / sum(E.values())):.1f}"
-        three = [x for k in ('cpu32', 'l432', 'v6e3') if TRUTH_KEYS[k] in sc for x in sc[TRUTH_KEYS[k]].values()]
+        three = [x for k in ('cpu32', 'l432', 'v6e3', 'v5e3') if TRUTH_KEYS[k] in sc for x in sc[TRUTH_KEYS[k]].values()]
         if three:
             num['truth.abs.worst'], num['truth.abs.best'] = f'{max(three):.0f}', f'{min(three):.0f}'
         a, b = sc.get(TRUTH_KEYS['l432']), sc.get(TRUTH_KEYS['l4exact'])
@@ -604,6 +794,79 @@ def truth_numbers():
             num[f'tpuex.{key}.usd'] = f"{PRICE[lab] * g['full_image_s'] / 3600:.0f}"
             num[f'tpuex.{key}.err'] = f"{g['error_db']:.1f}"
 
+def numbers_041(m, timing, tim, usd_of):
+    """Numbers added with the 0.4.1 records (written only with PAPER_RECORDS=0.4.1, so that the 0.1.7 build
+    stay as they were): polar format with backend='auto' on the TPU VMs, the float16 saving on the GPUs, the error
+    range of the float32-class images, the TPUs' three-pass error, the cheapest device over the eight collections, the
+    A100 against the L4 on the Capella spotlights, and the software of the records."""
+    # polar format with backend='auto' on a TPU VM, which forms it on the host's cores (record pfa/fp32_taps_corr_auto)
+    for lab, key in (('tpu-v6e', 'v6e'), ('tpu-v5e', 'v5e')):
+        t = (timing.get(('panama', lab), {}).get('pfa/fp32_taps_corr_auto') or {})
+        if t.get('run_s'):
+            num[f'pfa.tpuhost.{key}.s'] = fmt(t['run_s'], 1)
+            num[f'pfa.tpuhost.{key}.usd'] = f"{usd_of('panama', lab, 'pfa/fp32_taps_corr_auto'):.2f}"
+    # the cost saving of float16 throughout against float32 on the three GPUs (timed loop; 1 - 1 / prec.gpu.speedup)
+    sv = [100 * (1 - usd_of('panama', lab, 'ffbp/f16_cuda') / usd_of('panama', lab, 'ffbp/fp32_cuda')) for lab in ('gpu-l4', 'gpu-a100', 'gpu-h100')
+          if usd_of('panama', lab, 'ffbp/f16_cuda') and usd_of('panama', lab, 'ffbp/fp32_cuda')]
+    if len(sv) == 3:
+        num['f16.saving.gpu.lo'], num['f16.saving.gpu.hi'] = f'{min(sv):.0f}', f'{max(sv):.0f}'
+    # whole-image error of the float32-class factorized images on the six processors, Panama
+    F32 = (('gpu-l4', 'ffbp/fp32_cuda'), ('gpu-a100', 'ffbp/fp32_cuda'), ('gpu-h100', 'ffbp/fp32_cuda'), ('tpu-v6e', 'ffbp/fp32_high_pallas2_direct'),
+           ('tpu-v5e', 'ffbp/fp32_high_pallas2_direct'), ('cpu-c4d16', 'ffbp/fp32_cpp'))
+    pan = rows_of(m, 'panama')
+    e = [pan[k]['err_db'] for k in F32 if k in pan]
+    if len(e) == 6:
+        num['f32class.err.best'], num['f32class.err.worst'] = f'{min(e):.1f}', f'{max(e):.1f}'
+    e3 = [f"{pan[(lab, 'ffbp/fp32_high_pallas2_direct')]['err_db']:.1f}" for lab in ('tpu-v6e', 'tpu-v5e') if (lab, 'ffbp/fp32_high_pallas2_direct') in pan]
+    if len(e3) == 2:
+        num['tpu3.err.panama'] = e3[0] if e3[0] == e3[1] else f'${e3[0]}$ and ${e3[1]}$'      # v6e, then v5e
+    # on how many of the eight collections the L4 has the lowest float32-class factorized cost: the three Umbra
+    # collections over the six processors (cost from the timed loop, Table IV and S10), the five Capella collections
+    # over the five of Table S11 (price times the single-image time)
+    n_l4 = 0
+    for s_ in SCENE:
+        c = {lab: usd_of(s_, lab, tag) for lab, tag in F32}
+        if all(c.values()) and min(c, key=c.get) == 'gpu-l4':
+            n_l4 += 1
+
+    def mload(tag, name):
+        for d in MODES_DIRS:
+            f = os.path.join(d, tag, name)
+            if os.path.exists(f):
+                return json.load(open(f))
+        return None
+    mc = {}
+    for key, _ in MODES:
+        rec = MODES_RECORD[key]
+        c = {}
+        for dev, (tag, price) in rec.items():
+            d = mload(tag, 'fastsar_cuda.json' if dev in ('cuda', 'a100', 'h100') else f'fastsar_{dev}.json')
+            if d:
+                c[dev] = price * d['seconds']
+        mc[key] = c
+        if len(c) == len(rec) and min(c, key=c.get) == 'cuda':
+            n_l4 += 1
+    num['modes.l4.cheapest.count'] = str(n_l4)
+    # how much cheaper the A100 is than the L4 on the two Capella spotlights (positive: the A100 is the cheaper)
+    for key in ('sp2024', 'sp2025'):
+        c = mc.get(key, {})
+        if c.get('cuda') and c.get('a100'):
+            num[f'modes.a100.vs.l4.{key}.pct'] = f"{100 * (1 - c['a100'] / c['cuda']):.0f}"
+    # the software of the records: FastSAR from every Umbra timing file (one commit), JAX and CuPy from the record logs
+    dev = [d for (s_, lab), d in timing.items() if lab in PRICE]          # the six devices' records (not the reference's)
+    metas = {d.get('_meta', {}).get('fastsar') for d in dev}
+    vers = {d.get('_meta', {}).get('fastsar_version') for d in dev}
+    if len(metas) == 1 and len(vers) == 1:
+        num['sw.fastsar.version'] = vers.pop()
+        num['sw.fastsar.tag'] = 'v' + num['sw.fastsar.version']
+        num['sw.fastsar.commit'] = metas.pop()[:7]
+    logs = ' '.join(open(f).read() for f in glob.glob(f'{OVER[0]}/logs/rec_*.log'))
+    for k, pat in (('sw.jax', r'\bjax (\d+\.\d+\.\d+)'), ('sw.cupy', r'\bcupy (\d+\.\d+\.\d+)')):
+        found = set(re.findall(pat, logs))
+        if len(found) == 1:
+            num[k] = found.pop()
+
+
 def main():
     os.makedirs(f'{OUT}/gen', exist_ok=True)
     m = load_metrics()
@@ -614,7 +877,7 @@ def main():
         if os.path.exists(p):
             t = open(p).read()
             info[s] = json.loads(t[t.index('{'):])
-    lines = [r'\begin{table}[tbp]', r'\centering', r'\caption{The three collections and their native image grids. Spacings are azimuth by range in the slant plane; squint is the Doppler cone angle less $90^\circ$ at the aperture center; range is the slant range to the scene center at the start of the aperture.}',
+    lines = [r'\begin{table}[tbp]', r'\centering', r'\caption{Panama is the largest image and the only strongly squinted one. Spacings are azimuth by range in the slant plane; squint is the Doppler cone angle less $90^\circ$ at the aperture center; range is the slant range to the scene center at the start of the aperture.}',
              r'\label{tab:scenes}', r'\small', r'\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrr}', r'\toprule',
              r'Scene & Image (az $\times$ rg) & Spacing (m) & Pulses $\times$ samples & Bandwidth (MHz) & Grazing angle ($^\circ$) & Squint ($^\circ$) & Range (km) \\', r'\midrule']
     for s, d in info.items():
@@ -625,29 +888,53 @@ def main():
     lines += [r'\bottomrule', r'\end{tabular}}', r'\end{table}']
     gen['scenes'] = '\n'.join(lines)
     # ---- platforms
-    gen['platforms'] = '\n'.join([r'\begin{table}[tbp]', r'\centering', r'\caption{Instances, the arithmetic timed on each (Appendix~\ref{app:formats}) and on-demand prices (US dollars per hour, us-central1).}', r'\label{tab:platforms}',
-                                  r'\small', r'\resizebox{\textwidth}{!}{\begin{tabular}{lllr}', r'\toprule', r'Device & Instance & Arithmetic timed & Price (\$/h) \\', r'\midrule',
-                                  r'TPU v5e & 1 chip (v5litepod-1), 24 vCPU host & bfloat16 single- and three-pass products; float32 data & 1.200 \\',
-                                  r'TPU v6e & 1 chip (v6e-1), 44 vCPU host & bfloat16 single- and three-pass products; float32 data & 2.700 \\',
-                                  r'L4 & g2-standard-4, 1 NVIDIA L4 (24 GB) & float32; float16 throughout & 0.707 \\',
-                                  r'CPU & c4d-highmem-16, AMD EPYC 9B45, 8 cores, 126 GB & float32 & 0.964 \\',
-                                  r'\bottomrule', r'\end{tabular}}', r'\end{table}'])
-    # ---- arithmetic table (static text)
-    gen['arith'] = '\n'.join([r'\begin{table}[tbp]', r'\centering', r'\caption{Floating-point type of each step in the timed configurations. Geometry means tile centers, ranges and phase-ramp coefficients; ramps means the sines and cosines themselves; products means the operands of the matrix products, filters or sums, always accumulated in float32 or better.}',
-                              r'\label{tab:arith}', r'\footnotesize', r'\setlength{\tabcolsep}{3pt}', r'\resizebox{\textwidth}{!}{\begin{tabular}{llllll}', r'\toprule',
+    gen['platforms'] = '\n'.join([r'\begin{table}[tbp]', r'\centering', r'\caption{Hourly prices span a 16-fold range, from US\$0.71 for the L4 to US\$11.06 for the H100. Instances and on-demand prices (US dollars per hour, us-central1); the arithmetic timed on each is listed in Appendix~\ref{app:formats}.}', r'\label{tab:platforms}',
+                                  r'\footnotesize', r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{llr}', r'\toprule', r'Device & Instance & Price (\$/h) \\', r'\midrule',
+                                  r'TPU v5e & v5litepod-1, 1 chip, 24-vCPU host & 1.200 \\',
+                                  r'TPU v6e & v6e-1, 1 chip, 44-vCPU host & 2.700 \\',
+                                  r'L4 & g2-standard-4, 1 L4 (24 GB), 4 vCPUs & 0.707 \\',
+                                  r'A100 & a2-ultragpu-1g, 1 A100 (80 GB), 12 vCPUs & 5.069 \\',
+                                  r'H100 & a3-highgpu-1g, 1 H100 (80 GB), 26 vCPUs & 11.061 \\',
+                                  r'CPU & c4d-highmem-16, 8 cores, 16 vCPUs & 0.996 \\',
+                                  r'\bottomrule', r'\end{tabular}', r'\end{table}'])
+    # ---- arithmetic table (static text). At 0.4.1 (FastSAR CHANGELOG 0.4.0, Fixed): the TPU kernels and the JAX program
+    # take level 2's rotation phases from the host as float64 half-steps of the child grid modulo one cycle and compute
+    # only the small remainder in float32 (ffbp2.device_phases); the final stage's directions stay float32. Polar format
+    # runs the quick look's stages on every backend (docs/algorithms.md, quick.py, quick_jax.py): C++ kernels on the CPU
+    # and CUDA kernels on the GPUs with float64 positions, float32 16-tap sums and float32 FFTs; on the TPUs compiled
+    # float32 programs, with positions sent as an integer and a float32 remainder of float64 values, the final read's
+    # displacement polynomial evaluated in float32, phases in 32-bit integer arithmetic, every read a float32 matrix
+    # product at the highest precision (six bfloat16 passes on a TPU), and float32 FFTs.
+    if RECORDS == '0.4.1':
+        gen['arith'] = '\n'.join([r'\begin{table}[tbp]', r'\centering', r'\caption{Only the products and, on the GPUs, the data in memory change type between the precisions; the ramps are float32 on every device, and the geometry is float64 except for float32 remainders of float64 values and the final stage\textquoteright s directions on the TPUs and in the JAX program, and within the tiles of exact backprojection. Floating-point type of each step in the timed configurations. Geometry means tile centers, ranges and phase-ramp coefficients (resampling positions in polar format); ramps means the sines and cosines themselves; products means the operands of the matrix products, filters or sums, always accumulated in float32 or better.}',
+                                  r'\label{tab:arith}', r'\footnotesize', r'\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{>{\raggedright\arraybackslash}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}}', r'\toprule',
+                                  r'Device & Algorithm, label & Data in memory & Geometry & Ramps & Products \\', r'\midrule',
+                                  r'GPUs, CPU & Exact BP, cubic or linear interpolation & float32 profiles & float64 per tile, float32 within the tile & float32 & float32 sums \\',
+                                  r'GPUs & Factorized BP, float32, CUDA kernels & float32 & float64 & float32 & float32 fused multiply-adds in the levels; 3 bfloat16 products on the tensor cores in the final stage (float32 fused multiply-adds where its tables do not fit in shared memory) \\',
+                                  r'GPUs & Factorized BP, float16 throughout, CUDA kernels & float16 & float64 & float32 & float16 data into float32 fused multiply-adds in the levels; float16 operands on the tensor cores in the final stage \\',
+                                  r'TPU & Factorized BP, three-pass bfloat16, TPU kernels & float32 & float64; level 2 from float64 half-steps, remainder in float32; final stage float32 & float32 & 3 bfloat16 passes (levels and final) \\',
+                                  r'TPU & Factorized BP, single-pass bfloat16, TPU kernels & float32 & float64; level 2 from float64 half-steps, remainder in float32; final stage float32 & float32 & bfloat16 operands, 1 pass (levels and final) \\',
+                                  r'CPU & Factorized BP, float32, C++ kernels & float32 & float64 & float32 & float32 fused multiply-adds (levels and final) \\',
+                                  r'CPU & Factorized BP, float32, JAX program & float32 & float64; level 2 from float64 half-steps, remainder in float32; final stage float32 & float32 & float32 \\',
+                                  r'GPUs, CPU & Polar format, float32 stages (CUDA kernels, C++ kernels) & float32 & float64 & float32 & float32 sums over 16 taps (6 by 6 in the final resampling); float32 FFTs \\',
+                                  r'TPU & Polar format, float32 stages (compiled programs) & float32 & float64 positions sent as an integer and a float32 remainder; displacement float32 & float32 & float32 matrix products (6 bfloat16 passes); float32 FFTs \\',
+                                  r'\bottomrule', r'\end{tabular}', r'\end{table}'])
+    else:
+        gen['arith'] = '\n'.join([r'\begin{table}[tbp]', r'\centering', r'\caption{Only the products and, on the GPUs, the data in memory change type between the precisions; the ramps are float32 on every device, and the geometry is float64 except at the last level on the TPUs and in the JAX program and within the tiles of exact backprojection. Floating-point type of each step in the timed configurations. Geometry means tile centers, ranges and phase-ramp coefficients; ramps means the sines and cosines themselves; products means the operands of the matrix products, filters or sums, always accumulated in float32 or better.}',
+                              r'\label{tab:arith}', r'\footnotesize', r'\setlength{\tabcolsep}{3pt}', r'\begin{tabular}{>{\raggedright\arraybackslash}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}}', r'\toprule',
                               r'Device & Algorithm, label & Data in memory & Geometry & Ramps & Products \\', r'\midrule',
-                              r'L4, CPU & Exact BP, cubic or linear interpolation & float32 profiles & float64 per tile, float32 within the tile & float32 & float32 sums \\',
-                              r'L4 & Factorized BP, float32, CUDA kernels & float32 & float64 & float32 & float32 fused multiply-adds (levels and final) \\',
-                              r'L4 & Factorized BP, float16 throughout, CUDA kernels & float16 & float64 & float32 & float16 data into float32 fused multiply-adds in the levels; float16 operands on the tensor cores in the final stage \\',
-                              r'TPU & Factorized BP, three-pass products, fused kernels & float32 & float64 (2 levels), float32 & float32 & 3 bfloat16 passes (levels and final) \\',
-                              r'TPU & Factorized BP, single-pass products, fused kernels & float32 & float64 (2 levels), float32 & float32 & bfloat16 operands, 1 pass (levels and final) \\',
+                              r'GPUs, CPU & Exact BP, cubic or linear interpolation & float32 profiles & float64 per tile, float32 within the tile & float32 & float32 sums \\',
+                              r'GPUs & Factorized BP, float32, CUDA kernels & float32 & float64 & float32 & float32 fused multiply-adds in the levels; 3 bfloat16 products on the tensor cores in the final stage (float32 fused multiply-adds where its tables do not fit in shared memory) \\',
+                              r'GPUs & Factorized BP, float16 throughout, CUDA kernels & float16 & float64 & float32 & float16 data into float32 fused multiply-adds in the levels; float16 operands on the tensor cores in the final stage \\',
+                              r'TPU & Factorized BP, three-pass bfloat16, TPU kernels & float32 & float64 (2 levels), float32 & float32 & 3 bfloat16 passes (levels and final) \\',
+                              r'TPU & Factorized BP, single-pass bfloat16, TPU kernels & float32 & float64 (2 levels), float32 & float32 & bfloat16 operands, 1 pass (levels and final) \\',
                               r'CPU & Factorized BP, float32, C++ kernels & float32 & float64 & float32 & float32 fused multiply-adds (levels and final) \\',
                               r'CPU & Factorized BP, float32, JAX program & float32 & float64 (2 levels), float32 & float32 & float32 \\',
                               r'all & Polar format, float32 & float32 & float64 & float32 & float32 sums over gathered samples; float32 FFTs \\',
-                              r'\bottomrule', r'\end{tabular}}', r'\end{table}'])
+                              r'\bottomrule', r'\end{tabular}', r'\end{table}'])
     # ---- cost table from the timing files: per scene, per device, the configurations of record
     timing = {}
-    for f in glob.glob(f'{R}/timing/*.json'):
+    for f in rglob('timing/*.json'):
         s_, lab = os.path.basename(f)[:-5].split('_', 1)
         timing[s_, lab] = json.load(open(f))
 
@@ -680,12 +967,12 @@ def main():
         multi-process loop). Returns a string."""
         if per is None:
             return ''
-        if lab == 'gpu-l4':
+        if lab.startswith('gpu-'):
             w = (mon or {}).get('gpu_watts_mean')
             return f'{w * per * 1000 / 3.6e6:.2f}' if w else ''
         if lab in TPU_W:
-            lo, hi = TPU_W[lab]
-            return f'{lo * per * 1000 / 3.6e6:.2f} to {hi * per * 1000 / 3.6e6:.2f}'
+            lo, hi = TPU_W[lab]                        # one number: the midpoint of the band (the caption says so)
+            return f'{0.5 * (lo + hi) * per * 1000 / 3.6e6:.2f}'
         if lab == 'cpu-c4d16':
             w = 400 * 8 / 128 * occupancy(mon, util, threads)
             return f'{w * per * 1000 / 3.6e6:.2f}'
@@ -728,18 +1015,31 @@ def main():
                 r[:] = [bold(c) if c.strip() and 'bullet' not in c else c for c in r]
 
     def cost_header(label, caption):
-        return [r'\begin{table}[tbp]', r'\centering', caption, label, r'\small', r'\setlength{\tabcolsep}{4pt}', r'\resizebox{\textwidth}{!}{\begin{tabular}{lllrrrr}', r'\toprule',
-                r'Device & Algorithm & Arithmetic & Time (s) & Images/h & \$ per 1000 & kWh per 1000 \\', r'\midrule']
+        return [r'\begin{table}[tbp]', r'\centering', caption, label, r'\small', r'\setlength{\tabcolsep}{4pt}', r'\resizebox{\textwidth}{!}{\begin{tabular}{lllrrrrr}', r'\toprule',
+                r'Device & Algorithm & Arithmetic & Time (s) & Images/h & \$ per 1000 & kWh per 1000 & Error (dB) \\', r'\midrule']
+
+    def err_of(s_, lab, tag):
+        """Whole-image error of the saved image of the same arithmetic on scene s_ (filter and ramp forms do not change it)."""
+        rows_ = rows_of(m, s_)
+        cands = [tag]
+        for suf in ('_direct', '_conv', '_taps'):
+            cands += [c.replace(suf, '') for c in list(cands) if suf in c]
+        for c in cands:
+            if (lab, c) in rows_:
+                return rows_[(lab, c)]['err_db']
+        return None
 
     lines = [r'\begin{table}[tbp]', r'\centering',
-             r'\caption{Panama Canal: the configurations of release 0.1.0, cheapest first. Bold rows are the Pareto front of the whole-image errors, the configurations that no other configuration beats on both cost and error (errors within 0.05~dB before rounding counted as equal). Time is the single-image time; cost is computed from the throughput of the timed loop, which on the TPUs overlaps staging with formation; error is the whole-image error (Section~\ref{sec:protocol}); an asterisk marks rows timed without a loop, with cost computed from the single-image time. Energy is that of the processor alone over the per-image time of the cost column; its basis on each device is given with Table~\ref{tab:power}. Table~\ref{tab:costother} gives the other two collections.}',
+             r'\caption{The L4 has the lowest cost for every algorithm, and the H100 the shortest time. Every Panama configuration, cheapest first; bold rows form the cost-error Pareto front (whole-image error, ties within 0.05~dB). Time is the single-image time, cost comes from the throughput of the timed loop, and energy is that of the processor alone (Table~\ref{tab:power}); Table~\ref{tab:costother} gives Melbourne and Iowa.}',
              r'\label{tab:cost}', r'\small', r'\setlength{\tabcolsep}{4pt}', r'\resizebox{\textwidth}{!}{\begin{tabular}{lllrrrr}', r'\toprule',
              r'Device & Algorithm & Arithmetic & Time (s) & \$ per 1000 & kWh per 1000 & Error (dB) \\', r'\midrule']
     panama_rows = []
-    lines_other = cost_header(r'\label{tab:costother}', r'\caption{Melbourne and Iowa: time, throughput and cost for the configurations of Table~\ref{tab:cost} except exact backprojection on the CPU; bold marks the fastest configuration on each collection (in Table~\ref{tab:cost} bold marks the Pareto front).}')
+    lines_other = cost_header(r'\label{tab:costother}', r'\caption{On Melbourne and Iowa every factorized error is within @@other.ffbp.maxdiff@@~dB of Panama\textquoteright s and the L4 is again the cheapest device for every algorithm. Time, throughput, cost, energy and whole-image error of the configurations of Table~\ref{tab:cost} except exact backprojection on the CPU, with the arithmetic labels of that table shortened (the kernels are those of Table~\ref{tab:arith}); bold marks the fastest configuration on each collection.}')
     # candidates per selected row; the fastest timed form is used (ties broken toward a pipelined record)
     record_c = [('gpu-l4', ['ffbp/f16_cuda']), ('gpu-l4', ['ffbp/fp32_cuda']), ('gpu-l4', ['pfa/fp32_taps_corr']),
                 ('gpu-l4', ['bp/cubic']), ('gpu-l4', ['bp/linear']),
+                ('gpu-a100', ['ffbp/f16_cuda']), ('gpu-a100', ['ffbp/fp32_cuda']), ('gpu-a100', ['pfa/fp32_taps_corr']), ('gpu-a100', ['bp/cubic']),
+                ('gpu-h100', ['ffbp/f16_cuda']), ('gpu-h100', ['ffbp/fp32_cuda']), ('gpu-h100', ['pfa/fp32_taps_corr']), ('gpu-h100', ['bp/cubic']),
                 ('tpu-v5e', ['ffbp/fp32_fast_pallas2_direct']), ('tpu-v5e', ['ffbp/fp32_high_pallas2_direct']), ('tpu-v5e', ['pfa/fp32_taps_corr']),
                 ('tpu-v6e', ['ffbp/fp32_fast_pallas2_direct']), ('tpu-v6e', ['ffbp/fp32_high_pallas2_direct']), ('tpu-v6e', ['pfa/fp32_taps_corr']),
                 ('cpu-c4d16', ['ffbp/fp32_cpp']), ('cpu-c4d16', ['pfa/fp32_taps_corr']), ('cpu-c4d16', ['bp/cubic'])]
@@ -791,8 +1091,9 @@ def main():
                 panama_rows.append(dict(lab=lab, tag=tag, a=a, arith=arith, run=run, per=per, star=star, usd=usd, kwh=kwh(lab, per, mon, util, thr)))
             else:
                 if first:
-                    out_lines.append(f"\\multicolumn{{7}}{{l}}{{\\emph{{{SCENE[s_]}}}}} \\\\")
-                cells = [DEV[lab], a, arith, fmt(run, 1), f'{3600.0 / per:,.0f}{star}', f'{usd:.2f}', kwh(lab, per, mon, util, thr)]
+                    out_lines.append(f"\\multicolumn{{8}}{{l}}{{\\emph{{{SCENE[s_]}}}}} \\\\")
+                e_ = err_of(s_, lab, tag)
+                cells = [DEV[lab], a, arith, fmt(run, 1), f'{3600.0 / per:,.0f}{star}', f'{usd:.2f}', kwh(lab, per, mon, util, thr), db(e_) if e_ is not None else '']
                 out_lines.append(cells)
             key = f"c.{s_}.{lab}.{tag.replace('/', '.')}"
             for key in [key] + [f"c.{s_}.{lab}.{c_.replace('/', '.')}" for c_ in cands]:
@@ -869,12 +1170,19 @@ def main():
         if d_['pareto']:
             cells = [bold(c) if c.strip() else c for c in cells]
         lines.append(' & '.join(cells) + ' \\\\')
+    lines += [r'\midrule', r'\multicolumn{7}{l}{Bold rows: the cost-error Pareto front. Asterisk (*): timed without a loop; cost from the single-image time. TPU energy: midpoint of the design-power band.} \\\\']
     lines += [r'\bottomrule', r'\end{tabular}}', r'\end{table}']                   # the Panama table is in a resizebox
     lines_other[-1] = r'\bottomrule'
     lines_other += [r'\end{tabular}}', r'\end{table}']
     for L in (lines, lines_other):
         L[:] = [x for i_, x in enumerate(L) if not (x == r'\midrule' and i_ + 1 < len(L) and L[i_ + 1] in (r'\midrule', r'\bottomrule'))]
     gen['cost'] = '\n'.join(lines)
+    # the other-collections table keeps its natural size at 9 pt with the arithmetic labels of Table IV shortened
+    for _a, _b in ((', CUDA kernels', ''), (', TPU kernels', ''), (', C++ kernels', ''), (', gather', ''),
+                   (r'cubic interpolation, $8\times$ oversampled', r'cubic, $8\times$'), (r'linear interpolation, $8\times$ oversampled', r'linear, $8\times$'),
+                   (r'\$ per 1000 & kWh per 1000', r'\$/1000 & kWh/1000'), (r'\setlength{\tabcolsep}{4pt}', r'\setlength{\tabcolsep}{3pt}'),
+                   (r'\resizebox{\textwidth}{!}{\begin{tabular}', r'\fitwidth{\begin{tabular}')):
+        lines_other = [x.replace(_a, _b) for x in lines_other]
     gen['costother'] = '\n'.join(lines_other)
     gen['pfaedge'] = '\n'.join(gen_pfaedge())
     gen['sicd'] = '\n'.join(gen_sicd(num))
@@ -895,20 +1203,35 @@ def main():
             if mon.get('gpu_watts_mean'):
                 num[key + '.w'] = f"{mon['gpu_watts_mean']:.0f}"
     # ---- precision table (Panama, all configurations of record + variants)
-    lines = [r'\begin{table}[tbp]', r'\centering', r'\caption{Precision of the Panama Canal images against the float64 exact backprojection: energy of the difference (dB), largest pixel difference relative to the brightest pixel (dB), 0.1 percentile and minimum of the 5 by 5 coherence (the mean is in the supplementary tables), amplitude ratio (99th percentile and maximum, dB) and phase difference (99th percentile and maximum, degrees) over the brighter half of the pixels. The 16 times oversampled exact row uses the interpolation of the reference (Appendix~\ref{app:protocol}).}',
+    lines = [r'\begin{table}[htbp]', r'\centering',
+             r'\caption{@@PRECLEAD@@ Image-quality statistics of the Panama images against the reference (definitions in Appendix~\ref{app:protocol}): error, largest pixel difference relative to the brightest pixel (dB), 0.1 percentile and minimum of the 5 by 5 coherence, the amplitude ratio at the 99th percentile over the brighter half of the pixels (dB), the phase error at the 99th percentile and its maximum over the brightest 1\% of the reference pixels of each region (degrees), and the resulting grade; the 16-times oversampled exact row uses the reference\textquoteright s interpolation.}',
              r'\label{tab:prec}', r'\small', r'\setlength{\tabcolsep}{4pt}', r'\resizebox{\textwidth}{!}{\begin{tabular}{llrrrrrrrr}', r'\toprule',
-             r'Device & Configuration & Error & Max & Coh. p0.1 & Coh. min & Amp. p99 & max & Phase p99 & max \\', r'\midrule']
+             r'Device & Configuration & Error (dB) & Max (dB) & Coh. p0.1 & Coh. min & Amp. p99 (dB) & Phase p99 ($^\circ$) & Phase max ($^\circ$) & Grade \\', r'\midrule']
     rows = rows_of(m, 'panama')
+    # the grade-defining statistics (Section V-B of the main text): phase over the brightest 1% of the reference pixels of
+    # each region (oss/bright_scatterer_errors.py), amplitude at the 99th percentile over the brighter half of the pixels
+    bright = bright_scatterers()
+    GRADE_PHASE_DEG, GRADE_AMP_DB = 2.3, 0.1
+
+    def grade(amp99, ph99):
+        if ph99 is None or ph99 >= GRADE_PHASE_DEG:
+            return '3'
+        return '1' if amp99 <= GRADE_AMP_DB else '2'
     prec_order = [('gpu-l4', 'bp/cubic'), ('cpu-c4d16', 'bp/cubic'), ('gpu-l4', 'bp/linear'), ('cpu-c4d16', 'bp/linear'), ('gpu-l4', 'bp/linear_ov16'),
                   ('gpu-l4', 'ffbp/fp32_cuda'), ('gpu-l4', 'ffbp/f16_cuda'), ('cpu-c4d16', 'ffbp/fp32_cpp'), ('cpu-c4d16', 'ffbp/fp32'),
                   ('tpu-v6e', 'ffbp/fp32_high_pallas2_direct'), ('tpu-v6e', 'ffbp/fp32_fast_pallas2_direct'), ('tpu-v5e', 'ffbp/fp32_high_pallas2_direct'), ('tpu-v5e', 'ffbp/fp32_fast_pallas2_direct'),
                   ('gpu-l4', 'pfa/fp32_taps_corr'), ('tpu-v6e', 'pfa/fp32_taps_corr'), ('tpu-v5e', 'pfa/fp32_taps_corr'), ('cpu-c4d16', 'pfa/fp32_taps_corr')]
+    prec_grades = []
     for lab, tag in prec_order:
         r = rows.get((lab, tag))
         if r is None:
             continue
         a, arith = config_name(tag, lab)
-        lines.append(f"{DEV[lab]} & {a}, {arith} & {db(r['err_db'])} & {db(r['max_diff_db'])} & {r['coh_p001']:.4f} & {r['coh_min']:.3f} & {r['amp_db']['p99']:.2f} & {r['amp_db']['max']:.1f} & {r['phase_deg']['p99']:.1f} & {r['phase_deg']['max']:.0f} \\\\")
+        bs = bright.get(f"{lab}/{tag.replace('/', '_')}")
+        ph99, phmax = (bs['phase_p99_deg'], bs['phase_max_deg']) if bs else (None, None)
+        lines.append(f"{DEV[lab]} & {a}, {arith} & {db(r['err_db'])} & {db(r['max_diff_db'])} & {r['coh_p001']:.4f} & {r['coh_min']:.3f} & {r['amp_db']['p99']:.2f} & "
+                     f"{fmt(ph99, 1)} & {fmt(phmax, 1)} & {grade(r['amp_db']['p99'], ph99)} \\\\")
+        prec_grades.append((tag, r['amp_db']['p99'], ph99, grade(r['amp_db']['p99'], ph99)))
     for (lab, tag), r in sorted(rows.items()):
         if True:
             key = f"p.{lab}.{tag.replace('/', '.')}"
@@ -923,6 +1246,15 @@ def main():
             if r.get('rings'):
                 num[key + '.rings'] = ', '.join(f'{v:.1f}' for v in r['rings'])
     lines += [r'\bottomrule', r'\end{tabular}}', r'\end{table}']
+    # the caption's takeaway is checked against the grades it states: every float32-class, float16-throughout and exact
+    # image grade 1, single-pass bfloat16 grade 2 on amplitude alone, polar format grade 3
+    _sp = [g for g in prec_grades if 'fast_pallas' in g[0]]
+    _pf = [g for g in prec_grades if g[0].startswith('pfa')]
+    _ok = [g for g in prec_grades if g not in _sp and g not in _pf]
+    if not (_sp and _pf and _ok and all(g[3] == '1' for g in _ok) and all(g[3] == '2' and g[2] < GRADE_PHASE_DEG for g in _sp) and all(g[3] == '3' and g[1] > GRADE_AMP_DB for g in _pf)):
+        raise SystemExit('precision table: the grades no longer match the caption of Table S9')
+    num['prec.sp.amp99'] = f"{max(g[1] for g in _sp):.2f}"
+    lines[2] = lines[2].replace('@@PRECLEAD@@', 'Every float32-class, float16-throughout and exact image is grade~1; single-pass bfloat16 fails only the amplitude requirement (%s~dB at the 99th percentile) and polar format fails both.' % num['prec.sp.amp99'])
     gen['prec'] = '\n'.join(lines)
     # ---- full statistics appendix: every scene; rows are the union of timed and measured configurations
     lines = []
@@ -952,7 +1284,7 @@ def main():
                     lines.append(f"{DEV[lab]} & {a}, {arith} & {tcell} & -- & -- & -- & -- & -- & -- & -- & -- & -- & \\\\")
                     continue
                 rings = ', '.join(f'${v:.0f}$' for v in r['rings']) if r.get('rings') else ''
-                lines.append(f"{DEV[lab]} & {a}, {arith} & {tcell} & {db(r['err_db'])} & {db(r['max_diff_db'])} & {r['coh_mean']:.4f} & {r['coh_p001']:.3f} & {r['coh_min']:.3f} & {r['amp_db']['p99']:.2f} & {r['amp_db']['max']:.1f} & {r['phase_deg']['p99']:.1f} & {r['phase_deg']['max']:.0f} & {rings} \\\\")
+                lines.append(f"{DEV[lab]} & {a}, {arith} & {tcell} & {db(r['err_db'])} & {db(r['max_diff_db'])} & {r['coh_mean']:.4f} & {r['coh_p001']:.3f} & {r['coh_min']:.3f} & {r['amp_db']['p99']:.3f} & {r['amp_db']['max']:.1f} & {r['phase_deg']['p99']:.1f} & {r['phase_deg']['max']:.0f} & {rings} \\\\")
         lines += [r'\bottomrule', r'\end{tabular}}', r'\end{table}', r'\end{landscape}', '']
     gen['fullstats'] = '\n'.join(lines)
     # ---- derived numbers
@@ -1017,6 +1349,59 @@ def main():
     v = ratio(t_of('panama', 'gpu-l4', 'ffbp/fp32_conv'), t_of('panama', 'tpu-v6e', 'ffbp/fp32_high_direct'))
     if v: num['concl.v6e.vs.l4.fp32'] = v
     num['concl.v6e.price.vs.l4'] = f"{PRICE['tpu-v6e'] / PRICE['gpu-l4']:.1f}"
+    num['concl.cpu.price.vs.l4'] = f"{PRICE['cpu-c4d16'] / PRICE['gpu-l4']:.1f}"
+    # phase and amplitude error at the brightest 1% of reference pixels (oss/bright_scatterer_errors.py)
+    _b = bright_scatterers()
+    if _b:
+        _good = [v for k, v in _b.items() if 'fast_pallas' not in k and 'pfa' not in k]
+        num['bs.good.ph99'] = f"{max(v['phase_p99_deg'] for v in _good):.1f}"
+        num['bs.good.phmax'] = f"{max(v['phase_max_deg'] for v in _good):.1f}"
+        _sp = [v for k, v in _b.items() if 'fast_pallas' in k]
+        num['bs.sp.ph99'] = f"{max(v['phase_p99_deg'] for v in _sp):.1f}"
+        num['bs.sp.phmax'] = f"{max(v['phase_max_deg'] for v in _sp):.1f}"
+        _pf = [v for k, v in _b.items() if 'pfa' in k]
+        num['bs.pfa.ph99'] = f"{max(v['phase_p99_deg'] for v in _pf):.1f}"
+        num['bs.pfa.phmax'] = f"{max(v['phase_max_deg'] for v in _pf):.1f}"
+    # the measured region times behind the full-image estimates of Table I (results/comparison): RITSAR and bpBasic on
+    # the 512 by 512 lock region with all pulses, ISCE3 on 256 by 256 patches; the estimates scale them by pixel count
+    _cmp = os.path.join(os.path.dirname(R), 'comparison')
+    if 'panama' in info:
+        _px = info['panama']['nx'] * info['panama']['ny']
+        num['oss.px.ratio.region'] = f'{_px / 512 ** 2:.0f}'
+        num['oss.px.ratio.patch'] = f'{_px / 256 ** 2:,.0f}'.replace(',', '{,}')
+    _f = os.path.join(_cmp, 'c4d_ritsar.json')
+    if os.path.exists(_f):
+        num['oss.ritsar.region.s'] = f"{json.load(open(_f))['runs']['as published, 16x']['seconds']:.0f}"
+    _f = os.path.join(_cmp, 'c4d_hw.log')
+    if os.path.exists(_f):
+        _t = open(_f).read()
+        for _pat, _k in ((r'panama nfft 0: ([0-9.]+) s', 'oss.bpb17.region.s'), (r'panama nfft 262144: ([0-9.]+) s', 'oss.bpb18.region.s')):
+            _mm = re.search(_pat, _t)
+            if _mm:
+                num[_k] = f'{float(_mm.group(1)):.0f}'
+    for _pat, _k in (('c4d_isce3_*.json', 'oss.isce3.patch.s'), ('isce3gpu_*.json', 'oss.isce3cuda.patch.s')):
+        _v = []
+        for _f in glob.glob(os.path.join(_cmp, _pat)):
+            _d = json.load(open(_f))
+            if _d.get('patch', {}).get('L') == 256 and _d.get('isce3', {}).get('seconds'):
+                _v.append(_d['isce3']['seconds'])
+        if _v:
+            num[_k] = f'{sum(_v) / len(_v):.1f}'
+    # the ISCE3 CUDA patch behind the estimate of Table I is 1024 by 1024 pixels at the scene center (isce3gpu_big.json)
+    _f = os.path.join(_cmp, 'isce3gpu_big.json')
+    if os.path.exists(_f) and 'panama' in info:
+        _d = json.load(open(_f))
+        _L = _d.get('patch', {}).get('L')
+        if _L and _d.get('isce3', {}).get('seconds'):
+            num['oss.isce3cuda.bigpatch.s'] = f"{_d['isce3']['seconds']:.1f}"
+            num['oss.isce3cuda.bigpatch.px'] = f'{_L:,}'.replace(',', '{,}')
+            num['oss.px.ratio.bigpatch'] = f"{info['panama']['nx'] * info['panama']['ny'] / _L ** 2:.0f}"
+    _th, _tl = t_raw('panama', 'gpu-h100', 'ffbp/fp32_cuda'), t_raw('panama', 'gpu-l4', 'ffbp/fp32_cuda')
+    if _th and _tl:
+        num['concl.h100.speed.vs.l4'] = f'{_tl / _th:.1f}'
+    _tc, _tg = t_raw('panama', 'cpu-c4d16', 'ffbp/fp32_cpp'), t_raw('panama', 'gpu-l4', 'ffbp/fp32_cuda')
+    if _tc and _tg:
+        num['concl.cpu.time.vs.l4'] = f'{_tc / _tg:.1f}'
     try:
         _r = float(num['c.panama.cpu-c4d16.ffbp.fp32_conv_direct.usd']) / float(num['c.panama.gpu-l4.ffbp.fp32.usd'])
         num['concl.cpu.vs.l4'] = f"{_r:.1f}" if _r < 10 else f"{_r:.0f}"
@@ -1051,7 +1436,7 @@ def main():
         s_ = os.path.basename(f).split('_')[0]
         rt[s_] = json.load(open(f)).get('bp/numba_fp64', {}).get('run_s')
     if rt.get('panama'):
-        num['ref.panama.s'] = f"{rt['panama']:.0f}"
+        num['ref.panama.s'] = f"{rt['panama']:,.0f}"
         num['ref.panama.usd'] = f"{3.144 / 3600 * rt['panama']:.2f}"
         num['ref.panama.usd1k'] = f"{3.144 / 3.6 * rt['panama']:,.0f}"
     # profile numbers
@@ -1090,6 +1475,47 @@ def main():
         run, sp, _ = tim(s_, lab, tag)
         per = sp or run
         return None if per is None else PRICE[lab] / 3600 * per * 1000
+
+    num['concl.h100.price.vs.l4'] = f"{PRICE['gpu-h100'] / PRICE['gpu-l4']:.0f}"
+    num['concl.a100.price.vs.l4'] = f"{PRICE['gpu-a100'] / PRICE['gpu-l4']:.1f}"
+    # the two 80 GB GPUs on Panama: per-image times of the timed loop (as the cost column), costs at list price
+    def per_of(lab, tag):
+        run, sp, _ = tim('panama', lab, tag)
+        return sp or run
+    pv6, ph, pa, pl = per_of('tpu-v6e', 'ffbp/fp32_high_pallas2_direct'), per_of('gpu-h100', 'ffbp/fp32_cuda'), per_of('gpu-a100', 'ffbp/fp32_cuda'), per_of('gpu-l4', 'ffbp/fp32_cuda')
+    if ph and pa and pv6 and pl:
+        num['h100.vs.v6e.speed'] = f'{pv6 / ph:.1f}'
+        num['a100.vs.v6e.speed'] = f'{pv6 / pa:.1f}'
+        num['h100.cost.vs.l4'] = f"{usd_of('panama', 'gpu-h100', 'ffbp/fp32_cuda') / usd_of('panama', 'gpu-l4', 'ffbp/fp32_cuda'):.1f}"
+        num['a100.cost.vs.l4'] = f"{usd_of('panama', 'gpu-a100', 'ffbp/fp32_cuda') / usd_of('panama', 'gpu-l4', 'ffbp/fp32_cuda'):.1f}"
+        num['h100.cost.vs.v6e'] = f"{usd_of('panama', 'gpu-h100', 'ffbp/fp32_cuda') / usd_of('panama', 'tpu-v6e', 'ffbp/fp32_high_pallas2_direct'):.1f}"
+        f16h, f16a = per_of('gpu-h100', 'ffbp/f16_cuda'), per_of('gpu-a100', 'ffbp/f16_cuda')
+        if f16h and f16a:
+            num['h100.f16.saving.pct'] = f'{100 * (1 - f16h / ph):.0f}'
+            num['a100.f16.saving.pct'] = f'{100 * (1 - f16a / pa):.0f}'
+        # speedup of each device's reduced-precision configuration over its float32-class one (timed-loop times)
+        _sp = {}
+        for _lab, _hi, _lo in (('gpu-l4', 'ffbp/fp32_cuda', 'ffbp/f16_cuda'), ('gpu-a100', 'ffbp/fp32_cuda', 'ffbp/f16_cuda'), ('gpu-h100', 'ffbp/fp32_cuda', 'ffbp/f16_cuda'),
+                                ('tpu-v6e', 'ffbp/fp32_high_pallas2_direct', 'ffbp/fp32_fast_pallas2_direct'), ('tpu-v5e', 'ffbp/fp32_high_pallas2_direct', 'ffbp/fp32_fast_pallas2_direct')):
+            _a, _b = per_of(_lab, _hi), per_of(_lab, _lo)
+            if _a and _b:
+                _sp[_lab] = _a / _b
+        if len(_sp) == 5:
+            _g = [_sp[k] for k in ('gpu-l4', 'gpu-a100', 'gpu-h100')]
+            num['prec.gpu.speedup.lo'], num['prec.gpu.speedup.hi'] = f'{min(_g):.2f}', f'{max(_g):.2f}'
+            num['prec.v6e.speedup'], num['prec.v5e.speedup'] = f"{_sp['tpu-v6e']:.2f}", f"{_sp['tpu-v5e']:.2f}"
+            num['prec.speedup.lo'], num['prec.speedup.hi'] = f'{min(_sp.values()):.2f}', f'{max(_sp.values()):.1f}'
+        # the float32-class cost of every other device over the L4's, Panama
+        others = [usd_of('panama', l_, t_) / usd_of('panama', 'gpu-l4', 'ffbp/fp32_cuda') for l_, t_ in
+                  (('tpu-v5e', 'ffbp/fp32_high_pallas2_direct'), ('tpu-v6e', 'ffbp/fp32_high_pallas2_direct'), ('gpu-a100', 'ffbp/fp32_cuda'),
+                   ('gpu-h100', 'ffbp/fp32_cuda'), ('cpu-c4d16', 'ffbp/fp32_cpp'))]
+        num['concl.others.lo'], num['concl.others.hi'] = f'{min(others):.1f}', f'{max(others):.1f}'
+        num['concl.cpu.cost.vs.l4'] = f"{usd_of('panama', 'cpu-c4d16', 'ffbp/fp32_cpp') / usd_of('panama', 'gpu-l4', 'ffbp/fp32_cuda'):.1f}"
+        num['a100.time.vs.v6e'] = f'{pa / pv6:.1f}'
+    eh, el = per_of('gpu-h100', 'bp/cubic'), per_of('gpu-l4', 'bp/cubic')
+    if eh and el:
+        num['h100.exact.vs.l4.speed'] = f'{el / eh:.1f}'
+        num['h100.exact.cost.vs.l4'] = f"{usd_of('panama', 'gpu-h100', 'bp/cubic') / usd_of('panama', 'gpu-l4', 'bp/cubic'):.1f}"
 
     u = usd_of('panama', 'gpu-l4', 'ffbp/fp32_fast_conv')
     if u:
@@ -1236,6 +1662,17 @@ def main():
     if os.path.exists(oss_t):
         mine = {'cpu-c4d16': t_raw('panama', 'cpu-c4d16', 'ffbp/fp32_cpp'), 'gpu-l4': t_raw('panama', 'gpu-l4', 'ffbp/fp32_cuda')}
         rows = [r for r in json.load(open(oss_t)) if r[2] == 'bp' and r[1] in mine and mine[r[1]] and not r[0].startswith('torchbp')]
+        # MatX (measured on the L4, cloud/matx) is reported on its own: the ratio range below is over the estimated times
+        matx = {r[0]: r[3] for r in rows if r[0].startswith('MatX')}
+        rows = [r for r in rows if not r[0].startswith('MatX')]
+        if matx and mine['gpu-l4']:
+            ship, fixed = matx['MatX sar_bp, as shipped'], matx['MatX sar_bp, float64 coordinates']
+            num['oss.matx.shipped.s'], num['oss.matx.fixed.s'] = f'{ship:.1f}', f'{fixed:.1f}'
+            num['oss.matx.ffbp.ratio'] = f"{fixed / mine['gpu-l4']:.1f}"
+            lin = t_raw('panama', 'gpu-l4', 'bp/linear')
+            if lin:
+                num['exact.linear.l4.s'] = f'{lin:.1f}'
+                num['oss.matx.vs.linear.abs.pct'] = f'{abs(100 * (fixed / lin - 1)):.0f}'
         def sig2(x):
             d = 10 ** max(0, int(math.floor(math.log10(x))) - 1)
             return f'{int(round(x / d) * d):,}'.replace(',', '{,}')
@@ -1248,6 +1685,8 @@ def main():
             num['oss.ratio.min'], num['oss.ratio.max'] = sig2(min(ratios)), sig2(max(ratios))
     release_numbers(m, timing, t_raw, usd_of)
     truth_numbers()
+    if RECORDS == '0.4.1':
+        numbers_041(m, timing, tim, usd_of)
     ov = f'{R}/historical.json'                  # the reference's convergence (the reference itself is unchanged)
     if os.path.exists(ov):
         num.update(json.load(open(ov)))

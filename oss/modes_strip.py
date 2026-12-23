@@ -6,9 +6,9 @@ processing interval for the azimuth resolution ds = 1 / ImpRespBW, replicated fr
     python -I modes_strip.py <cphd> <sicd> <out dir> isce3 <cpu|cuda>
 The mosaic is timed on its second call (a warm device, compilation excluded, as everywhere in the study).
 With MODE=spot the collection is a spotlight: full aperture for every pixel, Taylor window along pulses as well,
-FastSAR's whole-image ImageFormer on a grid centered on the scene reference point (timed on its second call, as in
-the study's protocol), and ISCE3 with ds = 1 mm, i.e. every pulse, as on Panama. ISCE_OS sets ISCE3's range
-oversampling (default 2).
+FastSAR's whole-image ImageFormer on a grid centered on the scene reference point (the shorter of two warm calls,
+as in the study's protocol; MODES_WARM sets the count), and ISCE3 with ds = 1 mm, i.e. every pulse, as on Panama.
+ISCE_OS sets ISCE3's range oversampling (default 2).
 """
 import os, sys, json, time
 import numpy as np
@@ -78,9 +78,18 @@ if what == 'fastsar':
         img = former(fx['S'])
         rec['first_call_seconds'] = time.perf_counter() - t
         img = None                      # the second call's image replaces it (memory)
-        # timed host memory to host memory (the study's rule): the phase history from host memory, the image back to it
-        t = time.perf_counter()
-        img = former(fx["S"])
+        # timed host memory to host memory (the study's rule): the phase history from host memory, the image back to
+        # it; the shorter of MODES_WARM warm calls (default 2, the study's protocol: on a v6e the first warm call of
+        # the 2024 spotlight took up to 130 s more than the later ones, 12 s)
+        warm = []
+        for _ in range(int(os.environ.get('MODES_WARM', 2))):
+            img = None
+            t = time.perf_counter()
+            img = former(fx["S"])
+            warm.append(time.perf_counter() - t)
+        rec['warm_seconds'] = warm
+        rec['seconds'] = min(warm)
+        print('warm calls', ' '.join(f'{w:.1f}' for w in warm), 's', flush=True)
     else:
         if os.environ.get('MODES_PROFILE'):      # diagnostics: where the mosaic's time goes
             import cProfile, pstats

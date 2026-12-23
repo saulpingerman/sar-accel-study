@@ -1,0 +1,225 @@
+{
+ "meta": {
+  "fastsar_version": "0.4.1",
+  "fastsar_src": "~/projects/FastSAR-v041",
+  "host": "workstation",
+  "date_utc": "2026-12-16T11:08:48Z",
+  "reference": "data_local/bp_numba_fp64.npy (float64 exact backprojection, 16x linear)",
+  "data": "data_local/panama.npz",
+  "config": {
+   "K": 2,
+   "margin": 64,
+   "clip": true,
+   "backend": "cpu",
+   "method": "subimage polar format: fastsar.quick._pfa per tile about its center, phase= re-reference, full-picture scale",
+   "overrides": {
+    "LANCZOS": 8,
+    "OVERSAMPLE": 4
+   }
+  },
+  "device": "cpu (local, 16 threads), shared machine: times indicative only"
+ },
+ "seconds_total": 37.41874234750867,
+ "tiles": [
+  {
+   "kept": [
+    0,
+    6104,
+    0,
+    4404
+   ],
+   "formed": [
+    0,
+    6168,
+    0,
+    4468
+   ],
+   "shift_px": [
+    4.717719325003659,
+    3.0752141155014727
+   ],
+   "raster": [
+    3859,
+    5279
+   ],
+   "fft": [
+    4800,
+    6400
+   ],
+   "seconds": {
+    "geometry": 0.0108,
+    "range": 1.2209,
+    "azimuth": 0.3915,
+    "range transform": 0.2621,
+    "azimuth transform": 2.0536,
+    "correction": 0.6383,
+    "layout": 0.0397
+   }
+  },
+  {
+   "kept": [
+    0,
+    6104,
+    4404,
+    8808
+   ],
+   "formed": [
+    0,
+    6168,
+    4340,
+    8808
+   ],
+   "shift_px": [
+    4.707927736836479,
+    3.0688255524650954
+   ],
+   "raster": [
+    3859,
+    5268
+   ],
+   "fft": [
+    4800,
+    6400
+   ],
+   "seconds": {
+    "geometry": 0.0187,
+    "range": 1.3763,
+    "azimuth": 0.3704,
+    "range transform": 0.2443,
+    "azimuth transform": 2.2606,
+    "correction": 0.63,
+    "layout": 0.0611
+   }
+  },
+  {
+   "kept": [
+    6104,
+    12207,
+    0,
+    4404
+   ],
+   "formed": [
+    6040,
+    12207,
+    0,
+    4468
+   ],
+   "shift_px": [
+    4.709197421031107,
+    3.0686944690436886
+   ],
+   "raster": [
+    3859,
+    5288
+   ],
+   "fft": [
+    4800,
+    6400
+   ],
+   "seconds": {
+    "geometry": 0.0062,
+    "range": 1.3727,
+    "azimuth": 0.403,
+    "range transform": 0.3929,
+    "azimuth transform": 1.9183,
+    "correction": 0.5984,
+    "layout": 0.0583
+   }
+  },
+  {
+   "kept": [
+    6104,
+    12207,
+    4404,
+    8808
+   ],
+   "formed": [
+    6040,
+    12207,
+    4340,
+    8808
+   ],
+   "shift_px": [
+    4.69943925132819,
+    3.062330880233671
+   ],
+   "raster": [
+    3859,
+    5277
+   ],
+   "fft": [
+    4800,
+    6400
+   ],
+   "seconds": {
+    "geometry": 0.0187,
+    "range": 1.3952,
+    "azimuth": 0.4139,
+    "range transform": 0.3239,
+    "azimuth transform": 2.3611,
+    "correction": 0.7164,
+    "layout": 0.055
+   }
+  }
+ ],
+ "score": {
+  "gain_real": 0.09297813865638775,
+  "gain_complex": [
+   0.09297666583499724,
+   4.048103669313419e-05
+  ],
+  "gain_complex_over_real_db": -0.0001367667704025936,
+  "gain_complex_phase_deg": 0.024945962359947275,
+  "err_db": -44.9920076948127,
+  "err_complex_gain_db": -45.01810558404137,
+  "rings": [
+   -41.894956378295376,
+   -43.111431771013564,
+   -47.560816535343434,
+   -44.44781641611894
+  ],
+  "rings_complex_gain": [
+   -41.998966057230334,
+   -43.197107340161,
+   -47.583845864858006,
+   -44.4432139637853
+  ],
+  "rings_own_complex_gain": [
+   -42.165063702237404,
+   -43.2675607806579,
+   -47.58700757125584,
+   -44.45148523541296
+  ],
+  "amp_db": {
+   "p50": 0.01616760902106762,
+   "p99": 0.17578017994761452,
+   "p999": 0.3204942028522524,
+   "max": 2.188474416732788
+  },
+  "phase_bright_half_deg": {
+   "p50": 0.127281054854393,
+   "p99": 1.3038377892971011,
+   "p999": 2.2466868689060835,
+   "max": 24.414892196655273
+  },
+  "regions": {
+   "locks": -51.245752821178385,
+   "port": -50.81265129912953,
+   "ships": -42.37438981528098,
+   "corner": -37.4091075363105
+  },
+  "regions_pooled_scored_db": -45.62329848480425,
+  "phase_stat": {
+   "p99_deg": 0.8834663100394546,
+   "max_deg": 2.2756812626003877,
+   "amp_p99_db": 0.09299796130810402,
+   "p99_deg_complex_region_gain": 0.6490459079146998,
+   "n": 10488
+  },
+  "grade": 2,
+  "passes": {
+   "phase": true,
+   "amplitude": false
+  }
+ }
+}

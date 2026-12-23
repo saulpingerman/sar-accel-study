@@ -1,0 +1,450 @@
+{
+ "_meta": {
+  "script": "trs_analyses/noise/noise_metadata.py",
+  "fastsar": "0.4.1",
+  "fastsar_src": "~/projects/FastSAR-v041",
+  "device": "CPU (workstation)",
+  "date": "2026-12-16T11:02:41+00:00",
+  "conventions": "PN = PNRef / BNRef (FastSAR rgiqe._levels); NESZ_beta0 = PN dA / PTRef; sigma0 = beta0 cos(slope); gamma0 = sigma0 / sin(graze); SICD: NoisePoly x BetaZeroSF (RCSSF / IPR area when only RCSSFPoly is given)"
+ },
+ "collections": {
+  "panama": {
+   "vendor": "Umbra",
+   "cphd": {
+    "source": "header cache 04e7de323c51530f.xml",
+    "key": "sar-data/tasks/Panama Canal, Panama/2e00bde3-c6d1-4230-aca0-11cd51c9c998/2023-07-18-02-30-32_UMBRA-04/2023-07-18-02-30-32_UMBRA-04_CPHD.cphd",
+    "collector": "Umbra-04",
+    "core_name": "2023-07-18T02:30:33_Umbra-04",
+    "domain": "FX",
+    "signal_format": "CF8",
+    "vectors": 15186,
+    "samples": 14399,
+    "PTRef": 0.002575931696138265,
+    "PNRef": 2221.293307950558,
+    "BNRef": 0.7885416666666667,
+    "FxNoiseProfile": false
+   },
+   "info": {
+    "vectors": 15186,
+    "samples": 14399,
+    "aperture_deg": 1.7555830362291172,
+    "graze_deg": 42.627310531919974,
+    "slope_deg_from_plane": 52.97396909985004,
+    "fc_hz": 9600001095.095627
+   },
+   "nesz_from_cphd_info_aperture": {
+    "noise_per_sample": 2816.9637723018964,
+    "noise_per_sample_db": 34.49781261756612,
+    "dA_per_m2": 2.020573260231684e-08,
+    "beta0_db": -16.556784799091826,
+    "sigma0_db": -18.759537384699975,
+    "gamma0_db": -17.0668784890637,
+    "beta0_db_if_PN_is_PNRef": -17.588538334486785
+   },
+   "nesz_from_cphd": {
+    "noise_per_sample": 2816.9637723018964,
+    "noise_per_sample_db": 34.49781261756612,
+    "dA_per_m2": 2.0205732547727813e-08,
+    "beta0_db": -16.55678481082499,
+    "sigma0_db": -18.75953739643314,
+    "gamma0_db": -17.066878500796864,
+    "beta0_db_if_PN_is_PNRef": -17.588538346219945
+   },
+   "dA_exact_over_info": 0.9999999972983397,
+   "sicd": {
+    "source": "results/fastsar/panama_sicd.xml (metadata only; the SICD image is not local)",
+    "image_formation": "PFA",
+    "available": true,
+    "noise_type": "ABSOLUTE",
+    "noise_poly_shape": [
+     1,
+     1
+    ],
+    "noise_db_at_scp": -48.744102696277025,
+    "scale_factors_at_scp": {
+     "RCSSFPoly": 389.24963095873943,
+     "BetaZeroSFPoly": null,
+     "SigmaZeroSFPoly": null,
+     "GammaZeroSFPoly": null
+    },
+    "ipr_area_m2": 0.23467830186470234,
+    "weight_factors": [
+     1.0,
+     1.0
+    ],
+    "beta0_sf": 1658.6519838683303,
+    "beta0_sf_from": "RCSSFPoly / slant-plane IPR area (sarpy rule)",
+    "slope_deg": 52.988250882327954,
+    "graze_deg": 42.59790134471409,
+    "beta0_db": -16.546549971299484,
+    "sigma0_db": -18.750738151490914,
+    "gamma0_db": -17.05565611336585
+   },
+   "slope_deg_sicd": 52.988250882327954,
+   "umbra_metadata_json": {
+    "path": "trs_analyses/insar/meta_untrusted/2023-07-18-02-30-32_UMBRA-04_METADATA.json",
+    "noise_fields": []
+   }
+  },
+  "melbourne": {
+   "vendor": "Umbra",
+   "cphd": {
+    "source": "header cache 3a869c7a6b5be01a.xml",
+    "key": "sar-data/tasks/Melbourne, Australia/02a3d6c7-d9e1-4a50-be13-5b2112a3ec1e/2023-02-08-11-51-12_UMBRA-04/2023-02-08-11-51-12_UMBRA-04_CPHD.cphd",
+    "collector": "Umbra-04",
+    "core_name": "2023-02-08T11:51:14_Umbra-04",
+    "domain": "FX",
+    "signal_format": "CF8",
+    "vectors": 15991,
+    "samples": 14399,
+    "PTRef": null,
+    "PNRef": null,
+    "BNRef": null,
+    "FxNoiseProfile": false
+   },
+   "info": {
+    "vectors": 15948,
+    "samples": 14399,
+    "aperture_deg": 1.7139651795456308,
+    "graze_deg": 43.406804755695546,
+    "slope_deg_from_plane": 43.412946803903,
+    "fc_hz": 9599973896.518347
+   },
+   "nesz_from_cphd": null,
+   "sicd": {
+    "available": false,
+    "note": "the SICD of this collection is not on this machine"
+   },
+   "note": "the CPHD XML block states neither NoiseLevel nor TgtRefLevel; no SICD is local: no noise level from metadata"
+  },
+  "iowa": {
+   "vendor": "Umbra",
+   "cphd": {
+    "source": "header cache 9e5c4a8ba341da44.xml",
+    "key": "sar-data/tasks/Johnston, Iowa Farm/05fd0504-7fec-4e88-97f8-e55fa3d68b09/2023-10-20-15-53-21_UMBRA-04/2023-10-20-15-53-21_UMBRA-04_CPHD.cphd",
+    "collector": "Umbra-04",
+    "core_name": "2023-10-20T15:53:22_Umbra-04",
+    "domain": "FX",
+    "signal_format": "CF8",
+    "vectors": 13003,
+    "samples": 11663,
+    "PTRef": 0.0043749688210485095,
+    "PNRef": 2653.6448299712865,
+    "BNRef": 0.7994684499314129,
+    "FxNoiseProfile": false
+   },
+   "info": {
+    "vectors": 13003,
+    "samples": 11663,
+    "aperture_deg": 1.3413117078427745,
+    "graze_deg": 50.27752956918951,
+    "slope_deg_from_plane": 50.372341795272526,
+    "fc_hz": 9599992673.727684
+   },
+   "nesz_from_cphd": {
+    "noise_per_sample": 3319.2614795479985,
+    "noise_per_sample_db": 35.21041465922258,
+    "dA_per_m2": 2.3450247873968904e-08,
+    "beta0_db": -17.497860587165597,
+    "sigma0_db": -19.45104360937952,
+    "gamma0_db": -18.311148305121442,
+    "beta0_db_if_PN_is_PNRef": -18.469847292097338
+   },
+   "sicd": {
+    "available": false,
+    "note": "the SICD of this collection is not on this machine"
+   }
+  },
+  "sp2024": {
+   "vendor": "Capella",
+   "cphd": {
+    "source": "header cache d0c7802365cd09b1.xml",
+    "key": "data/2024/10/4/CAPELLA_C10_SP_CPHD_HH_20241004204250_20241004204257/CAPELLA_C10_SP_CPHD_HH_20241004204250_20241004204257.cphd",
+    "collector": "capella-radar-10",
+    "core_name": "04OCT24_CAPELLA-10_001_204249_SL0000R_31N008W_001X_HH_0101_SPY",
+    "domain": "FX",
+    "signal_format": "CI4",
+    "vectors": 74203,
+    "samples": 17282,
+    "PTRef": null,
+    "PNRef": null,
+    "BNRef": null,
+    "FxNoiseProfile": false
+   },
+   "stac": {
+    "found": true,
+    "path": "capella_stac_untrusted/by-datetime/capella-open-data-2024/capella-open-data-2024-10/capella-open-data-2024-10-04/CAPELLA_C10_SP_CPHD_HH_20241004204250_20241004204257/CAPELLA_C10_SP_CPHD_HH_20241004204250_20241004204257.json",
+    "noise_fields": []
+   },
+   "sicd": {
+    "available": false,
+    "note": "the SICD of this collection is not on this machine"
+   },
+   "note": "the CPHD XML block states neither NoiseLevel nor TgtRefLevel; the STAC item has no noise field"
+  },
+  "sp2025": {
+   "vendor": "Capella",
+   "cphd": {
+    "source": "header cache a4fa4906c53d9a94.xml",
+    "key": "data/2025/3/3/CAPELLA_C09_SP_CPHD_HH_20250303131729_20250303131735/CAPELLA_C09_SP_CPHD_HH_20250303131729_20250303131735.cphd",
+    "collector": "capella-radar-9",
+    "core_name": "03MAR25_CAPELLA-9_001_131732_SL0000L_19N155W_001X_HH_0101_SPY",
+    "domain": "FX",
+    "signal_format": "CI4",
+    "vectors": 54267,
+    "samples": 17282,
+    "PTRef": null,
+    "PNRef": null,
+    "BNRef": null,
+    "FxNoiseProfile": false
+   },
+   "stac": {
+    "found": true,
+    "path": "capella_stac_untrusted/by-datetime/capella-open-data-2025/capella-open-data-2025-03/capella-open-data-2025-03-03/CAPELLA_C09_SP_CPHD_HH_20250303131729_20250303131735/CAPELLA_C09_SP_CPHD_HH_20250303131729_20250303131735.json",
+    "noise_fields": []
+   },
+   "sicd": {
+    "available": false,
+    "note": "the SICD of this collection is not on this machine"
+   },
+   "note": "the CPHD XML block states neither NoiseLevel nor TgtRefLevel; the STAC item has no noise field"
+  },
+  "ss2022": {
+   "vendor": "Capella",
+   "cphd": {
+    "source": "v040_c03ss_20220930_untrusted/CAPELLA_C03_SS_CPHD_HH_20220930212640_20220930212652.cphd",
+    "domain": "FX",
+    "signal_format": "CI4",
+    "PTRef": null,
+    "PNRef": null,
+    "BNRef": null,
+    "FxNoiseProfile": false
+   },
+   "sicd": {
+    "source": "v040_c03ss_20220930_untrusted/CAPELLA_C03_SS_SICD_HH_20220930212640_20220930212652.ntf",
+    "image_formation": "OTHER",
+    "plane": "SLANT",
+    "rows": 5732,
+    "cols": 12513,
+    "pixel_type": "RE16I_IM16I",
+    "available": true,
+    "noise_type": "ABSOLUTE",
+    "noise_poly_shape": [
+     4,
+     1
+    ],
+    "noise_db_at_scp": 57.486111887491475,
+    "scale_factors_at_scp": {
+     "RCSSFPoly": 8.395109792628609e-08,
+     "BetaZeroSFPoly": 1.4356076446831214e-07,
+     "SigmaZeroSFPoly": 6.83740626986054e-08,
+     "GammaZeroSFPoly": 7.775985931717606e-08
+    },
+    "ipr_area_m2": 0.5494394238222923,
+    "weight_factors": [
+     1.324460219672763,
+     1.0
+    ],
+    "beta0_sf": 1.4356076446831214e-07,
+    "beta0_sf_from": "BetaZeroSFPoly as written",
+    "slope_deg": 61.41854334782588,
+    "graze_deg": 61.41840778212526,
+    "beta0_db": -10.943530489434696,
+    "sigma0_db": -14.16497425366237,
+    "gamma0_db": -13.600595645186548,
+    "image_power": {
+     "mean_power": 85149.69554601108,
+     "mean_noise": 637577.1813572088,
+     "pixels": 71724516,
+     "nonzero_pixels": 71724516,
+     "noise_rel_mean_db": 8.743496659581622,
+     "noise_rel_mean_nonzero_db": 8.743496659581622,
+     "blocks64_rel_mean_db": {
+      "min": -5.512464489390466,
+      "p0_1": -5.108578473169953,
+      "p1": -4.391289746552557,
+      "p5": -3.1193411504600825,
+      "p50": -0.7333319371361978,
+      "count": 17355,
+      "note": "mean power of 64 x 64 pixel blocks of the vendor SICD over its mean power: the darkest blocks bound the noise from above"
+     },
+     "boxes": {
+      "r0": {
+       "box": [
+        2610,
+        3122,
+        2872,
+        3384
+       ],
+       "mean_power": 156570.3925971985,
+       "mean_noise": 561092.7523544308,
+       "noise_rel_mean_db": 5.543250183883369
+      },
+      "r1": {
+       "box": [
+        2610,
+        3122,
+        6000,
+        6512
+       ],
+       "mean_power": 107305.66767120361,
+       "mean_noise": 561092.7523544308,
+       "noise_rel_mean_db": 7.184119978102302
+      },
+      "r2": {
+       "box": [
+        2610,
+        3122,
+        9128,
+        9640
+       ],
+       "mean_power": 78019.04190444946,
+       "mean_noise": 561092.7523544308,
+       "noise_rel_mean_db": 8.568340461983487
+      }
+     }
+    }
+   },
+   "stac": {
+    "found": true,
+    "path": "capella_stac_untrusted/by-datetime/capella-open-data-2022/capella-open-data-2022-09/capella-open-data-2022-09-30/CAPELLA_C03_SS_CPHD_HH_20220930212640_20220930212652/CAPELLA_C03_SS_CPHD_HH_20220930212640_20220930212652.json",
+    "noise_fields": []
+   },
+   "region_errors_float32_class": {
+    "css2022v041/fastsar_cpu.json": {
+     "r0": {
+      "error_db": -62.51633255516242,
+      "center": [
+       2866,
+       3128
+      ]
+     },
+     "r1": {
+      "error_db": -62.224394150200254,
+      "center": [
+       2866,
+       6256
+      ]
+     },
+     "r2": {
+      "error_db": -61.9786055812793,
+      "center": [
+       2866,
+       9384
+      ]
+     }
+    },
+    "gss2022v041/fastsar_cuda.json": {
+     "r0": {
+      "error_db": -62.474483707942355,
+      "center": [
+       2866,
+       3128
+      ]
+     },
+     "r1": {
+      "error_db": -62.1755210191824,
+      "center": [
+       2866,
+       6256
+      ]
+     },
+     "r2": {
+      "error_db": -61.9534554437601,
+      "center": [
+       2866,
+       9384
+      ]
+     }
+    },
+    "ass2022v041/fastsar_cuda.json": {
+     "r0": {
+      "error_db": -62.46124814192076,
+      "center": [
+       2866,
+       3128
+      ]
+     },
+     "r1": {
+      "error_db": -62.158638546562386,
+      "center": [
+       2866,
+       6256
+      ]
+     },
+     "r2": {
+      "error_db": -61.93784297982445,
+      "center": [
+       2866,
+       9384
+      ]
+     }
+    },
+    "hss2022v041/fastsar_cuda.json": {
+     "r0": {
+      "error_db": -62.46465736999903,
+      "center": [
+       2866,
+       3128
+      ]
+     },
+     "r1": {
+      "error_db": -62.163398095059875,
+      "center": [
+       2866,
+       6256
+      ]
+     },
+     "r2": {
+      "error_db": -61.94324164877209,
+      "center": [
+       2866,
+       9384
+      ]
+     }
+    },
+    "ss2022v041/fastsar_tpu.json": {
+     "r0": {
+      "error_db": -62.47049757097666,
+      "center": [
+       2866,
+       3128
+      ]
+     },
+     "r1": {
+      "error_db": -62.12195055573495,
+      "center": [
+       2866,
+       6256
+      ]
+     },
+     "r2": {
+      "error_db": -61.896762858845406,
+      "center": [
+       2866,
+       9384
+      ]
+     }
+    }
+   }
+  },
+  "sm2021": {
+   "vendor": "Capella",
+   "stac": {
+    "found": true,
+    "path": "capella_stac_untrusted/by-datetime/capella-open-data-2021/capella-open-data-2021-11/capella-open-data-2021-11-12/CAPELLA_C03_SM_CPHD_HH_20211112205103_20211112205107/CAPELLA_C03_SM_CPHD_HH_20211112205103_20211112205107.json",
+    "noise_fields": []
+   },
+   "note": "neither the CPHD nor the SICD of this collection is on this machine; the STAC item has no noise field"
+  },
+  "sm2025": {
+   "vendor": "Capella",
+   "stac": {
+    "found": true,
+    "path": "capella_stac_untrusted/by-datetime/capella-open-data-2025/capella-open-data-2025-12/capella-open-data-2025-12-08/CAPELLA_C14_SM_CPHD_HH_20251208125808_20251208125824/CAPELLA_C14_SM_CPHD_HH_20251208125808_20251208125824.json",
+    "noise_fields": []
+   },
+   "note": "neither the CPHD nor the SICD of this collection is on this machine; the STAC item has no noise field"
+  }
+ }
+}

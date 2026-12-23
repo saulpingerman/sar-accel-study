@@ -1,0 +1,479 @@
+{
+ "fastsar": "0.4.1 (readers only)",
+ "device": "CPU (NumPy)",
+ "date": "2026-12-18",
+ "panama": {
+  "locks": {
+   "dilation_no_frr": {
+    "gain_only_db": -10.083611649698902,
+    "shift_and_ramp_removed_db": -48.16815317417846,
+    "affine_shift_and_ramp_removed_db": -71.9544553263575,
+    "shift_px": [
+     -0.0744565224040474,
+     0.030667314705738302
+    ]
+   },
+   "full": {
+    "gain_only_db": -9.919323568091192,
+    "shift_and_ramp_removed_db": -45.91956725322005,
+    "affine_shift_and_ramp_removed_db": -64.7842321494407,
+    "shift_px": [
+     -0.07451303678877262,
+     0.07988722518053747
+    ]
+   }
+  },
+  "port": {
+   "dilation_no_frr": {
+    "gain_only_db": -9.907551223255252,
+    "shift_and_ramp_removed_db": -48.18806004930167,
+    "affine_shift_and_ramp_removed_db": -68.4608195330314,
+    "shift_px": [
+     0.09627997791381027,
+     -0.03655500233272803
+    ]
+   },
+   "full": {
+    "gain_only_db": -9.602938013176207,
+    "shift_and_ramp_removed_db": -45.84969767296308,
+    "affine_shift_and_ramp_removed_db": -61.72808017221023,
+    "shift_px": [
+     0.09614899599789258,
+     -0.11024509213639203
+    ]
+   }
+  },
+  "ships": {
+   "dilation_no_frr": {
+    "gain_only_db": -10.217633484255943,
+    "shift_and_ramp_removed_db": -48.21642338092778,
+    "affine_shift_and_ramp_removed_db": -78.66855091227401,
+    "shift_px": [
+     0.032836135284174284,
+     -0.018133226630303537
+    ]
+   },
+   "full": {
+    "gain_only_db": -10.200514160894947,
+    "shift_and_ramp_removed_db": -45.96204116491576,
+    "affine_shift_and_ramp_removed_db": -73.2948895144126,
+    "shift_px": [
+     0.03283193377046073,
+     -0.02925801236283703
+    ]
+   }
+  },
+  "corner": {
+   "dilation_no_frr": {
+    "gain_only_db": -10.15029618284689,
+    "shift_and_ramp_removed_db": -47.96731724202581,
+    "affine_shift_and_ramp_removed_db": -61.61002452022448,
+    "shift_px": [
+     8.478535753622703e-05,
+     0.04694183811743051
+    ]
+   },
+   "full": {
+    "gain_only_db": -10.088237998088733,
+    "shift_and_ramp_removed_db": -45.740048325792166,
+    "affine_shift_and_ramp_removed_db": -58.81475510472012,
+    "shift_px": [
+     -0.00020947469439071989,
+     -0.06475464604017578
+    ]
+   }
+  },
+  "diag0": {
+   "dilation_no_frr": {
+    "gain_only_db": -10.267768624794211,
+    "shift_and_ramp_removed_db": -48.20301363642799,
+    "affine_shift_and_ramp_removed_db": -78.8078473818644,
+    "shift_px": [
+     -2.9674780972212815e-06,
+     -6.106841310128957e-06
+    ]
+   },
+   "full": {
+    "gain_only_db": -10.2673428364518,
+    "shift_and_ramp_removed_db": -45.9688278205462,
+    "affine_shift_and_ramp_removed_db": -78.47758093242311,
+    "shift_px": [
+     -3.3874843576005126e-06,
+     1.393430198356241e-05
+    ]
+   }
+  },
+  "diag1": {
+   "dilation_no_frr": {
+    "gain_only_db": -10.251384886011635,
+    "shift_and_ramp_removed_db": -48.179094729395146,
+    "affine_shift_and_ramp_removed_db": -72.57470557718936,
+    "shift_px": [
+     -5.223242988865166e-05,
+     0.011658059870433857
+    ]
+   },
+   "full": {
+    "gain_only_db": -10.246839614850717,
+    "shift_and_ramp_removed_db": -45.95200992764181,
+    "affine_shift_and_ramp_removed_db": -70.21256133346861,
+    "shift_px": [
+     -7.06322023556944e-05,
+     -0.016267558864975953
+    ]
+   }
+  },
+  "diag2": {
+   "dilation_no_frr": {
+    "gain_only_db": -10.226289588040633,
+    "shift_and_ramp_removed_db": -48.131294548699074,
+    "affine_shift_and_ramp_removed_db": -67.3983647801094,
+    "shift_px": [
+     -4.383743618401046e-05,
+     0.02337084421459274
+    ]
+   },
+   "full": {
+    "gain_only_db": -10.209651709588092,
+    "shift_and_ramp_removed_db": -45.90763363476051,
+    "affine_shift_and_ramp_removed_db": -64.69971309064155,
+    "shift_px": [
+     -0.00011729258176036605,
+     -0.03250625953225781
+    ]
+   }
+  },
+  "diag3": {
+   "dilation_no_frr": {
+    "gain_only_db": -10.192558004138677,
+    "shift_and_ramp_removed_db": -48.0603596120557,
+    "affine_shift_and_ramp_removed_db": -64.04968385445994,
+    "shift_px": [
+     -2.170721836574982e-06,
+     0.03513212699664365
+    ]
+   },
+   "full": {
+    "gain_only_db": -10.15651742657472,
+    "shift_and_ramp_removed_db": -45.8365645456816,
+    "affine_shift_and_ramp_removed_db": -61.27866765890728,
+    "shift_px": [
+     -0.0001675969970694019,
+     -0.04866191760346643
+    ]
+   }
+  }
+ },
+ "capella": {
+  "sp2024": {
+   "r0": {
+    "dilation_no_frr": {
+     "gain_only_db": -26.01223580402179,
+     "shift_and_ramp_removed_db": -42.318674208363504,
+     "affine_shift_and_ramp_removed_db": -48.18689772325406,
+     "shift_px": [
+      0.05380795044848291,
+      0.0001982083384328142
+     ]
+    },
+    "full": {
+     "gain_only_db": -25.23402823812249,
+     "shift_and_ramp_removed_db": -42.52586439111256,
+     "affine_shift_and_ramp_removed_db": -49.12192889867274,
+     "shift_px": [
+      0.05371034436569304,
+      0.024469763500259003
+     ]
+    }
+   },
+   "r1": {
+    "dilation_no_frr": {
+     "gain_only_db": -25.96410246724126,
+     "shift_and_ramp_removed_db": -43.6191973283005,
+     "affine_shift_and_ramp_removed_db": -80.87485957307648,
+     "shift_px": [
+      0.054291122474736345,
+      -3.441988976144029e-07
+     ]
+    },
+    "full": {
+     "gain_only_db": -25.96357491814997,
+     "shift_and_ramp_removed_db": -43.597607948729205,
+     "affine_shift_and_ramp_removed_db": -78.13498815779313,
+     "shift_px": [
+      0.05429205826684019,
+      -8.681523088061962e-05
+     ]
+    }
+   },
+   "r2": {
+    "dilation_no_frr": {
+     "gain_only_db": -26.014722679439174,
+     "shift_and_ramp_removed_db": -42.30292355008439,
+     "affine_shift_and_ramp_removed_db": -48.12638287598772,
+     "shift_px": [
+      0.05378950808136293,
+      -0.0001988842304172896
+     ]
+    },
+    "full": {
+     "gain_only_db": -25.2259019043283,
+     "shift_and_ramp_removed_db": -42.51257724633955,
+     "affine_shift_and_ramp_removed_db": -49.06158256002868,
+     "shift_px": [
+      0.05369195160236937,
+      -0.0246433827900978
+     ]
+    }
+   }
+  },
+  "sp2025": {
+   "r0": {
+    "dilation_no_frr": {
+     "gain_only_db": -36.4541336643174,
+     "shift_and_ramp_removed_db": -41.936427530483094,
+     "affine_shift_and_ramp_removed_db": -47.887426126074295,
+     "shift_px": [
+      0.013708449659270708,
+      -0.00011953999412389877
+     ]
+    },
+    "full": {
+     "gain_only_db": -29.42768165133586,
+     "shift_and_ramp_removed_db": -42.194682065519864,
+     "affine_shift_and_ramp_removed_db": -49.14392637715786,
+     "shift_px": [
+      0.013523936564668063,
+      -0.032888712832583725
+     ]
+    }
+   },
+   "r1": {
+    "dilation_no_frr": {
+     "gain_only_db": -36.49404892190886,
+     "shift_and_ramp_removed_db": -43.20834215698177,
+     "affine_shift_and_ramp_removed_db": -79.86072340958,
+     "shift_px": [
+      0.01438327508223033,
+      -1.9225964259558834e-05
+     ]
+    },
+    "full": {
+     "gain_only_db": -36.486037944259905,
+     "shift_and_ramp_removed_db": -43.17326516226535,
+     "affine_shift_and_ramp_removed_db": -81.64550372331942,
+     "shift_px": [
+      0.014383582031974412,
+      0.00012996070804802365
+     ]
+    }
+   },
+   "r2": {
+    "dilation_no_frr": {
+     "gain_only_db": -36.454884675206436,
+     "shift_and_ramp_removed_db": -41.916330724943116,
+     "affine_shift_and_ramp_removed_db": -47.80896304866339,
+     "shift_px": [
+      0.01368890128803151,
+      8.293009392316324e-05
+     ]
+    },
+    "full": {
+     "gain_only_db": -29.364541032224608,
+     "shift_and_ramp_removed_db": -42.17869699700458,
+     "affine_shift_and_ramp_removed_db": -49.065490623612845,
+     "shift_px": [
+      0.013503905786982543,
+      0.033150985959197465
+     ]
+    }
+   }
+  },
+  "ss2022": {
+   "r0": {
+    "dilation_no_frr": {
+     "gain_only_db": -51.22407284190754,
+     "shift_and_ramp_removed_db": -52.25173885360098,
+     "affine_shift_and_ramp_removed_db": -66.71349932446535,
+     "shift_px": [
+      -0.0004392201213745636,
+      -7.488505620428143e-06
+     ]
+    },
+    "full": {
+     "gain_only_db": -29.253050283403255,
+     "shift_and_ramp_removed_db": -37.84508694251997,
+     "affine_shift_and_ramp_removed_db": -38.23971844490568,
+     "shift_px": [
+      -0.000557848613387375,
+      0.034986163341312874
+     ]
+    }
+   },
+   "r1": {
+    "dilation_no_frr": {
+     "gain_only_db": -45.23193839848088,
+     "shift_and_ramp_removed_db": -52.26747140275451,
+     "affine_shift_and_ramp_removed_db": -67.31870581200648,
+     "shift_px": [
+      -0.00037626119426579125,
+      8.633034331684487e-06
+     ]
+    },
+    "full": {
+     "gain_only_db": -36.089557008396575,
+     "shift_and_ramp_removed_db": -37.845923914741434,
+     "affine_shift_and_ramp_removed_db": -38.240753735421094,
+     "shift_px": [
+      -0.00039060180698557366,
+      -0.008317565423057257
+     ]
+    }
+   },
+   "r2": {
+    "dilation_no_frr": {
+     "gain_only_db": -39.06690782121663,
+     "shift_and_ramp_removed_db": -52.267915586151645,
+     "affine_shift_and_ramp_removed_db": -67.90673261277699,
+     "shift_px": [
+      -0.0011876361546158465,
+      2.9351805274162142e-05
+     ]
+    },
+    "full": {
+     "gain_only_db": -26.014496258286268,
+     "shift_and_ramp_removed_db": -37.844731060527025,
+     "affine_shift_and_ramp_removed_db": -38.24004090903173,
+     "shift_px": [
+      -0.0010976853891901766,
+      -0.051618419622449806
+     ]
+    }
+   }
+  },
+  "sm2021": {
+   "r0": {
+    "dilation_no_frr": {
+     "gain_only_db": -47.81083567175766,
+     "shift_and_ramp_removed_db": -47.918604759508405,
+     "affine_shift_and_ramp_removed_db": -78.13717314691397,
+     "shift_px": [
+      -0.0002020857665013381,
+      5.8711888822773494e-08
+     ]
+    },
+    "full": {
+     "gain_only_db": -28.693905903014844,
+     "shift_and_ramp_removed_db": -28.695681659305027,
+     "affine_shift_and_ramp_removed_db": -28.775414772149087,
+     "shift_px": [
+      -0.00029750265200963384,
+      0.0002616525222438123
+     ]
+    }
+   },
+   "r1": {
+    "dilation_no_frr": {
+     "gain_only_db": -47.81040844879148,
+     "shift_and_ramp_removed_db": -47.9128899726242,
+     "affine_shift_and_ramp_removed_db": -78.33205405916921,
+     "shift_px": [
+      -0.00015409056872887935,
+      -6.157380945858197e-08
+     ]
+    },
+    "full": {
+     "gain_only_db": -28.69097129710445,
+     "shift_and_ramp_removed_db": -28.69271209079362,
+     "affine_shift_and_ramp_removed_db": -28.77246119111785,
+     "shift_px": [
+      -0.00024952289057183894,
+      0.0003182629353966666
+     ]
+    }
+   },
+   "r2": {
+    "dilation_no_frr": {
+     "gain_only_db": -47.80443680377445,
+     "shift_and_ramp_removed_db": -47.910739815229775,
+     "affine_shift_and_ramp_removed_db": -77.8662756762189,
+     "shift_px": [
+      -0.00017149638083425528,
+      -1.3785192010374066e-07
+     ]
+    },
+    "full": {
+     "gain_only_db": -28.69211836843627,
+     "shift_and_ramp_removed_db": -28.693933235592635,
+     "affine_shift_and_ramp_removed_db": -28.77372522526748,
+     "shift_px": [
+      -0.0002669600864937593,
+      0.0003217560618712299
+     ]
+    }
+   }
+  },
+  "sm2025": {
+   "r0": {
+    "dilation_no_frr": {
+     "gain_only_db": -26.99164744599055,
+     "shift_and_ramp_removed_db": -46.35078863288431,
+     "affine_shift_and_ramp_removed_db": -50.43837355473887,
+     "shift_px": [
+      0.040076550150327184,
+      -5.4382315676399384e-05
+     ]
+    },
+    "full": {
+     "gain_only_db": -25.86747986868986,
+     "shift_and_ramp_removed_db": -32.05718099740929,
+     "affine_shift_and_ramp_removed_db": -32.172900760279376,
+     "shift_px": [
+      0.04000225291362774,
+      6.178516344555556e-05
+     ]
+    }
+   },
+   "r1": {
+    "dilation_no_frr": {
+     "gain_only_db": -43.08705700029609,
+     "shift_and_ramp_removed_db": -46.362546098604376,
+     "affine_shift_and_ramp_removed_db": -50.45593511045888,
+     "shift_px": [
+      0.004596366665640563,
+      -1.3292483599987576e-05
+     ]
+    },
+    "full": {
+     "gain_only_db": -31.889000118624846,
+     "shift_and_ramp_removed_db": -32.06121900061774,
+     "affine_shift_and_ramp_removed_db": -32.17687572505683,
+     "shift_px": [
+      0.0045220985082543175,
+      1.962112821963024e-05
+     ]
+    }
+   },
+   "r2": {
+    "dilation_no_frr": {
+     "gain_only_db": -29.236692829350346,
+     "shift_and_ramp_removed_db": -46.355077963400255,
+     "affine_shift_and_ramp_removed_db": -50.44711721090269,
+     "shift_px": [
+      -0.03076508182673495,
+      2.7500406351937475e-05
+     ]
+    },
+    "full": {
+     "gain_only_db": -27.45380411604298,
+     "shift_and_ramp_removed_db": -32.050492455940635,
+     "affine_shift_and_ramp_removed_db": -32.16602866093006,
+     "shift_px": [
+      -0.03083931184924723,
+      9.875157218429787e-05
+     ]
+    }
+   }
+  }
+ }
+}

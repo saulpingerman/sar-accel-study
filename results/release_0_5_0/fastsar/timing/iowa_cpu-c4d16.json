@@ -1,0 +1,77 @@
+{
+ "_meta": {
+  "label": "cpu-c4d16",
+  "name": "iowa",
+  "nx": 8521,
+  "ny": 8465,
+  "spx": 0.5165927733066282,
+  "spy": 0.32782561630782575,
+  "e1": [
+   -0.9980070229380257,
+   -0.04853764528726715,
+   -0.04032467180705596
+  ],
+  "e2": [
+   -3.2421727971077205e-06,
+   0.639069356010485,
+   -0.7691491131099565
+  ],
+  "pulses": 13003,
+  "samples": 11663,
+  "crop": "",
+  "fastsar": "9e1d99441e43411b17b42043cca404455ad783ce",
+  "fastsar_version": "0.5.0",
+  "host": "r050-cpu-c4d16-v17",
+  "protocol": "host memory to host memory, warm; loop back to back (JAX/TPU: next history staged on a worker thread)"
+ },
+ "ffbp/fp32_cpp": {
+  "api": "ImageFormer(..., backend='cpu')",
+  "first_s": 7.524358993000078,
+  "run_s": 7.012448296999992,
+  "runs": [
+   7.012448296999992,
+   7.024463573000048
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.9939143790478459,
+   "ncpu": 16
+  },
+  "stream": {
+   "images": 9,
+   "seconds": 63.19452615799992,
+   "s_per_image": 7.021614017555546,
+   "images_per_s": 0.14241739826481273,
+   "monitor": {
+    "cpu_util": 0.9937119045098749,
+    "ncpu": 16
+   }
+  }
+ },
+ "pfa/fp32_taps_corr": {
+  "api": "form_image(..., algorithm='pfa')",
+  "first_s": 1.3617489530001876,
+  "run_s": 1.3373181689999,
+  "runs": [
+   1.368171158000223,
+   1.3373181689999
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.9282260248613419,
+   "ncpu": 16
+  },
+  "stream": {
+   "images": 45,
+   "seconds": 61.34498760799988,
+   "s_per_image": 1.3632219468444418,
+   "images_per_s": 0.7335562652250277,
+   "monitor": {
+    "cpu_util": 0.9247353200377257,
+    "ncpu": 16
+   }
+  }
+ }
+}

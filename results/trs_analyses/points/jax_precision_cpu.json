@@ -1,0 +1,20 @@
+{
+ "device": "cpu:0",
+ "jax": "0.11.2",
+ "date": "2026-12-16",
+ "None (fp32_fast)": {
+  "matmul_rel_rms": 4.0659935592027625e-07,
+  "conv_rel_rms": 8.065050993103742e-08
+ },
+ "high (fp32_high)": {
+  "matmul_rel_rms": 4.0659935592027625e-07,
+  "conv_rel_rms": 8.065050993103742e-08
+ },
+ "highest (fp32)": {
+  "matmul_rel_rms": 4.0659935592027625e-07,
+  "conv_rel_rms": 8.065050993103742e-08
+ },
+ "explicit bfloat16 operands": {
+  "matmul_rel_rms": 0.002349676396241364
+ }
+}

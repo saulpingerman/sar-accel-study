@@ -1,0 +1,225 @@
+{
+ "runs": [
+  {
+   "algo": "omegak",
+   "pulses": 8192,
+   "samples": 2048,
+   "pixels": 16777216,
+   "aperture_pulses": 10717,
+   "first_call_s": 20.77452823612839,
+   "finite": true,
+   "calls_s": [
+    19.600315620191395,
+    20.258070395328104,
+    19.650745660066605
+   ],
+   "seconds": 19.600315620191395,
+   "mpixel_per_s": 0.8559666244719467,
+   "peak_host_rss_gb": 4.79808
+  },
+  {
+   "algo": "rda",
+   "pulses": 8192,
+   "samples": 2048,
+   "pixels": 16777216,
+   "aperture_pulses": 10717,
+   "first_call_s": 10.713836383074522,
+   "finite": true,
+   "calls_s": [
+    8.793284630402923,
+    9.529045697301626,
+    8.823222756385803
+   ],
+   "seconds": 8.793284630402923,
+   "mpixel_per_s": 1.9079578002050004,
+   "peak_host_rss_gb": 2.78326
+  },
+  {
+   "algo": "ffbp",
+   "pulses": 8192,
+   "samples": 2048,
+   "pixels": 16777216,
+   "aperture_pulses": 10717,
+   "first_call_s": 1.3601064924150705,
+   "finite": true,
+   "calls_s": [
+    1.115220638923347,
+    1.1434472221881151,
+    1.1791104888543487
+   ],
+   "seconds": 1.115220638923347,
+   "mpixel_per_s": 15.043853578783308,
+   "peak_host_rss_gb": 2.182588
+  },
+  {
+   "algo": "ffbp_valid",
+   "pulses": 8192,
+   "samples": 2048,
+   "pixels": 16777216,
+   "aperture_pulses": 10717,
+   "error": "ValueError: 8192 pulses hold no complete aperture of 10717",
+   "peak_host_rss_gb": 1.513424
+  },
+  {
+   "algo": "omegak",
+   "pulses": 16384,
+   "samples": 4096,
+   "pixels": 67108864,
+   "aperture_pulses": 10717,
+   "first_call_s": 75.68074453715235,
+   "finite": true,
+   "calls_s": [
+    70.75013934727758,
+    83.15195454657078,
+    71.95118729397655
+   ],
+   "seconds": 70.75013934727758,
+   "mpixel_per_s": 0.9485333120065763,
+   "peak_host_rss_gb": 15.239452
+  },
+  {
+   "algo": "rda",
+   "pulses": 16384,
+   "samples": 4096,
+   "pixels": 67108864,
+   "aperture_pulses": 10717,
+   "first_call_s": 38.417491304688156,
+   "finite": true,
+   "calls_s": [
+    41.60113157797605,
+    42.72831873875111,
+    38.2466609319672
+   ],
+   "seconds": 38.2466609319672,
+   "mpixel_per_s": 1.7546332768597137,
+   "peak_host_rss_gb": 8.100048
+  },
+  {
+   "algo": "ffbp",
+   "pulses": 16384,
+   "samples": 4096,
+   "pixels": 67108864,
+   "aperture_pulses": 10717,
+   "first_call_s": 3.6011909656226635,
+   "finite": true,
+   "calls_s": [
+    2.99654396250844,
+    2.7764340667054057,
+    2.9732996309176087
+   ],
+   "seconds": 2.7764340667054057,
+   "mpixel_per_s": 24.170883366098895,
+   "peak_host_rss_gb": 4.463468
+  },
+  {
+   "algo": "ffbp_valid",
+   "pulses": 16384,
+   "samples": 4096,
+   "pixels": 23216128,
+   "aperture_pulses": 10717,
+   "first_call_s": 2.592378120869398,
+   "finite": true,
+   "calls_s": [
+    3.0516730127856135,
+    2.608669053763151,
+    3.081619791686535
+   ],
+   "seconds": 2.608669053763151,
+   "mpixel_per_s": 8.899606474232305,
+   "peak_host_rss_gb": 4.113816
+  },
+  {
+   "algo": "omegak",
+   "pulses": 32768,
+   "samples": 4096,
+   "pixels": 134217728,
+   "aperture_pulses": 10717,
+   "error": "JaxRuntimeError: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 2.01GiB with allocator GPU_0_bfc on device 0. [tf-allocator-allocation-error=''] [executable_name='jit__moveaxis']",
+   "peak_host_rss_gb": 25.791096
+  },
+  {
+   "algo": "rda",
+   "pulses": 32768,
+   "samples": 4096,
+   "pixels": 134217728,
+   "aperture_pulses": 10717,
+   "first_call_s": 95.10897202789783,
+   "finite": true,
+   "calls_s": [
+    100.16746635735035,
+    99.76615541148931,
+    102.69145206362009
+   ],
+   "seconds": 99.76615541148931,
+   "mpixel_per_s": 1.3453232456078303,
+   "peak_host_rss_gb": 12.531232
+  },
+  {
+   "algo": "ffbp",
+   "pulses": 32768,
+   "samples": 4096,
+   "pixels": 134217728,
+   "aperture_pulses": 10717,
+   "first_call_s": 8.11244684457779,
+   "finite": true,
+   "calls_s": [
+    10.377986697480083,
+    7.577516642399132,
+    9.952967101708055
+   ],
+   "seconds": 7.577516642399132,
+   "mpixel_per_s": 17.712627280684544,
+   "peak_host_rss_gb": 7.110876
+  },
+  {
+   "algo": "ffbp_valid",
+   "pulses": 32768,
+   "samples": 4096,
+   "pixels": 90324992,
+   "aperture_pulses": 10717,
+   "first_call_s": 6.327675381675363,
+   "finite": true,
+   "calls_s": [
+    5.587939013727009,
+    7.672013536095619,
+    8.92376440949738
+   ],
+   "seconds": 5.587939013727009,
+   "mpixel_per_s": 16.164276628308368,
+   "peak_host_rss_gb": 6.753908
+  }
+ ],
+ "script": "timing_l4.py",
+ "date": "2026-12-16T12:40:57.873803Z",
+ "fastsar": "0.4.1",
+ "fastsar_path": "~/projects/FastSAR-v041",
+ "device": {
+  "jax": "0.11.2",
+  "jax_devices": [
+   "cuda:0"
+  ],
+  "jax_backend": "gpu",
+  "host": "workstation",
+  "cpus": 48,
+  "python": "3.12.13",
+  "numpy": "2.5.4",
+  "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 97887 MiB, 595.71.05, 3090 MHz",
+  "cupy": "14.2.0",
+  "mem_total_gb": 134.538702848
+ },
+ "note": "Problem: a straight-track stripmap with Capella-like parameters (X band 9.65 GHz, 200 MHz, range sampling 256 MHz,\nPRF 10,124 Hz, speed 7,301 m/s, slant range 644 km, Hann azimuth window over a processed band of 0.012 in\nsin(look angle), the 2021 Capella stripmap's), P pulses x N range samples of range-compressed echoes (random complex\nGaussian samples: the content does not change the work), and the full zero-Doppler grid of P x N pixels as output.\n  omegak  fastsar.stripmap.omegak (JAX, float32, exact Stolt interpolation), from the echoes in host memory\n  rda     fastsar.stripmap.rda (JAX, float32, with secondary range compression)\n  ffbp    fastsar.patches.form_mosaic (patch mosaic of factorized backprojection, 1024 x 1024 patches, float32), from\n          the frequency-domain phase history in host memory (patches.echoes_to_fx, prepared before the timer), on the\n          same P x N grid (the plane of patches.straight_track), backend cuda (or cpu)\n  ffbp_valid  the same on the rows whose processed aperture lies within the pulses (P minus one aperture)\nEach configuration is called once to compile and warm up, then timed REPEAT times host memory to host memory; the\nminimum is reported, with every call, the peak host memory of the process and the device.",
+ "parameters": {
+  "fc": 9650000000.0,
+  "B": 200000000.0,
+  "fs": 256000000.0,
+  "prf": 10124.19,
+  "v": 7300.98,
+  "r0": 644035.2,
+  "D": 0.012,
+  "window": "hann",
+  "umax": 1.0,
+  "patch": 1024,
+  "ffbp_backend": "cuda",
+  "repeat": 3
+ }
+}

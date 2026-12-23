@@ -1,0 +1,14 @@
+dvox start 20:32:11
+-- dvox taylor_fast u8 run 1 exit 0 | Full reconstruction completed in 3.12305 s (incl. data transfers and iffts, if applied)   Rate                : 547.921 Gbp/s 
+{"label": "dvox taylor_fast u8", "regions": {"locks": -54.8608017185238, "port": -58.55549312485623, "ships": -56.20242551547822}, "whole": -56.78689385867088}
+-- dvox taylor_fast u8 run 2 exit 0 | Full reconstruction completed in 3.10681 s (incl. data transfers and iffts, if applied)   Rate                : 550.92 Gbp/s 
+-- dvox double u8 run 1 exit 0 | Full reconstruction completed in 118.699 s (incl. data transfers and iffts, if applied)   Rate                : 13.7723 Gbp/s 
+{"label": "dvox double u8", "regions": {"locks": -54.87147565609962, "port": -58.55631204801257, "ships": -56.20349008129219}, "whole": -56.78897645831776}
+-- dvox double u8 run 2 exit 0 | Full reconstruction completed in 118.716 s (incl. data transfers and iffts, if applied)   Rate                : 13.7703 Gbp/s 
+-- dvox fltflt u8 run 1 exit 0 | Full reconstruction completed in 6.14181 s (incl. data transfers and iffts, if applied)   Rate                : 272.192 Gbp/s 
+{"label": "dvox fltflt u8", "regions": {"locks": -42.81292075603118, "port": -38.35542345514176, "ships": -43.2423614867114}, "whole": -38.73509794817009}
+-- dvox fltflt u8 run 2 exit 0 | Full reconstruction completed in 6.12355 s (incl. data transfers and iffts, if applied)   Rate                : 273.02 Gbp/s 
+-- dvox mixed u8 run 1 exit 0 | Full reconstruction completed in 36.2427 s (incl. data transfers and iffts, if applied)   Rate                : 45.2298 Gbp/s 
+{"label": "dvox mixed u8", "regions": {"locks": -42.812910496138144, "port": -38.35541941464039, "ships": -43.24235964046461}, "whole": -38.73509349173295}
+-- dvox mixed u8 run 2 exit 0 | Full reconstruction completed in 36.2439 s (incl. data transfers and iffts, if applied)   Rate                : 45.2283 Gbp/s 
+DONE 20:38:28

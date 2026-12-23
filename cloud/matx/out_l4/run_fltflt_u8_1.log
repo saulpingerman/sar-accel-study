@@ -1,0 +1,35 @@
+Input file       : panama.sarbp
+Pulses           : 15186
+Sample format    : complex64
+Samples          : 14399 (FX domain)
+Image size       : 8808 x 12207
+Center frequency : 9.6 GHz
+del_r            : 0.444179 m
+Pixel spacing    : 0.41292 m
+Voxel start      : (-2520.25, -1566.19, 0) m
+Voxel stride     : (0.41292, 0.355629) m
+Output file      : img.raw
+Loaded 15186 pulses from .sarbp file
+Range compression:
+  FX samples     : 14399
+  Upsample factor: 8
+  FFT size       : 131072
+  SGN            : -1
+  Window         : none
+  Output bins    : 131072
+  del_r          : 0.444179 -> 0.0487955 m
+Block size       : 256 pulses (auto, 60 blocks)
+  Auto heuristic : L2 48 MiB, target 24 MiB, limit 38.4 MiB, profiles 513.781 KiB/pulse (65764/131072 range bins), phase LUT 0.50174 MiB
+  Estimated set  : 32.2368 MiB after tiling
+BP precision     : fltflt
+Pixel-z mode     : zero
+Bulk mocomp      : disabled
+Image tiles      : 4 x 4 (auto)
+Warming up kernels... done
+Running backprojection (131072 range bins, del_r=0.0487955 m)...
+  Block 1 / 60  Block 2 / 60  Block 3 / 60  Block 4 / 60  Block 5 / 60  Block 6 / 60  Block 7 / 60  Block 8 / 60  Block 9 / 60  Block 10 / 60  Block 11 / 60  Block 12 / 60  Block 13 / 60  Block 14 / 60  Block 15 / 60  Block 16 / 60  Block 17 / 60  Block 18 / 60  Block 19 / 60  Block 20 / 60  Block 21 / 60  Block 22 / 60  Block 23 / 60  Block 24 / 60  Block 25 / 60  Block 26 / 60  Block 27 / 60  Block 28 / 60  Block 29 / 60  Block 30 / 60  Block 31 / 60  Block 32 / 60  Block 33 / 60  Block 34 / 60  Block 35 / 60  Block 36 / 60  Block 37 / 60  Block 38 / 60  Block 39 / 60  Block 40 / 60  Block 41 / 60  Block 42 / 60  Block 43 / 60  Block 44 / 60  Block 45 / 60  Block 46 / 60  Block 47 / 60  Block 48 / 60  Block 49 / 60  Block 50 / 60  Block 51 / 60  Block 52 / 60  Block 53 / 60  Block 54 / 60  Block 55 / 60  Block 56 / 60  Block 57 / 60  Block 58 / 60  Block 59 / 60  Block 60 / 60
+Full reconstruction completed in 25.0041 s (incl. data transfers and iffts, if applied)
+  Giga Backprojections: 1632.79 (num_pixels * num_pulses)
+BP kernels only      : 24.1694 s (summed over 60 blocks)
+  Rate                : 67.556 Gbp/s
+Wrote 8808 x 12207 complex<float> image to img.raw

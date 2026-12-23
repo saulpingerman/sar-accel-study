@@ -1,0 +1,13 @@
+FastSAR 98006bd76e2b9a7267cd8b94e7169d9e3969b732 2026-10-19 04:40:24 +0000
+jax 0.11.2 [CpuDevice(id=0)] /data/FastSAR/fastsar/__init__.py 0.1.7
+Model name:                              AMD EPYC 9B45
+16
+panama cpu-c4d16 ffbp/fp32_cpp first 11.98 s, run 11.16 s, loop 11.18 s over 6 None
+panama cpu-c4d16 pfa/fp32_taps_corr first 11.67 s, run 8.97 s, loop 9.01 s over 7 None
+panama cpu-c4d16 ffbp/fp32 first 223.46 s, run 221.38 s None
+panama cpu-c4d16 bp/cubic first 368.06 s, run 371.94 s None
+panama cpu-c4d16 bp/linear first 226.93 s, run 225.05 s None
+melbourne cpu-c4d16 ffbp/fp32_cpp first 12.50 s, run 11.77 s, loop 11.78 s over 6 None
+melbourne cpu-c4d16 pfa/fp32_taps_corr first 10.03 s, run 9.04 s, loop 9.05 s over 7 None
+iowa cpu-c4d16 ffbp/fp32_cpp first 7.53 s, run 7.01 s, loop 7.02 s over 9 None
+iowa cpu-c4d16 pfa/fp32_taps_corr first 7.68 s, run 6.69 s, loop 6.69 s over 9 None

@@ -19,57 +19,57 @@
   "pulses": 13003,
   "samples": 11663,
   "crop": "",
-  "fastsar": "5bb37384cdce70ce840c34cf51d2d1cf9d10476d",
-  "fastsar_version": "0.1.0",
-  "host": "rel-cpu-c4d16",
+  "fastsar": "98006bd76e2b9a7267cd8b94e7169d9e3969b732",
+  "fastsar_version": "0.1.7",
+  "host": "r013-cpu-c4d16",
   "protocol": "host memory to host memory, warm; loop back to back (JAX/TPU: next history staged on a worker thread)"
  },
  "ffbp/fp32_cpp": {
   "api": "ImageFormer(..., backend='cpu')",
-  "first_s": 7.880605774999822,
-  "run_s": 7.336073098999805,
+  "first_s": 7.533194902000105,
+  "run_s": 7.009478131000378,
   "runs": [
-   7.336073098999805,
-   7.349961882000116
+   7.014521355999932,
+   7.009478131000378
   ],
   "h2h": true,
   "h2h_stage": "release",
   "monitor": {
-   "cpu_util": 0.9479383261361101,
+   "cpu_util": 0.9622544039212515,
    "ncpu": 16
   },
   "stream": {
-   "images": 8,
-   "seconds": 60.32060925600035,
-   "s_per_image": 7.540076157000044,
-   "images_per_s": 0.13262465513317417,
+   "images": 9,
+   "seconds": 63.14252455299993,
+   "s_per_image": 7.015836061444436,
+   "images_per_s": 0.14253468741886732,
    "monitor": {
-    "cpu_util": 0.9352158756583953,
+    "cpu_util": 0.9621639427861893,
     "ncpu": 16
    }
   }
  },
  "pfa/fp32_taps_corr": {
   "api": "form_image(..., algorithm='pfa')",
-  "first_s": 21.627999502999955,
-  "run_s": 8.443942974999572,
+  "first_s": 7.679219781000029,
+  "run_s": 6.6903757250001945,
   "runs": [
-   8.458556041000065,
-   8.443942974999572
+   6.6903757250001945,
+   6.693565389000014
   ],
   "h2h": true,
   "h2h_stage": "release",
   "monitor": {
-   "cpu_util": 0.5548390995096519,
+   "cpu_util": 0.6366738999871969,
    "ncpu": 16
   },
   "stream": {
-   "images": 8,
-   "seconds": 67.91976064299979,
-   "s_per_image": 8.489970080374974,
-   "images_per_s": 0.1177860452431457,
+   "images": 9,
+   "seconds": 60.16516944900013,
+   "s_per_image": 6.685018827666681,
+   "images_per_s": 0.1495882099630581,
    "monitor": {
-    "cpu_util": 0.5517457914764555,
+    "cpu_util": 0.6357395418688284,
     "ncpu": 16
    }
   }

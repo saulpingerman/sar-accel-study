@@ -1,0 +1,250 @@
+{
+ "R1_orthonormality": 1.8134820154348818e-10,
+ "R1_det": 1.0000000000000007,
+ "up_vs_scp_radial_urad": 13.13215081044069,
+ "pass1_arp_to_track_m": {
+  "nearest_pulse": 7623,
+  "along": -0.05193501374741163,
+  "across": 0.00031595815465534867
+ },
+ "pass1_vel_dir_vs_arpvel_deg": 0.0,
+ "pass2_reader": {
+  "notes": [
+   "107 interior pulses have no samples",
+   "107 pulses flagged SIGNAL=0 (not normal): kept"
+  ],
+  "collector": "Umbra-05",
+  "core_name": "2023-07-25T02:30:33_Umbra-05",
+  "start": "2023-07-25T02:30:33.000000",
+  "pulses": [
+   0,
+   15103
+  ],
+  "fmin": 9435415089.501669,
+  "df": 21069.446986862702,
+  "shape": [
+   15103,
+   15625
+  ],
+  "fixed_ref": true,
+  "read_s": 0.25153326988220215,
+  "origin_ecf": [
+   1139389.375,
+   -6196703.0,
+   988285.625
+  ],
+  "srp_ecf": [
+   1139389.375,
+   -6196703.0,
+   988285.625
+  ]
+ },
+ "srp2_minus_scp1_m": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "origin2_minus_scp1_m": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rereference_m": {
+  "min": -4.14624810218811e-06,
+  "max": 2.6831403374671936e-06
+ },
+ "baseline_m": {
+  "along_track_offset": -2006.7754182155911,
+  "perpendicular": 1244.5122642513502,
+  "parallel": -1051.717953521595,
+  "perp_component_normal_to_image_plane": -1110.0069517200095
+ },
+ "range_center_km": [
+  743.6679535640392,
+  743.567489511308
+ ],
+ "velocity_angle_deg": 0.03695177427098915,
+ "height_of_ambiguity_m": 6.865054089552687,
+ "center_frequency_hz": [
+  9600001095.095627,
+  9600009609.36304
+ ],
+ "bandwidth_hz": [
+  337468404.2905174,
+  329210109.1697297
+ ],
+ "aperture_deg": {
+  "pass1": [
+   -0.877430739169012,
+   0.8781522971147977
+  ],
+  "pass2": [
+   -0.6921706390511941,
+   1.0522340239835035
+  ],
+  "overlap_fraction": 0.89447374673318
+ },
+ "flat_terrain_check_pass1_px": 7.78415867356441e-10,
+ "out_of_plane_m": {
+  "min": -3517.6157211190734,
+  "max": 3543.4541535187236
+ },
+ "flat_terrain_misregistration_px": {
+  "az": [
+   -9.823044169294429,
+   9.970263103297976
+  ],
+  "rg": [
+   -14.690463489030272,
+   15.025533103509611
+  ],
+  "fit": {
+   "translation": {
+    "coef_az_rg": [
+     [
+      0.013775485074568546,
+      0.030736335170392367
+     ]
+    ],
+    "resid_max_px": 14.994796768339219,
+    "resid_rms_px": 5.301365456105585
+   },
+   "affine": {
+    "coef_az_rg": [
+     [
+      0.012808611728564175,
+      0.029284786365548703
+     ],
+     [
+      -0.0008125770642257955,
+      -0.0012199065918002043
+     ],
+     [
+      -0.0011211696277810507,
+      -0.0016831910178842623
+     ]
+    ],
+    "resid_max_px": 0.137775191329224,
+    "resid_rms_px": 0.02674418518269888
+   },
+   "shear_per_px": -0.0011705381097906276,
+   "shear_over_2048_px": 2.3972620488512053,
+   "range_scale": -0.0016831910178842623,
+   "azimuth_scale": -0.0008125770642257955,
+   "rotation": -4.936848200957683e-05
+  }
+ },
+ "height_100m_shift_px": [
+  -0.16880831440418298,
+  -0.2534246692769474
+ ],
+ "fastsar_version": "0.4.1",
+ "date": "2026-12-16T10:58:25Z",
+ "seconds": 10.286444425582886,
+ "pair_search": {
+  "collects": 188,
+  "reference": "2023-07-18-02-30-32_UMBRA-04",
+  "best": [
+   {
+    "collect": "2023-07-25-02-30-32_UMBRA-05",
+    "mode": "SPOTLIGHT",
+    "satellite": "UMBRA_05",
+    "look": "LEFT",
+    "track": "ASCENDING",
+    "d_graze": -0.034,
+    "d_azimuth": 0.266,
+    "d_squint": -0.372
+   },
+   {
+    "collect": "2023-07-11-02-29-27_UMBRA-04",
+    "mode": "SPOTLIGHT",
+    "satellite": "UMBRA_04",
+    "look": "LEFT",
+    "track": "ASCENDING",
+    "d_graze": -1.745,
+    "d_azimuth": -1.297,
+    "d_squint": 1.193
+   },
+   {
+    "collect": "2023-09-26-02-28-14_UMBRA-04",
+    "mode": "SPOTLIGHT",
+    "satellite": "UMBRA_04",
+    "look": "LEFT",
+    "track": "ASCENDING",
+    "d_graze": -1.503,
+    "d_azimuth": -5.049,
+    "d_squint": 4.853
+   },
+   {
+    "collect": "2023-06-27-02-28-34_UMBRA-04",
+    "mode": "SPOTLIGHT",
+    "satellite": "UMBRA_04",
+    "look": "LEFT",
+    "track": "ASCENDING",
+    "d_graze": -1.4,
+    "d_azimuth": -6.756,
+    "d_squint": 6.872
+   },
+   {
+    "collect": "2023-04-22-02-30-52_UMBRA-04",
+    "mode": "SPOTLIGHT",
+    "satellite": "UMBRA_04",
+    "look": "LEFT",
+    "track": "ASCENDING",
+    "d_graze": 0.205,
+    "d_azimuth": 0.67,
+    "d_squint": -90.765
+   },
+   {
+    "collect": "2023-10-03-02-31-25_UMBRA-05",
+    "mode": "SPOTLIGHT",
+    "satellite": "UMBRA_05",
+    "look": "LEFT",
+    "track": "ASCENDING",
+    "d_graze": 5.322,
+    "d_azimuth": -4.258,
+    "d_squint": 4.244
+   },
+   {
+    "collect": "2024-01-11-02-30-15_UMBRA-05",
+    "mode": "SPOTLIGHT",
+    "satellite": "UMBRA_05",
+    "look": "LEFT",
+    "track": "ASCENDING",
+    "d_graze": 10.101,
+    "d_azimuth": -0.44,
+    "d_squint": -0.155
+   },
+   {
+    "collect": "2023-11-17-02-34-37_UMBRA-04",
+    "mode": "SPOTLIGHT",
+    "satellite": "UMBRA_04",
+    "look": "LEFT",
+    "track": "ASCENDING",
+    "d_graze": 11.085,
+    "d_azimuth": -1.214,
+    "d_squint": 0.865
+   },
+   {
+    "collect": "2023-06-20-02-28-10_UMBRA-04",
+    "mode": "SPOTLIGHT",
+    "satellite": "UMBRA_04",
+    "look": "LEFT",
+    "track": "ASCENDING",
+    "d_graze": -0.832,
+    "d_azimuth": -10.99,
+    "d_squint": 10.349
+   },
+   {
+    "collect": "2023-10-02-02-34-59_UMBRA-04",
+    "mode": "SPOTLIGHT",
+    "satellite": "UMBRA_04",
+    "look": "LEFT",
+    "track": "ASCENDING",
+    "d_graze": 12.961,
+    "d_azimuth": 0.096,
+    "d_squint": -0.136
+   }
+  ]
+ }
+}
