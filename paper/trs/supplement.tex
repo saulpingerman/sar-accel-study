@@ -1,0 +1,1112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\newsavebox{\fitbox}
+\newcommand{\fitwidth}[1]{\sbox{\fitbox}{#1}\ifdim\wd\fitbox>\textwidth\resizebox{\textwidth}{!}{\usebox{\fitbox}}\else\usebox{\fitbox}\fi}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{rotating}
+\usepackage{subcaption}
+\usepackage{cite}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\externaldocument{main}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.5}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+
+\graphicspath{{../}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\figurename}{Fig.}
+\title{Supplementary Material for\\ ``Forming Spaceborne SAR Images on CPUs, GPUs, and TPUs: How Algorithm and Arithmetic Set Accuracy, Latency, and Cost''}
+\author{Paul Singerman and Tom Braun}
+\date{}
+\begin{document}
+\maketitle
+Section, figure, table and equation numbers prefixed with S refer to this supplement, and all others to the main article; citations refer to the reference list at the end of this supplement.
+
+% ============================================================================================== S1
+\FloatBarrier
+\section{Algorithms}
+\label{app:algorithms}
+
+The three algorithms evaluate or approximate the backprojection sum (\ref{eq:bp}), and they differ in how, and in which number format, they compute the differential range $\Delta R_p(\mathbf{x}) = \lVert \mathbf{x} - \mathbf{a}_p \rVert - \lVert \mathbf{a}_p \rVert$ from pixel $\mathbf{x}$ to the antenna position $\mathbf{a}_p$ of pulse $p$. The phase history is motion compensated to the scene reference point, the origin of $\mathbf{x}$. The Compensated Phase History Data (CPHD) files give the transmit and receive positions of each pulse, and their midpoint is taken as $\mathbf{a}_p$, the phase center; no autofocus is applied. The InSAR Scientific Computing Environment (ISCE3)~\cite{isce3} instead places the receiver at the transmit position advanced by the velocity times each pixel's own two-way delay; Sections~\ref{app:modes} and~\ref{app:receive} compare the receive models.
+
+The CPHD files also give the start frequency and sample spacing of each pulse. Their mean values are used, which differ from the per-pulse values by at most 0.02 of a sample spacing. A Taylor window ($\bar{n}=4$, $-35$~dB sidelobes)~\cite{taylor1955} is applied along both axes in every algorithm. The image grid is the vendor's. Pixel $(i, j)$ lies at $(i - n_x/2)\,s_x\,\mathbf{e}_1 + (j - n_y/2)\,s_y\,\mathbf{e}_2$ from the reference point, where $\mathbf{e}_1$ and $\mathbf{e}_2$ are the column and row unit vectors of the vendor's Sensor Independent Complex Data (SICD) product and $s_x$, $s_y$ its sample spacings.
+
+\paragraph{Exact backprojection.} Because the reference defines the accuracy scale of the study, it is computed in float64 throughout, with Numba~\cite{lam2015} on the central processing unit (CPU). It range compresses each pulse by a zero-padded inverse fast Fourier transform (FFT) to a 16-times oversampled profile. Each pixel is the sum over pulses of the linearly interpolated profile at $\Delta R_p$ times the carrier phase $\exp(j 4\pi f_c \Delta R_p / c)$~\cite{gorham2010}. The range difference is evaluated in the cancellation-free form
+\begin{equation}
+\Delta R_p(\mathbf{x}) = \frac{q}{1 + \sqrt{1 + q / r_p}}, \qquad q = \frac{\lVert\mathbf{x}\rVert^2}{r_p} - 2\, \hat{\mathbf{u}}_p \cdot \mathbf{x},
+\end{equation}
+with $r_p = \lVert\mathbf{a}_p\rVert$ and $\hat{\mathbf{u}}_p = \mathbf{a}_p / r_p$.
+
+FastSAR's exact backprojection (\texttt{ExactFormer}, with C++ and CUDA kernels) evaluates in float64 only the range, the unit vector and the reciprocal range of each tile center, once per pulse. Each pixel's range is then the center's plus a third-order expansion in its offset $\mathbf{d}$ from the center, $\mathbf{d}\cdot\hat{\mathbf{u}} + D/(2r) - (\mathbf{d}\cdot\hat{\mathbf{u}})D/(2r^2)$ with $D = \lVert\mathbf{d}\rVert^2 - (\mathbf{d}\cdot\hat{\mathbf{u}})^2$, evaluated in float32. The offsets stay within the tile, where float32 resolves about a micrometer, and no division or square root is evaluated per pixel. The tile is the largest of four sizes whose next term stays below $3\times10^{-4}$~rad at the smallest pixel-to-antenna distance; on Panama the largest, $32 \times 32$ pixels, keeps it near $3\times10^{-12}$~rad.
+
+With cubic interpolation the kernel performs about 56 floating-point operations per pixel-pulse pair: the expansion, the four interpolation weights and taps, the phase rotation and the accumulation, counting a fused multiply-add as two. That is about $9\times10^{13}$ operations for the 1.6~trillion pairs of the Panama image. Each pulse is range compressed by a zero-padded FFT, and only the bins its tiles can reach are kept. The profiles are read with cubic Lagrange interpolation of 8-times oversampled profiles by default, or with linear interpolation of 8-times or, on request, 16-times oversampled profiles. On the L4 the Panama image takes 17.1~s, or 95 billion interpolated reads per second.
+
+\paragraph{Factorized backprojection.} The image is divided recursively into tiles, as in the quadtree~\cite{mccorkle1996,xiao2000} and fast factorized~\cite{ulander2003} backprojection algorithms, so that most per-pixel reads become phase rotations and filters shared by a tile. At each level the phase history of a parent tile is multiplied by $\exp\{j 4\pi f_k (\lVert \mathbf{c} - \mathbf{a}_p \rVert - \lVert \mathbf{c}' - \mathbf{a}_p \rVert)/c\}$, which moves its reference point from the parent center $\mathbf{c}'$ to a child center $\mathbf{c}$. The child's signal is then band limited in frequency and in pulse index in proportion to the child's size. Both axes are low-pass filtered and decimated by a Kaiser-windowed sinc~\cite{kaiser1974} with 70~dB design attenuation.
+
+In the final stage the range to each pixel is linearized about the tile center, with an aperture-mean curvature term, and the kernel separates in the two image coordinates. The tile image is then a product of two matrices followed by a per-pixel quadratic phase correction. No stage of the factorized algorithm requires an indexed read, and all stages can be written as dense products for the matrix units of tensor processing units (TPUs) and the tensor cores of graphics processing units (GPUs). The decimation filters are applied as dense matrix products on the TPU, as strided convolutions in the pure JAX implementation of the algorithm (the JAX program), and as explicit fused multiply-adds in the CUDA and C++ kernels.
+
+Images may be rectangular and of any size. Each level divides a parent tile's side by 8, 7, 6, 5, 4, 3 or 2, and along each axis the three factors give the fewest final tiles that cover the image. Where no such factors cover a side, larger ones are used, 11, 11 and 10 along the azimuth side of the Capella spotlights. For Panama the three levels divide the azimuth side by 8, 8 and 6 and the range side by 8, 7 and 5.
+
+The decimation factors follow from the range and Doppler extents of a child tile. The first level decimates the 14,399 samples by 6 and the 15,186 pulses by 4. The final tiles are 32 pixels on a side, the default, on all three Umbra collections, whose geometries keep the predicted expansion error below the kernel's threshold.
+
+\paragraph{Rotation phases.} A child tile tens of meters from its parent changes the range by over a thousand cycles at X band. Float32 resolves such a value only to about $10^{-4}$ cycle, coarser than the $3 \times 10^{-4}$~rad tolerance of Section~\ref{sec:processor}, so FastSAR does not convert these rotation phases to float32. For the first two levels, whose offsets reach hundreds of meters, the host computes each child's phase at band center in float64, reduces it modulo one cycle and passes it to the device with its slope across the band. The C++ kernels compute the third level's phases in float64 on the host and the CUDA kernels in float64 on the GPU.
+
+The JAX program and the TPU kernels form the third level's phases on the device. For each pulse the host supplies the float64 phase, at band center, of a range change of half a child step along each image axis, reduced modulo one cycle. Every child lies a whole number of half steps from its parent's center along each axis, so the device takes the large linear part of the child's phase as an integer combination of the two. It computes in float32 only the small remainder, to about $3\times10^{-6}$~rad. On Panama the JAX program then reaches $-59.9$~dB on the CPU and the three-pass TPU kernels $-59.9$~dB on both TPUs, against $-60.0$~dB for the CUDA kernels.
+
+% ============================================================================================== S2
+\FloatBarrier
+\section{Floating-Point Formats and the Arithmetic of Each Configuration}
+\label{app:formats}
+
+This section gives the number format of each step of the timed configurations (Table~\ref{tab:arith}) and the resolution of the formats (Table~\ref{tab:formats}). Sixteen-bit values appear only as the operands of products and as stored data, in float16 throughout and in the range profiles of the GPUs' linear exact backprojection on images of $2^{25}$ pixels or more.
+
+Ranges, tile centers and phase coefficients are float64. The host computes them, except on the GPUs, whose CUDA kernels compute the tile-center ranges of exact backprojection and the third level's phases in float64 on the device. Float32 holds the offsets within a tile, the sines and cosines and, in the JAX program and the TPU kernels, the third-level phase remainders. The final stage's directions are float32 there and in the CUDA factorized kernels, whose final stage also takes its in-tile offsets in float32. All sums accumulate in float32 or better, except inside the tensor-core products (Section~\ref{sec:processor}). Polar format computes in float32 on every processor, from resampling positions and a displacement model that the host derives from float64 geometry.
+
+% BEGIN GEN arith
+\begin{table}[tbp]
+\centering
+\caption{Only product operands, and in float16 throughout and the GPUs' linear exact backprojection (BP) the stored data, change format between configurations. Geometry (tile centers, ranges, phase-ramp coefficients, resampling positions) is float64 except for in-tile offsets, factorized final-stage directions on the GPUs and TPUs and TPU third-level remainders, all float32, as in the JAX program. Ramps: sines and cosines; products: operands of products, filters or sums, accumulated in float32 or better.}
+\label{tab:arith}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}}
+\toprule
+Device & Algorithm, label & Data in memory & Geometry & Ramps & Products \\
+\midrule
+GPUs, CPU & Exact BP, cubic interpolation (CPU: also linear) & float32 profiles & float64 per tile, float32 within the tile & float32 & float32 sums \\
+GPUs & Exact BP, linear interpolation & float16 profiles$^*$ & float64 per tile, float32 within the tile & float32 & float32 sums \\
+GPUs & Factorized BP, float32, CUDA kernels & float32 & float64 & float32 & float32 fused multiply-adds in the levels; 3 bfloat16 products on the tensor cores in the final stage (float32 fused multiply-adds where its tables do not fit in shared memory) \\
+GPUs & Factorized BP, float16 throughout, CUDA kernels & float16 & float64 & float32 & float16 data into float32 fused multiply-adds in the levels; float16 operands on the tensor cores in the final stage \\
+TPU & Factorized BP, three-pass bfloat16, TPU kernels & float32 & float64; level 2 from float64 half-steps, remainder in float32; final stage float32 & float32 & 3 bfloat16 passes (levels and final) \\
+TPU & Factorized BP, single-pass bfloat16, TPU kernels & float32 & float64; level 2 from float64 half-steps, remainder in float32; final stage float32 & float32 & bfloat16 operands, 1 pass (levels and final) \\
+CPU & Factorized BP, float32, C++ kernels & float32 & float64 & float32 & float32 fused multiply-adds (levels and final) \\
+CPU & Factorized BP, float32, JAX program & float32 & float64; level 2 from float64 half-steps, remainder in float32; final stage float32 & float32 & float32 \\
+GPUs, CPU & Polar format, float32 stages (CUDA kernels, C++ kernels) & float32 & float64 & float32 & float32 sums over 16 taps ($6 \times 6$ in the final resampling); float32 FFTs \\
+TPU & Polar format, float32 stages (compiled programs) & float32 & float64 positions sent as an integer and a float32 remainder; displacement float32 & float32 & float32 matrix products (6 bfloat16 passes); float32 FFTs \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\parbox{\textwidth}{\footnotesize $^*$On images of $2^{25}$ pixels or more, which include all three Umbra images; float32 profiles on smaller images.}
+\end{table}
+% END GEN arith
+
+Float16 (IEEE binary16, Table~\ref{tab:formats}) overflows above 65,504, so the phase history is scaled to unit peak before conversion. On the TPU every matrix product is formed from bfloat16~\cite{wang2019bfloat16} operands. A float32 operand is either rounded once (a single pass) or split into a bfloat16 head and tail whose cross terms are accumulated (three passes), which keeps the first 16 significant bits of each operand. A split into three parts (six passes, used by the JAX program) recovers float32 accuracy~\cite{henry2019}. The tensor cores of all three GPUs accept float16 operands, which the final stage of float16 throughout uses. The CPU kernels use no reduced-precision arithmetic, and the AVX-512 bfloat16 instructions of the processor were not evaluated.
+
+\begin{table}[tbp]
+\centering
+\caption{Float16 keeps 11 significant bits and bfloat16 8, an 18~dB difference in operand resolution. Significant bits include the implicit bit; the spacing is the distance between adjacent representable values near 1.}
+\label{tab:formats}
+\begin{tabular}{lrrrl}
+\toprule
+Format & Bits & Significant bits & Exponent bits & Spacing near 1 \\
+\midrule
+float64 & 64 & 53 & 11 & $2.2 \times 10^{-16}$ \\
+float32 & 32 & 24 & 8 & $1.2 \times 10^{-7}$ \\
+float16 (IEEE binary16) & 16 & 11 & 5 & $9.8 \times 10^{-4}$ \\
+bfloat16 & 16 & 8 & 8 & $7.8 \times 10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The measured image errors follow the operand resolutions of Table~\ref{tab:formats}. Rounding an operand of the factorized products to bfloat16 makes a relative error of at most $2^{-8}$, 48~dB below the operand~\cite{higham2002}; this bounds the rounding error rather than giving its root-mean-square value. Once the error of the three-pass image is removed, the single-pass image carries an added error of $-46.5$~dB on both TPUs, within about 2~dB of this per-operand bound. How the rounding propagates through the three levels and the final product is not modeled.
+
+Float16 operands, with three more significant bits, have 18~dB finer resolution, and on the L4 their rounding adds 1.0~dB to the error of the float32 CUDA kernels, whose level products are float32 and whose final products are three-pass. Computing the phase ramps in bfloat16 as well produces an unusable image, so the library does not offer that configuration.
+
+% ============================================================================================== S3
+\FloatBarrier
+\section{Exact Backprojection on the TPU}
+\label{app:tpu}
+
+This section gives the rate of exact backprojection on the TPUs and the reason FastSAR has no TPU kernel for it. On a TPU, \texttt{ExactFormer} runs FastSAR's pure-JAX backprojection with linear interpolation of 32-times oversampled profiles, chosen to approach the accuracy of the cubic default. Timed on $512 \times 512$~pixel grids centered on the Panama lock region, with all pulses, it performed $3.0 \times 10^{7}$ interpolated reads per second on the v5e and $9.2 \times 10^{6}$ on the v6e. The grids agreed with the reference to $-65.9$ and $-66.0$~dB.
+
+At those rates the 1.6~trillion reads of the Panama image take about 15~h on the v5e, about US\$18 per image at the instance price, and 49~h on the v6e, about US\$133, against 17.1~s on the L4. On a $256 \times 256$ grid the same program ran at $2.7 \times 10^{7}$ reads per second on the v6e. The slower measurement is used, so 49~h is an upper bound.
+
+A TPU core has one or more matrix units, which multiply dense bfloat16 tiles at the chip's rated rate, and a vector unit~\cite{jouppi2017,tpudocs}. In microbenchmarks, data-dependent one-dimensional gathers on the vector unit run at about $10^8$ reads per second, two orders of magnitude below the matrix units' rate per element, and exact backprojection needs at least one such read per pixel and pulse. Google's Cloud TPU documentation~\cite{tpudocs} describes no texture or cache path for scattered reads, so this gather rate bounds exact backprojection on the TPU's vector unit.
+
+Two other ways of performing the lookup were considered. The sparse cores of the v6e, intended for embedding lookups, are documented near $10^9$ rows per second per chip~\cite{tpuv6e}, which would still need about 30~min for the Panama image. A one-hot matrix product would move the lookup onto the matrix units, but its matrix has one nonzero in several thousand entries, and the dense product would exceed the work of the factorized algorithm by a comparable factor. The closest published work computes FFTs and nonuniform FFTs, the latter for magnetic resonance imaging, as matrix products on the TPU~\cite{lu2020,lu2021}.
+
+% ============================================================================================== S4
+\FloatBarrier
+\section{Kernels for the Factorized Algorithm}
+\label{app:kernels}
+
+In the terms of Section~\ref{app:algorithms}, a level of the factorized algorithm splits each parent tile's phase history into those of its children, the tiles of the next level. Levels are numbered from 0, so level 2 is the third level of Section~\ref{app:algorithms}. Level 0 splits the whole collection into the first-level tiles, and levels 1 and 2, which run inside one first-level tile per device call, are the tile levels. The plan and filters are the same in the JAX program and the kernels, and each kernel's image was checked against an exact backprojection of the same simulated scene at the same precision before it was timed.
+
+Sixteen-bit operands shorten only the matrix products of the factorized algorithm (Section~\ref{sec:arith}). On the TPUs single-pass bfloat16 does not change the rotations on the vector unit, the sines that XLA, the compiler of JAX, evaluates for the tables, or the memory traffic of those tables. On the v5e the matrix-unit bounds bind levels 0 and 1 and the final stage, at 58 to 66\% of their measured time (Table~\ref{tab:bounds}). On the v6e the same bounds are 46 to 54\% of those stages. At level 2 they are 6\% (v6e) and 11\% (v5e) of the measured time (bounds record in the repository), consistent with the v5e's larger gain from single-pass products.
+
+On the L4 float16 storage halves the memory traffic that bounds the level kernel and the pulse filter. The filters convert the float16 data to float32 before the fused multiply-adds, however, so the arithmetic bound, which lies close to the memory bound, is unchanged. The levels thus gain little, and the float16 tensor-core final stage supplies most of the saving. Packed half2 arithmetic, which the CUDA guide requires for a higher 16-bit rate on the CUDA cores (Section~5.4.1 of~\cite{cudaguide}), is not used.
+
+Table~\ref{tab:bounds} gives each profiled stage against the bound of the unit that binds it. Each bound divides a stage's work by the measured rate of the kernel's own inner loop, not by a data-sheet peak. The bounds cover the factorized kernels on the L4, the CPU and the TPUs; the A100, the H100, exact backprojection and polar format were not profiled. The L4's final-stage bound and time are those of its CUDA-core kernel, not of the tensor-core kernel that the timed float32 configuration uses (Table~\ref{tab:arith}). On the TPUs the single-pass kernels take 1.70 times (v6e) and 1.77 times (v5e) the sum of the binding bounds of their four stages.
+
+The kernels were designed from a stage-by-stage profile of the code that XLA generates from the JAX program. In device time at float32-class precision they are 1.9 and 2.0 times faster than the JAX program on the v6e and the v5e, 3.8 times on the L4 and 18 times on the CPU (Table~\ref{tab:kernels}). The profiles below suggest that fusing the stages and removing per-sample sines account for most of this gain.
+
+% BEGIN GEN kernels
+\begin{table}[tbp]
+\centering
+\caption{The profiled kernels take 1.9 to 18 times less device time than the JAX program. Device time per Panama image of the JAX program and of the profiled kernels (the build of Table~\ref{tab:bounds}; host time on the CPU, which has no transfers), and the released library's time from host memory to host memory (Table~\ref{tab:cost}).}
+\label{tab:kernels}
+\small
+\resizebox{\textwidth}{!}{\begin{tabular}{llrr}
+\toprule
+Device & Build & 16-bit (s) & float32-class (s) \\
+\midrule
+TPU v6e & JAX program & 3.82 & 4.60 \\
+ & Profiled kernels & 1.70 & 2.36 \\
+ & Released library, host memory to host memory & 2.49 & 2.91 \\
+\midrule
+TPU v5e & JAX program & 6.49 & 9.29 \\
+ & Profiled kernels & 2.75 & 4.57 \\
+ & Released library, host memory to host memory & 3.52 & 4.98 \\
+\midrule
+L4 & JAX program & 11.16 & 13.69 \\
+ & Profiled kernels & 2.90 & 3.59 \\
+ & Released library, host memory to host memory & 2.56 & 2.88 \\
+\midrule
+CPU & JAX program & - & 218.24 \\
+ & Profiled kernels & - & 12.36 \\
+ & Released library, host memory to host memory & - & 11.16 \\
+\bottomrule
+\end{tabular}}
+\par\vspace{3pt}\parbox{\textwidth}{\footnotesize 16-bit means single-pass bfloat16 on the TPUs and float16 throughout on the L4; float32-class as defined in Section~\ref{sec:processor}. Device times come from the profiling runs, except the CPU's JAX-program time, which is the release record's host time; they exclude the transfers and the host work of each call, which the released library's time includes, so the last row of each processor is not directly comparable with the two above it. The L4's float16 kernels were timed in a separate session from its profiled float32 kernels. The build-by-build record behind these rows, with the profiles, is in the repository (\texttt{results/fastsar/kernels.json}).}
+\end{table}
+% END GEN kernels
+
+% BEGIN GEN bounds
+\begin{table}[tbp]
+\centering
+\caption{Every stage runs within 1.0 to 2.5 times the bound of the unit that binds it. Each stage of the profiled kernels (the kernels row of Table~\ref{tab:kernels}; profiles in the repository) on the Panama image, single-pass bfloat16 on the TPUs and float32 elsewhere: the binding unit, its bound, the measured stage time, their ratio, and the measured time over the sum of all the bounds of the stage.}
+\label{tab:bounds}
+\small
+\resizebox{\textwidth}{!}{\begin{tabular}{llrrrrr}
+\toprule
+Device & Stage & Binding unit & Bound (s) & Measured (s) & Ratio & To the sum \\
+\midrule
+TPU v6e & level 0 & vector unit & 0.15 & 0.22 & 1.4 & 0.60 \\
+ & level 1 & vector unit & 0.30 & 0.30 & 1.0 & 0.52 \\
+ & level 2 & sines (XLA) & 0.25 & 0.61 & 2.5 & 0.88 \\
+ & final & matrix units & 0.13 & 0.29 & 2.2 & - \\
+\midrule
+TPU v5e & level 0 & matrix units & 0.33 & 0.50 & 1.5 & 0.72 \\
+ & level 1 & matrix units & 0.38 & 0.60 & 1.6 & 0.62 \\
+ & level 2 & sines (XLA) & 0.40 & 0.88 & 2.2 & 0.78 \\
+ & final & matrix units & 0.25 & 0.44 & 1.7 & - \\
+\midrule
+L4 & levels (rotation and frequency filter) & memory & 0.73 & 1.36 & 1.9 & 1.08 \\
+ & pulse filter & memory & 0.41 & 0.46 & 1.1 & 1.11 \\
+ & final (float32) & arithmetic & 0.45 & 0.98 & 2.2 & 2.07 \\
+\midrule
+CPU & levels (rotation and frequency filter) & arithmetic & 4.19 & 4.87 & 1.2 & 0.79 \\
+ & pulse filter & memory & 2.06 & 2.17 & 1.1 & 0.84 \\
+ & final (float32) & arithmetic & 2.67 & 3.76 & 1.4 & 1.35 \\
+\bottomrule
+\end{tabular}}
+\par\vspace{3pt}\parbox{\textwidth}{\footnotesize A bound divides the inherent work of a stage by a rate measured on the same device with microbenchmarks in the same framework (\texttt{ubench\_tpu.py} and \texttt{ubench\_gpu.py} in the repository): on the TPUs the vector unit on the rotation mix of the kernel with data resident on chip, the high-bandwidth memory copy, the matrix units at the product shapes of the kernel and sines in XLA; on the L4 and the CPU the inner mixes of the kernels on resident shared memory or cache and the memory copy rate. The sum of the bounds is the time the stage would take if none of its units overlapped; a dash marks a stage with one bound. Stage times are measured on the device, transfers excluded.}
+\end{table}
+% END GEN bounds
+
+\subsection{Profile of the JAX Program}
+The profile shows the three levels limited by the memory system and the final stage by sine evaluation. On the v6e one first-level tile of the Panama image takes 51~ms in the JAX program with single-pass bfloat16: 8.3~ms in level 0, 13.3 in level 1, 7.9 in level 2 and 21.4 in the final stage. XLA writes the rotated phase history of every child, 24~bytes per sample read back by the decimation product, at about 580~GB/s. That is a third of the v6e's nominal 1,640~GB/s~\cite{google2024trillium} (1,391~GB/s measured), and the children of the three levels total 63 billion samples per image.
+
+The final stage materializes the two ramp matrices of every $32 \times 32$ tile through five or six element-wise passes before the one product that uses them. Each matrix is $2T$ by $P_f Q_f$, with $T$ the tile side and $P_f$ and $Q_f$ the pulses and frequency samples per tile, and the direct form evaluates 400,000 sines and cosines per tile. The L4 profile shows the same distribution of time at the lower bandwidth of its convolution path.
+
+\subsection{TPU Kernels (Pallas)}
+Two Pallas kernels replace the XLA stages. The level kernel takes a block of pulses and a window of columns of a parent into the core's vector memory and applies the phase ramps of up to eight children in turn. Each ramp is the product of a coarse factor, one angle per 128-column chunk, and a fine table, one angle per column within the chunk, which XLA builds once per pulse and child. Sines are among the most expensive operations in Pallas~\cite{pallasdocs}, and with this factoring the kernel evaluates one sine and cosine per pulse, child and chunk rather than per sample.
+
+The fine tables are built directly. Every intermediate table of fewer than 128 columns occupies full 128-lane tiles in TPU memory, so building them by successive doubling roughly doubles the image time. The rotated window is multiplied by the banded block of the decimation matrix on the matrix units, in one or three bfloat16 passes. At the two tile levels the pulse-axis decimation is accumulated on the matrix units across the pulse blocks in the same kernel, so neither the rotated window nor the frequency-decimated child reaches high-bandwidth memory. At level 0 the decimated child is too large for vector memory, and the pulse product is a separate banded product.
+
+Children of one parent share each load, and the tile levels batch the parents of a tile into one launch. First-level tiles are formed in groups, and the phase history is read once per group. Where one block of outputs covers a whole row, at the tile levels, the window is clipped to the data and read once; at level 0 consecutive output blocks overlap by the filter length.
+
+The final kernel forms the product of Section~\ref{app:algorithms} on the matrix units, with $T = 32$, and generates both ramps by a complex recurrence along the frequency index $q$. For a pixel offset $d$ along an image axis and the component $u_p$ of the unit vector to the antenna along that axis, the ramp is $\exp(-j 2\pi\, d u_p (a_0 + a_1 q))$. Here $a_0$ and $a_1$ are the cycles per meter at the first frequency sample and per sample step. This equals $X W^q$ with $X = \exp(-j 2\pi d u_p a_0)$ and $W = \exp(-j 2\pi d u_p a_1)$, so one tile needs four tables of sines and cosines of size $T \times P_f$ instead of one sine per sample.
+
+With the recurrence the stage is no longer limited by sine evaluation, whereas a version with one sine per sample is no faster than the XLA final stage. The kernel takes one tile per step. Stacking four tiles into one $256 \times 256$ product gains 3\% on the v6e with three-pass bfloat16 only and loses 2 to 4\% on the v5e, whose arrays are $128 \times 128$.
+
+\subsection{Unit Rates}
+The bounds of Table~\ref{tab:bounds} rest on unit rates measured with microbenchmarks on each processor. On the v6e, memory copies run at 1,391~GB/s. The vector unit executes the level kernel's rotation on data in vector memory at 117 billion samples per second and a plain copy at 155 billion, within a factor of 1.3 of each other. XLA evaluates 57 billion sine and cosine pairs per second, and the matrix units reach 457~TFLOP/s on a large bfloat16 product and 42~TFLOP/s at the final stage's 64-row shape. On the v5e the matrix units are about three times slower than the v6e's on a large product, against a vector unit only 12\% slower.
+
+The L4 copies memory at 246~GB/s and runs the level kernel's inner loop on resident shared memory at 20.2 billion filter outputs per second. It runs the final kernel's inner loop at 6.1 trillion fused multiply-adds per second (41\% of the chip's peak), and its stores run at 252~GB/s coalesced against 69~GB/s strided. The CPU instance copies memory at 49~GB/s and runs the filter's inner loop at 314 billion fused multiply-adds per second on resident data and the final product's inner loop at 1.04 trillion. The latter is near the 8 cores' float32 peak of two 512-bit fused multiply-adds per core and cycle at the measured clock.
+
+\subsection{Overlap and Residual Inefficiency}
+The TPU levels and the CPU's levels and pulse filter take less than the sum of their bounds, so the units of each overlap partly. The v6e's level 1 runs at its largest single bound (0.99 of it), and the TPU final stages have no sum defined. The L4's stages and the CPU's final stage exceed the sum of their bounds (Table~\ref{tab:bounds}).
+
+The excess over the largest bound lies in table generation. In the final stage on every processor the profiles place it in the ramp recurrence, which the microbenchmarks do not isolate. At level 2 on the TPUs it lies in the sines, whose rows of 352 samples need 256 sines per child and pulse for 512 rotated samples.
+
+The largest inefficiency within the factorization is the level-2 table generation on the TPUs, which angle-addition tables could reduce by about a factor of eight. The saving would be about 0.2~s of the 1.7~s device time of the single-pass v6e image. The other TPU stages are at most 2.2 times their largest single bound and, where a sum is defined, below the sum of their bounds.
+
+On the L4 the level kernel runs at 1.1 times the sum of its arithmetic and memory bounds, because at two blocks per multiprocessor the two do not overlap, and the pulse filter within 1.1 times its memory bound. On the CPU the level kernel runs at 1.2 times its arithmetic bound and the pulse filter at 1.05 times its memory bound. The remaining structural cost of the L4's float32 kernels is the 172~GB per image that the level kernel writes and the pulse filter reads back. A streaming fusion of the two could remove about half of it, about 0.3~s of the 2.8~s of stage time in Table~\ref{tab:bounds}.
+
+\subsection{GPU Kernels (CUDA)}
+On the GPUs the two kernels are written in CUDA and compiled through CuPy~\cite{okuta2017}. The level kernel loads a window of 32 pulses into shared memory with consecutive threads on consecutive columns, so that the global loads are coalesced. A pulse-major mapping would remove the bank conflicts of the filter reads but scatter the global loads and stores, which would double the kernel's time.
+
+For each child the kernel rotates the window from the raw samples, generating the rotation of its samples as a geometric sequence. Each thread keeps its raw samples in registers on the L4 and the A100; on GPUs with at least 200~KB of shared memory, such as the H100, the raw window is a second copy in shared memory. Rotating in place from one child to the next would make a child's rounding depend on which children were launched with it.
+
+Each thread then computes two adjacent outputs of one pulse with the 44-tap decimation filter as fused multiply-adds. In this phase consecutive threads take consecutive pulses, so no two threads of a group read the same shared-memory bank. The outputs are staged through shared memory and written row by row, and the pulse-axis filter is tiled the same way. A Triton version of the level kernel through Pallas, limited to 16-column windows by its shared-memory limit, gains about 4\% with float16 operands and is 37\% slower in float32, so the library uses the CUDA kernels.
+
+The final kernel builds the two ramp tables of a tile in shared memory by the same recurrence as the TPU kernel. A table entry's phase is linear in the pixel's offset along the tile, so each column of a table is built by a geometric recurrence, one complex multiplication per entry. Each phase-history sample is then read once and not once per pixel row. The CUDA-core product is bound by the latency of that recurrence and by one shared-memory word per fused multiply-add; a $4 \times 2$ block of pixels per thread and interleaved complex tables relieve both.
+
+On GPUs of compute capability 8.0 or higher (the L4, A100 and H100) the product runs on the tensor cores. Twelve warps of a block build the tables of the next pulses in shared memory while four multiply the current ones, alternating between two buffers. Where the double-buffered tables of a tile do not fit in shared memory, as at the final-level sample counts of the Capella mosaics on the L4, the float32 configuration uses the CUDA-core kernel.
+
+For the float32 configuration each table entry is split into a bfloat16 head and tail, and three of the four cross products are accumulated in float32, the three-pass scheme of the TPU kernels (Section~\ref{app:formats}). In the library's tests its images agree with those of the CUDA-core float32 kernel to $-87$ to $-90$~dB.
+
+The float16-throughout configuration takes one tensor-core product of float16 tables and stores the phase history, every intermediate and the final-stage operands in float16, accumulating in float32 inside the filters. It forms the Panama image in 2.6~s against 2.9~s for the float32 configuration (Table~\ref{tab:cost}), a saving of 0.3~s for 1.0~dB more error and less than halving a purely memory-bound stage would give. Further gains would need the level filters rewritten as matrix products for the tensor cores, as in the TPU kernel.
+
+\subsection{CPU Kernels (C++)}
+The level filter, the pulse filter and the final stage are written in C++ with OpenMP, compiled by GCC 13 for AVX-512 with 512-bit vectors preferred, and called from Python through a shared library. The host-side code is shared with the other backends. The level kernel assigns the children of a parent to vector lanes, because a polyphase filter vectorized along the output columns needs stride-$D$ gathers, with $D$ the decimation factor, that cost about 12 instructions per useful multiply-add. A sample of the parent row is then a scalar broadcast, its rotation one complex multiply per 16 children with a per-lane phase step, and the filter accumulates eight outputs per child vector in registers without strided reads.
+
+The intermediate buffers are reused from call to call, which removes one page fault per 4~KB of fresh allocation inside the parallel regions. The pulse filter reads each input row once per chunk of 16 output rows. The final stage builds its two tables by a geometric recurrence over the pulse index and another over the pixel index. It builds them one block of pulses at a time, sized to stay in the second-level cache; on these images a block is one pulse. The kernels run on 8 threads, one per core, and 16 threads give the same time. The final stage runs at 1.4 times its arithmetic bound, with the excess in table building (Table~\ref{tab:bounds}).
+
+% ============================================================================================== S5
+\FloatBarrier
+\section{Polar Format on an Orbital Aperture}
+\label{app:pfa}
+
+FastSAR's polar format resamples the phase history onto a Cartesian wavenumber grid, the raster, in two stages, one per axis, takes a two-dimensional FFT of that raster, and reads the image at each pixel's apparent position.
+
+In the range stage each pulse is weighted, transformed to a range profile, cut to the range bins the scene spans and transformed back, to a spectrum sampled 1.5 times finer than the cut needs. A 16-tap Kaiser-windowed sinc then reads it at the range wavenumbers of the raster. The samples are weighted by $f_c/f_k$ before the transform. Backprojection sums the samples as they come, which corresponds to a sample density proportional to $1/k$ in the wavenumber plane (the polar Jacobian), and the weight restores that density on the uniform raster.
+
+In the azimuth stage the pulses of each range wavenumber are transformed, cut to the scene's azimuth extent and transformed back at the pulse spacing that extent needs. The cut is set in meters for each range wavenumber. The bins of that transform scale with the wavenumber, by 5\% and more across a wide band. A cut set in bins would therefore let the low end of the band fold content from beyond the scene into its far edge.
+
+The same kernel then reads the result at the raster's azimuth wavenumbers, at positions taken from the pulses' own spacing in the tangent of the look angle, which is uneven by 1.4\% on Panama. Each sample is thus interpolated once per axis, and no separate pass resamples the pulses.
+
+Both cuts end in a raised-cosine edge of the larger of 8 pixels and 3\% of the half extent, placed beyond the scene and its displacement. The raster's periods hold the scene, the displacement and the far end of each edge, so the signal passed by an edge wraps to beyond the opposite side of the scene, outside the image. The cuts are needed because the periodic transforms would otherwise fold echoes from beyond the image into its edges.
+
+The raster keeps the union of the pulses' bands, the trapezoid that backprojection sees, with zeros where a pulse has no sample. The rectangle common to all pulses would give a cleaner window, but on a squinted orbital spotlight it loses about half the range bandwidth in the ground plane, though little in the vendors' slant plane.
+
+The polar raster is taken about the grid's range axis $\mathbf{e}_2$, which must lie along the mid-aperture line of sight in the image plane, as the vendors' grids do (the Panama grid is aligned to 0.01$^\circ$). In a test on another squinted Umbra spotlight with an earlier version of the polar format, a grid rotated 15$^\circ$ from it gave $-5$~dB against exact backprojection where the aligned grid gave $-27$~dB. The library warns beyond 2$^\circ$.
+
+Each processor runs the stages in its own form. On the CPU each resampling stage is one pass per block of rows on a thread pool, with weights from polyphase tables of 2048 positions per sample. On a GPU each pass that is not a transform is one CUDA kernel, and every stage works in blocks sized from the free memory. On a TPU the stages are compiled float32 programs over blocks of one shape, with every complex array held as two real planes. Each resampling there reads its taps as rows of a window times a block of weights, a dense product, because an indexed load per tap runs at the gather rates of Section~\ref{app:tpu}.
+
+\subsection{Displacement}
+Polar format assumes a planar wavefront, and a scatterer at distance $\rho$ from the scene center is then focused about $\rho^2/(2R)$ from its position in range~\cite{carrara1995,doerry2007}. At $R = 744$~km (mid-aperture) this is 4~m at 2.5~km, about 12 pixels. The azimuth displacement is larger and depends on the squint; at the Panama corners it reaches 7.6~m in azimuth and 4.3~m in range, or 18 and 12 pixels.
+
+FastSAR predicts from the geometry where polar format puts each scatterer. Let $\hat{\mathbf{u}}_p$ be the unit vector from the scene center to the antenna, $u_r = -\hat{\mathbf{u}}_p \cdot \mathbf{e}_2$ and $t_p = (\hat{\mathbf{u}}_p \cdot \mathbf{e}_1)/u_r$ the tangent of the look angle. The raster then samples the wavenumbers $k_r = 4\pi f u_r / c$ and $k_a = k_r t_p$, and a scatterer with differential range $\Delta R_p$ contributes the phase $k_r(-\Delta R_p/u_r)$. The least-squares line $-\Delta R_p/u_r \approx t_p X - Y$ over the aperture, weighted by the pulses' window, gives its apparent position $(X, Y)$.
+
+The fitted line leaves no mean phase, so the resampled image keeps backprojection's phase, and the map from true to apparent positions is fitted by cubic polynomials on a $21 \times 21$ grid over the image. The planar range model $-\hat{\mathbf{u}}_p \cdot \mathbf{q} + b$ of a scatterer at $\mathbf{q}$, with an offset $b$ fitted by least squares over the aperture, matches each scatterer's range history to within 1~mrad of phase everywhere in the three scenes. Measured target positions agree with the predicted displacement to 0.2~pixel. The vendor's polar-format image registers to the reference to 0.25~pixel root-mean-square (RMS) or better on all three collections once resampled through the same model (Section~\ref{app:sicd}).
+
+\subsection{Final Resampling}
+The two-dimensional transform is taken on a raster padded to twice the sampling, and the result is read at each pixel's apparent position with a six-tap Lanczos kernel along each axis, the final read. On the TPUs this read is made in two passes, one along each axis of the padded image, with the positions formed on the device from the displacement polynomial. On a sheared raster a ten-tap Kaiser-windowed sinc replaces the Lanczos kernel there. The CPU, the L4 and the two TPUs give the same whole-image error on Panama (Table~\ref{tab:prec}).
+
+\subsection{Residual}
+After the resampling the error is $-33.7$~dB on Panama, $-35.3$~dB on Melbourne and $-37.6$~dB on Iowa, and the mean $5 \times 5$ coherence on Panama is 0.9996. On each collection the residual grows from the inner to the outer ring by 13 to 17~dB, from $-45$ to $-31$~dB on Panama (Fig.~\ref{fig:rings}). Each pixel is assigned to a ring by the larger of its two offsets from the scene center, each normalized to its half-width; the rings are a quarter of the half-width wide.
+
+The part of the planar-wavefront phase that is linear in the two wavenumbers is the displacement, which the resampling removes. The rest, taken over the aperture and the band together, defocuses a scatterer by an amount that grows with its distance from the scene center. FastSAR estimates this defocus from the geometry for its quick looks. At the worst corner of the Panama grid the estimate is 0.44~rad of residual phase, or $-21.9$~dB, and a simulated point at that corner measures $-21.5$~dB. One at the opposite corner, beside the vegetation region, measures $-22.2$~dB (Section~\ref{app:points}).
+
+The rings follow the sum of that defocus and the error of the final read. The six-tap Lanczos read on twice-padded transforms has a computed error of $-44.8$~dB for evenly spread positions, which sets the inner ring at $-44.7$~dB. Added to the defocus of each ring, it reproduces the four Panama rings within 0.6~dB. This floor is why the error grows more slowly from ring to ring than a defocus alone would make it, and Section~\ref{app:pfacorr} removes both terms.
+
+\subsection{Time}
+On Panama the polar-format image takes 0.7~s on the L4 and 1.9~s on the CPU, 0.25 and 0.17 times the factorized float32 time, and 1.5~s on the v6e and 2.2~s on the v5e (Table~\ref{tab:cost}). Each stage cuts its axis to the scene extent before resampling, and the transform lengths are chosen from sizes for which the device's FFT is efficient.
+
+% ============================================================================================== S6
+\FloatBarrier
+\section{Validation Against the Vendor's Image}
+\label{app:sicd}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.94\textwidth]{fig/sicd_panama.pdf}
+\caption{The vendor's polar-format image is displaced by up to 13.2 pixels and, once resampled through the planar-wavefront model, registers to the reference to 0.07~pixel RMS. Rows: the port, lock and ship regions of Fig.~\ref{fig:zoom}; columns: the reference and the vendor image as delivered and as resampled, amplitudes over 45~dB. Last column: its $5 \times 5$ coherence with the reference after local realignment and phase-ramp removal, mean below each map.}
+\label{fig:sicd}
+\end{figure}
+
+The vendor's polar-format image is displaced from the reference by the planar-wavefront field that the collection geometry predicts. After resampling through that field it registers to the reference to 0.25~pixel RMS or better, and because the vendor's SAR processor is independent of FastSAR, this supports the reference's geometry. Umbra distributes each collection as a complex image in the SICD format, on the pixel grid that the reference adopts, and its metadata states that the image was formed from the same phase history by polar format. As delivered, the vendor image is masked to the parallelogram over which the vendor's SAR processor has full spectral support. Its bright points carry cross-shaped sidelobes that the reference's Taylor weighting suppresses.
+
+The integer and subpixel offset between the two images, consistent with the vendor's reference-pixel convention, was found from the cross-correlation of block-averaged log amplitude and refined on a central window. The linear phase ramp between them reflects the different spectral centering of the two images ($-0.225$ cycles per pixel in range on Panama). It was found from the peak of the cross-spectrum of the same window and removed.
+
+The vendor image was compared with the reference in $512 \times 512$ windows centered on a grid with 1024-pixel spacing, keeping the windows with enough contrast for an amplitude cross-correlation (68 on Panama). In each window the local offset of the vendor image was measured by amplitude cross-correlation and compared with the displacement that the model of Section~\ref{app:pfa} predicts at the window center. The vendor image was then resampled through the model with a cubic kernel. After a local realignment and phase-ramp removal in each window, the coherence and the log-amplitude correlation of the two images were computed.
+
+% BEGIN GEN sicd
+\begin{table}[tbp]
+\centering
+\caption{After resampling through the planar-wavefront model, the vendor's image registers to the reference to 0.25 pixel RMS or better. The reference against the vendor's polar-format complex image (SICD): windows compared, measured and predicted displacement of the vendor image, residual after resampling through the model, and coherence and log-amplitude correlation after it (columns in the note).}
+\label{tab:sicd}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrrr}
+\toprule
+Collection & Windows & Measured (px) & Model (px) & RMS difference (px) & Residual after resampling (px) & Coherence, scene mean & window median & Log-amplitude correlation \\
+\midrule
+Panama Canal & 68 & 13.2 / 9.0 & 13.2 / 9.1 & 0.11 / 0.12 & 0.07 / 0.05 & 0.46 & 0.67 & 0.49 \\
+Melbourne & 81 & 7.3 / 7.1 & 7.4 / 7.2 & 0.10 / 0.19 & 0.05 / 0.11 & 0.67 & 0.76 & 0.52 \\
+Iowa farmland & 64 & 6.7 / 8.1 & 6.7 / 8.5 & 0.07 / 0.34 & 0.01 / 0.25 & 0.63 & 0.80 & 0.57 \\
+\bottomrule
+\end{tabular}}
+\par\vspace{3pt}\parbox{\textwidth}{\footnotesize Windows: $512 \times 512$~pixel windows centered on a grid with 1024-pixel spacing that have enough contrast for an amplitude cross-correlation. Measured: the largest displacement of the vendor image relative to the reference over the windows (azimuth / range, pixels); Model: the largest displacement the planar-wavefront model of Section~\ref{app:pfa} predicts at the same windows. RMS difference: the root-mean-square difference between measured and predicted displacement; Residual: the root-mean-square displacement left after the vendor image is resampled through the model. Coherence: after that resampling and a local realignment and phase-ramp removal in each window, the $5 \times 5$ coherence of the two images as the mean over all pixels and as the median of the window means; Log-amplitude correlation: the median over the windows of the correlation of their log amplitudes.}
+\end{table}
+% END GEN sicd
+
+The largest displacement of the vendor image over the Panama windows is 13.2~pixels in azimuth and 9.0 in range (Table~\ref{tab:sicd}), and the model predicts 13.2 and 9.1 from the collection geometry. The root-mean-square difference between measured and predicted displacement is 0.11 and 0.12~pixel on Panama and at most 0.34~pixel on the other two collections, 1 to 4\% of the largest displacement. After the resampling, individual windows retain up to 0.43~pixel.
+
+The coherence of the two images averages 0.46, 0.67 and 0.63 on Panama, Melbourne and Iowa (0.67, 0.76 and 0.80 as the median over windows). Their log amplitudes correlate at 0.49 to 0.57 within windows (Table~\ref{tab:sicd}; Panama in Fig.~\ref{fig:sicd}). At the brightest isolated points of the lock and port regions the impulse-response widths of the two images differ by 1 to 27\%. The vendor's response is wider in azimuth at both points and, in range, narrower at one and 1.3\% wider at the other.
+
+The SICD metadata gives neither the aperture weighting nor whether autofocus was applied, and the vendor's motion compensation is independent of the one used here. Coherence at this level therefore reflects mainly the differences between the two SAR processors, and it is not used as a measure of accuracy.
+
+The Capella 2021 stripmap and 2024 spotlight of Section~\ref{app:modes} were compared with the vendor's images on the vendor's pixel grid by the correlation of linear amplitudes. The correlation is 0.993 for the stripmap mosaic (a $512 \times 512$~pixel crop) and 0.78 for the spotlight formed by exact backprojection ($128 \times 128$ pixels at the scene center). Neither value is comparable with the windowed log-amplitude correlation of Table~\ref{tab:sicd}. In both CPHD files the phase sign declared in the metadata is opposite to the sign with which the data focus, and FastSAR's reader reverses it.
+
+The 2022 sliding spotlight's file holds 1,311~m of slant range about each pulse's reference point, one period of its 114.3~kHz frequency spacing, of the 2,387~m that the vendor imaged. FastSAR leaves the pixels outside that period empty. Within it, we formed $256 \times 256$~pixel chips by exact backprojection on the vendor's pixels, with the vendor's band about zero Doppler and its range weighting. They agree with the vendor's image at a coherence of 0.78 to 0.89 over the first 8.9~km of the track. Without that weighting the coherence is 0.68 to 0.78. Their offsets are 0.8~m in slant range and 0.5 to 0.8~m along the track; farther along, the vendor's image fades.
+
+% ============================================================================================== S7
+\FloatBarrier
+\section{Open-Source Implementations and Their Settings}
+\label{app:oss}
+
+\begin{table}[tbp]
+\centering
+\caption{On both instances FastSAR's factorized backprojection has the shortest time and a lower error than the open-source backprojections. Region errors, worst to best; $16\times$, $8\times$, $2\times$: profile oversampling; est.: times scaled from regions or patches by pixel count. Bold: the fastest implementation on each instance with every region error below $-50$~dB, the level the best open-source backprojection reaches.}
+\label{tab:ossfull}
+\small
+\fitwidth{\begin{tabular}{llrr}
+\toprule
+Implementation & Instance & Error (dB) & Time per full image \\
+\midrule
+RITSAR, as published, $16\times$ & CPU & $-25.3$ to $-27.3$ & 44~h (est.) \\
+\texttt{bpBasic}, FFT $2^{17}$ (default) & CPU & $-38.1$ to $-43.2$ & 57~h (est.) \\
+\texttt{bpBasic}, FFT $2^{18}$ & CPU & $-52.9$ to $-55.4$ & 69~h (est.) \\
+ISCE3 \texttt{backproject} & CPU & $-31.5$ to $-54.9$ & 4.8~h (est.) \\
+GRDL, factorized & CPU & no image$^\dagger$ & 77.5~s \\
+FastSAR, exact, cubic, $8\times$ & CPU & $-66.8$ to $-68.5$ & 363.4~s \\
+\textbf{FastSAR, factorized, float32} & \textbf{CPU} & \boldmath$-56.8$ to $-61.2$\unboldmath & \textbf{11.2~s} \\
+\midrule
+ISCE3 \texttt{backproject}, CUDA & L4 & $-31.5$ to $-52.2$ & 27~min (est.) \\
+torchbp, exact, $2\times$ & L4 & no image$^*$ ($0.0$) & 16.0~s \\
+torchbp, factorized & L4 & - & out of memory \\
+MatX \texttt{sar\_bp}, \texttt{taylor\_fast}, $8\times$, unmodified & L4 & $-37.7$ to $-43.2$ & 12.5~s \\
+MatX \texttt{sar\_bp}, \texttt{taylor\_fast}, $8\times$, float64 coordinates$^\ddagger$ & L4 & $-54.9$ to $-58.6$ & 11.6~s \\
+FastSAR, exact, linear, $8\times$ & L4 & $-54.8$ to $-58.7$ & 11.0~s \\
+FastSAR, exact, cubic, $8\times$ & L4 & $-66.8$ to $-68.5$ & 17.1~s \\
+FastSAR, factorized, float32 & L4 & $-56.8$ to $-61.1$ & 2.9~s \\
+\textbf{FastSAR, factorized, float16 throughout} & \textbf{L4} & \boldmath$-55.4$ to $-60.4$\unboldmath & \textbf{2.6~s} \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+\parbox{\textwidth}{\footnotesize $^*$The torchbp package evaluates the pixel-to-antenna distance in float32, whose spacing at the 744~km mid-aperture range is 6~cm; its 0.0~dB is an image with no correlation to the reference. $^\dagger$GRDL's factorized backprojection is a stripmap algorithm; its image of this spotlight collection is smeared in cross-range. $^\ddagger$The example builds its pixel coordinates with a float32 \texttt{linspace}; this row builds them in float64.}
+\end{table}
+
+Each open-source implementation received the Taylor-weighted phase history of the reference (Section~\ref{app:algorithms}) in its own input format. The backprojections other than ISCE3 and GRDL also received its antenna positions and image grid. ISCE3 received an orbit of the transmit positions and velocities and formed its own radar grid, and GRDL read positions and grid from the CPHD file.
+
+The paragraphs below give the cause of each error where we identified it. All were scored with the error measure (\ref{eq:error}) on the three scored regions of Fig.~\ref{fig:zoom}, ISCE3 on $256 \times 256$~pixel patches of its own radar grid. The whole instance was available to every run; ISCE3 kept about 5.6 of the 16 virtual CPUs (vCPUs) busy. The scripts, records and a longer account of each comparison are in the directory \texttt{results/comparison} of the study repository.
+
+\paragraph{Scoring and estimates.} Every region error of Table~\ref{tab:ossfull} is measured against the reference, as in the main text; FastSAR's cubic exact rows lie at the reference's own error (Section~\ref{app:protocol}). FastSAR's cubic exact backprojection interpolates the oversampled profiles cubically, the others linearly. The full-image times marked as estimates scale measured region times by pixel count.
+
+RITSAR took 384~s and \texttt{bpBasic} 499~s (FFT $2^{17}$) and 604~s ($2^{18}$) on the $512 \times 512$~pixel lock region with all 15,186 pulses, and ISCE3 10.5~s per $256 \times 256$~pixel patch on the CPU instance. Its CUDA version took 15.7~s for a $1024 \times 1024$~pixel patch on the L4. The full image has 410 times the pixels of the region, 1{,}641 times those of the CPU patch and 103 times those of the CUDA patch.
+
+\paragraph{Versions.} RITSAR~\cite{ritsar} (commit 0e36d2e, ported to Python~3) is a NumPy library. \texttt{bpBasic} is the backprojection of the Air Force Research Laboratory (AFRL) toolbox~\cite{gorham2010}, distributed by the National Geospatial-Intelligence Agency in its MATLAB SAR repository~\cite{ngasar} (commit 63f0401) and run in GNU Octave 8.4. ISCE3 (release 0.25.17; release 0.25.21 for the Capella sliding spotlight) has C++/OpenMP and CUDA versions, and torchbp~\cite{torchbp} (commit b371884) is a PyTorch extension with CUDA kernels. The GEOINT Rapid Development Library (GRDL)~\cite{grdl} (commit de3338a) is a Python library with Numba kernels that reads CPHD files and implements polar format and fast factorized backprojection; it was run with its default parameters.
+
+MatX~\cite{matx} (commit 3f3cc13) is NVIDIA's C++20 numerical library. Its \texttt{sar\_bp} example (directory \texttt{sarbp}) evaluates the exact sum with a second-order expansion of the range within each tile of pixels, where FastSAR's exact kernel uses a third-order one, and reads 8-times oversampled range profiles with linear interpolation. It was built with CUDA 12 and run as its own executable. A converter in the study repository wrote the study's phase history, antenna positions and grid to its input format, and its image was scored on the three regions like the others.
+
+The float32 \texttt{linspace} of its pixel coordinates (Section~\ref{sec:arith}) gives a two-way phase error of up to about 0.05~rad at the collection's 3.1~cm wavelength, consistent with the unmodified example's error. The example has four precision modes, among them \texttt{taylor\_fast}, the mode timed here, and the two that keep the coordinates in float32 inside the kernel are unchanged by a float64 \texttt{linspace}. Its float64 mode, against which its validation compares the float32 modes, uses the same float32 coordinates. With float64 coordinates the example is also faster, 10.7~s against 11.7~s in its backprojection kernels summed over its 60 pulse blocks, for a reason not investigated.
+
+\paragraph{Causes of the errors.} RITSAR's error arises from its index construction. Its range axis is built with \texttt{linspace}, which makes the spacing too large by one part in $N_{\rm fft}-1$, and its frequency axis assumes an even sample count, which the 14,399 samples of the collection do not satisfy. The error of \texttt{bpBasic} falls by 12 to 15~dB per doubling of its FFT length, as the second-order error of linear interpolation predicts. At $2^{17}$ it stays 15 to 17~dB above FastSAR's exact backprojection with linear interpolation of 8-times oversampled profiles. A plausible cause, not tested, is that \texttt{bpBasic} references the phase of its profiles to the lowest frequency of the band.
+
+ISCE3's amplitude correlates with the reference at 0.999 or more, and most of its complex difference is a linear phase ramp common to all patches. Once the ramp is removed, the center patch agrees to $-54.9$~dB and the off-center patches retain a residual of $-31.5$ to $-31.9$~dB. These scores are under the reference's midpoint model. A reference that keeps each pulse's transmit and receive positions apart, without the per-pixel receive time of the precise model (Section~\ref{app:receive}), gives the same errors.
+
+The range ramp is of the size that the difference between ISCE3's receive model (Section~\ref{app:algorithms}) and the midpoint model predicts at this squint. The off-center residual is not, since that difference leaves $-21$ to $-23$~dB at the lock and port after the ramp alone and about $-52$~dB after a shift as well, against ISCE3's $-31.5$ to $-31.9$~dB. We did not identify the residual's cause. Section~\ref{app:receive} forms Panama patches under both models and under the precise model of the CPHD standard.
+
+The torchbp package evaluates the pixel-to-antenna distance in float32. At the 744~km mid-aperture range of this collection adjacent float32 values are 6~cm apart, about two wavelengths, so its output has no correlation with the reference (0.0~dB after the fitted gain, the entry of Table~\ref{tab:ossfull}). A NumPy reimplementation of the same range formula in float64 forms a $128 \times 128$~pixel crop of the lock region with an error of $-28.3$~dB. That is the level expected from linear interpolation of 2.28-times oversampled profiles, torchbp's setting (the $2\times$ of Table~\ref{tab:ossfull}). The same reimplementation in float32 reproduces the failure.
+
+The factorized backprojection of torchbp required more than 23~GiB, which exceeds the 22.0~GiB that PyTorch reports as the L4's capacity. GRDL's factorized backprojection, which its documentation describes as a stripmap algorithm, ran on the CPU in 77.5~s. Its image of the spotlight collection is smeared in cross-range, and no orientation of its grid registers to the reference (amplitude correlation 0.22 or less).
+
+The AFRL toolbox also contains a polar format, \texttt{pfa\_mem}, which was run unmodified in Octave on the same instance, with a compatibility version of \texttt{cross} for mixed row and column inputs; GRDL's polar format ran on the same instance. Neither image is corrected for the planar-wavefront displacement. Each region was registered and resampled onto the reference pixels before scoring by amplitude statistics and coherence, as for the vendor image of Section~\ref{app:sicd} (Table~\ref{tab:osspfa}), and part of their coherence loss comes from that resampling.
+
+\begin{table}[tbp]
+\centering
+\caption{FastSAR's polar format is closer to the reference than the two open-source polar-format implementations and faster than both on the CPU instance. Correlation of the log amplitude with the reference and mean coherence in $5 \times 5$~pixel windows over the three scored Panama regions, and the time per full image.}
+\label{tab:osspfa}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Implementation & Log-amplitude correlation & Coherence & Time per full image \\
+\midrule
+AFRL toolbox \texttt{pfa\_mem} (Octave) & 0.80 to 0.89 & 0.76 to 0.88 & 44.5~s \\
+GRDL \texttt{PolarFormatAlgorithm} & 0.78 to 0.93 & 0.83 to 0.94 & 24.5~s \\
+FastSAR polar format, float32 & 0.999 to 1.000 & 1.000 & 1.9~s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================================== S8
+\FloatBarrier
+\section{Measurement Protocol in Detail}
+\label{app:protocol}
+
+The FastSAR times, errors and energies of the paper follow one protocol on all six processors, with a timing resolution of 5\% (Section~\ref{sec:protocol}) and a reference whose own error in the scored regions is $-67.3$~dB or less.
+
+\subsection{Software and Timing Rules}
+ The FastSAR measurements were made with release 0.4.1 (tag \texttt{v0.4.1}, commit \texttt{f7d7e68}) through its public interface, each configuration in its own process, with JAX 0.11.2~\cite{jax2018}, CUDA 12 with CuPy 14.2.0~\cite{okuta2017}, and Numba 0.68.0~\cite{lam2015} for the reference. The records are in \texttt{results/release\_0\_4\_1} of the study repository.
+
+The TPU read rates of Section~\ref{app:tpu} and the region errors against the 64-times computation (subsection Reference Convergence and Exact Backprojection, below) were measured on images of a pre-release build. Its L4 factorized and cubic exact images have region errors within 0.1~dB of the release's against the reference. Where several implementation variants give errors within 0.1~dB of each other, the fastest is the one timed.
+
+Polar format ran as the C++ stages, CUDA kernels and compiled float32 programs of Section~\ref{app:pfa} on the CPU, the GPUs and the TPUs. On a TPU virtual machine the library's default backend forms it on the host's cores, in 1.3~s on the v6e's 44 vCPUs and 1.8~s on the v5e's 24 for Panama; the tables report the TPU itself.
+
+\subsection{Reproducibility of the Records}
+ The images of the release are bitwise identical across calls, processes and instances; the checksums of every record image are in the repository. The factorized CUDA kernel makes this possible by rotating each child from the raw samples (Section~\ref{app:kernels}), so no image depends on the device memory free at the call. That determinism costs 4 to 7\% of the factorized time on the H100 and 7 to 9\% on the A100. On the L4 the cost is within the 7\% by which instances differ. Timing varies between instances of the same type by up to 7\% on the L4, the largest instance effect observed, so comparisons across L4 instances use a 7\% margin. The tables carry the first instance measured.
+
+\subsection{Time and Cost}
+For the backprojections the timed interval of Section~\ref{sec:protocol} begins after FastSAR has prepared the collection, which computes its plan, its float64 geometry and, for the factorized algorithm, the phases of the first two levels. Each timed call applies the window, transfers the data, computes the remaining phases, forms the image and returns it to host memory. Polar format is timed as one call of \texttt{form\_image}, which computes its geometry, displacement model and resampling positions inside the call; only compiled programs are kept between calls. Each Capella mosaic is timed once, after an untimed first mosaic, and every other configuration as the shorter of two warm calls that follow a first call.
+
+The first warm call was up to 272\% slower than the second where one-time work fell on it (90th percentile of the difference 70\%). This happened on every GPU in the float16-throughout, exact and polar-format configurations, by 0.3 to 0.7~s; in the float32-class factorized records the first call was at most 0.16~s and 6\% slower.
+
+The loop ran until at least four images had been formed and at least 60~s had elapsed. It formed images in sequence on the CPU and the GPUs. On the TPUs, for the factorized configurations only, it staged the next phase history on a worker thread (\texttt{ImageFormer.stage}) while the current image formed. This staging shortens their time per image in the loop by 21 to 37\% against the single-image time on Panama. On the CPU and the L4 the reported time agrees with the timed loop's time per image within 5\%.
+
+On the CPU, exact backprojection and the JAX program were timed without a loop. The L4 was hosted by a g2-standard-4 instance for FastSAR on the Umbra collections, a g2-standard-8 for the open-source implementations and a g2-standard-16 for the Capella collections. The g2-standard-16 is the smallest G2 shape that holds the 2025 stripmap's 51.2~GiB peak of host memory. The open-source L4 costs in Fig.~\ref{fig:teaser} use the g2-standard-4 price of Table~\ref{tab:platforms}.
+
+\subsection{Power}
+The draw of the L4, A100 and H100 was sampled from \texttt{nvidia-smi} twice a second during the timed loops; Table~\ref{tab:power} gives the L4's means, and the energy column of Table~\ref{tab:cost} uses those of all three GPUs. That column is in kWh per thousand images, and 1~kWh per thousand images is 3.6~kJ per image. Per float32-class Panama image the L4 takes 0.20~kJ, the A100 0.33~kJ and the H100 0.29~kJ.
+
+For polar format the order differs. The H100 takes less energy per image than the L4 on all three Umbra collections (40.9, 46.7 and 26.4~J against 46.5, 47.2 and 30.9~J on Panama, Melbourne and Iowa), and the A100 on Panama (45.6~J). Table~\ref{tab:cost} rounds all of these to 0.01~kWh per thousand images.
+
+The TPU virtual machines and the CPU instance expose no power counters, so their energies are estimates and are not ranked. The TPU powers are ranges of design power quoted by third parties, 120 to 200~W for the v5e and 200 to 350~W for the v6e~\cite{introl2025,gpuadvisor2025}, because the announcement of the v6e~\cite{google2024trillium} gives no power figure. These estimates assume that the chip drew that power throughout, and the energy column of Table~\ref{tab:cost} takes the midpoint.
+
+The CPU figure is the pro-rata share of the 8 cores (25~W of the 400~W package) times their occupancy. The occupancy is the busy fraction of the 16 hardware threads, doubled and capped at one, from the process's CPU time recorded during every run. Hosts, memory and the other components of each instance are excluded, and the TPU and CPU figures are marked as estimates. Table~\ref{tab:power} uses the single-image time. The energy column of Table~\ref{tab:cost} uses the timed loop's time per image, shorter for the TPUs' factorized configurations, up to 6\% longer for polar format on the TPUs and within 3\% of the single-image time elsewhere.
+
+% BEGIN GEN power
+\begin{table}[tbp]
+\centering
+\caption{The L4's factorized configurations take 0.17 to 0.20~kJ per image, the least of the three GPUs; TPU and CPU figures are estimates, the TPU ones from design-power bands spanning a factor of 1.7 to 1.8. Energy per Panama image of the processor alone over the single-image time, the L4 standing for the GPUs (derivation in Section~\ref{app:protocol}).}
+\label{tab:power}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllrrr}
+\toprule
+Device & Configuration & Basis & Power (W) & Time (s) & Energy (kJ) \\
+\midrule
+L4 & Exact BP, cubic interpolation, $8\times$ oversampled & measured & 71 & 17.1 & 1.22 \\
+L4 & Factorized BP, float16 throughout, CUDA kernels & measured & 68 & 2.6 & 0.17 \\
+L4 & Factorized BP, float32, CUDA kernels & measured & 68 & 2.9 & 0.20 \\
+TPU v5e & Factorized BP, single-pass bfloat16, TPU kernels & third-party design power & 120 to 200 & 3.5 & 0.4 to 0.7 \\
+TPU v5e & Factorized BP, three-pass bfloat16, TPU kernels & third-party design power & 120 to 200 & 5.0 & 0.6 to 1.0 \\
+TPU v6e & Factorized BP, single-pass bfloat16, TPU kernels & third-party design power & 200 to 350 & 2.5 & 0.5 to 0.9 \\
+TPU v6e & Factorized BP, three-pass bfloat16, TPU kernels & third-party design power & 200 to 350 & 2.9 & 0.6 to 1.0 \\
+CPU & Factorized BP, float32, C++ kernels & pro-rata estimate & 25 at 100\% & 11.2 & 0.28 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+% END GEN power
+
+\subsection{Image-Quality Statistics and Grades}
+The grades of Section~\ref{sec:protocol} apply their thresholds, 2.3$^\circ$ of phase and 0.1~dB of amplitude at the 99th percentile, to two populations. The phase error is taken over the brightest 1\% of the reference pixels of each of the four regions, and the amplitude ratio over the brighter half of the whole image's pixels (\texttt{metrics.py} in the study repository). Table~\ref{tab:prec} lists both statistics and the resulting grade for the Panama configurations.
+
+Fig.~\ref{fig:teaser} pools the region errors against the reference over the three scored regions, with weights equal to their reference energy. A complex gain is fitted in each region, also for polar format, whose region errors with a real gain are 0.4 to 0.5~dB higher. ISCE3's two points instead average three $256 \times 256$~pixel patches of its own grid, at the center and the lock and port regions, with equal weights, after a fitted linear phase ramp is removed (Section~\ref{app:oss}). The A100 and H100, which run the L4's CUDA code, carry the L4's region errors there; on Panama their factorized and exact whole-image errors agree with the L4's within 0.002~dB and their polar-format errors within 0.1~dB.
+
+The bright-scatterer statistics are computed on the four $512 \times 512$~pixel Panama regions after the same fitted gain, which is complex for the backprojections and real for polar format (scripts and records in the study repository). At the 99th percentile the phase error is at most 0.1$^\circ$ for the float32-class, float16-throughout and exact configurations, 0.2$^\circ$ for single-pass bfloat16 and 4.3$^\circ$ for polar format. The maxima are 0.5$^\circ$, 0.5$^\circ$ and 13.6$^\circ$. Over the brighter half of the pixels, the largest phase error of single-pass bfloat16 is 105$^\circ$ on Panama and 173$^\circ$ on Melbourne (Section~\ref{sec:arith}).
+
+For each image we compute the error of (\ref{eq:error}), which is the value quoted when a single number is given, and the largest single-pixel difference relative to the brightest pixel. We also compute the mean, 0.1 percentile and minimum of the $5 \times 5$ complex coherence and the error in four rings around the scene center. Over the brighter half of the pixels we compute the 99th percentile and maximum of the amplitude ratio and of the phase difference. All of them, for every configuration and collection, are in \texttt{paper/supplement\_tables.pdf} of the study repository.
+
+% BEGIN GEN prec
+\begin{table}[htbp]
+\centering
+\caption{Float32-class, float16-throughout and exact images are grade~1, single-pass bfloat16 grade~2 and polar format grade~3. Panama statistics against the reference (Section~\ref{app:protocol}): error, peak pixel difference, 0.1 percentile and minimum of $5 \times 5$ coherence, and 99th percentiles of amplitude ratio over the brighter half of the image and of phase error (with maximum) over each region's brightest 1\%. The 16-times exact row shares the reference's interpolation.}
+\label{tab:prec}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llrrrrrrrr}
+\toprule
+Device & Configuration & Error (dB) & Max (dB) & Coh. p0.1 & Coh. min & Amp. p99 (dB) & Phase p99 ($^\circ$) & Phase max ($^\circ$) & Grade \\
+\midrule
+L4 & Exact BP, cubic interpolation, $8\times$ oversampled & $-67.4$ & $-72.1$ & 1.0000 & 0.998 & 0.01 & 0.0 & 0.2 & 1 \\
+CPU & Exact BP, cubic interpolation, $8\times$ oversampled & $-67.4$ & $-72.1$ & 1.0000 & 0.998 & 0.01 & 0.0 & 0.2 & 1 \\
+L4 & Exact BP, linear interpolation, $8\times$ oversampled & $-56.8$ & $-62.2$ & 0.9998 & 0.922 & 0.03 & 0.1 & 0.5 & 1 \\
+CPU & Exact BP, linear interpolation, $8\times$ oversampled & $-56.9$ & $-62.2$ & 0.9998 & 0.923 & 0.03 & 0.1 & 0.5 & 1 \\
+L4 & Exact BP, linear interpolation, $16\times$ oversampled & $-75.2$ & $-88.9$ & 1.0000 & 1.000 & 0.01 & 0.0 & 0.0 & 1 \\
+L4 & Factorized BP, float32, CUDA kernels & $-60.0$ & $-64.9$ & 0.9999 & 0.931 & 0.02 & 0.0 & 0.2 & 1 \\
+L4 & Factorized BP, float16 throughout, CUDA kernels & $-58.9$ & $-64.9$ & 0.9999 & 0.931 & 0.03 & 0.1 & 0.2 & 1 \\
+CPU & Factorized BP, float32, C++ kernels & $-60.0$ & $-65.0$ & 0.9999 & 0.931 & 0.02 & 0.0 & 0.2 & 1 \\
+CPU & Factorized BP, float32, JAX program & $-59.9$ & $-64.9$ & 0.9999 & 0.931 & 0.02 & 0.0 & 0.2 & 1 \\
+TPU v6e & Factorized BP, three-pass bfloat16, TPU kernels & $-59.9$ & $-64.9$ & 0.9999 & 0.931 & 0.02 & 0.0 & 0.2 & 1 \\
+TPU v6e & Factorized BP, single-pass bfloat16, TPU kernels & $-46.3$ & $-65.3$ & 0.9981 & 0.673 & 0.16 & 0.2 & 0.5 & 2 \\
+TPU v5e & Factorized BP, three-pass bfloat16, TPU kernels & $-59.9$ & $-64.9$ & 0.9999 & 0.931 & 0.02 & 0.0 & 0.2 & 1 \\
+TPU v5e & Factorized BP, single-pass bfloat16, TPU kernels & $-46.3$ & $-65.3$ & 0.9981 & 0.673 & 0.16 & 0.2 & 0.5 & 2 \\
+L4 & Polar format, float32 stages & $-33.7$ & $-42.6$ & 0.9948 & 0.976 & 0.65 & 4.3 & 13.6 & 3 \\
+TPU v6e & Polar format, float32 stages & $-33.7$ & $-42.6$ & 0.9948 & 0.976 & 0.65 & 4.3 & 13.6 & 3 \\
+TPU v5e & Polar format, float32 stages & $-33.7$ & $-42.6$ & 0.9948 & 0.976 & 0.65 & 4.3 & 13.6 & 3 \\
+CPU & Polar format, float32 stages & $-33.7$ & $-42.6$ & 0.9948 & 0.976 & 0.65 & 4.3 & 13.6 & 3 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+% END GEN prec
+
+\subsection{CPU Details}
+On the CPU the factorized float32 row comes from the C++ kernels of Section~\ref{app:kernels}, exact backprojection from its C++ kernel and polar format from its C++ stages. The reference was formed on a separate n2-highmem-48 instance (48~vCPUs, US\$3.144 per hour on demand) in 1,892~s per Panama image, about US\$1,652 per thousand images, and is not part of the cost comparison.
+
+\subsection{Reference Convergence and Exact Backprojection}
+The reference's convergence was measured on a $1024 \times 1024$ crop formed with 8-, 16- and 32-times oversampled profiles. The 8-times image differs from the 32-times image by $-55.5$~dB and the 16-times image by $-69.2$~dB, and 16-times oversampling was adopted because the convergence error at 8-times lies within the range of the errors under study. On the lock, port and ship regions the same float64 code with 64-times oversampled profiles (the 64-times computation of Section~\ref{sec:alg}) differs from the reference by $-67.3$ to $-68.8$~dB, an estimate of the reference's own error there.
+
+Section~\ref{sec:alg} measures the margin between exact and factorized backprojection against the 64-times computation, because against the reference the exact image's error is the reference's own error. Against the 64-times computation the L4's float32 factorized image reaches $-57.1$ to $-62.6$~dB in the three regions and its cubic exact image $-77.5$ to $-81.7$~dB, 19 to 21~dB lower in each region. The CPU's float32 image, scored the same way, gives the same margin.
+
+The 64-times computation was not kept as images. Images it did not score, the TPU factorized images among them, are scored against FastSAR's cubic exact backprojection formed on each region, which stands in for it and lies $-77.5$ to $-81.5$~dB from it. On a CPU float32 image and a polar-format image scored both ways, the two give region errors within about 0.05~dB of each other. Against that exact image the three-pass images of both TPUs reach $-57.1$ to $-62.5$~dB, again 19 to 21~dB above the exact image.
+
+FastSAR's exact backprojection with linear interpolation of 16-times oversampled profiles, the reference's interpolation, measures $-75.2$~dB against the reference. The shared interpolation error cancels there, so the value shows only that the two implementations agree. With linear interpolation the error is set by the profile oversampling, $-56.8$~dB at 8-times oversampling. Against the 64-times computation, cubic interpolation of 4-times oversampled profiles gives $-59.8$ to $-69.6$~dB over the same regions, overlapping the L4 factorized image's range there, against $-77.5$ to $-81.7$~dB for the default 8-times oversampling.
+
+On $512 \times 512$~pixel grids at the same regions, cubic interpolation at 16-times and linear at 64-times oversampling are within 0.3~dB of cubic at 8-times oversampling, so more oversampling does not lower the error. The float32 arithmetic and the third-order range expansion of the kernel are the likely source of this floor: at the kernel's tolerance an offset within a tile needs about 24 significant bits (Section~\ref{sec:processor}), all that float32 has. With linear interpolation of 16-times oversampled profiles the L4 takes 14.0~s per image, about US\$2.71 per thousand images.
+
+\subsection{Limitations}
+Change-detection products and the AVX-512 bfloat16 path of the CPU were not evaluated, and interferometric products only on one repeat pair (Section~\ref{app:insar}). The remaining improvement we identified in the factorized kernels is about 12\% of the v6e device time (Section~\ref{app:kernels}). The GPU kernels were profiled stage by stage only on the L4, and on the H100 only the first level was timed. No improvement was quantified on the CPU, whose stages run at 1.05 to 1.4 times their bounds (Section~\ref{app:kernels}), and the polar-format stages were not profiled against bounds.
+
+The factorized plan (32-pixel final tiles, three levels, a passband fraction of 0.4 and 70~dB filter attenuation) kept its defaults on every processor. Section~\ref{app:sweep} times other plans on the L4, but a different factorization would change the bounds themselves by an amount not measured here. The prices are on-demand prices of December 2026, with no spot or committed-use discount. The instances' hosts differ in size: 24 and 44~vCPUs for the TPUs, and for the L4 the smallest offered, 4~vCPUs, on Umbra and 16~vCPUs on Capella. TPU7x instances were not measured.
+
+% ============================================================================================== S9
+\FloatBarrier
+\section{Ground Truth of the Panama Regions}
+\label{app:truth}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig/ship_panama.pdf}
+\caption{Backprojecting with the track shifted for a 3.0~m/s ship focuses the target 10.6~dB brighter and moves it 194~m into the navigation channel. Top: the tile as formed and compensated (north up, 200~m bar) and both positions on the Sentinel-2 image of February 2024, the displacement dashed. Bottom: $160 \times 160$~pixel windows (20~m bar) and tile sharpness against speed for headings of $158^\circ$ and $148^\circ$.}
+\label{fig:ship}
+\end{figure}
+
+The contents of the four Panama regions of Fig.~\ref{fig:zoom} were identified against Copernicus Sentinel-2 imagery~\cite{sentinel2}. The bright target of the ship region is most likely a ship in the navigation channel, displaced onto the bank by its own motion (Fig.~\ref{fig:ship}). Each pixel was located on the ground from the vendor's SICD header. A pixel's position in the slant plane follows from the scene center point and the row and column unit vectors. The ground point is where the line through it along the slant plane's normal meets the World Geodetic System 1984 (WGS84) ellipsoid at the scene height. The image corners so computed agree with the corner coordinates in the SICD header to within 15~m.
+
+The nearest usable Sentinel-2 acquisition is from July 23, 2023, five days after the collection, at 10~m resolution. A dry-season acquisition of February 23, 2024 is shown as well, because clouds cover part of the earlier one. The lock chambers, the quays and container yard of the terminal, and the road beside the vegetation region coincide in the two sensors.
+
+The bright target of the ship region, about 180~m long and close to the eastern bank, does not appear in the vendor's geocoded products of six other passes of this repeat-collection site. Four of those passes are three, four, five and seven days after this collection, and two are in February 2024. The pass of July 25, 2023 (02:30 UTC) repeats the geometry of this collection to within $0.3^\circ$ (azimuth $122.4^\circ$ against $122.1^\circ$, grazing angle $42.6^\circ$ in both, left-looking). The other passes span azimuths from $-72^\circ$ to $223^\circ$ and grazing angles from $40^\circ$ to $63^\circ$, so an aspect-dependent return from a fixed object is unlikely.
+
+The pass of July 23, 2023 (14:47 UTC) precedes the Sentinel-2 image of that day by 64~min, and neither shows anything at the position. The target is therefore taken to be a ship in the navigation channel. The Sentinel-2 image of February 2024 shows a different ship nearby, and the vendor's geocoded product of this collection also places the target inside the outlined crop.
+
+A SAR processor that assumes a stationary scene places a target with line-of-sight velocity $v_r$ at the position whose Doppler history matches, displaced along azimuth by about $R v_r / V$, with $V$ the platform speed (here about 100~m per m/s). The along-track velocity defocuses it~\cite{raney1971}. Exact backprojection takes the antenna position of every pulse as data, so a target moving at constant velocity $\mathbf{v}$ is formed exactly by backprojecting with the track shifted by $-\mathbf{v} t$. The target is then focused and placed at its position at the aperture center.
+
+The ship was assumed to follow the channel axis (bearing $158^\circ$, from the Sentinel-2 water mask), and its speed was swept from $-8$ to $8$~m/s in a tile around it. The sharpness of the tile, the sum of the squared intensities, has a single peak, at $3.0$~m/s (5.8~knots toward the Pacific). At that speed the peak intensity is 10.6~dB above the stationary-scene image, and the ship has moved 469~pixels (194~m) along azimuth into the navigation channel. The speed estimate uses only the sharpness of the tile; the position of the compensated target was not used in the fit.
+
+A heading $10^\circ$ farther east ($148^\circ$) gives the same speed with an 18\% lower sharpness peak and a compensated position 22~m away. The images compared in Fig.~\ref{fig:zoom} are the stationary-scene images, in which the ship appears at the same displaced position under every algorithm.
+
+% ============================================================================================== S10
+\FloatBarrier
+\section{Melbourne, Iowa, and the Capella Collections}
+\label{app:modes}
+
+This section gives the results on the other seven collections (Section~\ref{sec:cost}). On Melbourne and Iowa the factorized errors lie within 0.6~dB of Panama's on every processor, and the L4 stays the cheapest processor for every algorithm (Table~\ref{tab:costother}). These rows repeat the Panama configurations of Table~\ref{tab:cost} on less squinted images, and their times follow the numbers of pixels and pulses.
+
+% BEGIN GEN costother
+\begin{table}[tbp]
+\centering
+\caption{On Melbourne and Iowa every factorized error is within 0.6~dB of Panama's and the L4 is again the cheapest processor for every algorithm. Time, throughput, cost, energy and whole-image error of the configurations of Table~\ref{tab:cost} except exact backprojection on the CPU, with the arithmetic labels of that table shortened (the kernels are those of Table~\ref{tab:arith}); bold marks the fastest configuration on each collection.}
+\label{tab:costother}
+\small
+\setlength{\tabcolsep}{3pt}
+\fitwidth{\begin{tabular}{lllrrrrr}
+\toprule
+Device & Algorithm & Arithmetic & Time (s) & Images/h & \$/1000 & kWh/1000 & Error (dB) \\
+\midrule
+\multicolumn{8}{l}{\emph{Melbourne}} \\
+L4 & Factorized BP & float16 throughout & 2.6 & 1,353 & 0.52 & 0.05 & $-58.5$ \\
+L4 & Factorized BP & float32 & 3.0 & 1,155 & 0.61 & 0.06 & $-59.4$ \\
+L4 & Polar format & float32 stages & 0.7 & 4,799 & 0.15 & 0.01 & $-35.3$ \\
+L4 & Exact BP & cubic, $8\times$ & 17.3 & 207 & 3.41 & 0.35 & $-67.2$ \\
+L4 & Exact BP & linear, $8\times$ & 11.2 & 323 & 2.19 & 0.22 & $-56.8$ \\
+A100 & Factorized BP & float16 throughout & 1.1 & 3,215 & 1.58 & 0.08 & $-58.5$ \\
+A100 & Factorized BP & float32 & 1.2 & 2,985 & 1.70 & 0.10 & $-59.4$ \\
+A100 & Polar format & float32 stages & 0.3 & 10,264 & 0.49 & 0.01 & $-35.3$ \\
+A100 & Exact BP & cubic, $8\times$ & 8.4 & 431 & 11.77 & 0.87 & $-67.2$ \\
+H100 & Factorized BP & float16 throughout & 0.6 & 6,288 & 1.76 & 0.07 & $-58.5$ \\
+H100 & Factorized BP & float32 & 0.6 & 5,802 & 1.91 & 0.08 & $-59.4$ \\
+\textbf{H100} & \textbf{Polar format} & \textbf{float32 stages} & \textbf{0.2} & \textbf{18,999} & \textbf{0.58} & \textbf{0.01} & $\mathbf{-35.4}$ \\
+H100 & Exact BP & cubic, $8\times$ & 4.6 & 788 & 14.04 & 0.70 & $-67.2$ \\
+TPU v5e & Factorized BP & single-pass bfloat16 & 3.5 & 1,463 & 0.82 & 0.11 & $-46.3$ \\
+TPU v5e & Factorized BP & three-pass bfloat16 & 5.2 & 864 & 1.39 & 0.19 & $-59.4$ \\
+TPU v5e & Polar format & float32 stages & 2.5 & 1,437 & 0.84 & 0.11 & $-35.3$ \\
+TPU v6e & Factorized BP & single-pass bfloat16 & 2.5 & 2,378 & 1.14 & 0.12 & $-46.3$ \\
+TPU v6e & Factorized BP & three-pass bfloat16 & 2.9 & 1,799 & 1.50 & 0.15 & $-59.4$ \\
+TPU v6e & Polar format & float32 stages & 1.5 & 2,308 & 1.17 & 0.12 & $-35.3$ \\
+CPU & Factorized BP & float32 & 11.7 & 307 & 3.24 & 0.08 & $-59.5$ \\
+CPU & Polar format & float32 stages & 1.9 & 1,866 & 0.53 & 0.01 & $-35.3$ \\
+\midrule
+\multicolumn{8}{l}{\emph{Iowa farmland}} \\
+L4 & Factorized BP & float16 throughout & 1.7 & 2,151 & 0.33 & 0.03 & $-59.1$ \\
+L4 & Factorized BP & float32 & 1.9 & 1,843 & 0.38 & 0.04 & $-60.2$ \\
+L4 & Polar format & float32 stages & 0.5 & 7,331 & 0.10 & 0.01 & $-37.6$ \\
+L4 & Exact BP & cubic, $8\times$ & 11.0 & 329 & 2.15 & 0.22 & $-70.7$ \\
+L4 & Exact BP & linear, $8\times$ & 6.8 & 534 & 1.32 & 0.13 & $-60.4$ \\
+A100 & Factorized BP & float16 throughout & 0.7 & 4,991 & 1.02 & 0.05 & $-59.1$ \\
+A100 & Factorized BP & float32 & 0.8 & 4,694 & 1.08 & 0.06 & $-60.2$ \\
+A100 & Polar format & float32 stages & 0.2 & 15,190 & 0.33 & 0.01 & $-37.7$ \\
+A100 & Exact BP & cubic, $8\times$ & 5.0 & 717 & 7.07 & 0.52 & $-70.7$ \\
+H100 & Factorized BP & float16 throughout & 0.4 & 9,789 & 1.13 & 0.04 & $-59.1$ \\
+H100 & Factorized BP & float32 & 0.4 & 9,076 & 1.22 & 0.05 & $-60.2$ \\
+\textbf{H100} & \textbf{Polar format} & \textbf{float32 stages} & \textbf{0.1} & \textbf{28,894} & \textbf{0.38} & \textbf{0.01} & $\mathbf{-37.7}$ \\
+H100 & Exact BP & cubic, $8\times$ & 2.9 & 1,258 & 8.80 & 0.43 & $-70.7$ \\
+TPU v5e & Factorized BP & single-pass bfloat16 & 2.4 & 2,175 & 0.55 & 0.07 & $-46.4$ \\
+TPU v5e & Factorized BP & three-pass bfloat16 & 3.4 & 1,340 & 0.90 & 0.12 & $-60.1$ \\
+TPU v5e & Polar format & float32 stages & 1.8 & 2,042 & 0.59 & 0.08 & $-37.6$ \\
+TPU v6e & Factorized BP & single-pass bfloat16 & 1.7 & 3,367 & 0.80 & 0.08 & $-46.4$ \\
+TPU v6e & Factorized BP & three-pass bfloat16 & 2.1 & 2,547 & 1.06 & 0.11 & $-60.2$ \\
+TPU v6e & Polar format & float32 stages & 1.0 & 3,450 & 0.78 & 0.08 & $-37.6$ \\
+CPU & Factorized BP & float32 & 7.1 & 510 & 1.95 & 0.05 & $-60.2$ \\
+CPU & Polar format & float32 stages & 1.3 & 2,665 & 0.37 & 0.01 & $-37.6$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+% END GEN costother
+
+The Capella collections were formed on the processors and hosts given in Section~\ref{sec:cost} and in the note to Table~\ref{tab:modes}. FastSAR's worst-region error over the five processors lies between $-59.7$ and $-61.9$~dB. The scored regions of the 2022 sliding spotlight lie within the slant range its file holds (Section~\ref{app:sicd}). The H100 has the shortest time on all five collections, and the v6e takes 1.6 to 4.2 times as long. The ratios in this section are computed from the unrounded times and costs of the records.
+
+The L4 is the cheapest on all five collections. On both stripmaps and on the sliding spotlight it undercuts the next cheapest, the v6e, by 45\%, 55\% and 41\% on the 2025 stripmap, the 2021 stripmap and the sliding spotlight. On these three mosaics the A100 is up to 1.8 times faster than the L4 at 2.5 to 4.5 times its cost, and the H100 costs 2.8 to 5.9 times as much as the L4.
+
+On the two spotlights the L4 stays the cheapest although it runs short of device memory. With the default groups of eight first-level tiles, their phase histories, images and groups together need more device memory than the L4 has free. The L4 therefore forms them with smaller groups (note to Table~\ref{tab:modes}) and takes 2.9 and 3.5 times as long as the A100. Its costs are computed at the price of its g2-standard-16 host, 1.6 times that of the g2-standard-4 that hosted it for Umbra. Even so it is 35\% cheaper than the A100 on the 2024 spotlight and 20\% cheaper on the 2025 one.
+
+On the CPU instance, ISCE3's backprojection would take an estimated 41 to 3{,}600 times as long as FastSAR. Against the reference under the midpoint model, ISCE3's worst-region error is $-25.8$ to $-50.6$~dB, about 10 to 34~dB above FastSAR's.
+
+Because ISCE3's receive model differs from FastSAR's (Section~\ref{app:algorithms}), it was also scored against a reference formed with its own receive model. There its worst-region error, $-59.2$ to $-75.7$~dB, is 2.9 to 16.0~dB below FastSAR's worst over the five processors on the 2024 spotlight, the 2025 spotlight and the 2021 stripmap. On the 2022 sliding spotlight and the 2025 stripmap it is 0.6 and 2.1~dB above it. With matched receive models ISCE3 agrees with the reference to within about 2~dB of FastSAR's own errors or better (Section~\ref{sec:alg}).
+
+% BEGIN GEN modes
+\begin{table}[htbp]
+\centering
+\caption{The H100 is fastest on each collection and the L4 cheapest on every one, also on the two spotlights, which it forms in smaller groups of first-level tiles on a g2-standard-16 host. Top: time and cost in float32-class arithmetic (v5e not run). Bottom: worst-region errors of FastSAR and ISCE3 (own and midpoint model), ISCE3's estimated CPU time, and GRDL's algorithm and time.}
+\label{tab:modes}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\fitwidth{\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+ & & & \multicolumn{5}{c}{FastSAR time (s)} & \multicolumn{5}{c}{FastSAR cost (\$/1000)} \\
+\cmidrule(lr){4-8}\cmidrule(lr){9-13}
+Collection & Pulses & Mpx & CPU & L4 & A100 & H100 & v6e & CPU & L4 & A100 & H100 & v6e \\
+\midrule
+Spotlight, 2024 & 74{,}203 & 258 & 54.1 & 15.1* & 5.3 & 2.7 & 11.3 & 15 & 4.8* & 7.4 & 8.3 & 8.5 \\
+Spotlight, 2025 & 54{,}267 & 255 & 45.9 & 16.0* & 4.5 & 2.3 & 9.6 & 13 & 5.1* & 6.4 & 7.1 & 7.2 \\
+Sliding spotlight, 2022 & 123{,}799 & 72 & 252 & 50.7 & 28.8 & 14.6 & 36.7 & 70 & 16 & 40 & 45 & 28 \\
+Stripmap, 2021 & 39{,}898 & 83 & 44.7 & 9.3 & 9.5 & 5.7 & 8.8 & 12 & 3.0 & 13 & 18 & 6.6 \\
+Stripmap, 2025 & 237{,}720 & 1{,}132 & 832 & 196 & 128 & 71.8 & 152 & 230 & 62 & 181 & 221 & 114 \\
+\bottomrule
+\end{tabular}}
+\\[1.5ex]
+\fitwidth{\begin{tabular}{lrrrrlr}
+\toprule
+ & FastSAR & \multicolumn{3}{c}{ISCE3} & \multicolumn{2}{c}{GRDL} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+Collection & error (dB) & time (h) & own model (dB) & Midpoint (dB) & alg. & time (s) \\
+\midrule
+Spotlight, 2024 & $-60.2$ & 54.1 & $-63.1$ & $-25.8$ & PFA & 99 \\
+Spotlight, 2025 & $-59.7$ & 41.6 & $-75.7$ & $-36.3$ & PFA & 70 \\
+Sliding spotlight, 2022 & $-61.9$ & 2.9 & $-61.3$ & $-38.6$ & - & - \\
+Stripmap, 2021 & $-61.0$ & 2.3 & $-64.8$ & $-50.6$ & RDA & 28 \\
+Stripmap, 2025 & $-61.3$ & 48.2 & $-59.2$ & $-26.9$ & SMPFA & 550 \\
+\bottomrule
+\end{tabular}}
+\par\vspace{3pt}\parbox{\textwidth}{\footnotesize FastSAR's time per image is host memory to host memory (Section~\ref{sec:protocol}) and its cost the hourly price times the single-image time. The spotlights are timed as the shorter of two warm calls, which agree within 2\%, the mosaics as a single mosaic after a first one. The L4 ran on a g2-standard-16 instance (64~GiB of host memory, the smallest G2 shape that holds the 2025 stripmap) at US\$1.147 per hour, the A100 (80~GB) on an a2-ultragpu-1g at US\$5.069 and the H100 (80~GB) on an a3-highgpu-1g at US\$11.061. Entries marked with an asterisk ran with smaller groups of first-level tiles (with a \texttt{MemoryWarning}), because full speed needs more than the roughly 23~GB free on the L4: 35.8~GB for the 2024 spotlight and 25.4~GB for the 2025 one. FastSAR's error is the worst of three $512 \times 512$~pixel regions against the float64 reference over the five processors; ISCE3's whole-image time is estimated from the three regions on the CPU instance; column Midpoint scores it against the midpoint reference. GRDL's slant-plane images are not scored against the reference. PFA: polar format algorithm; RDA: range-Doppler algorithm; SMPFA: GRDL's stripmap polar format algorithm.}
+\end{table}
+% END GEN modes
+
+% ============================================================================================== S11
+\FloatBarrier
+\section{The Receive Model of the Reference}
+\label{app:receive}
+
+The reference's midpoint receive model differs from the precise model of the CPHD standard~\cite{cphd} mainly by a scale of the differential range, about $1.2 \times 10^{-5}$ on Panama, and a sub-pixel range shift. Once a phase ramp in range and the shift are removed, images under the two models lie $-47.6$ to $-49.6$~dB apart. FastSAR's images and the reference share the midpoint model, so the paper's errors measure what each configuration adds, and the model bounds only the reference's absolute accuracy, at about $-48$~dB after registration. The difference between ISCE3's model and the midpoint one reproduces most of ISCE3's Capella errors under the midpoint model.
+
+Each pulse of a CPHD file carries the transmit position and time and the receive position and time of the echo from the scene reference point (SRP). The midpoint model, the standard's simple model, places the phase center halfway between the two positions and forms the differential range of (\ref{eq:bp}).
+
+The standard's precise model differs in three ways. It places the receiver where it is when the pixel's own echo arrives, as ISCE3 does. It scales the phase by $1 + a_{\rm FDOP}$, with $a_{\rm FDOP} = -2\dot{R}_{\rm SRP}/c$ and $\dot{R}_{\rm SRP}$ the rate of the SRP range, because the compensation that zeroes the SRP echo divides by an echo received at a Doppler-shifted frequency. It also adds two range-rate terms of the chirp, $a_{\rm FRR1}$ and $a_{\rm FRR2}$, which the Panama file states; they move the envelope and change a Panama patch's range shift by up to 0.11~pixel.
+
+Apart from the range-rate terms, the three models differ to leading order in $\dot{R}_{\rm SRP}/c$ by a scale of the differential range,
+\begin{equation}
+\Delta R_{\rm ISCE3} \approx \Bigl(1 + \frac{\dot{R}_{\rm SRP}}{c}\Bigr) \Delta R_{\rm mid}, \qquad \Delta R_{\rm precise} \approx \Bigl(1 - \frac{\dot{R}_{\rm SRP}}{c}\Bigr) \Delta R_{\rm mid},
+\end{equation}
+so the midpoint model lies halfway between the other two, and ISCE3's model lies twice as far from the precise one. Over a patch the scale appears as a linear phase ramp in range and a small shift. We wrote the difference between any two models in closed form and evaluated it on $5 \times 5$ points of each patch, over every eighth pulse and 33 frequencies.
+
+We also formed eight $512 \times 512$~pixel Panama patches under each model, with a float64 program that reproduces the reference to $-147$ to $-158$~dB. They are the four regions of Fig.~\ref{fig:zoom} and four more along the diagonal from the scene center (Table~\ref{tab:receive}). Under the midpoint and precise models they lie $-11.4$ to $-17.4$~dB apart after one fitted gain. A range ramp of 0.00173~rad per pixel accounts for most of that, and removing it leaves $-18.2$ to $-48.9$~dB. Removing also a shift of at most 0.11~pixel, or 4~cm, leaves $-47.6$ to $-49.6$~dB. Under the midpoint and ISCE3's models the registered patches lie $-49.8$ to $-52.8$~dB apart.
+
+\begin{table}[tbp]
+\centering
+\caption{Under the midpoint and precise receive models the Panama patches differ mainly by a range ramp and a shift of at most 0.11 pixel, after which they agree to $-47.6$ to $-49.6$~dB. Differences between the images of the two models in dB after one fitted gain, after removing the range ramp and after removing also the shift; last column: midpoint against ISCE3's model after shift and ramp.}
+\label{tab:receive}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & & \multicolumn{4}{c}{Midpoint against precise} & Against ISCE3's \\
+\cmidrule(lr){3-6}
+Patch & First pixel & Gain only & Ramp & Shift, ramp & Shift (pixel) & shift, ramp \\
+\midrule
+Lock & (3400, 6700) & $-12.6$ & $-20.5$ & $-49.1$ & 0.08 & $-51.8$ \\
+Port & (9500, 1150) & $-13.2$ & $-18.2$ & $-47.9$ & 0.11 & $-51.9$ \\
+Ship & (6400, 2650) & $-17.4$ & $-28.3$ & $-49.6$ & 0.03 & $-52.8$ \\
+Vegetation & (11400, 8000) & $-11.8$ & $-25.0$ & $-47.6$ & 0.06 & $-49.8$ \\
+Diagonal, 0~km & (5847, 4148) & $-11.4$ & $-48.9$ & $-48.9$ & 0.00 & $-50.8$ \\
+Diagonal, 0.67~km & (7235, 5111) & $-12.5$ & $-36.5$ & $-48.5$ & 0.02 & $-50.8$ \\
+Diagonal, 1.34~km & (8624, 6074) & $-11.8$ & $-31.1$ & $-48.0$ & 0.03 & $-50.2$ \\
+Diagonal, 2.0~km & (10012, 7037) & $-11.9$ & $-27.7$ & $-48.4$ & 0.05 & $-50.4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The closed form reproduces the measured differences after ramp removal within 0.5~dB away from the scene center. ISCE3 forms its images under its own model, so against the midpoint reference it carries the model difference. On the Capella collections the closed form of that difference reproduces ISCE3's recorded errors under the midpoint model (column Midpoint of Table~\ref{tab:modes}) within 1~dB in 11 of the 15 regions (Table~\ref{tab:receivecap}). For the 2022 sliding spotlight it uses the file's absolute receive times, as ISCE3 does. The three regions of the 2021 stripmap lie 2.8~dB below the prediction, and one 2025 spotlight region 1.1~dB below it. With the predicted shift removed, the difference falls to $-41.9$ to $-47.9$~dB.
+
+\begin{table}[tbp]
+\centering
+\caption{The receive-model difference reproduces ISCE3's Capella errors under the midpoint model within 1~dB in 11 of 15 regions. Recorded error of ISCE3 in each of the three regions against the midpoint reference and the closed-form prediction of the model difference, both in dB, and the prediction after the predicted shift is removed.}
+\label{tab:receivecap}
+\small
+\begin{tabular}{lllr}
+\toprule
+Collection & Recorded (dB) & Predicted (dB) & After shift (dB) \\
+\midrule
+Spotlight, 2024 & $-25.8$, $-26.3$, $-25.9$ & $-25.9$, $-26.0$, $-25.9$ & $-42.3$ to $-43.6$ \\
+Spotlight, 2025 & $-36.9$, $-36.3$, $-36.3$ & $-35.9$, $-36.5$, $-35.9$ & $-41.9$ to $-43.2$ \\
+Sliding spotlight, 2022 & $-41.4$, $-41.6$, $-38.6$ & $-41.2$, $-40.6$, $-39.3$ & $-47.2$ to $-47.4$ \\
+Stripmap, 2021 & $-50.6$, $-50.6$, $-50.6$ & $-47.8$, $-47.8$, $-47.8$ & $-47.9$ \\
+Stripmap, 2025 & $-26.9$, $-43.5$, $-29.3$ & $-27.0$, $-43.2$, $-29.2$ & $-46.3$ to $-46.4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Capella files state the two range-rate terms as well. In a stripmap they move the envelope by a few centimeters that change along the aperture, which no registration removes. Taken as stated, they would leave the stripmaps and the sliding spotlight $-28.8$ to $-38.2$~dB from the midpoint reference after an affine registration, but we did not check them against the data. Without them the midpoint model lies $-41.9$ to $-52.3$~dB from the precise model on the Capella regions after shift and ramp removal.
+
+% ============================================================================================== S12
+\FloatBarrier
+\section{Errors Against the Thermal Noise}
+\label{app:noise}
+
+Over the whole Panama image every configuration's error power lies below the thermal noise. The margin is 54.7~dB for cubic exact backprojection, 46.3 to 47.3~dB for the float32-class and float16-throughout images, 33.6~dB for single-pass bfloat16 and 21.0~dB for polar format. Only polar format exceeds the noise at more than 0.02\% of the bright pixels.
+
+\begin{table}[tbp]
+\centering
+\caption{Every configuration's error lies below Panama's thermal noise over the whole image, and only polar format's exceeds it at more than 0.02\% of bright pixels. Error power over the noise power per pixel for the whole image, its brightest 1\% and the brightest 1\% of the four regions of Fig.~\ref{fig:zoom}, and the share of the image's brightest 1\% above the noise (-: not computed).}
+\label{tab:noise}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{3}{c}{Error relative to noise (dB)} & Brightest 1\% \\
+\cmidrule(lr){2-4}
+Configuration & Image & Brightest 1\% & Regions, brightest 1\% & above noise (\%) \\
+\midrule
+Exact BP, cubic & $-54.7$ & - & $-29.8$ & - \\
+Factorized BP, float32-class & $-47.3$ & $-31.5$ & $-21.3$ & 0.007 \\
+Factorized BP, float16 throughout & $-46.3$ & - & $-21.2$ & - \\
+Factorized BP, single-pass & $-33.6$ & $-24.7$ & $-19.2$ & 0.013 \\
+Polar format & $-21.0$ & $-5.3$ & $-1.7$ & 2.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Panama CPHD file states the noise power per sample and its bandwidth, from which the noise-equivalent beta zero is $-16.56$~dB and sigma zero $-18.76$~dB. The noise polynomial of the vendor's SICD gives $-16.55$ and $-18.75$~dB. Passed through the reference's window and range compression, this noise lies 12.7~dB below the mean power of the reference image, and 26\% of the image's pixels lie below it. The darkest $64 \times 64$~pixel block, of calm water, lies 0.7~dB above it, and the weakest cells of the phase history's range-Doppler map 0.7 to 1.4~dB above it, so the stated level is the noise in the data.
+
+Table~\ref{tab:noise} divides each image's error power by the noise power per pixel, over the whole image and over the brightest 1\% of the reference pixels. Bright pixels carry larger errors, because the errors scale with the signal while the noise does not, and there the margins shrink by 9 to 16~dB. Polar format's error exceeds the noise on 2.5\% of the brightest pixels of the image and on 20\% of those of the port region, and its worst $64 \times 64$~pixel block lies 6.1~dB above the noise. Single-pass bfloat16 exceeds it on 459 of the image's 107.5 million pixels.
+
+The comparison is made on Panama only. Iowa's CPHD file states a noise level, a noise-equivalent sigma zero of $-19.5$~dB, while Melbourne's and the two Capella spotlights' state none, and the catalog entries of the Capella collections carry no noise field. The noise polynomial in the SICD of the 2022 sliding spotlight would place the noise 8.7~dB above the image's mean power and 14~dB above its darkest blocks. That cannot be the noise in the image's units, so it is not used.
+
+% ============================================================================================== S13
+\FloatBarrier
+\section{A Repeat-Pass Interferogram}
+\label{app:insar}
+
+In the only close repeat pair of the Panama collection, every configuration changes the interferometric phase at bright scatterers by far less than the pair's own phase noise. The 2.3$^\circ$ phase threshold of Section~\ref{sec:protocol} is therefore conservative for one pair.
+
+\begin{table}[tbp]
+\centering
+\caption{No configuration's phase change at a bright scatterer exceeds the pair's own noise. Error of each pass on the four blocks; 99th percentile of the phase change at the brightest 1\% (single look) and over coherent distributed areas ($5 \times 5$ looks); coherence change there at its 0.1 percentile; share of distributed pixels above the pair's noise. Last row: the pair's median noise and coherence estimate spread.}
+\label{tab:insar}
+\small
+\fitwidth{\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Pass error (dB)} & \multicolumn{2}{c}{Phase change, p99 ($^\circ$)} & Coherence & Above noise \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Configuration & First & Second & Bright & Distributed & change & (\%) \\
+\midrule
+Factorized BP, float32-class & $-61.3$ & $-60.5$ & 0.19 & 0.22 & $-0.003$ & 0.0002 \\
+Factorized BP, float16 throughout & $-60.4$ & $-59.6$ & 0.23 & 0.30 & $-0.003$ & 0.0003 \\
+Factorized BP, single-pass (emulated) & $-44.9$ & $-46.1$ & 1.12 & 1.83 & $-0.018$ & 0.009 \\
+Polar format & $-38.8$ & $-37.8$ & 2.04 & 3.59 & $-0.037$ & 0.07 \\
+Pair noise & & & 44 & 12.8 & 0.10 & \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Of the 188 Umbra collections of the Panama site in the open-data archive, only one repeats the geometry of the paper's collection (Umbra-04, July 18, 2023, 02:30~UTC): an Umbra-05 collection of July 25, 2023, at 02:30~UTC. Its perpendicular baseline is 1,245~m, its along-track offset 2.0~km, its height of ambiguity 6.9~m and its aperture overlap 89\%. The pair spans a week over tropical vegetation, water and a container port. Its median $5 \times 5$ coherence over distributed areas is 0.33, and the lock walls and buildings carry the coherent pixels.
+
+The vendor's slant grid cannot hold both passes. Flat terrain lies up to 3.5~km off it, and the baseline moves the second image by up to 15 pixels with a shear that no planar grid of the second pass absorbs. Both passes were therefore formed on one horizontal grid through the scene reference point, with spacings of 0.50 and 0.33~m that keep the vendor grid's oversampling, over four $2048 \times 2048$~pixel blocks around the regions of Fig.~\ref{fig:zoom}. One translation, 1.2~m and 3.2~m, measured on the coherent lock and port blocks, registers the second pass. It is applied by re-forming that pass on the displaced grid, so no image is resampled.
+
+Each pass was formed on these blocks by the reference's float64 program and by FastSAR 0.4.1 on a workstation GPU: the CUDA float32-class and float16-throughout configurations, the JAX program in float32 and with bfloat16 operands, and polar format. Off a TPU, the library's single-pass option does not round as the TPU does, so the JAX program with bfloat16 operands emulates single-pass bfloat16. On the vendor grid its region errors match those of the TPU release images within 0.02~dB. Terrain height off the grid plane misregisters the pair by about 0.08~pixel per 10~m, equally for every configuration.
+
+At the brightest 1\% of the pixels the 99th percentile of the single-look phase change runs from 0.19$^\circ$ for float32-class arithmetic to 2.04$^\circ$ for polar format (Table~\ref{tab:insar}). The pair's own phase noise, from its coherence, is a median 44$^\circ$ in a single look at its coherent bright pixels and 5.7$^\circ$ in $5 \times 5$ looks. No bright pixel's single-look change exceeds it in any configuration, and over distributed areas at most 0.07\% of the pixels' changes do, for polar format.
+
+For the factorized images the two passes' phase errors at bright pixels are uncorrelated, with correlations of $-0.002$ to 0.023, so an interferogram carries about $\sqrt{2}$ times the error of one image. Polar format's are partly correlated, at 0.29, so its interferogram carries about 1.2 times one image's error.
+
+% ============================================================================================== S14
+\FloatBarrier
+\section{Point-Target Responses}
+\label{app:points}
+
+At 13 simulated point targets on the Panama geometry, exact and factorized backprojection in every number format keep the ideal impulse response. Only polar format changes it, at the corners where its defocus is largest, by about the amounts its defocus model predicts, and its resampling raises the range peak sidelobe ratio by 1.1 to 1.3~dB.
+
+The 13 points lie at the scene center, halfway to each edge along the two axes and the two diagonals, and at the four corners of the Panama grid. Their phase history was simulated in float64 with Panama's pulses, frequencies and antenna positions by a nonuniform FFT, checked against direct summation to $10^{-10}$, and stored in complex64. The ideal is the reference's float64 program with 64-times oversampled profiles. The paper's 16-times reference lies $-68.4$~dB from it on the patches and moves the range IRW by 0.03\% and the PSLR by 0.06~dB, the floor below which it could not judge these figures.
+
+Each configuration ran through FastSAR 0.4.1's public interface on the CPU or a workstation GPU. Single-pass bfloat16 was emulated by FastSAR's TPU kernels in interpret mode on the CPU, on the 20 first-level tiles that hold the points. The JAX program with bfloat16 operands cross-checked it, and the two emulations agree within $-56$~dB on the patches. On a TPU v5e, FastSAR's single-pass kernels reproduced the emulation's impulse-response widths and sidelobe ratios within 0.006\% and 0.03~dB at every point, and its three-pass kernels those of the float32 JAX program.
+
+The impulse-response width (IRW), peak sidelobe ratio (PSLR) and integrated sidelobe ratio (ISLR) were measured on $64 \times 64$~pixel patches about each peak, cut from $128 \times 128$~pixel chips. The PSLR and ISLR hold the main lobe at the ideal's first nulls, because polar format's defocus fills the nulls and moves them outward.
+
+\begin{table}[tbp]
+\centering
+\caption{The largest changes from exact and factorized backprojection are 0.013\% in width, 0.05~dB in sidelobe ratio and 0.013$^\circ$ in phase; polar format changes the figures at the corners. Largest change over the 13 points from the float64 ideal: azimuth and range IRW, azimuth and range PSLR and two-dimensional ISLR with the main lobe fixed, and peak phase.}
+\label{tab:points}
+\small
+\fitwidth{\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{IRW (\%)} & \multicolumn{2}{c}{PSLR (dB)} & ISLR & Phase \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Configuration & Azimuth & Range & Azimuth & Range & (dB) & ($^\circ$) \\
+\midrule
+Exact BP, CPU & 0.004 & 0.001 & 0.016 & 0.004 & 0.001 & 0.005 \\
+Exact BP, CUDA & 0.003 & 0.001 & 0.016 & 0.004 & 0.001 & 0.005 \\
+Factorized BP, float32, CPU & 0.009 & 0.004 & 0.002 & 0.009 & 0.004 & 0.000 \\
+Factorized BP, float32, CUDA & 0.009 & 0.003 & 0.004 & 0.012 & 0.004 & 0.004 \\
+Factorized BP, float16 throughout & 0.008 & 0.004 & 0.005 & 0.012 & 0.005 & 0.004 \\
+Factorized BP, float32, JAX program & 0.008 & 0.004 & 0.012 & 0.008 & 0.004 & 0.013 \\
+Factorized BP, single-pass, TPU kernels & 0.009 & 0.013 & 0.029 & 0.052 & 0.009 & 0.011 \\
+Factorized BP, single-pass, JAX program & 0.009 & 0.013 & 0.033 & 0.052 & 0.009 & 0.012 \\
+Polar format & 0.553 & 0.261 & 7.68 & 1.28 & 0.714 & 0.126 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The factorized image's peak amplitude lies within 0.03~dB across the points, highest at the scene center, which lies on a junction of tiles at every level. With one gain for the image this sets a $-52.7$~dB patch error there. With a gain per point, the error of each response's shape is $-74$ to $-84$~dB in float32, $-70$ to $-72$~dB in float16 and $-55$ to $-56$~dB in single-pass bfloat16. These points stand in a nearly empty scene, so their 16-bit rounding noise is small. In Panama's clutter the floors of Section~\ref{sec:arith} add to every pixel, and a point far above the clutter keeps the figures measured here.
+
+Polar format's two worst corners lie on the diagonal along which its defocus is largest. At the first, nearest the start of both grid axes, it broadens the azimuth IRW by 0.55\%, raises the azimuth PSLR by 7.7~dB and the ISLR by 0.71~dB, and leaves a patch error of $-21.5$~dB. A prediction of the defocus at the point itself gives 0.69\%, 7.8~dB, 0.59~dB and $-22.5$~dB there, and FastSAR's estimate for the grid's worst corner gives $-21.9$~dB (Section~\ref{app:pfa}). At the opposite corner the measured figures are 0.49\%, 7.2~dB, 0.70~dB and $-22.2$~dB against 0.58\%, 7.3~dB, 0.58~dB and $-23.2$~dB predicted.
+
+Without the displacement correction the corner ISLR comes within 0.01~dB of the prediction, at 0.58 and 0.57~dB, and the range PSLR stays at the ideal's. The correction's resampling adds 1.1 to 1.3~dB of range PSLR at the diagonal and corner points, and its read sets the error floor of Section~\ref{app:pfa}.
+
+% ============================================================================================== S15
+\FloatBarrier
+\section{The Factorized Plan}
+\label{app:sweep}
+
+FastSAR's default factorized plan is not the cheapest that passes both thresholds. In the timed loop on one L4, plans with a passband fraction of 0.7 and 55 to 60~dB filters pass both for US\$0.37 to US\$0.40 per thousand images, against US\$0.565 for the default. A passband of 0.7 at the default 70~dB lowers the error to $-62.7$~dB at US\$0.44 (Table~\ref{tab:sweep}, Fig.~\ref{fig:sweep}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig/sweep_trs.pdf}
+\caption{Wider passbands lower the factorized error and cost together, and the cheapest grade-1 plans pair a passband of 0.7 with 55 to 60~dB filters. (a) Pooled region error against the L4 cost per thousand images for the twelve plans timed there, all of grade~1 (triangles: float16). (b) Amplitude and phase statistics over their thresholds against attenuation for the float32 plans at passbands 0.4 (circles) and 0.7 (squares).}
+\label{fig:sweep}
+\end{figure}
+
+The plan has four parameters. The filter attenuation, 70~dB by default, sets the length of the Kaiser-windowed sinc decimation filters. The passband fraction, 0.4, is the largest share of each level's decimated band that a child's signal may fill, and so sets each level's decimation. The final tile size, 32 pixels, and the number of levels, three, set the tree. The last three are arguments of the public 0.4.1 interface. The attenuation is not, and it was set through the plan builder in the same process at run time, without editing FastSAR. On Panama the CUDA backend refuses 64-pixel tiles, whose final-stage tables exceed the shared memory, and two levels, which cannot split the image into 32-pixel tiles.
+
+Each plan formed the Panama image on a workstation GPU (an NVIDIA RTX PRO 6000 Blackwell) and was scored as in the main text; the errors and grades do not depend on the GPU. The default image reproduces the L4 release image's error, $-59.97$~dB. Fig.~\ref{fig:sweep} pools the region errors against FastSAR's cubic exact backprojection, because from 80~dB the whole-image error meets the reference's own floor near $-67$~dB.
+
+Twelve plans were timed on one L4, a g2-standard-4 instance with FastSAR 0.4.1, by the protocol of the main text. The cost is the time per image of a loop of at least four images and 60~s, at US\$0.707 per hour. The italic times of Table~\ref{tab:sweep} are ratios to the default on the shared workstation GPU, medians of four or five interleaved rounds whose ratios to the default varied by up to 7\%. They can differ from the L4's, whose kernel applies the pulse filter from shared memory where the workstation GPU's applies it from global memory. A passband of 0.7, for example, takes 0.73 of the default's time there and 0.78 on the L4.
+
+\begin{table}[tbp]
+\centering
+\caption{On the L4 the cheapest grade-1 plans use 55 to 60~dB filters at a passband of 0.7, and at 70~dB that passband lowers both error and cost. Panama: attenuation, passband fraction, format and plan; whole-image error and pooled region error against FastSAR's cubic exact backprojection; amplitude and phase statistics; grade; L4 timed-loop time relative to the default (italics: workstation GPU); L4 cost in US dollars per thousand images.}
+\label{tab:sweep}
+\small
+\fitwidth{\begin{tabular}{rrlrrrrcrr}
+\toprule
+Atten. (dB) & Passband & Format, plan & Error (dB) & Regions (dB) & Amp. (dB) & Phase ($^\circ$) & Grade & Time & US\$ \\
+\midrule
+70 & 0.40 & float32, default & $-60.0$ & $-61.2$ & 0.025 & 0.039 & 1 & 1.00 & 0.565 \\
+30 & 0.40 & float32 & $-22.3$ & $-24.7$ & 2.188 & 2.344 & 3 & \textit{0.74} & - \\
+40 & 0.40 & float32 & $-34.1$ & $-35.6$ & 0.516 & 0.607 & 2 & \textit{0.80} & - \\
+50 & 0.40 & float32 & $-40.2$ & $-42.5$ & 0.248 & 0.235 & 2 & \textit{0.87} & - \\
+55 & 0.40 & float32 & $-46.9$ & $-49.1$ & 0.112 & 0.120 & 2 & \textit{0.91} & - \\
+60 & 0.40 & float32 & $-53.1$ & $-55.8$ & 0.060 & 0.074 & 1 & 0.97 & 0.547 \\
+80 & 0.40 & float32 & $-65.8$ & $-72.7$ & 0.013 & 0.035 & 1 & 1.25 & 0.709 \\
+90 & 0.40 & float32 & $-66.8$ & $-76.2$ & 0.011 & 0.035 & 1 & \textit{1.39} & - \\
+70 & 0.30 & float32 & $-60.6$ & $-64.3$ & 0.024 & 0.040 & 1 & \textit{2.42} & - \\
+70 & 0.50 & float32 & $-61.8$ & $-65.6$ & 0.021 & 0.039 & 1 & \textit{0.87} & - \\
+70 & 0.60 & float32 & $-61.8$ & $-65.4$ & 0.021 & 0.038 & 1 & 0.78 & 0.440 \\
+70 & 0.65 & float32 & $-62.0$ & $-65.4$ & 0.020 & 0.040 & 1 & 0.79 & 0.445 \\
+70 & 0.70 & float32 & $-62.7$ & $-66.0$ & 0.018 & 0.040 & 1 & 0.78 & 0.441 \\
+70 & 0.75 & float32 & $-62.9$ & $-66.4$ & 0.018 & 0.040 & 1 & \textit{0.76} & - \\
+70 & 0.80 & float32 & $-63.0$ & $-66.7$ & 0.018 & 0.037 & 1 & \textit{1.03} & - \\
+50 & 0.70 & float32 & $-43.6$ & $-44.6$ & 0.164 & 0.203 & 2 & \textit{0.59} & - \\
+55 & 0.70 & float32 & $-48.9$ & $-50.7$ & 0.095 & 0.124 & 1 & 0.68 & 0.384 \\
+60 & 0.70 & float32 & $-53.8$ & $-55.7$ & 0.049 & 0.066 & 1 & 0.71 & 0.400 \\
+80 & 0.70 & float32 & $-66.3$ & $-73.7$ & 0.012 & 0.036 & 1 & 0.84 & 0.475 \\
+60 & 0.60 & float32 & $-53.0$ & $-54.2$ & 0.057 & 0.072 & 1 & \textit{0.65} & - \\
+70 & 0.40 & float32, 16-pixel tiles & $-60.2$ & $-62.8$ & 0.024 & 0.042 & 1 & \textit{1.59} & - \\
+70 & 0.40 & float32, four levels & $-60.4$ & $-62.8$ & 0.024 & 0.040 & 1 & \textit{1.23} & - \\
+70 & 0.40 & float32, CUDA-core final & $-60.0$ & $-61.2$ & 0.025 & 0.039 & 1 & \textit{1.14} & - \\
+70 & 0.40 & float16 & $-58.9$ & $-60.4$ & 0.030 & 0.046 & 1 & 0.89 & 0.502 \\
+70 & 0.70 & float16 & $-60.8$ & $-63.5$ & 0.026 & 0.047 & 1 & 0.72 & 0.406 \\
+60 & 0.70 & float16 & $-53.5$ & $-55.4$ & 0.052 & 0.071 & 1 & 0.65 & 0.369 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The error falls about 0.94~dB per dB of attenuation from 30 to 70~dB. From 70 to 80~dB the whole-image error falls a further 5.8~dB, to $-65.8$~dB, near the reference's floor. Beyond 80~dB the whole-image error falls only 1.0~dB more, to $-66.8$~dB at 90~dB, while the pooled region errors fall to $-76.2$~dB.
+
+Widening the passband from 0.4 to 0.7 lowers the error by 2.8~dB and the L4 time by 22\%. The remaining plans were timed only on the workstation GPU. There a passband of 0.3 takes 2.4 times as long, and final tiles of 16 pixels and a fourth level cost time while changing the error by under 0.5~dB. The CUDA-core float32 final stage gives the same error as the three-pass tensor-core one in 1.14 times its time.
+
+Across the plans the amplitude statistic tracks the whole-image error and reaches the 0.1~dB threshold near $-48$~dB, while the phase statistic reaches 2.3$^\circ$ only near $-23$~dB, so for these images the amplitude threshold binds. The plan with a passband of 0.7 and 55~dB filters passes the amplitude threshold with 5\% to spare, at 0.095~dB. The lock region does not follow the parameters monotonically: 16-pixel tiles and a passband of 0.3 lose 4~dB there. Only Panama was formed, and the TPU and CPU kernels and the other collections at passbands of 0.6 to 0.7 remain to be measured.
+
+% ============================================================================================== S16
+\FloatBarrier
+\section{Subimage Polar Format}
+\label{app:pfacorr}
+
+Re-forming polar format about the centers of $K \times K$ tiles, subimage polar format, removes the growth of its error toward the scene edge from $K = 2$ and levels the rings from $K = 3$. With the released six-tap final read the image stays grade~2, and with an eight-tap read on four-times padded transforms it is grade~1 from $K = 3$, still 9 to 12~dB above factorized backprojection. Neither the tiling nor the longer read is an option of the released interface; the read is set by overriding two internal settings of the library at run time.
+
+The method follows the subimage approach of~\cite{doerry2007} in its re-formation form. The Panama grid is split into $K \times K$ tiles, each widened by 64 pixels and clipped at the scene edge. Each tile is formed by FastSAR 0.4.1's polar format about its own center. The phase history is re-referenced to the tile center through the function's phase argument, the antenna positions are taken relative to that center, and the kept centers are mosaicked. With $K = 1$ the procedure reproduces the released image bit for bit. The longer read sets the library's Lanczos length and transform padding at run time, without editing FastSAR's files, and the images are scored as in the main text.
+
+\begin{table}[tbp]
+\centering
+\caption{With the released read subimage polar format stays grade~2; with an eight-tap read on four-times padding it is grade~1 from $K = 3$. Panama: tiles per side, final read, whole-image error, errors in the rings of Fig.~\ref{fig:rings}, inner to outer, amplitude and phase statistics, grade, time on the L4 relative to factorized backprojection (italics: workstation GPU), and L4 US dollars per thousand images from the warm time.}
+\label{tab:pfacorr}
+\small
+\fitwidth{\begin{tabular}{rlrrrrrrrcrr}
+\toprule
+$K$ & Read & Error (dB) & \multicolumn{4}{c}{Rings (dB)} & Amp. (dB) & Phase ($^\circ$) & Grade & Time & US\$ \\
+\midrule
+1 & released & $-33.7$ & $-44.7$ & $-40.3$ & $-36.4$ & $-31.5$ & 0.651 & 4.32 & 3 & 0.26 & 0.151 \\
+2 & released & $-42.6$ & $-40.1$ & $-41.3$ & $-44.2$ & $-42.1$ & 0.200 & 1.00 & 2 & 0.43 & 0.246 \\
+3 & released & $-43.8$ & $-44.8$ & $-43.4$ & $-44.4$ & $-43.3$ & 0.140 & 0.59 & 2 & 0.60 & 0.347 \\
+4 & released & $-45.3$ & $-44.9$ & $-44.5$ & $-44.7$ & $-46.1$ & 0.128 & 0.70 & 2 & 0.82 & 0.473 \\
+6 & released & $-45.7$ & $-46.6$ & $-45.6$ & $-45.7$ & $-45.8$ & 0.126 & 0.62 & 2 & 1.44 & 0.831 \\
+8 & released & $-45.8$ & $-47.0$ & $-47.4$ & $-46.2$ & $-45.2$ & 0.120 & 0.29 & 2 & \textit{2.47} & - \\
+1 & 8 taps, $4\times$ & $-34.0$ & $-49.5$ & $-42.0$ & $-37.0$ & $-31.6$ & 0.644 & 4.28 & 3 & 0.46 & 0.267 \\
+2 & 8 taps, $4\times$ & $-45.0$ & $-41.9$ & $-43.1$ & $-47.6$ & $-44.4$ & 0.176 & 0.88 & 2 & \textit{0.61} & - \\
+3 & 8 taps, $4\times$ & $-48.1$ & $-49.6$ & $-47.4$ & $-49.3$ & $-47.5$ & 0.093 & 0.37 & 1 & 0.72 & 0.414 \\
+4 & 8 taps, $4\times$ & $-50.6$ & $-50.9$ & $-50.2$ & $-49.7$ & $-51.7$ & 0.072 & 0.30 & 1 & 0.98 & 0.566 \\
+6 & 8 taps, $4\times$ & $-51.0$ & $-52.4$ & $-51.9$ & $-51.6$ & $-50.3$ & 0.072 & 0.24 & 1 & \textit{1.70} & - \\
+8 & 8 taps, $4\times$ & $-50.7$ & $-51.1$ & $-51.2$ & $-51.2$ & $-50.2$ & 0.073 & 0.22 & 1 & - & - \\
+\midrule
+\multicolumn{2}{l}{Factorized BP, float32} & $-60.0$ & $-59.6$ & $-59.7$ & $-59.7$ & $-60.3$ & 0.025 & 0.04 & 1 & 1.00 & 0.578 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The final read sets the floor. For evenly spread positions the released six-tap Lanczos read on twice-padded transforms has an error of $-44.8$~dB, against $-52.6$~dB for eight taps on four-times padding, while the range-stage kernels lie near $-86$~dB. Read error and the residual defocus of each tile together reproduce every ring within 0.9~dB with the released read and within 1.5~dB with the long one. At $K = 2$ the defocus still exceeds the released read's error in the inner rings, so the rings are uneven. From $K = 3$ the defocus lies below the released read's floor, and with the long read the two are comparable at $K = 3$ and the read dominates from $K = 4$.
+
+On the L4 of Section~\ref{app:sweep} the released polar format took 0.77~s and the default factorized plan 2.95~s, US\$0.15 and US\$0.58 per thousand images from these warm single-image times. With the long read, $K = 3$ and $K = 4$ took 2.11 and 2.88~s, US\$0.41 and US\$0.57, so at $K = 4$ subimage polar format costs as much as the default factorized plan. On the same single-image basis the three cheapest grade-1 plans of Section~\ref{app:sweep} cost US\$0.37 to US\$0.40. The lock region, whose energy is 1\% of the port region's, varies by several dB with the tile layout, while the pooled and whole-image errors are stable. Only Panama was formed.
+
+% ============================================================================================== S17
+\FloatBarrier
+\section{Omega-k on an Orbital Aperture}
+\label{app:omegak}
+
+FastSAR 0.4.1's omega-k assumes one effective velocity on a straight track. On a simulated orbital stripmap with a 1.1~s aperture it then fails the amplitude threshold beyond about 1.2~km of slant range from the fit range, the range at which that velocity is fitted. With one velocity per range block it stays at $-69.6$ to $-70.9$~dB. As released it computes its phases on the host and on the L4 takes 17 times as long as factorized backprojection for the same valid pixels. A device-side version of the same algorithm takes about a tenth of the factorized time.
+
+The simulated stripmap follows the header of a Capella stripmap of December 29, 2021: 9.65~GHz, a pulse rate of 10,124~Hz, 644~km of slant range and 53$^\circ$ grazing. It has a $\mathrm{sinc}^2$ antenna pattern, a Taylor range window and a Hann azimuth window over the processed band of the paper's 2021 stripmap. The orbit is circular, at 525~km over a non-rotating sphere with the scene on its tangent plane, and a straight track at the effective speed serves as the control. The phase history was synthesized pulse by pulse with a nonuniform FFT.
+
+FastSAR's omega-k and range-Doppler algorithm, with secondary range compression, formed the images from range-compressed echoes converted exactly from that history, and its factorized backprojection from the true antenna positions on a ground grid. The effective straight track is a hyperbolic range history fitted, by Hann-weighted least squares, to the range history of the scene center over the processed aperture, or to that of each block's center for range-block processing. Each image is scored against the study's float64 reference at its own pixels, with the paper's error, phase and amplitude statistics on $256 \times 256$ blocks.
+
+\begin{table}[tbp]
+\centering
+\caption{With one effective velocity, omega-k's error grows with the distance from the fit range and fails the amplitude threshold beyond about 1.2~km, while one velocity per range block keeps it at $-70$~dB. Simulated stripmap, 1.1~s aperture, 200~MHz: omega-k's error, amplitude statistic and grade with one velocity, its error with a velocity per block and factorized backprojection's error, against the offset from the fit range.}
+\label{tab:omegak}
+\small
+\begin{tabular}{lrrrcrr}
+\toprule
+ & & \multicolumn{3}{c}{Omega-k, one velocity} & Per block & Factorized \\
+\cmidrule(lr){3-5}
+Track & Offset (km) & Error (dB) & Amp. (dB) & Grade & Error (dB) & Error (dB) \\
+\midrule
+Straight & 0 & $-74.7$ & 0.003 & 1 & & $-66.8$ \\
+Straight & 2.5 & $-74.4$ & 0.003 & 1 & & $-65.7$ \\
+Orbit & 0 & $-69.6$ & 0.005 & 1 & & $-65.8$ \\
+Orbit & 0.3 & $-56.6$ & 0.024 & 1 & $-69.6$ & $-65.9$ \\
+Orbit & 0.6 & $-50.6$ & 0.047 & 1 & $-69.6$ & $-65.8$ \\
+Orbit & 1.2 & $-44.5$ & 0.093 & 1 & $-70.4$ & $-67.2$ \\
+Orbit & 2.5 & $-38.1$ & 0.195 & 2 & $-70.4$ & $-66.2$ \\
+Orbit & 5.0 & $-32.0$ & 0.395 & 2 & $-70.9$ & $-66.2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Away from the fit range the error follows a quadratic-phase model, whose phase grows with the offset and the square of the aperture time (Table~\ref{tab:omegak}). The measured error lies within 0.3~dB of the model from 300~m to 5~km at 1.1~s, and from 1.1 to 4.4~s at 1.2 and 2.5~km. At 0.55~s, where the error nears its floor, it lies 0.8 to 1.1~dB below the model. The error equals factorized backprojection's at about 100~m.
+
+The phase statistic passes to 5~km, where it reaches 1.12$^\circ$, so the amplitude threshold is the one that fails. Away from the fit range the range-Doppler algorithm lies within 0.7~dB of omega-k. On a straight track both reach $-74$~dB at both offsets tested, 0 and 2.5~km, so the curved orbit causes the failure.
+
+On 13,000 pulses (1.28~s) of the real Capella stripmap of December 29, 2021, read with FastSAR's reader, the effective velocity is 7,357.5~m/s, and its range gradient is 2.45 times the non-rotating model's. This collection differs from the paper's November 2021 stripmap. At the fit range omega-k reaches $-55.7$~dB, limited by the range span of the patch, and factorized backprojection $-62.6$~dB. At 1.5~km on either side, one velocity gives $-31.4$ and $-30.8$~dB, with amplitude statistics of 0.53 and 0.92~dB (grades 2 and 3). One velocity per block gives $-53.9$ and $-54.2$~dB (grade~1), against $-62.0$ and $-62.4$~dB for factorized backprojection.
+
+With squint the fitted hyperbola's apex departs from the true zero-Doppler time by an azimuth offset that changes across range. At $8^\circ$ on the orbit it moves pixels by up to 3.5~m at 2.5~km, so a squinted orbital product would also need an azimuth time correction that varies with range. Registered after an ideal geometric correction, the block-velocity omega-k still focuses to $-59.7$ to $-63.2$~dB from $0.5^\circ$ to $8^\circ$. The range-Doppler algorithm reaches only $-43$~dB at $8^\circ$, its secondary range compression's limit.
+
+The speed was measured on the L4 of Section~\ref{app:sweep}, on straight-track stripmaps of 16,384 pulses with 2,048 or 4,096 range samples in host memory. At 2,048 samples factorized backprojection took 6.14~s on the full grid and 3.13~s on its 5,668 valid rows. FastSAR's omega-k took 54.2~s and its range-Doppler algorithm 25.9~s, because they compute their phases with NumPy on the host. A device-side reimplementation written for this test, one compiled JAX program with float64 phases and float32 transforms, equals FastSAR's output to $-134$ and $-133$~dB and took 0.33 and 0.29~s.
+
+At 4,096 samples factorized backprojection took 12.5 and 6.11~s, the range-Doppler algorithm 52.0~s and the device-side versions 0.66 and 0.58~s. The released omega-k, which needs about 16.1~GiB of host memory there, was skipped, because the instance had 12.9~GiB free. Per valid pixel the device-side omega-k takes about a tenth of the factorized time and the released one 17 times as long; on equal full grids the device-side one is 19 times faster. Range blocks cost per column about what one pass costs, 0.083~s for 512 samples against 0.33~s for 2,048, plus their overlap.
+
+% ============================================================================================== S18
+\FloatBarrier
+\section{Preparation and First Call}
+\label{app:prep}
+
+On Panama the per-collection preparation and the first call after it take 6.9 to 17.8~s together on the six processors in float32-class arithmetic, mostly compilation on the accelerators. The L4 remains the cheapest processor for a collection formed only once, on a fresh process and with kernels compiled by an earlier one (Table~\ref{tab:prep}).
+
+On a fresh instance of each processor, FastSAR 0.4.1 formed each collection and configuration in its own process, in the order Panama, Panama again, Melbourne and Iowa. Each record holds the process's device initialization, the preparation, the first call after it and the shorter of two warm calls, whose Panama values agree with the release records within 5\%. The preparation, the construction of the image-formation object, computes the plan, the float64 geometry, the window and, for the factorized algorithm, the phases of the first two levels. It also builds the backend's arrays or, on the TPUs, its program, 3.5 to 4.4~s of their 4.4 to 6.4~s. Polar format has none, because it computes its geometry in every call.
+
+\begin{table}[tbp]
+\centering
+\caption{The first call carries most of the one-time cost on the GPUs, and an earlier process's compiled kernels shorten it on every accelerator. Panama, in seconds: initialization, preparation, first call, single-image time and first call in a second process; last column: Iowa's first-call excess over its single-image time, in a later process (-: no preparation).}
+\label{tab:prepfull}
+\small
+\fitwidth{\begin{tabular}{llrrrrrr}
+\toprule
+Processor & Configuration & Init. & Prep. & First & Single image & Second process & New shape \\
+\midrule
+CPU & Factorized, float32 & 0.00 & 2.21 & 12.02 & 11.21 & 11.90 & 0.49 \\
+CPU & Polar format & 0.00 & - & 2.62 & 1.91 & 1.95 & 0.06 \\
+L4 & Factorized, float32 & 0.44 & 2.46 & 9.45 & 2.84 & 4.31 & 1.40 \\
+L4 & Factorized, float16 throughout & 0.50 & 2.08 & 10.49 & 2.44 & 3.89 & 1.39 \\
+L4 & Polar format & 0.39 & - & 2.23 & 0.71 & 1.41 & 0.70 \\
+A100 & Factorized, float32 & 0.58 & 2.57 & 8.14 & 1.17 & 2.63 & 1.44 \\
+A100 & Factorized, float16 throughout & 0.54 & 2.08 & 9.29 & 1.10 & 2.55 & 1.47 \\
+A100 & Polar format & 0.54 & - & 2.13 & 0.34 & 1.06 & 0.73 \\
+H100 & Factorized, float32 & 0.44 & 1.79 & 5.08 & 0.60 & 1.51 & 0.87 \\
+H100 & Factorized, float16 throughout & 0.42 & 1.45 & 5.52 & 0.56 & 1.48 & 0.88 \\
+H100 & Polar format & 0.42 & - & 1.45 & 0.17 & 0.64 & 0.46 \\
+TPU v5e & Factorized, three-pass & 0.98 & 6.40 & 11.38 & 4.91 & 6.07 & 5.93 \\
+TPU v5e & Factorized, single-pass & 0.99 & 5.18 & 8.51 & 3.49 & 4.63 & 4.76 \\
+TPU v5e & Polar format & 0.96 & - & 27.77 & 2.23 & 3.92 & 20.01 \\
+TPU v6e & Factorized, three-pass & 1.52 & 5.51 & 7.93 & 2.95 & 3.90 & 4.30 \\
+TPU v6e & Factorized, single-pass & 1.55 & 4.40 & 7.20 & 2.45 & 3.33 & 3.52 \\
+TPU v6e & Polar format & 1.52 & - & 20.40 & 1.47 & 2.87 & 16.50 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Compiled kernels persist across processes in the CuPy and NVIDIA caches on the GPUs and in JAX's cache on the TPUs (Table~\ref{tab:prepfull}). From a second process the first factorized call falls from 9.45 to 4.31~s on the L4, from 5.08 to 1.51~s on the H100 and from 7.93 to 3.90~s on the v6e.
+
+On the GPUs every later process pays 0.9 to 1.6~s more in its first factorized call than its single-image time, for Panama again and the new shapes of Melbourne and Iowa alike, so the caches serve every shape. The TPUs compile again for a new shape, which adds 3.5 to 8.0~s to their factorized first calls and 16.5 to 22.1~s to polar format's, against 0.9 to 1.7~s for Panama again. The CPU compiles nothing; its first call exceeds its single-image time by under 0.9~s in any process.
+
+Table~\ref{tab:prep} prices a collection formed once from its preparation and first call. Process initialization adds 0.4 to 1.5~s on the accelerators and nothing on the CPU. It changes no ranking: the L4's fresh cost rises from US\$2.34 to US\$2.43 per thousand collections, still below the CPU's US\$3.94.
+
+\clearpage
+
+{\small
+\begin{thebibliography}{99}
+\bibitem{isce3} California Institute of Technology, ``ISCE3: InSAR Scientific Computing Environment, version 3,'' release 0.25.17. Accessed: Oct. 14, 2026. [Online]. Available: \url{https://github.com/isce-framework/isce3}
+\bibitem{taylor1955} T. T. Taylor, ``Design of line-source antennas for narrow beamwidth and low side lobes,'' \emph{IRE Trans. Antennas Propag.}, vol. AP-3, no. 1, pp. 16-28, Jan. 1955.
+\bibitem{lam2015} S. K. Lam, A. Pitrou, and S. Seibert, ``Numba: A LLVM-based Python JIT compiler,'' in \emph{Proc. 2nd Workshop LLVM Compiler Infrastructure in HPC (LLVM '15)}, Austin, TX, USA, 2015, Art. no. 7.
+\bibitem{gorham2010} L. A. Gorham and L. J. Moore, ``SAR image formation toolbox for MATLAB,'' in \emph{Proc. SPIE Algorithms Synthetic Aperture Radar Imagery XVII}, vol. 7699, Orlando, FL, USA, Apr. 2010, Art. no. 769906, doi: 10.1117/12.855375.
+\bibitem{mccorkle1996} J. W. McCorkle and M. Rofheart, ``An order $N^2 \log(N)$ backprojector algorithm for focusing wide-angle wide-bandwidth arbitrary-motion synthetic aperture radar,'' in \emph{Proc. SPIE Radar Sensor Technol.}, vol. 2747, Orlando, FL, USA, Apr. 1996, pp. 25-36.
+\bibitem{xiao2000} S. Xiao, D. C. Munson, Jr., S. Basu, and Y. Bresler, ``An $N^2 \log N$ back-projection algorithm for SAR image formation,'' in \emph{Conf. Rec. 34th Asilomar Conf. Signals, Syst., Comput.}, vol. 1, Pacific Grove, CA, USA, 2000, pp. 3-7.
+\bibitem{ulander2003} L. M. H. Ulander, H. Hellsten, and G. Stenstr\"om, ``Synthetic-aperture radar processing using fast factorized back-projection,'' \emph{IEEE Trans. Aerosp. Electron. Syst.}, vol. 39, no. 3, pp. 760-776, Jul. 2003.
+\bibitem{kaiser1974} J. F. Kaiser, ``Nonrecursive digital filter design using the $I_0$-sinh window function,'' in \emph{Proc. IEEE Int. Symp. Circuits Syst.}, San Francisco, CA, USA, 1974, pp. 20-23.
+\bibitem{wang2019bfloat16} S. Wang and P. Kanwar, ``BFloat16: The secret to high performance on Cloud TPUs,'' Google Cloud Blog, Aug. 2019. Accessed: Oct. 14, 2026. [Online]. Available: \url{https://cloud.google.com/blog/products/ai-machine-learning/bfloat16-the-secret-to-high-performance-on-cloud-tpus}
+\bibitem{henry2019} G. Henry, P. T. P. Tang, and A. Heinecke, ``Leveraging the bfloat16 artificial intelligence datatype for higher-precision computations,'' in \emph{Proc. IEEE 26th Symp. Comput. Arith. (ARITH)}, Kyoto, Japan, Jun. 2019, pp. 69-76, doi: 10.1109/ARITH.2019.00019.
+\bibitem{higham2002} N. J. Higham, \emph{Accuracy and Stability of Numerical Algorithms}, 2nd ed. Philadelphia, PA, USA: SIAM, 2002.
+\bibitem{jouppi2017} N. P. Jouppi \emph{et al.}, ``In-datacenter performance analysis of a tensor processing unit,'' in \emph{Proc. 44th Annu. Int. Symp. Comput. Archit. (ISCA)}, Toronto, ON, Canada, 2017, pp. 1-12.
+\bibitem{tpudocs} Google Cloud, ``Cloud TPU documentation.'' Accessed: Oct. 14, 2026. [Online]. Available: \url{https://cloud.google.com/tpu/docs}
+\bibitem{tpuv6e} Google Cloud, ``TPU v6e,'' Cloud TPU documentation. Accessed: Oct. 14, 2026. [Online]. Available: \url{https://cloud.google.com/tpu/docs/v6e}
+\bibitem{lu2020} T. Lu, Y.-F. Chen, B. Hechtman, T. Wang, and J. Anderson, ``Large-scale discrete Fourier transform on TPUs,'' \emph{IEEE Access}, vol. 9, pp. 93422-93432, 2021, doi: 10.1109/ACCESS.2021.3092312.
+\bibitem{lu2021} T. Lu, T. Marin, Y. Zhuo, Y.-F. Chen, and C. Ma, ``Nonuniform fast Fourier transform on TPUs,'' in \emph{Proc. IEEE 18th Int. Symp. Biomed. Imag. (ISBI)}, Nice, France, 2021, pp. 783-787.
+\bibitem{cudaguide} NVIDIA Corporation, ``CUDA C++ Programming Guide,'' version 12.4.1, 2024. Accessed: Oct. 14, 2026. [Online]. Available: \url{https://docs.nvidia.com/cuda/archive/12.4.1/cuda-c-programming-guide/index.html}
+\bibitem{google2024trillium} Google Cloud, ``Introducing Trillium, sixth-generation TPUs,'' May 2024. Accessed: Oct. 14, 2026. [Online]. Available: \url{https://cloud.google.com/blog/products/compute/introducing-trillium-6th-gen-tpus}
+\bibitem{pallasdocs} JAX developers, ``Pallas: A JAX kernel language,'' JAX documentation. Accessed: Oct. 14, 2026. [Online]. Available: \url{https://docs.jax.dev/en/latest/pallas/index.html}
+\bibitem{okuta2017} R. Okuta, Y. Unno, D. Nishino, S. Hido, and C. Loomis, ``CuPy: A NumPy-compatible library for NVIDIA GPU calculations,'' in \emph{Proc. Workshop Mach. Learn. Syst. (LearningSys) at NIPS}, Long Beach, CA, USA, 2017.
+\bibitem{carrara1995} W. G. Carrara, R. S. Goodman, and R. M. Majewski, \emph{Spotlight Synthetic Aperture Radar: Signal Processing Algorithms}. Norwood, MA, USA: Artech House, 1995.
+\bibitem{doerry2007} A. W. Doerry, ``Wavefront curvature limitations and compensation to polar format processing for synthetic aperture radar images,'' Sandia National Laboratories, Albuquerque, NM, USA, Rep. SAND2007-0046, 2007.
+\bibitem{ritsar} D. Macdonald, ``RITSAR: Synthetic aperture radar simulation and processing toolbox for Python,'' 2015, commit 0e36d2e. Accessed: Oct. 14, 2026. [Online]. Available: \url{https://github.com/dm6718/RITSAR}
+\bibitem{ngasar} National Geospatial-Intelligence Agency, ``MATLAB SAR: A MATLAB library for reading, writing, display and processing of complex SAR data,'' 2024, commit 63f0401. Accessed: Dec. 16, 2026. [Online]. Available: \url{https://github.com/ngageoint/MATLAB_SAR}
+\bibitem{torchbp} H. Forst\'en, ``torchbp: Fast SAR backprojection with PyTorch,'' 2025, commit b371884. Accessed: Oct. 14, 2026. [Online]. Available: \url{https://github.com/Ttl/torchbp}
+\bibitem{grdl} GEOINT, ``GRDL: GEOINT Rapid Development Library,'' 2026, commit de3338a. Accessed: Oct. 14, 2026. [Online]. Available: \url{https://github.com/GEOINT/grdl}
+\bibitem{matx} NVIDIA Corporation, ``MatX: An efficient C++20 GPU numerical computing library with Python-like syntax,'' 2025, commit 3f3cc13, example \texttt{sar\_bp} (directory \texttt{sarbp}). Accessed: Oct. 16, 2026. [Online]. Available: \url{https://github.com/NVIDIA/MatX}
+\bibitem{jax2018} J. Bradbury \emph{et al.}, ``JAX: Composable transformations of Python+NumPy programs,'' 2018. Accessed: Oct. 14, 2026. [Online]. Available: \url{https://github.com/jax-ml/jax}
+\bibitem{introl2025} B. Crosley, ``TPU architecture: Complete guide to Google's 7 generations,'' Introl, Dec. 2025. Accessed: Oct. 14, 2026. [Online]. Available: \url{https://introl.com/blog/google-tpu-architecture-complete-guide-7-generations}
+\bibitem{gpuadvisor2025} GPU Advisor, ``TPU v6e (Trillium) specs,'' 2025. Accessed: Oct. 14, 2026. [Online]. Available: \url{https://gpuadvisor.com/gpu/tpu-v6e}
+\bibitem{sentinel2} European Space Agency, ``Copernicus Sentinel-2 Level-2A surface reflectance, tiles S2B\_17PPK\_20230723 and S2A\_17PPK\_20240223,'' contains modified Copernicus Sentinel data 2023 and 2024, through the Earth Search STAC catalog. Accessed: Oct. 14, 2026. [Online]. Available: \url{https://registry.opendata.aws/sentinel-2-l2a-cogs/}
+\bibitem{raney1971} R. K. Raney, ``Synthetic aperture imaging radar and moving targets,'' \emph{IEEE Trans. Aerosp. Electron. Syst.}, vol. AES-7, no. 3, pp. 499-505, May 1971.
+\bibitem{cphd} National Geospatial-Intelligence Agency, ``Compensated Phase History Data (CPHD) design \& implementation description document,'' version 1.0.1, NGA.STND.0068-1\_1.0.1\_CPHD, 2018. Accessed: Dec. 18, 2026. [Online]. Available: \url{https://nsgreg.nga.mil/doc/view?i=4638}
+\end{thebibliography}
+}
+\end{document}

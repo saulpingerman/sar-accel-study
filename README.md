@@ -48,6 +48,10 @@ Paths are relative to the repository root. `R41` stands for `results/release_0_4
 | Section S8, 64-times computation | `results/fastsar/truth64/`, `R41/truth_proxy_v041.json`, `results/release_0_3_1/pfa_truth_proxy_v031.json` | `oss/truth64.py`, `cloud/r041/truth_proxy_v041.py`, `oss/pfa_truth_proxy.py` |
 | Statistics of every configuration | `paper/supplement_tables.pdf` | `paper/build.py` |
 
+The lines beginning `% source:` in `paper/trs/main.src.tex` and `supplement.src.tex` name, after each paragraph, the record and
+the entry behind the numbers typed into it; numbers taken from the records by the build are tokens `@@key@@`, explained by
+`paper/numbers.json` and `paper/build.py`. The built paper is `paper/trs/main.pdf` with `paper/trs/supplement.pdf`.
+
 ## Layout
 
 | Path | Contents |
@@ -67,6 +71,7 @@ Paths are relative to the repository root. `R41` stands for `results/release_0_4
 | `prep.py`, `form.py`, `metrics.py`, `crops.py`, `stage_profile.py`, `profile_*.py`, `ubench_*.py`, ... | Preparation of a collection from its CPHD and SICD, image formation with the development code, image statistics against the reference, stage profiles and unit-rate microbenchmarks |
 | `compare_sicd.py`, `geo_panama.py`, `eo.py`, `ship_refocus.py`, `ship_fig.py`, `umbra_find.py` | Reference against the vendor's image; pixel-to-ground mapping; Sentinel-2 and multi-pass checks; the ship; the Umbra archive index |
 | `paper/` | `build.py` (tables and numbers), `figs.py`, `numbers.json` (every number the texts use), figures, the arXiv paper's source `paper.src.tex` and `paper.pdf`, `supplement_tables.pdf` |
+| `paper/trs/` | The T-RS paper: `main.src.tex`, `supplement.src.tex`, their build `make_trs.py`, and the generated `.tex` files and PDFs |
 | `tests/` | Checks of the development kernels |
 
 In the records, home directories are written `~`, the storage bucket `BUCKET` and the workstation's name `workstation`.
@@ -89,6 +94,7 @@ GitHub release `figure-data`; `fetch_data.sh` downloads them.
 ./fetch_data.sh                              # figure inputs (about 465 MB); not needed for tables and numbers
 pip install -r requirements-report.txt       # numpy, scipy, matplotlib
 python3 paper/build.py                       # numbers.json, gen/*.tex and supplement_tables.pdf from the 0.4.1 records
+python3 paper/trs/make_trs.py                # the T-RS paper and its supplement (paper/trs/main.pdf, supplement.pdf)
 TEASER_VARIANT=trs python3 paper/figs.py     # figures of the T-RS paper; python3 paper/figs.py sweep_trs for Fig. S3
 python3 ship_fig.py --tiles results          # Fig. S2 (needs rasterio)
 ```
