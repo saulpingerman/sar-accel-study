@@ -129,7 +129,8 @@ The cloud scripts expect `GCP_PROJECT` and `GCS_BUCKET` in the environment; the 
 
 ## Citation
 
-`CITATION.cff` gives the software citation and the arXiv paper as the preferred citation.
+`CITATION.cff` gives the software citation and the arXiv paper as the preferred citation. The records and
+programs of December 2026 are archived at https://doi.org/10.5281/zenodo.25585692 (release `records-2026.12`).
 
 ## License
 
