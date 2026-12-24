@@ -6,8 +6,12 @@ Code, measurement records and paper builds of two papers by Singerman and Braun 
 - **T-RS paper**: *Forming Spaceborne SAR Images on CPUs, GPUs, and TPUs: How Algorithm and Arithmetic Set Accuracy,
   Latency, and Cost*, prepared for IEEE Transactions on Radar Systems. Its measurements are of FastSAR 0.4.1.
 - **arXiv paper**: *FastSAR: Open-Source SAR Image Formation on CPUs, GPUs, and TPUs, and a Matched Comparison of
-  Algorithms, Precisions, and Processors*, [arXiv:2610.33932](https://arxiv.org/abs/2610.33932) (`paper/paper.pdf`). Its
+  Algorithms, Precisions, and Processors*, [arXiv:2610.33932](https://arxiv.org/abs/2610.33932). Its
   measurements are of FastSAR 0.1.7.
+
+**This is the archived copy of December 2026: the measurement records and the programs.** The papers' text, figures and PDFs are
+not in it. The arXiv paper is at https://arxiv.org/abs/2610.33932, and the repository
+https://github.com/saulpingerman/sar-accel-study has the sources that the paper builds below need.
 
 Three Umbra spotlight collections are imaged at native size (8,500 to 12,200 pixels on a side) on a TPU v5e, a TPU v6e,
 an NVIDIA L4, A100 and H100 and a 16-vCPU AMD instance by exact backprojection, factorized backprojection and polar
@@ -46,7 +50,7 @@ Paths are relative to the repository root. `R41` stands for `results/release_0_4
 | Table S19 (omega-k) | `A/omegak/`, L4 times: `A/cloud/l4leg2/omegak_l4.json` | `trs_analyses/omegak/` |
 | Section S8, reproducibility | `results/release_0_4_1/image_checksums.json`, `cloud/r041/compare_v041.txt`, `compare_times_v041.txt`, `results/fastsar/determinism_cost/` | `cloud/r041/compare_v041.py`, `compare_times_v041.py` |
 | Section S8, 64-times computation | `results/fastsar/truth64/`, `R41/truth_proxy_v041.json`, `results/release_0_3_1/pfa_truth_proxy_v031.json` | `oss/truth64.py`, `cloud/r041/truth_proxy_v041.py`, `oss/pfa_truth_proxy.py` |
-| Statistics of every configuration | `paper/supplement_tables.pdf` | `paper/build.py` |
+| Statistics of every configuration | the records above; tables written by `paper/build.py` | `paper/build.py` |
 
 ## Layout
 
@@ -66,7 +70,7 @@ Paths are relative to the repository root. `R41` stands for `results/release_0_4
 | `dev/` | The development versions of the algorithms, among them `cpu_ref.py`, the float64 reference; the released code is the FastSAR package |
 | `prep.py`, `form.py`, `metrics.py`, `crops.py`, `stage_profile.py`, `profile_*.py`, `ubench_*.py`, ... | Preparation of a collection from its CPHD and SICD, image formation with the development code, image statistics against the reference, stage profiles and unit-rate microbenchmarks |
 | `compare_sicd.py`, `geo_panama.py`, `eo.py`, `ship_refocus.py`, `ship_fig.py`, `umbra_find.py` | Reference against the vendor's image; pixel-to-ground mapping; Sentinel-2 and multi-pass checks; the ship; the Umbra archive index |
-| `paper/` | `build.py` (tables and numbers), `figs.py`, `numbers.json` (every number the texts use), figures, the arXiv paper's source `paper.src.tex` and `paper.pdf`, `supplement_tables.pdf` |
+| `paper/` | `build.py` (tables and numbers from the records), `figs.py`, `bounds.py`, and `numbers.json` (every number the papers' texts use) |
 | `tests/` | Checks of the development kernels |
 
 In the records, home directories are written `~`, the storage bucket `BUCKET` and the workstation's name `workstation`.
@@ -84,6 +88,8 @@ The binary inputs of the figures (image crops, downsampled overviews, Sentinel-2
 GitHub release `figure-data`; `fetch_data.sh` downloads them.
 
 ## Rebuilding the papers from the stored records
+
+This needs the papers' sources, which are in the GitHub repository and not in this archived copy.
 
 ```
 ./fetch_data.sh                              # figure inputs (about 465 MB); not needed for tables and numbers
@@ -127,5 +133,4 @@ The cloud scripts expect `GCP_PROJECT` and `GCS_BUCKET` in the environment; the 
 
 ## License
 
-MIT for the code, scripts and paper builds (`LICENSE`); the measurement records and the release data under CC BY 4.0
-(`LICENSE-DATA.md`). The Umbra, Capella, ICEYE and Copernicus data retain their own licenses.
+MIT for the code and scripts (`LICENSE`); the measurement records under CC BY 4.0 (`LICENSE-DATA.md`). The Umbra, Capella, ICEYE and Copernicus data retain their own licenses.

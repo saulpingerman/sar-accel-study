@@ -1,0 +1,39 @@
+{
+  "title": "sar-accel-study: measurement records of SAR image formation on CPUs, GPUs and TPUs with FastSAR",
+  "description": "<p>Measurement records of spaceborne synthetic aperture radar (SAR) image formation on an AMD CPU, Nvidia L4, A100 and H100 GPUs and Google TPUs v5e and v6e, and the programs that made them: times, costs, energies, errors against a float64 backprojection and image checksums of FastSAR 0.1.7, 0.4.1 and 0.5.0 on Umbra and Capella open data, of six other open-source processors, and of supporting analyses (receive model, thermal noise, repeat-pass interferogram, point targets, corrected polar format, omega-k).</p><p>The records are under CC BY 4.0 and the programs under the MIT License. The radar collections are not included; they come from the Umbra Open Data Program and the Capella Space Open Dataset under their own licenses. The papers that use the records are not included either.</p>",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Singerman, Paul",
+      "affiliation": "Penn State University"
+    },
+    {
+      "name": "Braun, Tom",
+      "affiliation": "Penn State University"
+    }
+  ],
+  "keywords": [
+    "synthetic aperture radar",
+    "SAR",
+    "image formation",
+    "backprojection",
+    "polar format",
+    "GPU",
+    "TPU",
+    "benchmark"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2610.33932",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/saulpingerman/FastSAR",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}
