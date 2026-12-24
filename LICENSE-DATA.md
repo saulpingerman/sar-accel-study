@@ -1,6 +1,7 @@
 # License of the measurement records
 
-The code, scripts and paper build in this repository are under the MIT License (`LICENSE`).
+The code and scripts in this repository are under the MIT License (`LICENSE`). The papers' text, figures and PDFs are not:
+they are copyright of their authors (`paper/LICENSE.md`).
 
 The measurement records under `results/` (timing records, image statistics, logs, derived crops attached to the
 GitHub releases) are made available under the Creative Commons Attribution 4.0 International License

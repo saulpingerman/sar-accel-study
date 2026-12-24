@@ -133,5 +133,5 @@ The cloud scripts expect `GCP_PROJECT` and `GCS_BUCKET` in the environment; the 
 
 ## License
 
-MIT for the code, scripts and paper builds (`LICENSE`); the measurement records and the release data under CC BY 4.0
-(`LICENSE-DATA.md`). The Umbra, Capella, ICEYE and Copernicus data retain their own licenses.
+MIT for the code and scripts (`LICENSE`); the measurement records and the release data under CC BY 4.0
+(`LICENSE-DATA.md`). The papers' text, figures and PDFs are copyright of their authors and under neither (`paper/LICENSE.md`). The Umbra, Capella, ICEYE and Copernicus data retain their own licenses.
