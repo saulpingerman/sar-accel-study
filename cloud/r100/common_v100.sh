@@ -2,8 +2,9 @@
 #   GCP_PROJECT, GCS_BUCKET   your project and bucket (environment)
 #   REF     the FastSAR ref the records are taken at. Those of results/release_1_0_0 were taken at commit
 #           3eefc0f411d16ff70f386a0f0936612fe677c474; the tag v1.0.0 differs from it in the reader of ALOS PALSAR's raw
-#           data (fastsar/io.py, raw.py, scansar.py, a docstring of _warnings.py), which no record uses, in tests, in the pages (README.md, CHANGELOG.md,
-#           CITATION.cff, .zenodo.json, docs/) and in the time limits of the CI
+#           data (fastsar/io.py, raw.py, scansar.py), which no record uses; in the bandwidth and the resolution that spotlight
+#           products state, with a warning about form_cphd's default spacing (cphd.py, planes.py, process.py, products.py),
+#           which change no pixel; in tests, in the pages and in the time limits of the CI
 #   VER     the version fastsar must report
 #   PIN     optional: the full commit REF must name; nothing starts against another one
 #   V       bucket prefix of the Umbra records: gs://BUCKET/$V/{out,logs,results,scripts}; ${V}r holds the second L4 instance
