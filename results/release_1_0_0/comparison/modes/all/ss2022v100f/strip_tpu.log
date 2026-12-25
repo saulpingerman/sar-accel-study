@@ -1,0 +1,44 @@
+Model name:                              AMD EPYC 9B14
+44
+guard: self-delete at 2026-12-25T09:57:33Z; after a reboot the job starts again once (crontab; cron daemon running)
+FastSAR 3eefc0f411d16ff70f386a0f0936612fe677c474 Fri Dec 25 06:08:38 2026 +0000
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+doctor: compiler g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "scansar_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "stripmap_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0; AVX-512, AVX2'}
+snapshot: cupy none; distributions []
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+PREFLIGHT OK
+-rw-rw-r-- 1 user user 1331593804 Dec 25 08:58 c.cphd
+-rw-rw-r-- 1 user user  286917663 Dec 25 08:57 c.ntf
+== fastsar tpu
+~/w/modes_common.py:19: DataWarning: the delay window the file states (TOA1 to TOA2: 4146 to 7108 m of slant range from the scene reference point) is wider than the 1311 m its frequency spacing holds (c / (2 df)): the samples are taken to hold the 1311 m about each pulse's reference point, and form_cphd leaves an image empty beyond it
+  col, meta = io.read_cphd(cphd, meta=True, troposphere=False)      # as the 0.1.0 records were made
+grid 12514 5771 72.2 Mpx
+first mosaic 59.6 s
+mosaic 37.1 s, 78 patches
+region 0: error -62.47 dB
+region 1: error -62.12 dB
+region 2: error -61.90 dB
+	Command being timed: "env/bin/python -I modes_strip.py c.cphd c.ntf out fastsar tpu"
+	User time (seconds): 9454.93
+	System time (seconds): 33.20
+	Percent of CPU this job got: 2825%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:35.83
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 29282072
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 92
+	Minor (reclaiming a frame) page faults: 976454
+	Voluntary context switches: 1861016
+	Involuntary context switches: 331078
+	Swaps: 0
+	File system inputs: 26320
+	File system outputs: 112880
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

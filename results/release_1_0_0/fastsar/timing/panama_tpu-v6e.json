@@ -1,0 +1,186 @@
+{
+ "_meta": {
+  "label": "tpu-v6e",
+  "name": "panama",
+  "nx": 12207,
+  "ny": 8808,
+  "spx": 0.4129195749749643,
+  "spy": 0.3556292484019653,
+  "e1": [
+   -0.8184272640573833,
+   -0.3891858578469054,
+   -0.42274245291845797
+  ],
+  "e2": [
+   -4.949453528120773e-05,
+   0.7357508295613602,
+   -0.6772523269432609
+  ],
+  "pulses": 15186,
+  "samples": 14399,
+  "crop": "",
+  "fastsar": "3eefc0f411d16ff70f386a0f0936612fe677c474",
+  "fastsar_version": "1.0.0",
+  "host": "t1v-n-b94b502a-w-0",
+  "protocol": "host memory to host memory, warm; loop back to back (JAX/TPU: next history staged on a worker thread)"
+ },
+ "ffbp/fp32_high_pallas2_direct": {
+  "api": "ImageFormer(..., backend='tpu')",
+  "first_s": 7.172673310999997,
+  "run_s": 2.4380794720000125,
+  "runs": [
+   2.4943629549999997,
+   2.4380794720000125
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.03894044987873573,
+   "ncpu": 44
+  },
+  "energy": 1.8580077119735773e+21,
+  "stream": {
+   "images": 30,
+   "seconds": 61.893192994,
+   "s_per_image": 2.0631064331333335,
+   "images_per_s": 0.48470596763214713,
+   "monitor": {
+    "cpu_util": 0.04864274528227135,
+    "ncpu": 44
+   }
+  }
+ },
+ "ffbp/fp32_fast_pallas2_direct": {
+  "api": "ImageFormer(..., backend='tpu', precision='single-pass')",
+  "first_s": 5.765317252000017,
+  "run_s": 1.9600700889999985,
+  "runs": [
+   1.9823511630000041,
+   1.9600700889999985
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.04904804098979006,
+   "ncpu": 44
+  },
+  "energy": 1.8579120165986155e+21,
+  "stream": {
+   "images": 39,
+   "seconds": 61.490492238,
+   "s_per_image": 1.5766792881538463,
+   "images_per_s": 0.634244394223579,
+   "monitor": {
+    "cpu_util": 0.062217824197272065,
+    "ncpu": 44
+   }
+  }
+ },
+ "pfa/fp32_taps_corr": {
+  "api": "form_image(..., algorithm='pfa', backend='tpu')",
+  "first_s": 23.035571154999985,
+  "run_s": 1.4775822200000448,
+  "runs": [
+   1.4807913420000318,
+   1.4775822200000448
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.05044871096574419,
+   "ncpu": 44
+  },
+  "energy": 1.8728726176016218e+21,
+  "stream": {
+   "images": 41,
+   "seconds": 60.86699187400001,
+   "s_per_image": 1.4845607774146343,
+   "images_per_s": 0.6735999059206603,
+   "monitor": {
+    "cpu_util": 0.04985087529601173,
+    "ncpu": 44
+   }
+  }
+ },
+ "pfa/fp32_taps_corr_auto": {
+  "api": "form_image(..., algorithm='pfa')",
+  "first_s": 1.4219461929999966,
+  "run_s": 1.2986072049999962,
+  "runs": [
+   1.2986072049999962,
+   1.5290237210000441
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.7426979994787392,
+   "ncpu": 44
+  },
+  "energy": 1.8728896168264503e+21,
+  "backend_auto": "cpu",
+  "stream": {
+   "images": 43,
+   "seconds": 61.430116131000034,
+   "s_per_image": 1.4286073518837217,
+   "images_per_s": 0.6999823980196014,
+   "monitor": {
+    "cpu_util": 0.7464410586490154,
+    "ncpu": 44
+   }
+  }
+ },
+ "pfa/fp32_taps_corr_sub": {
+  "api": "form_image(..., algorithm='pfa', pfa_subimages='auto', backend='tpu')",
+  "first_s": 33.060961858999974,
+  "run_s": 4.558529249000003,
+  "runs": [
+   4.558529249000003,
+   4.571454409000012
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.05962372385854411,
+   "ncpu": 44
+  },
+  "energy": 1.866617346780944e+21,
+  "stream": {
+   "images": 14,
+   "seconds": 64.27874312400002,
+   "s_per_image": 4.5913387945714295,
+   "images_per_s": 0.21780139622507277,
+   "monitor": {
+    "cpu_util": 0.05968197187112833,
+    "ncpu": 44
+   }
+  }
+ },
+ "strip/omegak_16384x4096": {
+  "api": "stripmap.omegak(..., backend='tpu')",
+  "first_s": 42.9231253910001,
+  "run_s": 0.575201006000043,
+  "runs": [
+   0.579231367000034,
+   0.5823251260000006,
+   0.575201006000043
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "finite": true,
+  "energy": 210523671758.22458
+ },
+ "strip/rda_16384x4096": {
+  "api": "stripmap.rda(..., backend='tpu')",
+  "first_s": 85.56870321899999,
+  "run_s": 0.4026291580000816,
+  "runs": [
+   0.40999724900007095,
+   0.4026291580000816,
+   0.404434187999982
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "finite": true,
+  "energy": 210522608185.43924
+ }
+}

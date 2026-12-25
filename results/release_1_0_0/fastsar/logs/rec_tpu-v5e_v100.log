@@ -1,0 +1,28 @@
+FastSAR 3eefc0f411d16ff70f386a0f0936612fe677c474 2026-12-25 06:08:38 +0000
+guard: self-delete at 2026-12-25T11:17:07Z; after a reboot the job starts again once (crontab; cron daemon running)
+harness release_record_v100.py sha256 edb7cc5d17337126
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)] ~/w/FastSAR/fastsar/__init__.py 1.0.0
+Model name:                              AMD EPYC 7B13
+24
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+doctor: compiler g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "scansar_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "stripmap_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0; AVX2'}
+snapshot: cupy none; distributions []
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+PREFLIGHT OK
+panama tpu-v5e ffbp/fp32_high_pallas2_direct first 10.81 s, run 4.41 s, loop 3.91 s over 16 None
+panama tpu-v5e ffbp/fp32_fast_pallas2_direct first 7.53 s, run 2.97 s, loop 2.45 s over 25 None
+panama tpu-v5e pfa/fp32_taps_corr first 28.73 s, run 2.25 s, loop 2.26 s over 27 None
+panama tpu-v5e pfa/fp32_taps_corr_auto first 1.85 s, run 1.84 s, loop 1.89 s over 32 None
+panama tpu-v5e pfa/fp32_taps_corr_sub first 36.20 s, run 6.64 s, loop 6.67 s over 9 None
+panama tpu-v5e strip/omegak_16384x4096 first 36.62 s, run 1.160 s
+panama tpu-v5e strip/rda_16384x4096 first 40.59 s, run 0.814 s
+melbourne tpu-v5e ffbp/fp32_high_pallas2_direct first 12.42 s, run 4.68 s, loop 4.13 s over 15 None
+melbourne tpu-v5e ffbp/fp32_fast_pallas2_direct first 7.97 s, run 2.99 s, loop 2.45 s over 25 None
+melbourne tpu-v5e pfa/fp32_taps_corr first 25.15 s, run 2.52 s, loop 2.52 s over 24 None
+melbourne tpu-v5e pfa/fp32_taps_corr_auto first 1.82 s, run 1.80 s, loop 1.88 s over 32 None
+melbourne tpu-v5e pfa/fp32_taps_corr_sub first 19.93 s, run 4.80 s, loop 4.83 s over 13 None
+iowa tpu-v5e ffbp/fp32_high_pallas2_direct first 8.82 s, run 3.04 s, loop 2.66 s over 23 None
+iowa tpu-v5e ffbp/fp32_fast_pallas2_direct first 6.49 s, run 2.03 s, loop 1.64 s over 37 None
+iowa tpu-v5e pfa/fp32_taps_corr first 22.43 s, run 1.78 s, loop 1.78 s over 34 None
+iowa tpu-v5e pfa/fp32_taps_corr_auto first 1.31 s, run 1.27 s, loop 1.36 s over 45 None
+iowa tpu-v5e pfa/fp32_taps_corr_sub first 23.36 s, run 3.28 s, loop 3.30 s over 19 None

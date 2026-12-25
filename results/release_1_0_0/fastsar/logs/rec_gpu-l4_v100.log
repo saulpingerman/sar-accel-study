@@ -1,0 +1,35 @@
+NVIDIA L4, 23034 MiB, 580.178.04
+FastSAR 3eefc0f411d16ff70f386a0f0936612fe677c474 2026-12-25 06:08:38 +0000
+jax 0.11.2 [CudaDevice(id=0)] /data/FastSAR/fastsar/__init__.py 1.0.0
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+4
+harness release_record_v100.py sha256 edb7cc5d17337126
+before pip: cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+after pip:  cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+doctor: compiler g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "scansar_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "stripmap_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; AVX-512, AVX2'}
+snapshot: cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+cupy devices 1 (23455727616, 23659151360)
+PREFLIGHT OK
+panama gpu-l4 ffbp/fp32_cuda first 9.84 s, run 2.87 s, loop 2.95 s over 21 64.08454545454546
+panama gpu-l4 ffbp/f16_cuda first 10.64 s, run 2.55 s, loop 2.57 s over 24 62.06181818181819
+panama gpu-l4 pfa/fp32_taps_corr first 2.76 s, run 0.79 s, loop 0.79 s over 76 47.0725
+panama gpu-l4 pfa/fp32_taps_corr_sub first 5.43 s, run 2.40 s, loop 2.39 s over 26 53.69599999999999
+panama gpu-l4 bp/cubic first 18.05 s, run 16.87 s, loop 16.86 s over 4 70.32892307692308
+panama gpu-l4 bp/linear first 11.34 s, run 10.83 s, loop 10.78 s over 6 69.73357142857142
+panama gpu-l4 bp/linear_ov16 first 14.00 s, run 13.73 s, loop 13.59 s over 5 70.23811320754717
+panama gpu-l4 strip/omegak_16384x4096 first 2.34 s, run 0.642 s
+panama gpu-l4 strip/rda_16384x4096 first 1.44 s, run 0.578 s
+melbourne gpu-l4 ffbp/fp32_cuda first 4.42 s, run 2.98 s, loop 3.07 s over 20 66.54249999999999
+melbourne gpu-l4 ffbp/f16_cuda first 4.03 s, run 2.59 s, loop 2.62 s over 23 61.559999999999995
+melbourne gpu-l4 pfa/fp32_taps_corr first 1.82 s, run 0.80 s, loop 0.79 s over 77 50.3775
+melbourne gpu-l4 pfa/fp32_taps_corr_sub first 3.26 s, run 2.23 s, loop 2.18 s over 28 51.19777777777777
+melbourne gpu-l4 bp/cubic first 17.87 s, run 17.05 s, loop 17.09 s over 4 70.77848484848485
+melbourne gpu-l4 bp/linear first 11.44 s, run 11.03 s, loop 10.98 s over 6 70.12860465116279
+melbourne gpu-l4 bp/linear_ov16 first 13.82 s, run 13.58 s, loop 13.44 s over 5 70.48173076923075
+iowa gpu-l4 ffbp/fp32_cuda first 3.32 s, run 1.88 s, loop 1.93 s over 32 62.833749999999995
+iowa gpu-l4 ffbp/f16_cuda first 3.10 s, run 1.64 s, loop 1.65 s over 37 59.45125
+iowa gpu-l4 pfa/fp32_taps_corr first 1.57 s, run 0.55 s, loop 0.56 s over 108 46.23
+iowa gpu-l4 pfa/fp32_taps_corr_sub first 2.96 s, run 1.21 s, loop 1.22 s over 50 52.31666666666666
+iowa gpu-l4 bp/cubic first 11.47 s, run 10.88 s, loop 10.73 s over 6 70.13697674418603
+iowa gpu-l4 bp/linear first 7.11 s, run 6.66 s, loop 6.62 s over 10 69.41703703703703
+iowa gpu-l4 bp/linear_ov16 first 9.19 s, run 8.82 s, loop 8.77 s over 7 69.73117647058822

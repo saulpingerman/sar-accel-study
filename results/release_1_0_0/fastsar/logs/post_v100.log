@@ -1,0 +1,35 @@
+FastSAR 3eefc0f411d16ff70f386a0f0936612fe677c474 2026-12-25 06:08:38 +0000
+doctor: compiler g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "scansar_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "stripmap_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; AVX-512, AVX2'}
+snapshot: cupy none; distributions []
+PREFLIGHT OK
+locks 4.26 s, -66.84 dB
+port 4.25 s, -68.49 dB
+ships 4.28 s, -67.23 dB
+cpu-c4d16 {'locks': -57.19, 'port': -60.68, 'ships': -62.6} pooled -61.28
+tpu-v5e {'locks': -57.1, 'port': -60.6, 'ships': -62.49} pooled -61.19
+tpu-v5e {'locks': -40.82, 'port': -49.39, 'ships': -50.09} pooled -49.46
+tpu-v6e {'locks': -57.1, 'port': -60.58, 'ships': -62.49} pooled -61.18
+tpu-v6e {'locks': -40.82, 'port': -49.39, 'ships': -50.09} pooled -49.46
+cpu-c4d16 {'locks': -39.78, 'port': -40.44, 'ships': -43.28} pooled -41.32
+gpu-l4 {'locks': -39.77, 'port': -40.44, 'ships': -43.28} pooled -41.32
+gpu-a100 {'locks': -39.85, 'port': -40.72, 'ships': -43.55} pooled -41.59
+gpu-h100 {'locks': -39.94, 'port': -40.95, 'ships': -43.67} pooled -41.8
+tpu-v5e {'locks': -39.78, 'port': -40.44, 'ships': -43.29} pooled -41.33
+tpu-v6e {'locks': -39.78, 'port': -40.44, 'ships': -43.29} pooled -41.33
+L4 float16 {'locks': -55.39, 'port': -59.42, 'ships': -60.37} -59.71
+L4 float32 {'locks': -56.77, 'port': -60.01, 'ships': -61.14} -60.38
+L4 polar format {'locks': -39.71, 'port': -40.35, 'ships': -43.17} -41.23
+v6e single-pass {'locks': -40.81, 'port': -49.34, 'ships': -49.99} -49.39
+v6e three-pass {'locks': -56.69, 'port': -59.95, 'ships': -61.05} -60.31
+v6e polar format {'locks': -39.73, 'port': -40.35, 'ships': -43.17} -41.23
+v5e single-pass {'locks': -40.81, 'port': -49.34, 'ships': -49.99} -49.39
+v5e three-pass {'locks': -56.7, 'port': -59.97, 'ships': -61.06} -60.32
+v5e polar format {'locks': -39.73, 'port': -40.35, 'ships': -43.17} -41.23
+CPU float32 {'locks': -56.77, 'port': -60.04, 'ships': -61.16} -60.4
+CPU polar format {'locks': -39.72, 'port': -40.35, 'ships': -43.17} -41.23
+FastSAR exact, L4 {'locks': -66.84, 'port': -68.49, 'ships': -67.28} -67.97
+FastSAR exact, CPU {'locks': -66.84, 'port': -68.49, 'ships': -67.28} -67.97
+FastSAR exact linear, L4 {'locks': -54.81, 'port': -58.7, 'ships': -56.29} -57.58
+locks {'amp_corr': 0.9999410843764953, 'log_amp_corr': 0.9995051915599157, 'coherence_5x5_mean': 0.9999420536490119}
+port {'amp_corr': 0.9999780807047955, 'log_amp_corr': 0.9997201073549222, 'coherence_5x5_mean': 0.9999389716334403}
+ships {'amp_corr': 0.9999883987687814, 'log_amp_corr': 0.9999033254403762, 'coherence_5x5_mean': 0.9999728308792148}

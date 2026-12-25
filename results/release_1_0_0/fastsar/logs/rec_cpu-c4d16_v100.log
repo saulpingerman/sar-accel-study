@@ -1,0 +1,29 @@
+FastSAR 3eefc0f411d16ff70f386a0f0936612fe677c474 2026-12-25 06:08:38 +0000
+jax 0.11.2 [CpuDevice(id=0)] /data/FastSAR/fastsar/__init__.py 1.0.0
+Model name:                              AMD EPYC 9B45
+16
+harness release_record_v100.py sha256 edb7cc5d17337126
+before pip: cupy none; distributions []
+after pip:  cupy none; distributions []
+doctor: compiler g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "scansar_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "stripmap_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; AVX-512, AVX2'}
+snapshot: cupy none; distributions []
+PREFLIGHT OK
+panama cpu-c4d16 ffbp/fp32_cpp first 11.71 s, run 10.99 s, loop 11.01 s over 6 None
+panama cpu-c4d16 pfa/fp32_taps_corr first 2.68 s, run 1.92 s, loop 1.96 s over 31 None
+panama cpu-c4d16 pfa/fp32_taps_corr_sub first 5.15 s, run 5.15 s, loop 5.14 s over 12 None
+panama cpu-c4d16 ffbp/fp32 first 220.66 s, run 218.82 s None
+panama cpu-c4d16 bp/cubic first 371.50 s, run 366.71 s None
+panama cpu-c4d16 bp/linear first 225.79 s, run 226.03 s None
+panama cpu-c4d16 strip/omegak_16384x4096 first 1.78 s, run 1.258 s
+panama cpu-c4d16 strip/rda_16384x4096 first 1.02 s, run 1.004 s
+melbourne cpu-c4d16 ffbp/fp32_cpp first 12.24 s, run 11.52 s, loop 11.54 s over 6 None
+melbourne cpu-c4d16 pfa/fp32_taps_corr first 1.98 s, run 1.96 s, loop 1.97 s over 31 None
+melbourne cpu-c4d16 pfa/fp32_taps_corr_sub first 4.58 s, run 4.57 s, loop 4.57 s over 14 None
+iowa cpu-c4d16 ffbp/fp32_cpp first 7.43 s, run 6.94 s, loop 6.94 s over 9 None
+iowa cpu-c4d16 pfa/fp32_taps_corr first 1.36 s, run 1.36 s, loop 1.39 s over 44 None
+iowa cpu-c4d16 pfa/fp32_taps_corr_sub first 2.73 s, run 2.70 s, loop 2.71 s over 23 None
+kernel cache: jax
+kernel cache: libexact_cpu_f4cf05390af2.so
+kernel cache: libffbp_cpu_6c3749701639.so
+kernel cache: libquicklook_cpu_1a2f71f6d8e3.so
+kernel cache: libstripmap_cpu_a72fa152747d.so

@@ -1,0 +1,181 @@
+{
+ "_meta": {
+  "label": "cpu-c4d16",
+  "name": "panama",
+  "nx": 12207,
+  "ny": 8808,
+  "spx": 0.4129195749749643,
+  "spy": 0.3556292484019653,
+  "e1": [
+   -0.8184272640573833,
+   -0.3891858578469054,
+   -0.42274245291845797
+  ],
+  "e2": [
+   -4.949453528120773e-05,
+   0.7357508295613602,
+   -0.6772523269432609
+  ],
+  "pulses": 15186,
+  "samples": 14399,
+  "crop": "",
+  "fastsar": "3eefc0f411d16ff70f386a0f0936612fe677c474",
+  "fastsar_version": "1.0.0",
+  "host": "r100-cpu-c4d16-v19",
+  "protocol": "host memory to host memory, warm; loop back to back (JAX/TPU: next history staged on a worker thread)"
+ },
+ "ffbp/fp32_cpp": {
+  "api": "ImageFormer(..., backend='cpu')",
+  "first_s": 11.712747360999998,
+  "run_s": 10.985101024000002,
+  "runs": [
+   11.018961065000006,
+   10.985101024000002
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.993102720549011,
+   "ncpu": 16
+  },
+  "energy": 1.8580231928464458e+21,
+  "stream": {
+   "images": 6,
+   "seconds": 66.06998800299999,
+   "s_per_image": 11.011664667166665,
+   "images_per_s": 0.09081279082005528,
+   "monitor": {
+    "cpu_util": 0.9933727706723229,
+    "ncpu": 16
+   }
+  }
+ },
+ "pfa/fp32_taps_corr": {
+  "api": "form_image(..., algorithm='pfa')",
+  "first_s": 2.6778699390000043,
+  "run_s": 1.9232246690000068,
+  "runs": [
+   1.965091918000013,
+   1.9232246690000068
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.9216833935656042,
+   "ncpu": 16
+  },
+  "energy": 1.8728896142594747e+21,
+  "stream": {
+   "images": 31,
+   "seconds": 60.616580251000016,
+   "s_per_image": 1.9553735564838715,
+   "images_per_s": 0.5114112322344113,
+   "monitor": {
+    "cpu_util": 0.9181744759450109,
+    "ncpu": 16
+   }
+  }
+ },
+ "pfa/fp32_taps_corr_sub": {
+  "api": "form_image(..., algorithm='pfa', pfa_subimages='auto')",
+  "first_s": 5.150158849999997,
+  "run_s": 5.152601122000021,
+  "runs": [
+   5.152601122000021,
+   5.157673598000002
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.8021573228593638,
+   "ncpu": 16
+  },
+  "energy": 1.866616661397884e+21,
+  "stream": {
+   "images": 12,
+   "seconds": 61.63555041800001,
+   "s_per_image": 5.136295868166667,
+   "images_per_s": 0.19469283422664993,
+   "monitor": {
+    "cpu_util": 0.7993430364424785,
+    "ncpu": 16
+   }
+  }
+ },
+ "ffbp/fp32": {
+  "api": "ImageFormer(..., backend='jax')",
+  "first_s": 220.655555256,
+  "run_s": 218.82472763799996,
+  "runs": [
+   218.82472763799996,
+   219.200277691
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.6688100624489619,
+   "ncpu": 16
+  },
+  "energy": 1.858012836993198e+21
+ },
+ "bp/cubic": {
+  "api": "ExactFormer(...)",
+  "first_s": 371.50466280499995,
+  "run_s": 366.7085086710001,
+  "runs": [
+   368.78390434799985,
+   366.7085086710001
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.9775274296329302,
+   "ncpu": 16
+  },
+  "energy": 1.866198010215237e+21
+ },
+ "bp/linear": {
+  "api": "ExactFormer(..., interp='linear')",
+  "first_s": 225.78837047100023,
+  "run_s": 226.02518051900006,
+  "runs": [
+   226.02518051900006,
+   226.49040873099966
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.9651040357969706,
+   "ncpu": 16
+  },
+  "energy": 1.861778142922847e+21
+ },
+ "strip/omegak_16384x4096": {
+  "api": "stripmap.omegak(..., backend='cpu')",
+  "first_s": 1.7783457579998867,
+  "run_s": 1.257686853999985,
+  "runs": [
+   1.257686853999985,
+   1.2631275029998505,
+   1.2600958369998807
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "finite": true,
+  "energy": 210523404523.4042
+ },
+ "strip/rda_16384x4096": {
+  "api": "stripmap.rda(..., backend='cpu')",
+  "first_s": 1.0150799810003264,
+  "run_s": 1.0042748670002766,
+  "runs": [
+   1.0203221120000308,
+   1.0145203910001328,
+   1.0042748670002766
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "finite": true,
+  "energy": 210522346992.92084
+ }
+}

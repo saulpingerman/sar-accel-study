@@ -1,0 +1,52 @@
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+12
+NVIDIA A100-SXM4-80GB, 580.178.04
+FastSAR 3eefc0f411d16ff70f386a0f0936612fe677c474 2026-12-25 06:08:38 +0000
+before pip: cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+after pip:  cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+doctor: compiler g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | kernels mode 'native' | {"ffbp_cpu": "native build", "exact_cpu": "native build", "bp_cpu": "native build", "bp_cpu_blocks": "native build", "scansar_cpu": "native build", "quicklook_cpu": "native build", "resample_cpu": "native build", "stripmap_cpu": "native build", "io_cpu": "native build", "s1_decode": "native build"} | cpu {'ok': True, 'why': 'g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; AVX-512, AVX2'}
+snapshot: cupy 14.2.0 /opt/fastsar/env/lib/python3.12/site-packages/cupy/__init__.py; distributions ['cupy==14.2.0']
+cupy devices 1 (84645052416, 85093777408)
+PREFLIGHT OK
+[12 s] setup done
+-rw-rw-r-- 1 user user 9921494144 Dec 25 08:50 c.cphd
+-rw-rw-r-- 1 user user 4524796233 Dec 25 08:50 c.ntf
+[33 s] data in
+[36 s] reference cache: 12 files
+== fastsar cuda
+/data/w/modes_common.py:19: DataWarning: Capella moving beam from processor 3.13.0: the moving beams of Capella's processor 3.10 to 3.16 examined hold phase histories that do not agree with their own per-vector geometry (an envelope that walks against the range history while the phase follows it, phase errors of radians), which no field of the file explains; their images are smeared along the track, and this file is read as it is
+  col, meta = io.read_cphd(cphd, meta=True, troposphere=False)      # as the 0.1.0 records were made
+grid 136197 8314 1132.3 Mpx
+first mosaic 148.6 s
+mosaic 135.2 s, 1206 patches
+region 0: error -61.38 dB
+region 1: error -61.65 dB
+region 2: error -61.67 dB
+	Command being timed: "/opt/fastsar/env/bin/python -I modes_strip.py c.cphd c.ntf out fastsar cuda"
+	User time (seconds): 762.67
+	System time (seconds): 115.64
+	Percent of CPU this job got: 286%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:06.94
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 53803308
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4089
+	Minor (reclaiming a frame) page faults: 2448729
+	Voluntary context switches: 8452499
+	Involuntary context switches: 6108
+	Swaps: 0
+	File system inputs: 723912
+	File system outputs: 58408
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+[343 s] stage fastsar cuda done
+GPU utilization over the stage: mean 37%, 0% of samples at 90% or more, mean power 150 W (307 s)
+[345 s] reference cache after the run: 12 files
+[347 s] end

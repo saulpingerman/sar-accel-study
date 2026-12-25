@@ -1,0 +1,19 @@
+{
+ "fastsar": "3eefc0f411d16ff70f386a0f0936612fe677c474",
+ "api": "ExactFormer(..., 512, 512, center=<region center>)",
+ "regions": {
+  "locks": {
+   "seconds": 4.263701064999999,
+   "error_db": -66.8385961519043
+  },
+  "port": {
+   "seconds": 4.253847520000001,
+   "error_db": -68.48650284611777
+  },
+  "ships": {
+   "seconds": 4.277331443000001,
+   "error_db": -67.2305764440402
+  }
+ },
+ "full_image_estimate_s_from_lock": 1748.7715389831833
+}

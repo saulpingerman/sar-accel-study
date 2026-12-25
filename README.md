@@ -57,13 +57,14 @@ the entry behind the numbers typed into it; numbers taken from the records by th
 | Path | Contents |
 |---|---|
 | `results/release_0_4_1/` | FastSAR 0.4.1 records: timing, metrics and region errors of the Umbra collections (`fastsar/`), the Capella collections (`comparison/modes/all/`), bright-scatterer statistics (`quality/`), checksums of every image |
-| `results/release_0_5_0/` | FastSAR 0.5.0 records in the same layout, which the FastSAR documentation quotes |
+| `results/release_0_5_0/` | FastSAR 0.5.0 records in the same layout, which the documentation of FastSAR 0.5.0 quotes |
+| `results/release_1_0_0/` | FastSAR 1.0.0 records in the same layout, which the documentation of FastSAR 1.0.0 quotes: the configurations of the earlier records, polar format in subimages (`pfa/fp32_taps_corr_sub`), and omega-k and the range-Doppler algorithm on 16,384 pulses of 4,096 samples (`strip/`, in `timing/panama_*.json`). `repeats/`: the other runs of the five times that are medians of three (`medians.json`), and the earlier run of one Capella collection |
 | `results/release_0_3_1/`, `results/quality/` | Statistics of images that later releases left bit for bit unchanged |
 | `results/trs_analyses/` | Records of the T-RS paper's analyses, and of its second set of cloud runs (`cloud/`) |
 | `results/fastsar/` | FastSAR 0.1.7 records (the arXiv paper) and the records that do not depend on the release: reference, geometry, stage profiles, vendor comparison, ship, 64-times computation. Ledger in its README |
 | `results/feat100_omegak/` | Tests of the omega-k and range-Doppler processors of FastSAR 1.0 (data and scripts), which its documentation cites |
 | `results/comparison/` | Open-source implementations and the earlier Capella records, with `DETAILS.md` (the long account) and `PROVENANCE.txt` (instances) |
-| `cloud/r041/`, `cloud/r050/`, `cloud/trs/`, `cloud/matx/` | Run scripts of the 0.4.1 and 0.5.0 records, of the second set of cloud runs, and of MatX |
+| `cloud/r041/`, `cloud/r050/`, `cloud/r100/`, `cloud/trs/`, `cloud/matx/` | Run scripts of the 0.4.1, 0.5.0 and 1.0.0 records, of the second set of cloud runs, and of MatX |
 | `cloud/*.sh` | Run scripts of the reference and of the development kernels |
 | `trs_analyses/` | Programs of the T-RS paper's analyses, one directory each |
 | `oss/` | Records of the released FastSAR (`release_record.py`, `region_errors.py`, `exact_regions.py`, ...), the open-source implementations (RITSAR, the AFRL/NGA toolbox in Octave, ISCE3, torchbp, GRDL, MatX) and the Capella comparison (`modes_*.py`) |
@@ -106,15 +107,16 @@ The builds need `pdflatex` with the packages of a TeX Live of the last few years
 
 ## Repeating the measurements
 
-The cloud scripts expect `GCP_PROJECT` and `GCS_BUCKET` in the environment; the instances of `cloud/r041`, `cloud/r050`, `cloud/trs` and
-`cloud/matx` delete themselves.
+The cloud scripts expect `GCP_PROJECT` and `GCS_BUCKET` in the environment; the instances of `cloud/r041`, `cloud/r050`,
+`cloud/r100`, `cloud/trs` and `cloud/matx` delete themselves.
 
 1. `cloud/setup_cpu.sh` on a CPU instance with at least 64 GB of memory downloads the CPHD and SICD files, runs
    `prep.py` for each collection and uploads the `.npz` files.
 2. `cloud/ref.sh` on an n2-highmem-48 forms the float64 references (`REF_OVERSAMPLE=16`); `oss/truth64.py` the 64-times
    computation of the three regions.
 3. `cloud/r041/queue_cpu_v041.sh`, `queue_gpu_v041.sh` and `queue_tpu_v041.sh` take the FastSAR 0.4.1 records on the six
-   instance types, `post_v041.sh` scores the images and `pull_v041.sh` copies the records here.
+   instance types, `post_v041.sh` scores the images and `pull_v041.sh` copies the records here. The scripts of
+   `cloud/r050` and `cloud/r100` do the same for FastSAR 0.5.0 and 1.0.0.
 4. `cloud/trs/queue_trs.sh` and `queue_leg2_trs.sh` take the preparation times, the Capella collections on a
    g2-standard-16, the L4 timings of the analyses and the TPU point targets; `summarize_trs.py` and
    `summarize_leg2_trs.py` collect them.

@@ -1,0 +1,105 @@
+{
+ "_meta": {
+  "label": "cpu-c4d16",
+  "name": "melbourne",
+  "nx": 10077,
+  "ny": 10273,
+  "spx": 0.4222983976754471,
+  "spy": 0.29831695208381587,
+  "e1": [
+   -0.9998985969874168,
+   0.009798205516476807,
+   0.010333968804502923
+  ],
+  "e2": [
+   1.709385152854255e-05,
+   0.7264928962154117,
+   -0.6871739746645994
+  ],
+  "pulses": 15948,
+  "samples": 14399,
+  "crop": "",
+  "fastsar": "3eefc0f411d16ff70f386a0f0936612fe677c474",
+  "fastsar_version": "1.0.0",
+  "host": "r100-cpu-c4d16-v19",
+  "protocol": "host memory to host memory, warm; loop back to back (JAX/TPU: next history staged on a worker thread)"
+ },
+ "ffbp/fp32_cpp": {
+  "api": "ImageFormer(..., backend='cpu')",
+  "first_s": 12.235216479999963,
+  "run_s": 11.524737060000007,
+  "runs": [
+   11.555389065999861,
+   11.524737060000007
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.993534666160835,
+   "ncpu": 16
+  },
+  "energy": 3.222651311345764e+21,
+  "stream": {
+   "images": 6,
+   "seconds": 69.26594102399986,
+   "s_per_image": 11.544323503999976,
+   "images_per_s": 0.08662265914962548,
+   "monitor": {
+    "cpu_util": 0.9933316251521183,
+    "ncpu": 16
+   }
+  }
+ },
+ "pfa/fp32_taps_corr": {
+  "api": "form_image(..., algorithm='pfa')",
+  "first_s": 1.9788545830001567,
+  "run_s": 1.959708091000266,
+  "runs": [
+   1.959708091000266,
+   2.016702699999769
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.9185247253094754,
+   "ncpu": 16
+  },
+  "energy": 3.245405618350106e+21,
+  "stream": {
+   "images": 31,
+   "seconds": 60.97305705100007,
+   "s_per_image": 1.9668728080967763,
+   "images_per_s": 0.5084212847335254,
+   "monitor": {
+    "cpu_util": 0.9162607817172618,
+    "ncpu": 16
+   }
+  }
+ },
+ "pfa/fp32_taps_corr_sub": {
+  "api": "form_image(..., algorithm='pfa', pfa_subimages='auto')",
+  "first_s": 4.584280936999676,
+  "run_s": 4.573275143000046,
+  "runs": [
+   4.573275143000046,
+   4.592165660999854
+  ],
+  "h2h": true,
+  "h2h_stage": "release",
+  "monitor": {
+   "cpu_util": 0.800477097223017,
+   "ncpu": 16
+  },
+  "energy": 3.236143919573943e+21,
+  "stream": {
+   "images": 14,
+   "seconds": 64.04262462899987,
+   "s_per_image": 4.574473187785705,
+   "images_per_s": 0.21860440731625636,
+   "monitor": {
+    "cpu_util": 0.8041396653658901,
+    "ncpu": 16
+   }
+  }
+ }
+}
